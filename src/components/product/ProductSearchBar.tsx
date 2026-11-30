@@ -9,6 +9,7 @@ type ProductSearchBarProps = {
   onChangeText: (value: string) => void;
   onScanPress: () => void;
   onSubmitSearch?: (query: string) => void;
+  autoFocus?: boolean;
 };
 
 export function ProductSearchBar({
@@ -16,6 +17,7 @@ export function ProductSearchBar({
   onChangeText,
   onScanPress,
   onSubmitSearch,
+  autoFocus = false,
 }: ProductSearchBarProps) {
   const { t } = useTranslation();
   const colors = useAppColors();
@@ -25,6 +27,7 @@ export function ProductSearchBar({
       <SearchInput
         accessibilityLabel={t("products.searchProduce")}
         autoCapitalize="none"
+        autoFocus={autoFocus}
         containerClassName="min-w-0"
         inputClassName="text-body-md"
         inputWrapperClassName="rounded-xl border-border bg-surface-container-lowest px-3"

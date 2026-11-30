@@ -1,8 +1,9 @@
 import { useAppTranslation } from "@/localization/content";
 import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
-import { IconButton, PrimaryBtn } from "@/components/common";
+import { IconButton, PrimaryBtn, ScrollToTopButton } from "@/components/common";
 import { catalogProducts } from "@/features/products/api/fixtures/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { cn } from "@/lib/cn";
 import { Image } from "expo-image";
 import { router } from "expo-router";
@@ -47,6 +48,7 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
   const { t, localize } = useAppTranslation();
   const colors = useAppColors();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const scrollToTop = useScrollToTopVisibility();
   const sectionOffsets = useRef<Record<Section, number>>({
     journal: 0,
     regions: 0,
@@ -90,11 +92,13 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
       <ScrollView
         ref={scroll}
         className="flex-1"
+        onScroll={scrollToTop.onScroll}
+        scrollEventThrottle={32}
         showsVerticalScrollIndicator={false}
         accessibilityElementsHidden={story !== null}
         importantForAccessibility={story ? "no-hide-descendants" : "auto"}
       >
-        <View className="w-full max-w-3xl self-center gap-6 px-4 pb-6 pt-3">
+        <View className="w-full max-w-3xl self-center gap-6 px-4 pb-[72px] pt-3">
           <FarmOverview onOpen={setDetail} />
           <ScrollView
             horizontal
@@ -165,6 +169,9 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
           </View>
         </View>
       </ScrollView>
+      {scrollToTop.visible && !story && !detail ? (
+        <ScrollToTopButton onPress={(animated) => scroll.current?.scrollTo({ y: 0, animated })} />
+      ) : null}
       {story ? <FarmStorySheet story={story} onClose={closeStory} /> : null}
       {detail ? (
         <Modal

@@ -4,6 +4,7 @@ import {
   MainHeader,
   type BottomTabBarProps,
 } from "@/components/layout";
+import { ProductSearchProvider } from "@/components/product/product-search-visibility";
 import {
   formatDeliveryAddress,
   selectCartQuantity,
@@ -32,38 +33,40 @@ export default function MainLayout() {
   const frameStyle = { paddingHorizontal: width >= 640 ? 8 : 0 };
 
   return (
-    <View className="flex-1 bg-canvas">
-      <SafeAreaView className="bg-surface" edges={["top", "left", "right"]}>
-        <View className="w-full max-w-[1000px] self-center" style={frameStyle}>
-          <MainHeader
-            userName={session ? session.userData?.name?.trim() || t("account.adigoMember") : undefined}
-            cartItemsCount={session ? cartItemsCount : 0}
-            currentAddress={
-              session && address ? formatDeliveryAddress(address) : t("common.noDeliveryAddress")
-            }
-            onAddressClick={() => requestSignIn(() => router.navigate("/address-book"))}
-            onCartClick={() => requestSignIn(() => router.push("/cart"))}
-            unreadNotificationsCount={session ? unreadNotificationsCount : 0}
-            onNotificationClick={() => requestSignIn(() => router.push("/notifications"))}
-            onProfileClick={() => router.navigate("/(tabs)/profile")}
-          />
-        </View>
-      </SafeAreaView>
-      <SafeAreaView className="flex-1" edges={["left", "right"]}>
-        <View className="w-full max-w-[1000px] flex-1 self-center" style={frameStyle}>
-          <Tabs
-            backBehavior="history"
-            screenOptions={{ headerShown: false, animation: "none" }}
-            tabBar={renderBottomTabBar}
-          >
-            <Tabs.Screen name="home" />
-            <Tabs.Screen name="categories" />
-            <Tabs.Screen name="farm" />
-            <Tabs.Screen name="orders" />
-            <Tabs.Screen name="profile" />
-          </Tabs>
-        </View>
-      </SafeAreaView>
-    </View>
+    <ProductSearchProvider>
+      <View className="flex-1 bg-canvas">
+        <SafeAreaView className="bg-surface" edges={["top", "left", "right"]}>
+          <View className="w-full max-w-[1000px] self-center" style={frameStyle}>
+            <MainHeader
+              userName={session ? session.userData?.name?.trim() || t("account.adigoMember") : undefined}
+              cartItemsCount={session ? cartItemsCount : 0}
+              currentAddress={
+                session && address ? formatDeliveryAddress(address) : t("common.noDeliveryAddress")
+              }
+              onAddressClick={() => requestSignIn(() => router.navigate("/address-book"))}
+              onCartClick={() => requestSignIn(() => router.push("/cart"))}
+              unreadNotificationsCount={session ? unreadNotificationsCount : 0}
+              onNotificationClick={() => requestSignIn(() => router.push("/notifications"))}
+              onProfileClick={() => router.navigate("/(tabs)/profile")}
+            />
+          </View>
+        </SafeAreaView>
+        <SafeAreaView className="flex-1" edges={["left", "right"]}>
+          <View className="w-full max-w-[1000px] flex-1 self-center" style={frameStyle}>
+            <Tabs
+              backBehavior="history"
+              screenOptions={{ headerShown: false, animation: "none" }}
+              tabBar={renderBottomTabBar}
+            >
+              <Tabs.Screen name="home" />
+              <Tabs.Screen name="categories" />
+              <Tabs.Screen name="farm" />
+              <Tabs.Screen name="orders" />
+              <Tabs.Screen name="profile" />
+            </Tabs>
+          </View>
+        </SafeAreaView>
+      </View>
+    </ProductSearchProvider>
   );
 }

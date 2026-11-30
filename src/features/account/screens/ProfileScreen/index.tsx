@@ -1,14 +1,15 @@
-import { ConfirmModal } from "@/components/common";
+import { ConfirmModal, ScrollToTopButton } from "@/components/common";
 import {
   ScreenSkeleton,
   type ScreenLoadingProps,
 } from "@/components/common/Skeleton/ScreenSkeleton";
 import { useAuthStore } from "@/features/auth/auth.store";
+import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { useAppTranslation } from "@/localization/content";
-import { FlashList } from "@shopify/flash-list";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { LogOut } from "lucide-react-native";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { View } from "react-native";
 import Toast from "react-native-toast-message";
 import { ManagementSection } from "../../components/ManagementSection";
@@ -32,6 +33,8 @@ export default function ProfileScreen({
   isLoading = false,
 }: ScreenLoadingProps = {}) {
   const { t, localize } = useAppTranslation();
+  const listRef = useRef<FlashListRef<ProfileSection>>(null);
+  const scrollToTop = useScrollToTopVisibility();
   const session = useAuthStore((state) => state.session);
   const signOut = useAuthStore((state) => state.signOut);
   const [points, setPoints] = useState(1_450);
@@ -98,7 +101,10 @@ export default function ProfileScreen({
   return (
     <View className="flex-1 bg-canvas">
       <FlashList
+        ref={listRef}
         data={profileSections}
+        onScroll={scrollToTop.onScroll}
+        scrollEventThrottle={32}
         keyExtractor={(item) => item}
         renderItem={({ item }) => renderSection(item)}
         ItemSeparatorComponent={() => <View className="h-6" />}
@@ -109,6 +115,9 @@ export default function ProfileScreen({
           overlayVisible ? "no-hide-descendants" : "auto"
         }
       />
+      {scrollToTop.visible && !overlayVisible ? (
+        <ScrollToTopButton onPress={(animated) => listRef.current?.scrollToOffset({ offset: 0, animated })} />
+      ) : null}
       {historyVisible ? (
         <PointHistorySheet onClose={() => setHistoryVisible(false)} />
       ) : null}

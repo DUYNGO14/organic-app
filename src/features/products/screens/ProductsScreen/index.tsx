@@ -1,6 +1,6 @@
 import { useAppTranslation } from "@/localization/content";
 import { useTranslation } from "react-i18next";
-import { IconButton, PrimaryBtn } from "@/components/common";
+import { IconButton, PrimaryBtn, ScrollToTopButton } from "@/components/common";
 import {
   ScreenSkeleton,
   type ScreenLoadingProps,
@@ -12,17 +12,17 @@ import {
   productCategories,
 } from "@/features/products/api/fixtures/catalog.data";
 import { ProductSearchBar } from "@/components/product/ProductSearchBar";
+import { useProductSearchVisibility } from "@/components/product/product-search-visibility";
+import { AppliedProductFilters } from "@/features/products/components/product-list/AppliedProductFilters";
 import { CatalogProductCard } from "@/features/products/components/product-list/CatalogProductCard";
-import {
-  emptyProductFilters,
-  ProductFilterSheet,
-  type ProductFilters,
-} from "@/features/products/components/product-list/ProductFilterSheet";
+import { ProductFilterSheet } from "@/features/products/components/product-list/ProductFilterSheet";
 import { ProductSortSheet } from "@/features/products/components/product-list/ProductSortSheet";
 import { isCatalogApiConfigured } from "@/features/products/api/products.api";
 import { productKeys, useInfiniteProducts } from "@/features/products/hooks/products.queries";
 import type { ProductSortId } from "@/features/products/api/products.types";
+import { emptyProductFilters, type ProductFilters } from "@/features/products/product-filters";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import type { CatalogProduct, ProductCategoryId } from "@/types/product";
 import {
   FlashList,
@@ -37,7 +37,7 @@ import {
   SlidersHorizontal,
   Sprout,
 } from "lucide-react-native";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from "react";
 import { ActivityIndicator, Keyboard, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 function CatalogStatus({
@@ -117,6 +117,8 @@ export default function ProductsScreen({
   const colors = useAppColors();
   const queryClient = useQueryClient();
   const listRef = useRef<FlashListRef<CatalogProduct>>(null);
+  const { visible: showScrollToTop, onScroll, hide: hideScrollToTop } = useScrollToTopVisibility();
+  const productSearch = useProductSearchVisibility();
   const [search, setSearch] = useState(initialSearch);
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch.trim());
   const [sort, setSort] = useState<ProductSortId>("harvest");
@@ -217,9 +219,16 @@ export default function ProductsScreen({
     });
   }, [catalogData, filters, localize, search, sort]);
 
-  function scrollToTop() {
-    listRef.current?.scrollToOffset({ offset: 0, animated: false });
-  }
+  const scrollToTop = useCallback((animated = false) => {
+    listRef.current?.scrollToOffset({ offset: 0, animated });
+    if (!animated) hideScrollToTop();
+  }, [hideScrollToTop]);
+
+  const changeSearch = useCallback((value: string) => {
+    scrollToTop();
+    setSearch(value);
+    if (!value.trim()) setDebouncedSearch("");
+  }, [scrollToTop]);
 
   function loadNextPage() {
     if (!hasNextPage || isFetching || isPaused || isSearchPending) return;
@@ -248,10 +257,10 @@ export default function ProductsScreen({
     [openProduct],
   );
 
-  function applyFilters(nextFilters: ProductFilters) {
+  const applyFilters = useCallback((nextFilters: SetStateAction<ProductFilters>) => {
     scrollToTop();
     setFilters(nextFilters);
-  }
+  }, [scrollToTop]);
 
   const activeProductCount = catalogData?.pages[0]?.total ?? visibleProducts.length;
 
@@ -318,14 +327,23 @@ export default function ProductsScreen({
             />
           </View>
         </View>
+        <AppliedProductFilters
+          search={search}
+          filters={filters}
+          onClearSearch={() => changeSearch("")}
+          onUpdateFilters={applyFilters}
+        />
       </View>
     ),
     [
       activeProductCount,
+      applyFilters,
+      changeSearch,
       colors.muted,
       colors.onPrimary,
       colors.primary,
-      filters.categoryIds,
+      filters,
+      search,
       sort,
       t,
     ],
@@ -335,23 +353,28 @@ export default function ProductsScreen({
 
   return (
     <View className="flex-1 bg-canvas">
-      <ProductSearchBar
-        value={search}
-        onChangeText={(value) => {
-          scrollToTop();
-          setSearch(value);
-        }}
-        onScanPress={() => {
-          Keyboard.dismiss();
-          router.push("/scan-qr");
-        }}
-      />
+      {!productSearch || (productSearch.visible && productSearch.isCatalog) ? (
+        <ProductSearchBar
+          autoFocus={productSearch?.visible}
+          value={search}
+          onChangeText={changeSearch}
+          onScanPress={() => {
+            if (productSearch) productSearch.close();
+            else Keyboard.dismiss();
+            router.push("/scan-qr");
+          }}
+          onSubmitSearch={productSearch?.close}
+        />
+      ) : null}
 
       <FlashList
         ref={listRef}
         className="flex-1 bg-canvas"
-        contentContainerStyle={{ paddingBottom: 28, paddingHorizontal: 10 }}
+        contentContainerStyle={{ paddingBottom: 72, paddingHorizontal: 10 }}
         data={visibleProducts}
+        onScroll={onScroll}
+        scrollEventThrottle={32}
+        keyboardShouldPersistTaps="handled"
         maintainVisibleContentPosition={{ disabled: true }}
         onEndReached={isCatalogApiConfigured && !isFetchNextPageError ? loadNextPage : undefined}
         onEndReachedThreshold={0.5}
@@ -377,7 +400,7 @@ export default function ProductsScreen({
                 accessibilityRole="button"
                 className="mt-3 min-h-11 justify-center px-3"
                 onPress={() => {
-                  setSearch("");
+                  changeSearch("");
                   applyFilters(emptyProductFilters);
                 }}
               >
@@ -403,6 +426,10 @@ export default function ProductsScreen({
         renderItem={renderProduct}
         ItemSeparatorComponent={ProductRowSeparator}
       />
+
+      {showScrollToTop && !sortSheetVisible && !filterSheetVisible ? (
+        <ScrollToTopButton onPress={scrollToTop} />
+      ) : null}
 
       <ProductSortSheet
         onClose={() => setSortSheetVisible(false)}

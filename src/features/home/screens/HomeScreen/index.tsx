@@ -1,4 +1,4 @@
-import { PrimaryBtn } from "@/components/common";
+import { PrimaryBtn, ScrollToTopButton } from "@/components/common";
 import {
   ScreenSkeleton,
   type ScreenLoadingProps,
@@ -18,12 +18,12 @@ import {
   homeCategories,
   recommendedProducts,
 } from "@/features/home/api/fixtures/home.data";
-import { ProductSearchBar } from "@/components/product/ProductSearchBar";
 import { StoreLocatorSheet } from "@/features/stores";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { router } from "expo-router";
 import { ChevronRight, Store } from "lucide-react-native";
-import { useState } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, ScrollView, View } from "react-native";
 
@@ -45,7 +45,8 @@ export default function HomeScreen({
 }: ScreenLoadingProps = {}) {
   const { t } = useTranslation();
   const colors = useAppColors();
-  const [search, setSearch] = useState("");
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const scrollToTop = useScrollToTopVisibility();
   const [showStores, setShowStores] = useState(false);
 
   const openProduct = (product: (typeof dealProducts)[number]) => {
@@ -59,29 +60,19 @@ export default function HomeScreen({
     router.push("/scan-qr");
   };
 
-  function submitSearch(text: string) {
-    const query = text.trim();
-    if (!query) return;
-    Keyboard.dismiss();
-    router.push({ pathname: "/(tabs)/categories", params: { query } });
-  }
-
   if (isLoading) return <ScreenSkeleton variant="home" />;
 
   return (
     <View className="flex-1 bg-canvas">
       <ScrollView
+        ref={scrollRef}
         className="flex-1"
-        contentContainerStyle={{ paddingBottom: 28 }}
+        contentContainerStyle={{ paddingBottom: 72 }}
         keyboardShouldPersistTaps="handled"
+        onScroll={scrollToTop.onScroll}
+        scrollEventThrottle={32}
         showsVerticalScrollIndicator={false}
       >
-        <ProductSearchBar
-          value={search}
-          onChangeText={setSearch}
-          onScanPress={openScanner}
-          onSubmitSearch={submitSearch}
-        />
         <View className="mx-4 mt-2">
           <PrimaryBtn
             fullWidth
@@ -145,6 +136,9 @@ export default function HomeScreen({
         />
         <QualityPromise />
       </ScrollView>
+      {scrollToTop.visible && !showStores ? (
+        <ScrollToTopButton onPress={(animated) => scrollRef.current?.scrollTo({ y: 0, animated })} />
+      ) : null}
       {showStores ? <HomeStoreLocator onClose={() => setShowStores(false)} /> : null}
     </View>
   );

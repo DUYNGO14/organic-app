@@ -3,42 +3,11 @@ import { useTranslation } from "react-i18next";
 import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
 import { Checkbox, PrimaryBtn } from "@/components/common";
 import { productCategories } from "@/features/products/api/fixtures/catalog.data";
-import type { PriceBandId } from "@/features/products/api/products.types";
 import { cn } from "@/lib/cn";
-import type { ProductCategoryId, SeasonFilterId } from "@/types/product";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { useCallback, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-
-type SeasonFilterValue = SeasonFilterId | "all";
-
-export type ProductFilters = {
-  categoryIds: ProductCategoryId[];
-  season: SeasonFilterValue;
-  certifications: string[];
-  priceBand: PriceBandId | null;
-};
-
-export const emptyProductFilters: ProductFilters = {
-  categoryIds: [],
-  season: "all",
-  certifications: [],
-  priceBand: null,
-};
-
-const seasonOptions: { id: SeasonFilterValue; label: string }[] = [
-  { id: "all", label: "products.allSeasons" },
-  { id: "in-season", label: "products.peakSeason" },
-  { id: "cold-region", label: "products.coolClimateGreens" },
-  { id: "early-harvest", label: "products.pickedEarlyToday" },
-];
-
-const priceBands: { id: PriceBandId; label: string }[] = [
-  { id: "under-25", label: "products.under25000" },
-  { id: "25-50", label: "products.2500050000" },
-  { id: "50-100", label: "products.50000100000" },
-  { id: "over-100", label: "products.over100000" },
-];
+import { emptyProductFilters, priceBands, seasonOptions, type ProductFilters } from "../../product-filters";
 
 const snapPoints = ["88%"];
 

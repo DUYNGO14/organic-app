@@ -1,13 +1,14 @@
-import { PrimaryBtn } from "@/components/common";
+import { PrimaryBtn, ScrollToTopButton } from "@/components/common";
 import {
   ScreenSkeleton,
   type ScreenLoadingProps,
 } from "@/components/common/Skeleton/ScreenSkeleton";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { useAppTranslation } from "@/localization/content";
-import { FlashList } from "@shopify/flash-list";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { ClipboardList, PackageSearch } from "lucide-react-native";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
 import { OrderCard } from "../../components/OrderCard";
@@ -25,6 +26,8 @@ export default function OrdersScreen({
 }: ScreenLoadingProps = {}) {
   const { t, localize } = useAppTranslation();
   const colors = useAppColors();
+  const listRef = useRef<FlashListRef<CustomerOrder>>(null);
+  const scrollToTop = useScrollToTopVisibility();
   const [filter, setFilter] = useState<OrderFilter>("all");
   const [detailOrder, setDetailOrder] = useState<CustomerOrder | null>(null);
   const [reviewOrder, setReviewOrder] = useState<CustomerOrder | null>(null);
@@ -48,6 +51,13 @@ export default function OrdersScreen({
     return demoOrders.filter(
       (order) => order.status === nextFilter && !reviews[order.id],
     ).length;
+  }
+
+  function selectFilter(nextFilter: OrderFilter) {
+    if (nextFilter === filter) return;
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    scrollToTop.hide();
+    setFilter(nextFilter);
   }
 
   function handleOrderAction(order: CustomerOrder) {
@@ -121,7 +131,7 @@ export default function OrdersScreen({
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
                 className={`min-h-12 flex-row items-center gap-2 rounded-full border px-4 ${selected ? "border-primary bg-primary" : "border-border bg-surface active:bg-surface-soft"}`}
-                onPress={() => setFilter(id)}
+                onPress={() => selectFilter(id)}
               >
                 <Text
                   className={`font-vietnam text-label-md ${selected ? "text-on-primary" : "text-ink"}`}
@@ -144,9 +154,12 @@ export default function OrdersScreen({
       </View>
 
       <FlashList
+        ref={listRef}
         className="flex-1 bg-canvas"
-        contentContainerStyle={{ padding: 16 }}
+        contentContainerStyle={{ padding: 16, paddingBottom: 72 }}
         data={visibleOrders}
+        onScroll={scrollToTop.onScroll}
+        scrollEventThrottle={32}
         keyExtractor={(order) => order.id}
         renderItem={({ item }) => (
           <OrderCard
@@ -170,12 +183,15 @@ export default function OrdersScreen({
             <PrimaryBtn
               title={t("orders.viewAllOrders")}
               variant="secondary"
-              onPress={() => setFilter("all")}
+              onPress={() => selectFilter("all")}
             />
           </View>
         }
       />
 
+      {scrollToTop.visible && !reviewOrder && !detailOrder ? (
+        <ScrollToTopButton onPress={(animated) => listRef.current?.scrollToOffset({ offset: 0, animated })} />
+      ) : null}
       {reviewOrder ? (
         <OrderReviewSheet
           order={reviewOrder}
