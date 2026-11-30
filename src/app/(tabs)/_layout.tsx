@@ -9,10 +9,10 @@ import {
   selectCartQuantity,
   selectDeliveryAddress,
   useCartStore,
-} from "@/features/cart/cart.store";
+} from "@/features/cart/store/cart.store";
 import { useAuthStore } from "@/features/auth/auth.store";
-import { requestSignIn } from "@/features/auth/member-access";
-import { selectUnreadNotificationCount, useNotificationStore } from "@/features/notifications/notifications.store";
+import { requestSignIn } from "@/features/auth/store/member-access";
+import { selectUnreadNotificationCount, useNotificationStore } from "@/features/notifications/store/notifications.store";
 import { router } from "expo-router";
 import { Tabs } from "expo-router/js-tabs";
 import { useWindowDimensions, View } from "react-native";

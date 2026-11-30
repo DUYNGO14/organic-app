@@ -1,6 +1,6 @@
 import { useAuthStore } from "@/features/auth/auth.store";
 import { MemberPrompt } from "@/features/auth/components/MemberPrompt";
-import OrdersScreen from "@/features/orders/OrdersScreen";
+import OrdersScreen from "@/features/orders/screens/OrdersScreen";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
 

@@ -1,7 +1,7 @@
 import { PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
 import { useAuthStore } from "@/features/auth/auth.store";
-import { requestSignIn } from "@/features/auth/member-access";
+import { requestSignIn } from "@/features/auth/store/member-access";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";

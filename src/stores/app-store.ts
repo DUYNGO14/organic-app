@@ -1,6 +1,6 @@
   // # theme, language, onboarding
 import { create } from "zustand";
-import { storage } from "@/lib/storage";
+import { storage } from "@/utils/secure-store";
 
 export type ThemeMode = "system" | "light" | "dark";
 

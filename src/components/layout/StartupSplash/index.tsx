@@ -4,20 +4,20 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, {
-  cancelAnimation,
-  FadeOut,
-  interpolate,
-  ReduceMotion,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
+    cancelAnimation,
+    FadeOut,
+    interpolate,
+    ReduceMotion,
+    useAnimatedStyle,
+    useSharedValue,
+    withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { StartupTitle, startupTitle } from "./StartupTitle";
 
 const exitAnimation = FadeOut.duration(240).reduceMotion(ReduceMotion.System);
 const previewHoldMs = 2_000;
-const logo = require("@/assets/images/logo-adiogo/adigo-logo.png");
+const logo = require("@/assets/images/logo-adigo/logo-adigo.png");
 
 export function StartupSplash({
   fontsReady,

@@ -1,8 +1,9 @@
-import { useTranslation } from "react-i18next";
 import { IconButton } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { Image } from "expo-image";
 import { Bell, ChevronDown, MapPin, ShoppingBag } from "lucide-react-native";
-import { Image, Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Pressable, Text, View } from "react-native";
 
 export type MainHeaderProps = {
   userName?: string;
@@ -44,57 +45,55 @@ export function MainHeader({
 }: MainHeaderProps) {
   const { t } = useTranslation();
   const currentAddress = suppliedAddress ?? t("common.district1HoChiMinhCity");
+  const greeting = userName ? t("common.hello", { userName }) : "ADIGO";
+  const addressLabel = t("common.deliveryAddress", { currentAddress });
   const colors = useAppColors();
-  const iconColor = colors.isDark ? colors.ink : "#4B5563";
 
   return (
-    <View className="min-h-[76px] flex-row items-center justify-between gap-2 rounded-b-lg border-b border-border bg-surface px-3 py-2">
-      <View className="min-w-0 flex-1 flex-row items-center gap-2.5">
-        <View
-          accessibilityLabel="ADIGO"
-          className="h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary-container/50 dark:bg-primary/20"
-        >
+    <View className="min-h-[76px] flex-row items-center justify-between gap-2 rounded-b-lg border-b border-border bg-surface px-4 py-2">
+      <View className="min-w-0 flex-1 flex-row items-center gap-2">
+        <View className="h-12 w-12 shrink-0 items-center justify-center rounded-md bg-surface-container">
           <Image
+            accessible
             accessibilityLabel="ADIGO"
-            className="h-full w-full"
-            source={require("@/assets/images/logo-adiogo/adigo-logo.png")}
+            contentFit="contain"
+            source={require("@/assets/images/logo-adigo/logo-adigo.png")}
+            style={{ width: 36, height: 32 }}
           />
         </View>
 
-        <View className="min-w-0 flex-1">
+        <Pressable
+          accessibilityHint={t("common.chooseADeliveryAddress")}
+          accessibilityLabel={
+            userName ? `${greeting}. ${addressLabel}` : addressLabel
+          }
+          accessibilityRole="button"
+          className="min-h-12 min-w-0 flex-1 justify-center rounded px-1 active:bg-surface-soft"
+          onPress={onAddressClick}
+        >
           <Text
-            numberOfLines={1}
-            className="font-vietnam text-body-sm text-ink"
+            numberOfLines={2}
+            className="font-vietnam text-body-emphasis text-ink"
           >
-            {userName ? t("common.hello", { userName }) : "ADIGO"}
+            {greeting}
           </Text>
-          <Pressable
-            accessibilityHint={t("common.chooseADeliveryAddress")}
-            accessibilityLabel={t("common.deliveryAddress", { currentAddress })}
-            accessibilityRole="button"
-            className="mt-0.5 min-w-0 flex-row items-center gap-1"
-            hitSlop={6}
-            onPress={onAddressClick}
-          >
-            <MapPin
-              color={colors.isDark ? colors.primary : colors.secondary}
-              size={14}
-            />
+          <View className="min-w-0 flex-row items-center gap-1">
+            <MapPin color={colors.primary} size={14} />
             <Text
               numberOfLines={1}
-              className="shrink font-vietnam text-label-md text-ink"
+              className="shrink font-vietnam text-body-sm text-muted"
             >
               {t("common.deliverTo", { currentAddress })}
             </Text>
-            <ChevronDown color={iconColor} size={14} />
-          </Pressable>
-        </View>
+            <ChevronDown color={colors.muted} size={12} />
+          </View>
+        </Pressable>
       </View>
 
       <View className="shrink-0 flex-row items-center gap-0.5">
         <View className="relative">
           <IconButton
-            icon={<Bell color={iconColor} size={20} />}
+            icon={<Bell color={colors.ink} size={20} />}
             label={
               unreadNotificationsCount > 0
                 ? t("common.notificationsUnread", { unreadNotificationsCount })
@@ -113,7 +112,7 @@ export function MainHeader({
 
         <View className="relative">
           <IconButton
-            icon={<ShoppingBag color={iconColor} size={20} />}
+            icon={<ShoppingBag color={colors.ink} size={20} />}
             label={
               cartItemsCount > 0
                 ? t("common.cartItems", { count: cartItemsCount })

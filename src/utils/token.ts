@@ -1,4 +1,4 @@
-import { storage } from "@/lib/storage";
+import { storage } from "@/utils/secure-store";
 
 // Key của SecureStore chỉ cho phép chữ, số, ".", "-", "_"
 const ACCESS_KEY = "auth.accessToken";

@@ -4,6 +4,8 @@
 
 :root {
   --color-canvas: 255 255 255;
+  --color-auth-background-start: 255 255 255;
+  --color-auth-background-end: 255 255 255;
   --color-surface: 255 255 255;
   --color-surface-soft: 249 250 247;
   --color-surface-container-lowest: 255 255 255;
@@ -47,6 +49,8 @@
 
 .dark:root {
   --color-canvas: 18 22 20;
+  --color-auth-background-start: 11 19 14;
+  --color-auth-background-end: 6 10 8;
   --color-surface: 26 32 28;
   --color-surface-soft: 36 44 38;
   --color-surface-container-lowest: 26 32 28;

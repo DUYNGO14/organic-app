@@ -1,9 +1,9 @@
 import { i18n } from "@/localization";
-import { useCartStore } from "@/features/cart/cart.store";
-import { storage } from "@/lib/storage";
+import { useCartStore } from "@/features/cart/store/cart.store";
+import { storage } from "@/utils/secure-store";
 import type { AuthSession, User } from "@/types/user";
 import { create } from "zustand";
-import { isDemoAuthEnabled } from "./auth.config";
+import { isDemoAuthEnabled } from "./api/auth.config";
 
 const SESSION_KEY = "organic-auth-session";
 const ONBOARDING_KEY = "organic-onboarding-complete";

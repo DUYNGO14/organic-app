@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { assessPassword, MIN_STRONG_PASSWORD_LENGTH } from "@/features/auth/password-strength";
+import { assessPassword, MIN_STRONG_PASSWORD_LENGTH } from "@/features/auth/schemas/password-strength";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import { Circle, CircleCheck } from "lucide-react-native";

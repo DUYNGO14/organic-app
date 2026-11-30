@@ -1,5 +1,5 @@
-import { productCategories } from "@/features/products/catalog.data";
-import ProductsScreen from "@/features/products/ProductsScreen";
+import { productCategories } from "@/features/products/api/fixtures/catalog.data";
+import ProductsScreen from "@/features/products/screens/ProductsScreen";
 import { useLocalSearchParams } from "expo-router";
 
 export default function CategoriesRoute() {

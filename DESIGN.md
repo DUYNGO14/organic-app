@@ -378,9 +378,13 @@ A soft, curvilinear shape language echoing leaves and seed pods.
 
 ### Bottom Navigation Bar
 
-- Fixed at the screen bottom, clean line icons, labels in `label-sm`.
-- Light: pure white surface; active destination in Brand Green `#006B35` with a subtle upper sprout indicator pip.
-- Dark: translucent `#121614` surface; active destination in `#38C172` with the same indicator pip.
+- Docked, edge-to-edge bar attached to the bottom of the screen (not floating, not inset from the screen edges). Top corners are rounded (`rounded-t-xl`, 24px); bottom corners are square.
+- Clean line icons with labels in `label-sm`. Each tab is at least 48px tall and the full tab area is tappable.
+- The active destination is marked by a short, rounded indicator on the top edge of its tab. There is no pill behind the tab and no animated background.
+- Light: pure white surface; active destination in Brand Green `#006B35`; inactive destinations in the muted text color.
+- Dark: opaque `#121614` surface (no blur, no translucency); active destination in `#38C172`; inactive destinations in the muted text color. Same indicator.
+- Depth comes from a hairline top border in the border color, not from a drop shadow.
+- The bar extends into the bottom safe area: content is padded by the device bottom inset so icons and labels stay clear of the home indicator or gesture bar.
 
 ### Produce Origin Tracker & Freshness Gauge (domain-specific)
 

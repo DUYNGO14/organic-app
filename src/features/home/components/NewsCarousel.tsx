@@ -1,5 +1,5 @@
 import { useAppTranslation } from "@/localization/content";
-import type { HomeBanner } from "@/features/home/home.data";
+import type { HomeBanner } from "@/features/home/api/fixtures/home.data";
 import { PrimaryBtn } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";

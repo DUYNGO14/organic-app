@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This is an Expo / React Native mobile app ("Organic Việt Nam", an organic produce commerce app). Prioritize mobile-first patterns, performance, and cross-platform (iOS + Android) compatibility.
+This is an Expo / React Native mobile app ("ADIGO", an organic produce commerce app). Prioritize mobile-first patterns, performance, and cross-platform (iOS + Android) compatibility.
 
 ## Stack (from package.json — do not assume anything else)
 
@@ -62,21 +62,21 @@ src/
     env.ts                  # validated environment variables
   lib/
     api.ts                  # CENTRAL API LAYER (axios + interceptors). Do not edit unless asked
-    queryClient.ts          # shared QueryClient
+    query-client.ts         # shared QueryClient
     api-error.ts            # getErrorMessage and error normalization
     cn.ts                   # clsx + tailwind-merge helper (reuse if it already exists)
   utils/
     secure-store.ts         # expo-secure-store wrapper (async): secureStorage, secureStore helpers
     mmkv.ts                 # react-native-mmkv instance + zustand storage adapter (sync)
     token.ts                # get/save/clear access + refresh token (SecureStore + memory cache)
-  hooks/                    # generic hooks used by 2+ features (useDebounce, useThemeColors)
-  components/               # shared UI (Button, Chip, ProductCard base...). No API knowledge
+  hooks/                    # generic hooks used by 2+ features (use-debounce.ts, use-app-colors.ts)
+  components/               # shared UI (Button, Badge, Input, BottomBar...). No API knowledge
   features/
-    <feature>/              # for example: auth, product, cart, order, profile
+    <feature>/              # for example: auth, products, cart, orders, account
       api/<name>.api.ts     # functions that call the backend (axios + zod parse only)
       schemas/<name>.schema.ts   # zod schemas and inferred types
       hooks/                # react-query hooks
-        use<Name>.ts
+        use-<name>.ts       # exports useXxx
         <name>.keys.ts      # query key factory
       store/<name>.store.ts # zustand store (only if there is client state)
       components/           # components used only by this feature
@@ -87,9 +87,17 @@ src/
 Placement rules:
 
 - Code belongs to a feature by default. Move to `lib/`, `utils/`, `hooks/`, or `components/` only when **two or more features** use it.
-- A feature never imports deep files of another feature (`features/a/hooks/x`). Import from `features/a` (its `index.ts`) only.
+- A feature never imports deep files of another feature (`features/a/hooks/use-x`). Import from `features/a` (its `index.ts`) only.
 - Files in `src/app/` only declare routes and render a screen from `features/*/screens`. No API calls or business logic there.
-- Use the `@/` alias for `src/`. File names: `kebab-case` for folders, `<name>.api.ts`, `<name>.schema.ts`, `<name>.keys.ts`, `<name>.store.ts`; hooks are `useXxx`; stores export `useXxxStore`.
+- Use the `@/` alias for `src/`.
+
+### Naming conventions
+
+- **Files are `kebab-case`**: `query-client.ts`, `use-app-colors.ts`, `use-debounce.ts`, `use-products.ts`. Hooks live in `use-<name>.ts` and export `useXxx` (for example `use-app-colors.ts` exports `useAppColors`).
+- Role suffixes use a dot: `<name>.api.ts`, `<name>.schema.ts`, `<name>.keys.ts`, `<name>.store.ts`.
+- Stores export `useXxxStore`.
+- Component and screen folders that contain an `index.tsx` keep the existing **PascalCase** (`components/common/Button/index.tsx`, `ProductsScreen/index.tsx`). Do not rename them. New standalone component files may be PascalCase (`Badge.tsx`) or kebab-case; follow the folder you are in.
+- Do not rename existing files only to satisfy these rules. Apply them to new files.
 
 ## Data & API layer
 
@@ -158,7 +166,7 @@ Each layer calls only the layer directly below. Components never call `lib/api` 
 - Query keys come from the feature's `<name>.keys.ts` factory, never written inline in components.
 - Queries that need a login get `enabled: !!user` (guests must not fire them).
 - Mutations must `invalidateQueries` the right keys on success.
-- Do not swallow errors in `try/catch`; let react-query hold them. Do not retry on 401 (already configured in `queryClient`).
+- Do not swallow errors in `try/catch`; let react-query hold them. Do not retry on 401 (already configured in `lib/query-client.ts`).
 
 **`features/<x>/store`**
 
@@ -189,11 +197,11 @@ Each layer calls only the layer directly below. Components never call `lib/api` 
 - `useEffect` + `useState` to fetch data.
 - Deep imports into another feature's internals.
 
-### Reference implementation: feature `product`
+### Reference implementation: feature `products`
 
 Use this as the template when adding a feature.
 
-`features/product/schemas/product.schema.ts`
+`features/products/schemas/product.schema.ts`
 
 ```typescript
 import { z } from "zod";
@@ -214,7 +222,7 @@ export const productPageSchema = z.object({
 export type ProductPage = z.infer<typeof productPageSchema>;
 ```
 
-`features/product/api/product.api.ts`
+`features/products/api/product.api.ts`
 
 ```typescript
 import api from "@/lib/api";
@@ -234,7 +242,7 @@ export const productApi = {
 };
 ```
 
-`features/product/hooks/product.keys.ts`
+`features/products/hooks/product.keys.ts`
 
 ```typescript
 export const productKeys = {
@@ -245,7 +253,7 @@ export const productKeys = {
 };
 ```
 
-`features/product/hooks/useProducts.ts`
+`features/products/hooks/use-products.ts`
 
 ```typescript
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
@@ -264,17 +272,17 @@ export const useProducts = (keyword = "") =>
   });
 ```
 
-`features/product/screens/product-list-screen.tsx` (UI follows the design system: FlashList, expo-image, tokens, Vietnamese copy)
+`features/products/screens/product-list-screen.tsx` (UI follows the design system: FlashList, expo-image, tokens, Vietnamese copy)
 
 ```tsx
 import { useMemo, useState } from "react";
 import { ActivityIndicator, Text, TextInput, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
 import { Image } from "expo-image";
-import { useDebounce } from "@/hooks/useDebounce";
-import { useThemeColors } from "@/hooks/useThemeColors";
+import { useAppColors } from "@/hooks/use-app-colors";
+import { useDebounce } from "@/hooks/use-debounce";
 import { getErrorMessage } from "@/lib/api-error";
-import { useProducts } from "../hooks/useProducts";
+import { useProducts } from "../hooks/use-products";
 import type { Product } from "../schemas/product.schema";
 
 const ProductItem = ({ item }: { item: Product }) => (
@@ -303,7 +311,7 @@ const ProductItem = ({ item }: { item: Product }) => (
 );
 
 export function ProductListScreen() {
-  const colors = useThemeColors();
+  const colors = useAppColors();
   const [keyword, setKeyword] = useState("");
   const debounced = useDebounce(keyword);
   const q = useProducts(debounced);
@@ -383,7 +391,7 @@ Check the installed FlashList major version in its docs for required props (for 
 3. Add the function in `features/<x>/api/<x>.api.ts`: call `api`, unwrap, `schema.parse`.
 4. Add keys to `<x>.keys.ts`.
 5. Add the hook in `features/<x>/hooks`. Mutations must invalidate affected keys. Add `enabled` if login is required.
-6. Build UI with the hook: handle loading, error, empty, data. Use the design tokens and `FlashList` for lists.
+6. Build UI with the hook: handle loading, error, empty, data. Use the design tokens, and `FlashList` for long or dynamic lists (see "Lists" under Component rules).
 7. Export from `features/<x>/index.ts` only what other features need.
 8. Run lint and typecheck.
 
@@ -433,7 +441,15 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Component rules
 
-- Use FlashList (not FlatList/ScrollView) for product lists and any long or dynamic list.
+### Lists
+
+- Use **FlashList** for any list that is **long or dynamic**: data from an API, paginated or infinite lists, lists that grow with user data (products, orders, notifications, search results, cart items).
+- A **short, fixed list** may be rendered with `ScrollView` + `.map()` (or a horizontal `FlatList`): a handful of items known at build time, such as Home sections, category chips, banners, or static carousels. Keep it under about 10 items.
+- If a short list's source becomes API-driven or can grow, switch it to FlashList.
+- Do not nest two vertical scroll views inside each other. If a screen mixes sections with a long list, make the long list the scroll container and put the sections in its header/footer.
+
+### Other component rules
+
 - Use `expo-image` (not RN `Image`) for photography.
 - Store tokens and secrets in `expo-secure-store`, never in MMKV.
 
@@ -446,7 +462,7 @@ Docs: https://docs.expo.dev/eas/index.md
 - **Implemented colors live in `global.css`** as RGB-channel CSS variables (`--color-*`), light in `:root`, dark in `.dark:root`. `tailwind.config.js` maps them to Tailwind utilities. These match the hex values in the PROSE sections of `DESIGN.md` (for example primary `#006B35` = `0 107 53`; dark canvas `#121614` = `18 22 20`).
 - The YAML frontmatter `colors` / `colors-dark` in `DESIGN.md` is a Material-style map with DIFFERENT hex values (for example primary `#005026`). Do NOT use those hex values and do not mix the two. Ignore the frontmatter colors for implementation.
 - Never hard-code hex/rgb colors in components. Use the Tailwind tokens below. If a needed color has no token, add a `--color-*` variable to BOTH `:root` and `.dark:root` in `global.css`, map it in `tailwind.config.js`, using the value from `DESIGN.md` prose, then use the token.
-- Exception for props that cannot take a className (for example `lucide-react-native` icon `color`, `ActivityIndicator` color, `placeholderTextColor`, reanimated styles, shadow colors): do NOT hard-code hex in each component. Read colors from one shared hook (`useThemeColors()` in `src/hooks`, which returns values matching `global.css` for the current scheme). If the hook does not exist yet, create it once, with values copied from `global.css`, and reuse it.
+- Exception for props that cannot take a className (for example `lucide-react-native` icon `color`, `ActivityIndicator` color, `placeholderTextColor`, reanimated styles, shadow colors): do NOT hard-code hex in each component. Read colors from one shared hook (`useAppColors()` in `src/hooks/use-app-colors.ts`, which returns values matching `global.css` for the current scheme). Reuse it; do not create a second color hook.
 - Not yet tokenized, add only when a component needs it: Luminous Highlight `#00E676` (dark micro-accents, glow, live status), Deep Forest brand `#006B35` in dark (badges, premium tiers; currently only available as `secondary-container` in dark).
 
 ### Available color tokens (Tailwind utilities)
@@ -505,8 +521,8 @@ Configured values: `rounded` = 8px (buttons, inputs), `rounded-md` = 12px, `roun
 - Mobile-first, thumb-reach layout. Spacing follows the 8pt system (4pt half-steps for compact metadata).
 - Interactive controls are at least 48px tall (buttons, inputs).
 - No heavy drop shadows. Depth comes from tonal layering of surfaces.
-- The bottom tab bar is a **floating bar** (inset from screen edges, rounded, with an animated pill indicator behind the active tab). It is not an edge-to-edge docked bar. Follow the "Bottom Navigation Bar" section of `DESIGN.md` and the existing `BottomTabBar` component; do not redesign it. Respect device safe-area insets with `useSafeAreaInsets`.
-- Implement components exactly as specified in the "Components" section of `DESIGN.md` (buttons, chips, product cards, inputs, selection controls, bottom navigation, Produce Origin Tracker). Build each once as a reusable component in `src/components` and reuse it; do not re-style per screen. Merge classNames with the existing `clsx` + `tailwind-merge` helper (look for an existing `cn` utility before creating one).
+- The bottom tab bar is a **docked, edge-to-edge bar** attached to the bottom of the screen, with rounded top corners. The active tab is marked by an indicator line on the top edge of the bar. It is NOT a floating or inset bar and has no animated pill behind the tab. This decision overrides any "floating bar" wording in the "Bottom Navigation Bar" section of `DESIGN.md`. Follow the existing `BottomBar` component in `src/components/layout/BottomBar`; do not redesign it. Respect device safe-area insets with `useSafeAreaInsets`.
+- Implement components exactly as specified in the "Components" section of `DESIGN.md` (buttons, chips, product cards, inputs, selection controls, bottom navigation, Produce Origin Tracker). Build each once as a reusable component in `src/components` and reuse it; do not re-style per screen. Merge classNames with the existing `clsx` + `tailwind-merge` helper (`src/lib/cn.ts`; look for it before creating a new one).
 
 ### Language
 
@@ -517,7 +533,7 @@ Configured values: `rounded` = 8px (buttons, inputs), `rounded-md` = 12px, `roun
 
 - `npx expo lint` and `npx tsc --noEmit` pass.
 - Data flows through the layers above: hook -> `features/*/api` -> `lib/api.ts`, responses validated with zod, query keys from the factory, no server data copied into zustand.
-- UI matches `DESIGN.md` in BOTH light and dark themes.
+- UI matches `DESIGN.md` in BOTH light and dark themes (except the bottom bar, which follows the docked decision above).
 - No hard-coded colors, fonts, or radii in components; only the tokens above.
 - No new dependency added without `npx expo install` and a check of Expo-recommended modules.
 - `lib/api.ts` is unchanged unless the task explicitly required it.

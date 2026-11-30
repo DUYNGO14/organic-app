@@ -1,6 +1,6 @@
 import { StartupSplash } from "@/components/layout/StartupSplash";
 import { useAuthStore } from "@/features/auth/auth.store";
-import { resumePendingMemberAction } from "@/features/auth/member-access";
+import { resumePendingMemberAction } from "@/features/auth/store/member-access";
 import { useLanguageBootstrap } from "@/localization/use-language-bootstrap";
 import { AppProviders } from "@/providers/app-providers";
 import { useAppStore } from "@/stores/app-store";

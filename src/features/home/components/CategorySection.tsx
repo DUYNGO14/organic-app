@@ -1,5 +1,5 @@
 import { useAppTranslation } from "@/localization/content";
-import type { HomeCategory } from "@/features/home/home.data";
+import type { HomeCategory } from "@/features/home/api/fixtures/home.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
 import { Pressable, ScrollView, Text, View } from "react-native";

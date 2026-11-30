@@ -1,6 +1,6 @@
-import { EmailVerificationProvider } from "@/features/auth/email-verification";
+import { EmailVerificationProvider } from "@/features/auth/hooks/email-verification";
 import { useAuthStore } from "@/features/auth/auth.store";
-import { clearPendingMemberAction } from "@/features/auth/member-access";
+import { clearPendingMemberAction } from "@/features/auth/store/member-access";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 

@@ -1,5 +1,5 @@
-import ProfileScreen from "@/features/account/ProfileScreen";
-import { SettingsSection } from "@/features/account/ProfileScreen/components/SettingsSection";
+import ProfileScreen from "@/features/account/screens/ProfileScreen";
+import { SettingsSection } from "@/features/account/components/SettingsSection";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { MemberPrompt } from "@/features/auth/components/MemberPrompt";
 import { useTranslation } from "react-i18next";

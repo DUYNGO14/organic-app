@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { SocialProvider } from "@/features/auth/auth.service";
+import type { SocialProvider } from "@/features/auth/api/auth.service";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import { Image } from "expo-image";
