@@ -12,7 +12,7 @@ type AppState = {
 };
 
 export const useAppStore = create<AppState>((set) => ({
-  themeMode: "system",
+  themeMode: "light",
   isThemeHydrated: false,
   hydrateTheme: async () => {
     try {
@@ -21,7 +21,7 @@ export const useAppStore = create<AppState>((set) => ({
         set({ themeMode: storedMode });
       }
     } catch {
-      set({ themeMode: "system" });
+      // Keep the current theme if device storage is unavailable.
     } finally {
       set({ isThemeHydrated: true });
     }
