@@ -3,7 +3,7 @@ import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { Platform } from "react-native";
 
-import { storage } from "@/lib/storage";
+import { storage } from "@/utils/secure-store";
 import en from "./locales/en.json";
 import vi from "./locales/vi.json";
 

@@ -1,4 +1,4 @@
-import QrScannerScreen from "@/features/products/QrScannerScreen";
+import QrScannerScreen from "@/features/products/screens/QrScannerScreen";
 
 export default function ScanQrRoute() {
   return <QrScannerScreen />;

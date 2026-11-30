@@ -7,6 +7,8 @@ module.exports = {
     extend: {
       colors: {
         canvas: "rgb(var(--color-canvas) / <alpha-value>)",
+        "auth-background-start": "rgb(var(--color-auth-background-start) / <alpha-value>)",
+        "auth-background-end": "rgb(var(--color-auth-background-end) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
         "surface-soft": "rgb(var(--color-surface-soft) / <alpha-value>)",
         "surface-container-lowest": "rgb(var(--color-surface-container-lowest) / <alpha-value>)",

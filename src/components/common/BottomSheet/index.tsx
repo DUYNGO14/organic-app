@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { IconButton } from "@/components/common/Button";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { useBottomSheetBackHandler } from "@/hooks/use-bottom-sheet-back-handler";
+import { useBottomSheetBackHandler } from "@/components/common/BottomSheet/use-bottom-sheet-back-handler";
 import { cn } from "@/lib/cn";
 import BottomSheet, {
   BottomSheetBackdrop,

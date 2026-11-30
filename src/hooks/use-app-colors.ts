@@ -15,6 +15,8 @@ export type AppColors = {
   rating: string;
   border: string;
   canvas: string;
+  authBackgroundStart: string;
+  authBackgroundEnd: string;
   surface: string;
   surfaceContainer: string;
   surfaceRaised: string;
@@ -45,6 +47,8 @@ export function useAppColors(): AppColors {
     rating: isDark ? "#FBBF24" : "#F59E0B",
     border: isDark ? "#2D3730" : "#E5E7EB",
     canvas: isDark ? "#121614" : "#FFFFFF",
+    authBackgroundStart: isDark ? "#0B130E" : "#FFFFFF",
+    authBackgroundEnd: isDark ? "#060A08" : "#FFFFFF",
     surface: isDark ? "#1A201C" : "#FFFFFF",
     surfaceContainer: isDark ? "#242C26" : "#EBF6E9",
     surfaceRaised: isDark ? "#242C26" : "#F9FAF7",

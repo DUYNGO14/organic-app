@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { IconButton, PrimaryBtn } from "@/components/common";
-import { farmStoryImage } from "@/features/home/home.data";
+import { farmStoryImage } from "@/features/home/api/fixtures/home.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
 import { ArrowRight, QrCode, ShieldCheck } from "lucide-react-native";

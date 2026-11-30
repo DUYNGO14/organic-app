@@ -61,7 +61,7 @@ Nếu không khai báo, ứng dụng dùng DummyJSON làm API mẫu. Không đ�
 
 ### API xác thực
 
-Khi chạy bản phát triển với `npx expo start` và chưa đặt `EXPO_PUBLIC_AUTH_API_URL`, app dùng tài khoản thử nghiệm:
+Khi chưa đặt `EXPO_PUBLIC_AUTH_API_URL`, tài khoản thử nghiệm dùng được trong bản phát triển và APK nội bộ tạo theo profile `preview` (`npx eas-cli@latest build --platform android --profile preview`):
 
 - Email `demo@adigo.test`, mật khẩu `AdigoDemo123!`. Có thể bấm **Điền tài khoản mẫu** trên màn đăng nhập.
 - Dùng OTP `123456` để xác thực đăng ký hoặc đặt lại mật khẩu. Chế độ này mô phỏng việc gửi mã ngay trong app.
