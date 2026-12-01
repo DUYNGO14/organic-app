@@ -222,7 +222,7 @@ spacing:
 
 This system ships with two themes that share the same typography, shape language, spacing scale and component anatomy. Only color, elevation treatment and a few component states change.
 
-- **System** is the startup default; light is used when the OS reports light mode. Tokens live under `colors`.
+- **Light** is the default until the user chooses a theme. **System** follows the device appearance. Tokens live under `colors`.
 - **Dark** tokens live under `colors-dark` and use the exact same token names, so switching theme means swapping the map, not renaming anything.
 - Allow users to choose light, dark, or system in app settings. Save the choice across launches; choosing system resumes following device appearance, including changes while the app is running.
 - Never mix tokens from both maps on one screen.
