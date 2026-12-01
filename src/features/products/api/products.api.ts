@@ -1,5 +1,7 @@
 import { i18n } from "@/localization";
-import { api, unwrapApiResponse } from "@/lib/axios";
+import { env } from "@/config/env";
+import api from "@/lib/api";
+import { unwrapApiResponse } from "@/lib/api-error";
 import type { ApiError, SimpleResponse } from "@/types/api";
 import type {
   CatalogListData,
@@ -8,7 +10,7 @@ import type {
   ProductListResponse,
 } from "./products.types";
 
-const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+const configuredApiUrl = env.EXPO_PUBLIC_API_URL;
 export const isCatalogApiConfigured = Boolean(
   configuredApiUrl &&
     !/^https?:\/\/(api\.example\.com|dummyjson\.com)(?=[:/?#]|$)/i.test(configuredApiUrl),

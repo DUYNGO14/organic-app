@@ -5,8 +5,6 @@ export type User = Record<string, unknown> & {
 };
 
 export type AuthSession = {
-  accessToken: string;
-  refreshToken?: string;
   phone?: string;
   userData?: User;
 };

@@ -8,7 +8,7 @@ import {
 import { resetPassword } from "@/features/auth/api/auth.service";
 import { useEmailVerification } from "@/features/auth/hooks/email-verification";
 import { isStrongPassword } from "@/features/auth/schemas/password-strength";
-import { getApiErrorMessage } from "@/lib/axios";
+import { getErrorMessage } from "@/lib/api-error";
 import { Link, router } from "expo-router";
 import { useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -37,7 +37,7 @@ export function ResetPasswordScreen({ resetToken }: { resetToken: string }) {
       await resetPassword(resetToken, password);
     } catch (error) {
       setError("root.server", {
-        message: getApiErrorMessage(
+        message: getErrorMessage(
           error,
           t("auth.couldNotChangeYourPasswordPlease"),
         ),
@@ -47,7 +47,8 @@ export function ResetPasswordScreen({ resetToken }: { resetToken: string }) {
 
     Toast.show({
       type: "success",
-      text1: t("auth.passwordChangedYouCanSignIn"),
+      text1: t("auth.passwordChanged"),
+      text2: t("auth.dummyJsonLoginHint"),
     });
     router.dismissTo("/(auth)/login");
     setChallenge(null);

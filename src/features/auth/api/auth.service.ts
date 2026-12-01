@@ -1,8 +1,7 @@
 import { i18n } from "@/localization";
 import type { ApiResponse } from "@/types/api";
-import type { AuthSession } from "@/types/user";
-import { unwrapApiResponse } from "@/lib/axios";
-import { create } from "axios";
+import api from "@/lib/api";
+import { unwrapApiResponse } from "@/lib/api-error";
 import { createURL } from "expo-linking";
 import { openAuthSessionAsync } from "expo-web-browser";
 import { Platform } from "react-native";
@@ -15,18 +14,18 @@ export type RegisterCredentials = LoginCredentials & { name: string };
 export type SocialProvider = "google" | "facebook";
 export type EmailOtpPurpose = "register" | "reset-password";
 
-const authApi = create({ timeout: 15_000 });
 const httpsUrlSchema = z.url({ protocol: /^https$/, hostname: /.+/ });
 const userSchema = z.object({
   email: z.email(),
   name: z.string().optional(),
   phone: z.string().optional(),
 });
-const sessionSchema = z.object({
+const socialSessionSchema = z.object({
   accessToken: z.string().trim().min(1),
   refreshToken: z.string().min(1).optional(),
   userData: userSchema,
 });
+export type SocialSession = z.infer<typeof socialSessionSchema>;
 const oauthStartSchema = z.object({
   authorizationUrl: httpsUrlSchema,
   exchangeToken: z.string().min(1),
@@ -53,21 +52,16 @@ async function postAuth(path: string, body: object) {
     throw new Error(i18n.t("auth.theAuthenticationServerMustUseHttps"));
   }
 
-  const { data } = await authApi.post<ApiResponse>(path, body, { baseURL });
+  const { data } = await api.post<ApiResponse>(path, body, { baseURL });
   return unwrapApiResponse(data);
 }
 
-function readSession(data: unknown): AuthSession {
-  const result = sessionSchema.safeParse(data);
+function readSession(data: unknown): SocialSession {
+  const result = socialSessionSchema.safeParse(data);
   if (!result.success) {
     throw new Error(i18n.t("auth.theAuthenticationServerReturnedAnInvalid"));
   }
   return result.data;
-}
-
-export async function login(credentials: LoginCredentials) {
-  if (isDemoAuthEnabled) return demoAuth.login(credentials);
-  return readSession(await postAuth("/auth/login", credentials));
 }
 
 export async function register(credentials: RegisterCredentials) {

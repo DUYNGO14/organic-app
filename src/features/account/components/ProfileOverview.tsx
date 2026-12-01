@@ -3,6 +3,7 @@ import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import {
     BadgeCheck,
+    ChevronRight,
     Crown,
     History,
     Leaf,
@@ -32,12 +33,14 @@ export function ProfileHero({
   phone,
   points,
   onHistory,
+  onViewProfile,
 }: {
   name?: string;
   email?: string;
   phone?: string;
   points: number;
   onHistory: () => void;
+  onViewProfile: () => void;
 }) {
   const { t } = useTranslation();
   const colors = useAppColors();
@@ -87,6 +90,17 @@ export function ProfileHero({
           </View>
         </View>
       </View>
+
+      <Pressable
+        accessibilityRole="button"
+        className="mt-4 min-h-12 flex-row items-center justify-between gap-2 rounded-lg bg-surface-soft px-3 py-2 active:bg-surface-container"
+        onPress={onViewProfile}
+      >
+        <Text className="min-w-0 flex-1 font-vietnam text-label-lg text-primary">
+          {t("account.accountInformation")}
+        </Text>
+        <ChevronRight color={colors.primary} size={18} />
+      </Pressable>
 
       <View className="mt-4 overflow-hidden rounded-lg bg-primary p-4">
         <View className="flex-row items-start justify-between gap-3">

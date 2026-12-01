@@ -1,6 +1,5 @@
 import { i18n } from "@/localization";
-import type { AuthSession } from "@/types/user";
-import type { EmailOtpPurpose, LoginCredentials, RegisterCredentials } from "../auth.service";
+import type { EmailOtpPurpose, RegisterCredentials } from "../auth.service";
 
 export const DEMO_OTP = "123456";
 export const demoLoginCredentials = {
@@ -54,17 +53,6 @@ function requireChallenge({ challengeId, purpose }: DemoOtpRequest) {
 }
 
 export const demoAuth = {
-  login({ email, password }: LoginCredentials): AuthSession {
-    const account = findAccount(email.toLowerCase());
-    if (!account || account.password !== password) {
-      throw new Error(i18n.t("auth.theEmailOrPasswordIsIncorrect"));
-    }
-    return {
-      accessToken: `demo-access-${++nextId}`,
-      userData: { email: account.email, name: account.name },
-    };
-  },
-
   register(account: RegisterCredentials) {
     const email = account.email.toLowerCase();
     if (findAccount(email)) throw new Error(i18n.t("auth.thisEmailIsAlreadyRegistered"));

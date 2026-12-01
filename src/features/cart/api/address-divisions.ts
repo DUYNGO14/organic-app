@@ -1,4 +1,4 @@
-import { create } from "axios";
+import api from "@/lib/api";
 
 export type DivisionMode = "current" | "legacy";
 export type DivisionLevel = "province" | "district" | "ward";
@@ -9,10 +9,11 @@ type DivisionResponse = AddressDivision & {
   wards?: AddressDivision[] | null;
 };
 
-const divisionApi = create({
+const divisionRequest = {
   baseURL: "https://provinces.open-api.vn/api/",
   timeout: 8_000,
-});
+  headers: { "Content-Type": undefined },
+};
 
 export function normalizeDivision(value: string) {
   return value
@@ -39,14 +40,15 @@ export function findDivision(items: AddressDivision[], name: string) {
 
 export async function fetchProvinces(mode: DivisionMode, signal: AbortSignal) {
   const version = mode === "legacy" ? "v1" : "v2";
-  const { data } = await divisionApi.get<AddressDivision[]>(`${version}/p/`, { signal });
+  const { data } = await api.get<AddressDivision[]>(`${version}/p/`, { ...divisionRequest, signal });
   return data;
 }
 
 export async function fetchSubdivisions(mode: DivisionMode, parent: "province" | "district", code: number, signal: AbortSignal) {
   const version = mode === "legacy" ? "v1" : "v2";
   const segment = parent === "province" ? "p" : "d";
-  const { data } = await divisionApi.get<DivisionResponse>(`${version}/${segment}/${code}`, {
+  const { data } = await api.get<DivisionResponse>(`${version}/${segment}/${code}`, {
+    ...divisionRequest,
     signal,
     params: { depth: 2 },
   });

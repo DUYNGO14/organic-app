@@ -3,7 +3,7 @@ import {
   ScreenSkeleton,
   type ScreenLoadingProps,
 } from "@/components/common/Skeleton/ScreenSkeleton";
-import { useAuthStore } from "@/features/auth/auth.store";
+import { useAuthStore, useSignOut } from "@/features/auth";
 import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { useAppTranslation } from "@/localization/content";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
@@ -14,6 +14,7 @@ import { View } from "react-native";
 import Toast from "react-native-toast-message";
 import { ManagementSection } from "../../components/ManagementSection";
 import { ImpactSection, ProfileHero } from "../../components/ProfileOverview";
+import { ProfileInformationSheet } from "../../components/ProfileInformationSheet";
 import { RewardsSection } from "../../components/RewardsSection";
 import { SettingsSection } from "../../components/SettingsSection";
 import { PointHistorySheet } from "../../components/PointHistorySheet";
@@ -36,14 +37,15 @@ export default function ProfileScreen({
   const listRef = useRef<FlashListRef<ProfileSection>>(null);
   const scrollToTop = useScrollToTopVisibility();
   const session = useAuthStore((state) => state.session);
-  const signOut = useAuthStore((state) => state.signOut);
+  const signOut = useSignOut();
   const [points, setPoints] = useState(1_450);
   const [redeemedIds, setRedeemedIds] = useState<ReadonlySet<string>>(
     new Set(),
   );
   const [historyVisible, setHistoryVisible] = useState(false);
+  const [profileVisible, setProfileVisible] = useState(false);
   const [signOutVisible, setSignOutVisible] = useState(false);
-  const overlayVisible = historyVisible || signOutVisible;
+  const overlayVisible = historyVisible || profileVisible || signOutVisible;
 
   function redeemReward(reward: GreenReward) {
     if (redeemedIds.has(reward.id)) return;
@@ -80,6 +82,7 @@ export default function ProfileScreen({
           phone={session?.phone}
           points={points}
           onHistory={() => setHistoryVisible(true)}
+          onViewProfile={() => setProfileVisible(true)}
         />
       );
     }
@@ -120,6 +123,9 @@ export default function ProfileScreen({
       ) : null}
       {historyVisible ? (
         <PointHistorySheet onClose={() => setHistoryVisible(false)} />
+      ) : null}
+      {profileVisible && session ? (
+        <ProfileInformationSheet session={session} onClose={() => setProfileVisible(false)} />
       ) : null}
       <ConfirmModal
         visible={signOutVisible}
