@@ -1,5 +1,9 @@
-import { useTranslation } from "react-i18next";
 import { PrimaryBtn } from "@/components/common";
+import {
+  AppSheet,
+  SheetFooter,
+  type AppSheetHandle,
+} from "@/components/common/BottomSheet";
 import {
   formatDeliveryAddress,
   selectDeliveryAddress,
@@ -21,9 +25,9 @@ import {
   Plus,
 } from "lucide-react-native";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Alert, Platform, Pressable, Text, View } from "react-native";
 import { NativeViewGestureHandler } from "react-native-gesture-handler";
-import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
 import { DeliveryAddressForm } from "./DeliveryAddressForm";
 
 type AddressEntryProps = {
@@ -74,7 +78,8 @@ function AddressEntry({
               {isDefault ? (
                 <View className="rounded-full bg-primary px-2 py-1">
                   <Text className="font-vietnam text-label-sm text-on-primary">
-                    {t("cart.default")}</Text>
+                    {t("cart.default")}
+                  </Text>
                 </View>
               ) : null}
             </View>
@@ -117,7 +122,8 @@ function AddressEntry({
               onPress={onSetDefault}
             >
               <Text className="font-vietnam text-label-md text-primary">
-                {t("cart.setAsDefault")}</Text>
+                {t("cart.setAsDefault")}
+              </Text>
             </Pressable>
           ) : null}
           <Pressable
@@ -125,14 +131,18 @@ function AddressEntry({
             accessibilityRole="button"
             onPress={onEdit}
           >
-            <Text className="font-vietnam text-label-md text-primary">{t("cart.edit")}</Text>
+            <Text className="font-vietnam text-label-md text-primary">
+              {t("cart.edit")}
+            </Text>
           </Pressable>
           <Pressable
             className="min-h-12 min-w-12 items-center justify-center"
             accessibilityRole="button"
             onPress={onDelete}
           >
-            <Text className="font-vietnam text-label-md text-danger">{t("cart.delete")}</Text>
+            <Text className="font-vietnam text-label-md text-danger">
+              {t("cart.delete")}
+            </Text>
           </Pressable>
         </View>
       </NativeViewGestureHandler>
@@ -186,7 +196,9 @@ export function AddressBookBottomSheet({ onClose }: { onClose: () => void }) {
             ? t("cart.editDeliveryAddress")
             : t("cart.addANewDeliveryAddress")
           : t("cart.deliveryAddressBook"),
-        subtitle: editor ? undefined : t("cart.savedAddresses", { count: addresses.length }),
+        subtitle: editor
+          ? undefined
+          : t("cart.savedAddresses", { count: addresses.length }),
         icon: (
           <View className="h-10 w-10 items-center justify-center rounded-full bg-primary/10">
             {editor ? (
@@ -241,7 +253,8 @@ export function AddressBookBottomSheet({ onClose }: { onClose: () => void }) {
             ListEmptyComponent={
               <View className="items-center rounded-lg border border-card-border px-4 py-6">
                 <Text className="font-vietnam text-body-emphasis text-ink">
-                  {t("cart.noDeliveryAddressesYet")}</Text>
+                  {t("cart.noDeliveryAddressesYet")}
+                </Text>
               </View>
             }
             ListFooterComponent={

@@ -12,14 +12,18 @@ const newPasswordSchema = passwordSchema.refine(
   "auth.yourPasswordMustBeRatedStrong",
 );
 
-export const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
+export const loginSchema = z.object({
+  identifier: z.string().trim().min(1, "auth.enterLoginIdentifier"),
+  password: passwordSchema,
+});
 
-export const registerSchema = loginSchema.extend({
+export const registerSchema = z.object({
+  email: emailSchema,
   name: z.string().trim().min(1, "auth.enterYourFullName"),
   password: newPasswordSchema,
 });
 
-export const forgotPasswordSchema = loginSchema.pick({ email: true });
+export const forgotPasswordSchema = registerSchema.pick({ email: true });
 
 export const resetPasswordSchema = z
   .object({

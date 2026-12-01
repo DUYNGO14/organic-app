@@ -7,7 +7,7 @@ import { DEMO_OTP } from "@/features/auth/api/fixtures/demo-auth";
 import { useEmailVerification } from "@/features/auth/hooks/email-verification";
 import { acceptLegalDocuments } from "@/features/legal/api/legal.service";
 import { useCountdown } from "@/hooks/use-countdown";
-import { getApiErrorMessage } from "@/lib/axios";
+import { getErrorMessage } from "@/lib/api-error";
 import { Link, Redirect, router } from "expo-router";
 import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -45,7 +45,7 @@ export function VerifyEmailScreen() {
     try {
       await operation();
     } catch (cause) {
-      setError(getApiErrorMessage(cause, fallback));
+      setError(getErrorMessage(cause, fallback));
     } finally {
       activeRequest.current = false;
       setPending(null);
@@ -71,7 +71,7 @@ export function VerifyEmailScreen() {
         type: "success",
         text1: t("auth.emailVerified"),
         text2: savedTerms
-          ? t("auth.youCanSignInWithYour")
+          ? t("auth.dummyJsonLoginHint")
           : t("auth.youCanAcknowledgeTheTermsAgain"),
       });
       router.dismissTo("/(auth)/login");

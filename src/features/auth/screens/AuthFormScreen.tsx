@@ -4,17 +4,14 @@ import { createAuthFormResolver } from "@/features/auth/schemas/auth-form-resolv
 import { isDemoAuthEnabled } from "@/features/auth/api/auth.config";
 import { loginSchema, registerSchema, type LoginInput, type RegisterInput } from "@/features/auth/schemas/auth.schema";
 import {
-  login,
-  loginWithProvider,
   register,
   type SocialProvider,
 } from "@/features/auth/api/auth.service";
-import { useAuthStore } from "@/features/auth/auth.store";
-import { demoLoginCredentials } from "@/features/auth/api/fixtures/demo-auth";
+import { useLogin, useSocialLogin } from "@/features/auth/hooks/use-auth-session";
 import { useEmailVerification } from "@/features/auth/hooks/email-verification";
 import { cancelSignIn } from "@/features/auth/store/member-access";
 import { isStrongPassword } from "@/features/auth/schemas/password-strength";
-import { getApiErrorMessage } from "@/lib/axios";
+import { getErrorMessage } from "@/lib/api-error";
 import { Link, router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
@@ -25,26 +22,29 @@ import { AuthScreenLayout, AuthSubmitButton } from "../components/AuthScreenLayo
 import { SocialLoginButtons } from "../components/SocialLoginButtons";
 
 type AuthCredentials = LoginInput | RegisterInput;
+type AuthFields = RegisterInput & Pick<LoginInput, "identifier">;
+const dummyLogin = { identifier: "emilys", password: "emilyspass" };
 type PendingAction = "form" | SocialProvider;
-const loginResolver = createAuthFormResolver<RegisterInput, AuthCredentials>(loginSchema);
-const registerResolver = createAuthFormResolver<RegisterInput, AuthCredentials>(registerSchema);
+const loginResolver = createAuthFormResolver<AuthFields, AuthCredentials>(loginSchema);
+const registerResolver = createAuthFormResolver<AuthFields, AuthCredentials>(registerSchema);
 
 export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
   const { t } = useTranslation();
   const isRegister = mode === "register";
-  const signIn = useAuthStore((state) => state.signIn);
+  const login = useLogin();
+  const socialLogin = useSocialLogin();
   const { setChallenge } = useEmailVerification();
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [pending, setPending] = useState<PendingAction | null>(null);
   const activeAction = useRef(false);
   const mounted = useRef(false);
   const { control, handleSubmit, formState, setError, clearErrors, setValue, reset } =
-    useForm<RegisterInput, unknown, AuthCredentials>({
-      defaultValues: { name: "", email: "", password: "" },
+    useForm<AuthFields, unknown, AuthCredentials>({
+      defaultValues: { name: "", email: "", identifier: "", password: "" },
       resolver: isRegister ? registerResolver : loginResolver,
     });
   const password = useWatch({ control, name: "password", disabled: !isRegister });
-  const busy = pending !== null;
+  const busy = pending !== null || login.isPending;
 
   useEffect(() => {
     mounted.current = true;
@@ -72,7 +72,7 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
       await operation();
     } catch (error) {
       if (mounted.current) {
-        setError("root.server", { message: getApiErrorMessage(error, fallback) });
+        setError("root.server", { message: getErrorMessage(error, fallback) });
       }
     } finally {
       activeAction.current = false;
@@ -100,14 +100,19 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
       return;
     }
 
-    await run(
-      "form",
-      async () => {
-        const session = await login(credentials);
-        if (mounted.current) await signIn(session);
-      },
-      t("auth.couldNotSignInPleaseTry"),
-    );
+    if (activeAction.current) return;
+    clearErrors("root.server");
+    activeAction.current = true;
+    try {
+      await login.mutateAsync(credentials);
+    } catch (error) {
+      if (mounted.current) {
+        setError("root.server", { message: getErrorMessage(error, t("auth.couldNotSignInPleaseTry")) });
+      }
+    } finally {
+      activeAction.current = false;
+      login.reset();
+    }
   }
 
   function submit() {
@@ -117,10 +122,7 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
   function submitProvider(provider: SocialProvider) {
     void run(
       provider,
-      async () => {
-        const session = await loginWithProvider(provider);
-        if (session && mounted.current) await signIn(session);
-      },
+      () => socialLogin.mutateAsync(provider),
       t("auth.couldNotSignInPleaseTry"),
     );
   }
@@ -143,8 +145,8 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
             disabled={busy}
             onPress={() => {
               clearErrors();
-              setValue("email", demoLoginCredentials.email);
-              setValue("password", demoLoginCredentials.password);
+              setValue("identifier", dummyLogin.identifier);
+              setValue("password", dummyLogin.password);
             }}
           >
             <Text className="font-vietnam text-body-sm text-warning">{t("auth.demoMode")}</Text>
@@ -171,7 +173,7 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
             )}
           />
         ) : null}
-        <Controller
+        {isRegister ? <Controller
           control={control}
           name="email"
           render={({ field, fieldState }) => (
@@ -183,7 +185,28 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
               value={field.value}
             />
           )}
-        />
+        /> : (
+          <Controller
+            control={control}
+            name="identifier"
+            render={({ field, fieldState }) => (
+              <Input
+                label={t("auth.loginIdentifier")}
+                placeholder={t("auth.enterLoginIdentifier")}
+                helperText={t("auth.dummyJsonLoginHint")}
+                required
+                autoCapitalize="none"
+                autoComplete="username"
+                autoCorrect={false}
+                editable={!busy}
+                error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
+                onBlur={field.onBlur}
+                onChangeText={field.onChange}
+                value={field.value}
+              />
+            )}
+          />
+        )}
         <Controller
           control={control}
           name="password"
@@ -245,7 +268,7 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
         ) : null}
         <AuthSubmitButton
           disabled={busy || (isRegister && (!acceptedTerms || !isStrongPassword(password)))}
-          loading={pending === "form"}
+          loading={login.isPending || pending === "form"}
           onPress={submit}
           title={isRegister ? t("auth.signUp") : t("auth.signIn")}
         />
