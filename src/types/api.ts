@@ -1,6 +1,6 @@
 export interface ApiResponse<T = unknown> {
-  success: boolean;
-  code: number;
+  success: true;
+  code: string | number;
   message: string;
   data: T;
 }
@@ -18,12 +18,17 @@ export interface PaginatedData<T> {
 export type PaginatedResponse<T> = ApiResponse<PaginatedData<T>>;
 export type SimpleResponse<T> = ApiResponse<T>;
 
+export type ApiErrorMessage = string | string[];
+
 export interface ApiError {
-  success: false;
-  code: number;
-  message: string;
-  errors?: {
-    field?: string;
-    message: string;
-  }[];
+  message: ApiErrorMessage;
+  error: {
+    code: string;
+    message: ApiErrorMessage;
+  };
+  statusCode: number;
+  requestId: string;
+  timestamp: string;
+  path: string;
+  method: string;
 }

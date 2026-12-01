@@ -47,7 +47,7 @@ function StartupLetter({
 
   return (
     <Animated.View style={style}>
-      <Text className="font-vietnam text-headline-lg font-bold" style={{ color }}>
+      <Text className="font-vietnam text-display-xl" style={{ color }}>
         {letter}
       </Text>
     </Animated.View>
@@ -83,7 +83,7 @@ export function StartupTitle({
   return (
     <View className="flex-row flex-wrap justify-center gap-x-1">
       {words.map(({ 0: word, index: offset = 0 }) => (
-        <View key={offset} className="flex-row">
+        <View key={offset} className="flex-row gap-x-2">
           {Array.from(word, (letter, position) => {
             const index = offset + position;
             const color = interpolateColor(

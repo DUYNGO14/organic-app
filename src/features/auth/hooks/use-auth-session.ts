@@ -1,68 +1,37 @@
+import { env } from "@/config/env";
 import { useCartStore } from "@/features/cart";
-import { setOnLogout } from "@/lib/api";
-import { clearTokens, getTokenSnapshot, migrateLegacyTokens, saveTokens } from "@/utils/token";
-import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { setOnLogout } from "@/lib/axios";
+import { clearTokens, getTokenSnapshot, saveTokens, type SessionTokens } from "@/utils/token";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
-import { getCurrentUser, login } from "../api/auth.api";
-import { authApiBaseUrl } from "../api/auth.config";
-import { loginWithProvider } from "../api/auth.service";
+import { getSession, login, logout } from "../api/auth.api";
 import { useAuthStore } from "../auth.store";
-import type { CurrentUser } from "../schemas/auth-user.schema";
 import { clearPendingMemberAction } from "../store/member-access";
 import { authKeys } from "./auth.keys";
 
-const currentUserOptions = queryOptions({
-  queryKey: authKeys.me(),
-  queryFn: ({ signal }) => getCurrentUser(signal),
-  networkMode: "always",
-  retry: false,
-});
-
-function activateSession(user: CurrentUser) {
+function activateSession(profile: SessionTokens["profile"]) {
   useAuthStore.getState().setSession({
-    userData: { email: user.email, name: `${user.firstName} ${user.lastName}`.trim() },
-    phone: user.phone,
+    userData: { name: profile.name, email: profile.email },
   });
 }
 
-export function useCurrentUser(enabled: boolean) {
-  return useQuery({ ...currentUserOptions, enabled });
-}
-
 export function useLogin() {
-  const client = useQueryClient();
   return useMutation({
     mutationKey: authKeys.login(),
     meta: { silent: true },
     gcTime: 0,
     networkMode: "always",
     mutationFn: async (input: Parameters<typeof login>[0]) => {
-      const tokens = await login(input);
-      const generation = await saveTokens(tokens);
-      try {
-        client.removeQueries({ queryKey: authKeys.me() });
-        const user = await client.fetchQuery(currentUserOptions);
-        if ((await getTokenSnapshot()).generation === generation) activateSession(user);
-      } catch (error) {
-        await clearTokens(generation);
-        throw error;
-      }
-    },
-  });
-}
-
-export function useSocialLogin() {
-  return useMutation({
-    meta: { silent: true },
-    gcTime: 0,
-    networkMode: "always",
-    mutationFn: async (provider: Parameters<typeof loginWithProvider>[0]) => {
-      const result = await loginWithProvider(provider);
-      if (!result) return;
-      const { userData, accessToken, refreshToken } = result;
-      const legacySession = { userData, phone: userData.phone };
-      await saveTokens({ accessToken, refreshToken, legacySession });
-      useAuthStore.getState().setSession(legacySession);
+      const { accessToken, refreshToken, user } = await login(input);
+      const storefrontBaseUrl = env.EXPO_PUBLIC_API_URL;
+      if (!storefrontBaseUrl) return;
+      const profile = {
+        userId: user.userId,
+        name: user.displayName?.trim() || user.fullname?.trim() || undefined,
+        email: user.email ?? input.email,
+      };
+      await saveTokens({ accessToken, refreshToken, storefrontBaseUrl, profile });
+      activateSession(profile);
     },
   });
 }
@@ -77,12 +46,18 @@ function resetSession(client: ReturnType<typeof useQueryClient>) {
 export function useSignOut() {
   const client = useQueryClient();
   return async () => {
-    try {
-      await clearTokens();
-    } finally {
-      resetSession(client);
+    const { generation, tokens } = await getTokenSnapshot();
+    if (tokens?.storefrontBaseUrl && tokens.storefrontBaseUrl === env.EXPO_PUBLIC_API_URL) {
+      await logout();
     }
+    if (await clearTokens(generation)) resetSession(client);
   };
+}
+
+async function validateSession(signal?: AbortSignal) {
+  const session = await getSession(signal);
+  const { tokens, generation } = await getTokenSnapshot();
+  return { profile: tokens?.profile?.userId === session.userId ? tokens.profile : null, generation };
 }
 
 export function useSessionBootstrap() {
@@ -91,8 +66,13 @@ export function useSessionBootstrap() {
   const setPhase = useAuthStore((state) => state.setPhase);
   const [loginRequired, setLoginRequired] = useState(false);
   const acknowledgeLogin = useCallback(() => setLoginRequired(false), []);
-  const profile = useCurrentUser(phase === "restoring");
-  const signOut = useSignOut();
+  const session = useQuery({
+    queryKey: authKeys.session(),
+    queryFn: ({ signal }) => validateSession(signal),
+    enabled: phase === "restoring",
+    networkMode: "always",
+    retry: false,
+  });
 
   useEffect(() => setOnLogout(() => {
     const auth = useAuthStore.getState();
@@ -105,13 +85,15 @@ export function useSessionBootstrap() {
     async function hydrate() {
       try {
         await useAuthStore.getState().hydrateOnboarding();
-        await migrateLegacyTokens(Boolean(authApiBaseUrl));
-        const { tokens } = await getTokenSnapshot();
+        const { tokens, generation } = await getTokenSnapshot();
         if (!active) return;
-        if (tokens?.legacySession && authApiBaseUrl) {
-          useAuthStore.getState().setSession(tokens.legacySession);
+        const baseUrl = env.EXPO_PUBLIC_API_URL;
+        if (baseUrl && tokens?.storefrontBaseUrl === baseUrl && tokens.profile?.userId) {
+          setPhase("restoring");
+          return;
         }
-        setPhase(tokens?.accessToken && !tokens.legacySession ? "restoring" : "ready");
+        if (baseUrl && tokens) await clearTokens(generation);
+        if (active) setPhase("ready");
       } catch {
         if (active) setPhase("ready");
       }
@@ -121,20 +103,25 @@ export function useSessionBootstrap() {
   }, [setPhase]);
 
   useEffect(() => {
-    if (phase !== "restoring" || !profile.data) return;
-    activateSession(profile.data);
-  }, [phase, profile.data]);
+    const verified = session.data;
+    if (phase !== "restoring" || !verified) return;
+    if (verified.profile) {
+      activateSession(verified.profile);
+    } else {
+      void clearTokens(verified.generation).catch(() => undefined).finally(() => resetSession(client));
+    }
+  }, [client, phase, session.data]);
 
   return {
-    isLoading: phase !== "ready" && !profile.isError,
-    error: phase === "restoring" ? profile.error : null,
-    isRetrying: profile.isFetching,
+    isLoading: phase !== "ready" && !session.isError,
+    error: phase === "restoring" ? session.error : null,
+    isRetrying: session.isFetching,
     loginRequired,
     acknowledgeLogin,
-    retry: () => { void profile.refetch(); },
+    retry: () => { void session.refetch(); },
     discard: async () => {
-      // Allow guest browsing even when device storage is unavailable.
-      await signOut().catch(() => undefined);
+      await clearTokens().catch(() => undefined);
+      resetSession(client);
     },
   };
 }

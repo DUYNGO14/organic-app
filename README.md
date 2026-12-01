@@ -51,35 +51,23 @@ Nếu đang dùng development build được tạo trước khi thêm `expo-loca
 
 ## Biến môi trường
 
-Tạo file `.env.development.local` tại thư mục gốc khi cần đổi API danh mục trong bản phát triển:
+Đặt base URL dùng chung cho các API ADIGO trong `.env.development` hoặc ghi đè trong `.env.development.local`.
 
 ```env
-EXPO_PUBLIC_API_URL=https://api.example.com
+EXPO_PUBLIC_API_URL=https://t-api.adigo.com.vn
 ```
 
-Nếu không khai báo, ứng dụng dùng DummyJSON làm API mẫu. Không đặt token, khoá riêng tư hoặc bí mật trong biến `EXPO_PUBLIC_*` vì chúng được đóng gói vào ứng dụng.
+Tab Khám phá dùng dữ liệu mẫu cho tới khi backend hỗ trợ API danh mục. Khi có API, đặt `EXPO_PUBLIC_CATALOG_API_ENABLED=true` để dùng chung base URL. Không đặt token, khoá riêng tư hoặc bí mật trong biến `EXPO_PUBLIC_*` vì chúng được đóng gói vào ứng dụng.
 
 ### API xác thực
 
-Màn đăng nhập dùng [DummyJSON Auth](https://dummyjson.com/docs/auth). Dùng tên đăng nhập `emilys` và mật khẩu `emilyspass`. Nút **Điền tài khoản mẫu** có sẵn trong chế độ demo. Trường đăng nhập giữ nhãn “Email hoặc tên đăng nhập” để chuẩn bị cho backend thật. Hiện DummyJSON xác thực bằng tên đăng nhập. Phiên được lưu trên iOS và Android. Đăng xuất ở tab **Tài khoản**.
+Xác thực và làm mới token dùng `EXPO_PUBLIC_API_URL` của `adigo-api`. Với EAS, đặt cùng biến trong môi trường build và dùng HTTPS.
 
-Khi chưa cấu hình `EXPO_PUBLIC_AUTH_API_URL`, bản phát triển và bản `preview` vẫn mô phỏng đăng ký và đặt lại mật khẩu bằng OTP `123456`. Dùng `demo@adigo.test` để thử đặt lại mật khẩu. Tài khoản và mật khẩu trong các luồng này chỉ thuộc fixture cục bộ.
-
-Đặt `EXPO_PUBLIC_AUTH_API_URL` thành địa chỉ HTTPS của backend cho đăng ký, khôi phục mật khẩu và social login. Các API nhận JSON và trả về `{ success, code, message, data }`.
-
-| API | Dữ liệu gửi | `data` khi thành công |
-| --- | --- | --- |
-| `POST /auth/register` | `{ name, email, password }` | `{ challengeId, expiresInSeconds, resendAfterSeconds }`. Backend gửi OTP và giữ đăng ký ở trạng thái chờ xác thực. |
-| `POST /auth/forgot-password` | `{ email }` | `{ challengeId, expiresInSeconds, resendAfterSeconds }` cho yêu cầu hợp lệ, kể cả khi email chưa đăng ký. Backend gửi OTP cho tài khoản có mật khẩu. |
-| `POST /auth/resend-otp` | `{ challengeId, purpose }` | `{ challengeId, expiresInSeconds, resendAfterSeconds }` cho mã mới. |
-| `POST /auth/verify-otp` | `{ challengeId, purpose, code }` | Với `register`, kích hoạt tài khoản và trả `null`. Với `reset-password`, trả `{ resetToken }`. |
-| `POST /auth/reset-password` | `{ resetToken, password }` | `null` sau khi lưu mật khẩu mới. |
-| `POST /auth/oauth/{provider}/start` | `{ redirectUri }` | `{ authorizationUrl, exchangeToken }` |
-| `POST /auth/oauth/{provider}/exchange` | `{ code, exchangeToken, redirectUri }` | `{ accessToken, refreshToken?, userData: { email, name?, phone? } }` |
-
-`purpose` là `register` hoặc `reset-password`. Backend tạo OTP 6 chữ số, ràng buộc mã với email, lượt xác thực và mục đích, giới hạn số lần thử và số lần gửi lại. Mã cũ hết hiệu lực khi gửi mã mới. Backend chỉ cho đăng nhập bằng mật khẩu sau khi email đăng ký đã được xác thực. `resetToken` dùng một lần, có thời hạn ngắn và chỉ cho phép đổi mật khẩu của tài khoản đã xác thực.
-
-`provider` là `google` hoặc `facebook`. Backend cấu hình thông tin OAuth của nhà cung cấp, xác thực `state` và chỉ cho phép URI quay lại đã đăng ký. Trên bản dựng iOS và Android, backend chuyển hướng về `organiccorporateapp://login?code=...` sau khi xác thực. Mã trong URI là mã dùng một lần do backend phát hành, hết hạn nhanh và gắn với `exchangeToken` của đúng lượt đăng nhập. Backend giữ bí mật OAuth và trả token phiên qua API đổi mã.
+- Form dùng email. API nhận email dưới trường `username` ở đăng ký, đăng nhập và gửi OTP.
+- App gọi `POST /auth/register`, rồi `POST /email/send-otp`. Gửi lại mã gọi cùng endpoint gửi OTP. App dùng `data.requestId` mới nhất để gọi `POST /email/verify-otp`.
+- Sau khi xác minh, người dùng đăng nhập qua `POST /auth/login`. Ứng dụng kiểm tra phiên bằng `GET /auth/session`, làm mới bằng `POST /auth/refresh` và thu hồi phiên bằng `POST /auth/logout`.
+- Trên iOS và Android, cặp token và thông tin tối thiểu để hiển thị hồ sơ được lưu trong SecureStore. Trong bản web, phiên chỉ nằm trong bộ nhớ.
+- Giao diện Quên mật khẩu và đăng nhập mạng xã hội vẫn hiển thị. Khi người dùng thao tác, app báo tính năng chưa khả dụng cho đến khi có API.
 
 ## Nối dữ liệu API với skeleton
 
@@ -104,7 +92,9 @@ const products = useInfiniteProducts({ limit: 20 });
       void products.fetchNextPage({ cancelRefetch: false });
     }
   }}
-  ListFooterComponent={products.isFetchingNextPage ? <ActivityIndicator /> : null}
+  ListFooterComponent={
+    products.isFetchingNextPage ? <ActivityIndicator /> : null
+  }
 />;
 ```
 
@@ -132,7 +122,10 @@ const updateProduct = useMutation({
   },
   onSettled: async (_data, _error, { id }) => {
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey: productKeys.detail(id), exact: true }),
+      queryClient.invalidateQueries({
+        queryKey: productKeys.detail(id),
+        exact: true,
+      }),
       queryClient.invalidateQueries({ queryKey: productKeys.lists() }),
     ]);
   },
@@ -180,10 +173,10 @@ Nội dung mô tả quyền nằm trong `app.json`. Khi thay đổi quyền ho�
 
 Mở **Quét mã QR** trong app, rồi dùng camera quét một trong hai ảnh sau trên màn hình khác hoặc trên bản in:
 
-| Ảnh QR | Nội dung mã | Thu hoạch (giờ Việt Nam) |
-| --- | --- | --- |
-| [Lô KL-2408](assets/images/traceability-demo/KL-2408.png) | `ADIGO:LOT:KL-2408` | 05:14 ngày 24/08/2026 |
-| [Lô KL-2508](assets/images/traceability-demo/KL-2508.png) | `ADIGO:LOT:KL-2508` | 06:10 ngày 25/08/2026 |
+| Ảnh QR                                                    | Nội dung mã         | Thu hoạch (giờ Việt Nam) |
+| --------------------------------------------------------- | ------------------- | ------------------------ |
+| [Lô KL-2408](assets/images/traceability-demo/KL-2408.png) | `ADIGO:LOT:KL-2408` | 05:14 ngày 24/08/2026    |
+| [Lô KL-2508](assets/images/traceability-demo/KL-2508.png) | `ADIGO:LOT:KL-2508` | 06:10 ngày 25/08/2026    |
 
 Cả hai mã mở cùng sản phẩm **Cải Kale Thủy Canh** nhưng tra cứu hai lô khác nhau. QR chứa mã lô để tra cứu trong app. Kết quả có nhãn **Dữ liệu mẫu**.
 
@@ -196,7 +189,8 @@ Trung tâm pháp lý nằm tại `/legal`, gồm Điều khoản sử dụng, Ch
 ## Build và phát hành EAS
 
 ```bash
-npx eas-cli@latest build --profile development
+npx eas-cli@latest build --profile development  -> npx expo start --dev-client
+npx eas-cli@latest build --platform android --profile preview --local
 npx eas-cli@latest build --profile preview
 npx eas-cli@latest build --profile production
 npx eas-cli@latest update --channel production --message "Mô tả bản cập nhật"

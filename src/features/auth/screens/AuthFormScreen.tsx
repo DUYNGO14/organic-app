@@ -1,30 +1,26 @@
 import { useTranslation } from "react-i18next";
 import { Checkbox, Input } from "@/components/common";
 import { createAuthFormResolver } from "@/features/auth/schemas/auth-form-resolver";
-import { isDemoAuthEnabled } from "@/features/auth/api/auth.config";
+import { getAuthErrorMessage } from "@/features/auth/auth-errors";
 import { loginSchema, registerSchema, type LoginInput, type RegisterInput } from "@/features/auth/schemas/auth.schema";
-import {
-  register,
-  type SocialProvider,
-} from "@/features/auth/api/auth.service";
-import { useLogin, useSocialLogin } from "@/features/auth/hooks/use-auth-session";
+import { useLogin } from "@/features/auth/hooks/use-auth-session";
+import { useRegister, useSendEmailOtp } from "@/features/auth/hooks/use-email-auth";
 import { useEmailVerification } from "@/features/auth/hooks/email-verification";
 import { cancelSignIn } from "@/features/auth/store/member-access";
 import { isStrongPassword } from "@/features/auth/schemas/password-strength";
-import { getErrorMessage } from "@/lib/api-error";
+import { getApiErrorCode } from "@/lib/api-error";
 import { Link, router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
+import Toast from "react-native-toast-message";
 import { AuthEmailInput } from "../components/AuthEmailInput";
 import { AuthPasswordInput } from "../components/AuthPasswordInput";
 import { AuthScreenLayout, AuthSubmitButton } from "../components/AuthScreenLayout";
 import { SocialLoginButtons } from "../components/SocialLoginButtons";
 
 type AuthCredentials = LoginInput | RegisterInput;
-type AuthFields = RegisterInput & Pick<LoginInput, "identifier">;
-const dummyLogin = { identifier: "emilys", password: "emilyspass" };
-type PendingAction = "form" | SocialProvider;
+type AuthFields = RegisterInput;
 const loginResolver = createAuthFormResolver<AuthFields, AuthCredentials>(loginSchema);
 const registerResolver = createAuthFormResolver<AuthFields, AuthCredentials>(registerSchema);
 
@@ -32,19 +28,20 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
   const { t } = useTranslation();
   const isRegister = mode === "register";
   const login = useLogin();
-  const socialLogin = useSocialLogin();
-  const { setChallenge } = useEmailVerification();
+  const registration = useRegister();
+  const sendOtp = useSendEmailOtp();
+  const { loginEmail, setLoginEmail, setChallenge } = useEmailVerification();
   const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [pending, setPending] = useState<PendingAction | null>(null);
+  const [resumeEmail, setResumeEmail] = useState<string>();
   const activeAction = useRef(false);
   const mounted = useRef(false);
   const { control, handleSubmit, formState, setError, clearErrors, setValue, reset } =
     useForm<AuthFields, unknown, AuthCredentials>({
-      defaultValues: { name: "", email: "", identifier: "", password: "" },
+      defaultValues: { name: "", email: "", password: "" },
       resolver: isRegister ? registerResolver : loginResolver,
     });
   const password = useWatch({ control, name: "password", disabled: !isRegister });
-  const busy = pending !== null || login.isPending;
+  const busy = formState.isSubmitting || login.isPending || registration.isPending || sendOtp.isPending;
 
   useEffect(() => {
     mounted.current = true;
@@ -55,62 +52,52 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
     useCallback(() => {
       if (!isRegister) {
         reset(undefined, { keepValues: true, keepFieldsRef: true });
+        if (loginEmail) {
+          setValue("email", loginEmail);
+          setValue("password", "");
+          setLoginEmail("");
+        }
       }
-    }, [isRegister, reset]),
+    }, [isRegister, loginEmail, reset, setLoginEmail, setValue]),
   );
 
-  async function run(
-    action: PendingAction,
-    operation: () => Promise<void>,
-    fallback: string,
-  ) {
-    if (activeAction.current) return;
-    activeAction.current = true;
-    clearErrors("root.server");
-    setPending(action);
+  async function beginVerification(email: string) {
     try {
-      await operation();
+      const otp = await sendOtp.mutateAsync(email);
+      if (mounted.current) setChallenge({ email, otp });
     } catch (error) {
       if (mounted.current) {
-        setError("root.server", { message: getErrorMessage(error, fallback) });
+        setChallenge({ email, sendError: getAuthErrorMessage(error, t("auth.couldNotSendTheRequestPlease")) });
       }
-    } finally {
-      activeAction.current = false;
-      if (mounted.current) setPending(null);
     }
+    if (mounted.current) router.push("/(auth)/verify-otp");
   }
 
   async function submitCredentials(credentials: AuthCredentials) {
-    if ("name" in credentials) {
-      if (!acceptedTerms) return;
-      await run(
-        "form",
-        async () => {
-          const challenge = await register(credentials);
-          if (!mounted.current) return;
-          setChallenge({
-            ...challenge,
-            email: credentials.email,
-            purpose: "register",
-          });
-          router.push("/(auth)/verify-otp");
-        },
-        t("auth.couldNotSignUpPleaseTry"),
-      );
-      return;
-    }
-
-    if (activeAction.current) return;
+    if (activeAction.current || ("name" in credentials && !acceptedTerms)) return;
     clearErrors("root.server");
+    setResumeEmail(undefined);
     activeAction.current = true;
+    const registering = "name" in credentials;
     try {
-      await login.mutateAsync(credentials);
+      if (registering) {
+        await registration.mutateAsync(credentials);
+        registration.reset();
+        if (mounted.current) await beginVerification(credentials.email);
+      } else {
+        await login.mutateAsync(credentials);
+      }
     } catch (error) {
       if (mounted.current) {
-        setError("root.server", { message: getErrorMessage(error, t("auth.couldNotSignInPleaseTry")) });
+        if (registering && getApiErrorCode(error) === "REGISTRATION_CONFLICT") {
+          setResumeEmail(credentials.email);
+        }
+        const fallback = t(registering ? "auth.couldNotSignUpPleaseTry" : "auth.couldNotSignInPleaseTry");
+        setError("root.server", { message: getAuthErrorMessage(error, fallback) });
       }
     } finally {
       activeAction.current = false;
+      registration.reset();
       login.reset();
     }
   }
@@ -119,12 +106,14 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
     void handleSubmit(submitCredentials)();
   }
 
-  function submitProvider(provider: SocialProvider) {
-    void run(
-      provider,
-      () => socialLogin.mutateAsync(provider),
-      t("auth.couldNotSignInPleaseTry"),
-    );
+  async function resumeVerification() {
+    if (!resumeEmail || !acceptedTerms || activeAction.current) return;
+    activeAction.current = true;
+    try {
+      await beginVerification(resumeEmail);
+    } finally {
+      activeAction.current = false;
+    }
   }
 
   return (
@@ -138,21 +127,6 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
       }
     >
       <View className="gap-4">
-        {isDemoAuthEnabled && !isRegister ? (
-          <Pressable
-            accessibilityRole="button"
-            className="min-h-12 flex-row flex-wrap items-center justify-between gap-2 rounded border border-warning/20 bg-warning-container px-3 py-2"
-            disabled={busy}
-            onPress={() => {
-              clearErrors();
-              setValue("identifier", dummyLogin.identifier);
-              setValue("password", dummyLogin.password);
-            }}
-          >
-            <Text className="font-vietnam text-body-sm text-warning">{t("auth.demoMode")}</Text>
-            <Text className="font-vietnam text-label-md text-warning">{t("auth.useADemoAccount")}</Text>
-          </Pressable>
-        ) : null}
         {isRegister ? (
           <Controller
             control={control}
@@ -173,7 +147,7 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
             )}
           />
         ) : null}
-        {isRegister ? <Controller
+        <Controller
           control={control}
           name="email"
           render={({ field, fieldState }) => (
@@ -181,32 +155,14 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
               editable={!busy}
               error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
               onBlur={field.onBlur}
-              onChangeText={field.onChange}
+              onChangeText={(value) => {
+                setResumeEmail(undefined);
+                field.onChange(value);
+              }}
               value={field.value}
             />
           )}
-        /> : (
-          <Controller
-            control={control}
-            name="identifier"
-            render={({ field, fieldState }) => (
-              <Input
-                label={t("auth.loginIdentifier")}
-                placeholder={t("auth.enterLoginIdentifier")}
-                helperText={t("auth.dummyJsonLoginHint")}
-                required
-                autoCapitalize="none"
-                autoComplete="username"
-                autoCorrect={false}
-                editable={!busy}
-                error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
-                onBlur={field.onBlur}
-                onChangeText={field.onChange}
-                value={field.value}
-              />
-            )}
-          />
-        )}
+        />
         <Controller
           control={control}
           name="password"
@@ -249,12 +205,10 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
           </View>
         ) : (
           <Link href="/(auth)/forgot-password" asChild>
-            <Pressable
-              className="-mt-2 min-h-12 justify-center self-end"
-              disabled={busy}
-            >
+            <Pressable className="-mt-2 min-h-12 justify-center self-end" disabled={busy}>
               <Text className="font-vietnam text-label-md text-primary">
-                {t("auth.forgotYourPassword")}</Text>
+                {t("auth.forgotYourPassword")}
+              </Text>
             </Pressable>
           </Link>
         )}
@@ -266,17 +220,28 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
             {formState.errors.root.server.message}
           </Text>
         ) : null}
+        {resumeEmail ? (
+          <Pressable
+            accessibilityRole="button"
+            className="min-h-12 justify-center"
+            disabled={busy || !acceptedTerms}
+            onPress={() => void resumeVerification()}
+          >
+            <Text className="font-vietnam text-label-md text-primary">{t("auth.resumeVerification")}</Text>
+          </Pressable>
+        ) : null}
         <AuthSubmitButton
           disabled={busy || (isRegister && (!acceptedTerms || !isStrongPassword(password)))}
-          loading={login.isPending || pending === "form"}
+          loading={busy}
           onPress={submit}
           title={isRegister ? t("auth.signUp") : t("auth.signIn")}
         />
       </View>
+
       <SocialLoginButtons
         disabled={busy}
-        pending={pending === "form" ? null : pending}
-        onSelect={submitProvider}
+        pending={null}
+        onSelect={() => Toast.show({ type: "info", text1: t("auth.socialLoginUnavailable") })}
       />
 
       <View className="flex-row flex-wrap items-center justify-center gap-x-2">

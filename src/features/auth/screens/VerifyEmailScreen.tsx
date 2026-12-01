@@ -1,119 +1,113 @@
-import { useTranslation } from "react-i18next";
 import { OTPInput, PrimaryBtn } from "@/components/common";
-import { isDemoAuthEnabled } from "@/features/auth/api/auth.config";
-import { otpCodeSchema } from "@/features/auth/schemas/auth.schema";
-import { resendEmailOtp, verifyEmailOtp } from "@/features/auth/api/auth.service";
-import { DEMO_OTP } from "@/features/auth/api/fixtures/demo-auth";
-import { useEmailVerification } from "@/features/auth/hooks/email-verification";
 import { acceptLegalDocuments } from "@/features/legal/api/legal.service";
 import { useCountdown } from "@/hooks/use-countdown";
-import { getErrorMessage } from "@/lib/api-error";
-import { Link, Redirect, router } from "expo-router";
-import { useRef, useState } from "react";
+import { getApiErrorCode } from "@/lib/api-error";
+import { Link, Redirect, router, useFocusEffect } from "expo-router";
+import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
+import { getAuthErrorMessage } from "../auth-errors";
 import { AuthScreenLayout, AuthSubmitButton } from "../components/AuthScreenLayout";
-import { ResetPasswordScreen } from "./ResetPasswordScreen";
-
-type EmailAction = "verify" | "resend";
+import { useEmailVerification } from "../hooks/email-verification";
+import { useSendEmailOtp, useVerifyEmailOtp } from "../hooks/use-email-auth";
+import { otpCodeSchema } from "../schemas/auth.schema";
 
 export function VerifyEmailScreen() {
   const { t } = useTranslation();
-  const { challenge, setChallenge } = useEmailVerification();
+  const { challenge, setChallenge, setLoginEmail } = useEmailVerification();
+  const sendOtp = useSendEmailOtp();
+  const verifyOtp = useVerifyEmailOtp();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string>();
-  const [pending, setPending] = useState<EmailAction | null>(null);
-  const [resetToken, setResetToken] = useState<string>();
+  const [savingTerms, setSavingTerms] = useState(false);
   const activeRequest = useRef(false);
-  const { isExpired } = useCountdown(resetToken ? null : challenge?.expiresAt ?? null);
-  const { remainingSeconds: resendIn } = useCountdown(resetToken ? null : challenge?.resendAt ?? null);
+  const routeVersion = useRef(0);
+  useFocusEffect(useCallback(() => () => { routeVersion.current++; }, []));
+  const otp = challenge?.otp;
+  const expiresAt = otp ? Math.min(Date.parse(otp.expiresAt), Date.parse(otp.codeExpiresAt)) : null;
+  const { isExpired, remainingSeconds } = useCountdown(expiresAt);
+  const { remainingSeconds: resendIn } = useCountdown(otp ? Date.parse(otp.resendAt) : null);
 
   if (!challenge) return <Redirect href="/(auth)/login" />;
-  if (resetToken) return <ResetPasswordScreen resetToken={resetToken} />;
 
-  const currentChallenge = challenge;
-  const request = { challengeId: currentChallenge.challengeId, purpose: currentChallenge.purpose };
-  const emailRoute = request.purpose === "register" ? "/(auth)/register" : "/(auth)/forgot-password";
-  const busy = pending !== null;
-  const isCodeValid = otpCodeSchema.safeParse(code).success;
+  const email = challenge.email;
+  const timeLeft = remainingSeconds !== null && remainingSeconds > 0
+    ? `${String(Math.floor(remainingSeconds / 60)).padStart(2, "0")}:${String(remainingSeconds % 60).padStart(2, "0")}`
+    : null;
+  const busy = sendOtp.isPending || verifyOtp.isPending || savingTerms;
+  const canVerify = Boolean(otp) && !isExpired && otpCodeSchema.safeParse(code).success;
 
-  async function run(action: EmailAction, operation: () => Promise<void>, fallback: string) {
-    if (activeRequest.current) return;
+  async function verify() {
+    if (activeRequest.current || !otp || !canVerify || expiresAt === null || Date.now() >= expiresAt) return;
     activeRequest.current = true;
-    setPending(action);
+    const version = routeVersion.current;
     setError(undefined);
     try {
-      await operation();
-    } catch (cause) {
-      setError(getErrorMessage(cause, fallback));
-    } finally {
-      activeRequest.current = false;
-      setPending(null);
-    }
-  }
-
-  function verify() {
-    if (Date.now() >= currentChallenge.expiresAt || !isCodeValid) return;
-    void run("verify", async () => {
-      const result = await verifyEmailOtp({ ...request, code });
-      setCode("");
-      if (result.purpose === "reset-password") {
-        setResetToken(result.resetToken);
-        return;
-      }
-
-      const savedTerms = await acceptLegalDocuments(
-        currentChallenge.email,
-        ["terms", "privacy"],
-        "register",
-      ).then(() => true, () => false);
+      await verifyOtp.mutateAsync({ requestId: otp.requestId, code });
+      if (version !== routeVersion.current) return;
+      setSavingTerms(true);
+      const savedTerms = await acceptLegalDocuments(email, ["terms", "privacy"], "register")
+        .then(() => true, () => false);
+      if (version !== routeVersion.current) return;
       Toast.show({
         type: "success",
         text1: t("auth.emailVerified"),
-        text2: savedTerms
-          ? t("auth.dummyJsonLoginHint")
-          : t("auth.youCanAcknowledgeTheTermsAgain"),
+        text2: savedTerms ? undefined : t("auth.youCanAcknowledgeTheTermsAgain"),
       });
+      setLoginEmail(email);
       router.dismissTo("/(auth)/login");
       setChallenge(null);
-    }, t("auth.couldNotVerifyTheCodePlease"));
+    } catch (cause) {
+      if (version === routeVersion.current) {
+        setError(getAuthErrorMessage(cause, t("auth.couldNotVerifyTheCodePlease")));
+      }
+    } finally {
+      setSavingTerms(false);
+      activeRequest.current = false;
+    }
   }
 
-  function resend() {
-    if (Date.now() < currentChallenge.resendAt) return;
-    void run("resend", async () => {
-      const next = await resendEmailOtp(request);
-      setChallenge({ ...currentChallenge, ...next });
+  async function resend() {
+    if (activeRequest.current || (otp && Date.now() < Date.parse(otp.resendAt))) return;
+    activeRequest.current = true;
+    const version = routeVersion.current;
+    setError(undefined);
+    setChallenge({ email, otp });
+    try {
+      const next = await sendOtp.mutateAsync(email);
+      if (version !== routeVersion.current) return;
+      setChallenge({ email, otp: next });
       setCode("");
-      Toast.show({
-        type: "info",
-        text1: isDemoAuthEnabled ? t("auth.youCanEnterTheDemoCode") : t("auth.checkYourEmailForTheNew"),
-      });
-    }, t("auth.couldNotResendTheCodePlease"));
+      Toast.show({ type: "info", text1: t("auth.checkYourEmailForTheNew") });
+    } catch (cause) {
+      if (version !== routeVersion.current) return;
+      const message = getAuthErrorMessage(cause, t("auth.couldNotResendTheCodePlease"));
+      // A completed resend can rotate the code even if delivery or the response fails.
+      const previous = getApiErrorCode(cause) === "RATE_LIMITED" ? otp : undefined;
+      setChallenge({ email, otp: previous, sendError: message });
+    } finally {
+      activeRequest.current = false;
+    }
   }
 
   return (
-    <AuthScreenLayout
-      title={t("auth.verifyEmail")}
-      subtitle={isDemoAuthEnabled
-        ? t("auth.useTheDemoCodeBelowTo")
-        : t("auth.enterThe6DigitCodeFrom")}
-    >
+    <AuthScreenLayout title={t("auth.verifyEmail")} subtitle={t("auth.enterThe6DigitCodeFrom")}>
       <View className="gap-4">
         <View className="rounded-lg border border-card-border bg-surface-soft px-4 py-3">
-          <Text className="font-vietnam text-label-md text-ink">{currentChallenge.email}</Text>
+          <Text className="font-vietnam text-label-md text-ink">{email}</Text>
         </View>
-        {isDemoAuthEnabled ? (
-          <Text className="rounded bg-warning-container px-3 py-2 font-vietnam text-body-md text-warning">
-            {t("auth.demoCode", { demoOtp: DEMO_OTP })}
+        {challenge.sendError ? (
+          <Text accessibilityRole="alert" className="font-vietnam text-body-sm text-danger">
+            {challenge.sendError}
           </Text>
         ) : null}
         <OTPInput
           label={t("auth.6DigitVerificationCode")}
           variant="inset"
           required
-          autoFocus={!isExpired}
-          disabled={busy || isExpired}
+          autoFocus={Boolean(otp) && !isExpired}
+          disabled={busy || !otp || isExpired}
           error={error}
           value={code}
           onChangeText={(value) => {
@@ -123,24 +117,29 @@ export function VerifyEmailScreen() {
         />
         {isExpired ? (
           <Text accessibilityLiveRegion="polite" className="font-vietnam text-body-sm text-danger">
-            {t("auth.theCodeHasExpiredRequestA")}</Text>
+            {t("auth.theCodeHasExpiredRequestA")}
+          </Text>
+        ) : timeLeft ? (
+          <Text className="font-vietnam text-body-sm text-muted" style={{ fontVariant: ["tabular-nums"] }}>
+            {t("auth.otpExpiresIn", { time: timeLeft })}
+          </Text>
         ) : null}
         <AuthSubmitButton
           title={t("auth.verifyEmail")}
-          disabled={busy || isExpired || !isCodeValid}
-          loading={pending === "verify"}
-          onPress={verify}
+          disabled={busy || !canVerify}
+          loading={verifyOtp.isPending || savingTerms}
+          onPress={() => void verify()}
         />
         <PrimaryBtn
           title={resendIn ? t("auth.resendInSeconds", { count: resendIn }) : t("auth.resendCode")}
           variant="ghost"
           fullWidth
           disabled={busy || !!resendIn}
-          loading={pending === "resend"}
-          onPress={resend}
+          loading={sendOtp.isPending}
+          onPress={() => void resend()}
         />
       </View>
-      <Link href={emailRoute} dismissTo asChild>
+      <Link href="/(auth)/register" dismissTo asChild>
         <Pressable className="min-h-12 items-center justify-center" disabled={busy}>
           <Text className="font-vietnam text-label-md text-primary">{t("auth.changeEmail")}</Text>
         </Pressable>

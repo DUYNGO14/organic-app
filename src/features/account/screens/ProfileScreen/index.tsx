@@ -12,13 +12,17 @@ import { LogOut } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import Toast from "react-native-toast-message";
-import { ManagementSection } from "../../components/ManagementSection";
-import { ImpactSection, ProfileHero } from "../../components/ProfileOverview";
-import { ProfileInformationSheet } from "../../components/ProfileInformationSheet";
-import { RewardsSection } from "../../components/RewardsSection";
-import { SettingsSection } from "../../components/SettingsSection";
-import { PointHistorySheet } from "../../components/PointHistorySheet";
+
 import { GreenReward } from "../../api/fixtures/profile.data";
+import {
+  ImpactSection,
+  ManagementSection,
+  PointHistorySheet,
+  ProfileHero,
+  ProfileInformationSheet,
+  RewardsSection,
+  SettingsSection,
+} from "../../components";
 import { formatPoints } from "./profile.utils";
 
 const profileSections = [
@@ -119,13 +123,20 @@ export default function ProfileScreen({
         }
       />
       {scrollToTop.visible && !overlayVisible ? (
-        <ScrollToTopButton onPress={(animated) => listRef.current?.scrollToOffset({ offset: 0, animated })} />
+        <ScrollToTopButton
+          onPress={(animated) =>
+            listRef.current?.scrollToOffset({ offset: 0, animated })
+          }
+        />
       ) : null}
       {historyVisible ? (
         <PointHistorySheet onClose={() => setHistoryVisible(false)} />
       ) : null}
       {profileVisible && session ? (
-        <ProfileInformationSheet session={session} onClose={() => setProfileVisible(false)} />
+        <ProfileInformationSheet
+          session={session}
+          onClose={() => setProfileVisible(false)}
+        />
       ) : null}
       <ConfirmModal
         visible={signOutVisible}

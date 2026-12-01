@@ -1,7 +1,7 @@
-import { i18n } from "@/localization";
 import { env } from "@/config/env";
-import api from "@/lib/api";
 import { unwrapApiResponse } from "@/lib/api-error";
+import api from "@/lib/axios";
+import { i18n } from "@/localization";
 import type { ApiError, SimpleResponse } from "@/types/api";
 import type {
   CatalogListData,
@@ -10,10 +10,8 @@ import type {
   ProductListResponse,
 } from "./products.types";
 
-const configuredApiUrl = env.EXPO_PUBLIC_API_URL;
 export const isCatalogApiConfigured = Boolean(
-  configuredApiUrl &&
-    !/^https?:\/\/(api\.example\.com|dummyjson\.com)(?=[:/?#]|$)/i.test(configuredApiUrl),
+  env.EXPO_PUBLIC_API_URL && env.EXPO_PUBLIC_CATALOG_API_ENABLED,
 );
 
 /** HTTP layer: endpoints, request params, and response types live here. */
@@ -32,11 +30,14 @@ export async function getCatalogProducts(
   params: CatalogListParams,
   signal?: AbortSignal,
 ): Promise<CatalogListData> {
-  const response = await api.get<SimpleResponse<CatalogListData> | ApiError>("/products", {
-    params,
-    paramsSerializer: { indexes: null },
-    signal,
-  });
+  const response = await api.get<SimpleResponse<CatalogListData> | ApiError>(
+    "/products",
+    {
+      params,
+      paramsSerializer: { indexes: null },
+      signal,
+    },
+  );
   const page = unwrapApiResponse(response.data);
   if (
     !Array.isArray(page?.items) ||

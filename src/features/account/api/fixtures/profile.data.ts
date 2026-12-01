@@ -1,4 +1,7 @@
-import { dealProducts, homeBanners } from "@/features/home/api/fixtures/home.data";
+import {
+  dealProducts,
+  homeBanners,
+} from "@/features/home/api/fixtures/home.data";
 import type { LucideIcon } from "lucide-react-native";
 import {
   BellRing,
@@ -27,9 +30,27 @@ export type ProfileImpact = {
 };
 
 export const profileImpacts: readonly ProfileImpact[] = [
-  { id: "plastic", value: "3,8", unit: "kg", label: "Nhựa giảm thải ra đại dương", Icon: Recycle },
-  { id: "harvest", value: "18", unit: "lần", label: "Hái sớm trợ lực nông hộ sạch", Icon: Sprout },
-  { id: "packaging", value: "100", unit: "%", label: "Bao bì bã mía tự phân hủy", Icon: PackageCheck },
+  {
+    id: "plastic",
+    value: "3,8",
+    unit: "kg",
+    label: "Nhựa giảm thải ra đại dương",
+    Icon: Recycle,
+  },
+  {
+    id: "harvest",
+    value: "18",
+    unit: "lần",
+    label: "Hái sớm trợ lực nông hộ sạch",
+    Icon: Sprout,
+  },
+  {
+    id: "packaging",
+    value: "100",
+    unit: "%",
+    label: "Bao bì bã mía tự phân hủy",
+    Icon: PackageCheck,
+  },
 ];
 
 export type GreenReward = {
@@ -76,10 +97,30 @@ export type ProfileShortcut = {
 };
 
 export const profileShortcuts: readonly ProfileShortcut[] = [
-  { id: "orders", title: "Đơn mua gần đây", subtitle: "1 đơn đang đóng gói", Icon: ClipboardList },
-  { id: "addresses", title: "Sổ địa chỉ xanh", subtitle: "2 địa chỉ nhận rau", Icon: MapPinHouse },
-  { id: "farms", title: "Nông trại yêu thích", subtitle: "Đang theo dõi 4 HTX", Icon: Tractor },
-  { id: "wallet", title: "Ví & Thanh toán", subtitle: "VietQR / Apple Pay", Icon: WalletCards },
+  {
+    id: "orders",
+    title: "Đơn mua gần đây",
+    subtitle: "1 đơn đang đóng gói",
+    Icon: ClipboardList,
+  },
+  {
+    id: "addresses",
+    title: "Sổ địa chỉ xanh",
+    subtitle: "2 địa chỉ nhận rau",
+    Icon: MapPinHouse,
+  },
+  {
+    id: "farms",
+    title: "Nông trại yêu thích",
+    subtitle: "Đang theo dõi 4 HTX",
+    Icon: Tractor,
+  },
+  {
+    id: "wallet",
+    title: "Ví & Thanh toán",
+    subtitle: "VietQR / Apple Pay",
+    Icon: WalletCards,
+  },
 ];
 
 export type ProfileSetting = {
@@ -111,9 +152,27 @@ export const profileSettings: readonly ProfileSetting[] = [
 ];
 
 export const pointHistory = [
-  { id: "order", title: "Mua đơn #OVN-261122-1726", date: "22/11/2026", points: 120, Icon: Leaf },
-  { id: "scan", title: "Quét mã truy xuất nguồn gốc", date: "18/11/2026", points: 20, Icon: QrCode },
-  { id: "redeem", title: "Đổi voucher rau hữu cơ", date: "12/11/2026", points: -500, Icon: WalletCards },
+  {
+    id: "order",
+    title: "Mua đơn #OVN-261122-1726",
+    date: "22/11/2026",
+    points: 120,
+    Icon: Leaf,
+  },
+  {
+    id: "scan",
+    title: "Quét mã truy xuất nguồn gốc",
+    date: "18/11/2026",
+    points: 20,
+    Icon: QrCode,
+  },
+  {
+    id: "redeem",
+    title: "Đổi voucher rau hữu cơ",
+    date: "12/11/2026",
+    points: -500,
+    Icon: WalletCards,
+  },
 ] as const;
 
 export const followedFarms = [

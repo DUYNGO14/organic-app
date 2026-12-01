@@ -1,14 +1,13 @@
-import type { AuthSession } from "@/types/user";
 import { storage } from "@/utils/secure-store";
 import { Platform } from "react-native";
 
 const TOKEN_KEY = "auth.tokens";
-const LEGACY_KEY = "organic-auth-session";
-
 export type SessionTokens = {
   accessToken: string;
-  refreshToken?: string;
-  legacySession?: AuthSession;
+  refreshToken: string;
+  refreshPending?: boolean;
+  storefrontBaseUrl: string;
+  profile: { userId: string; name?: string; email: string };
 };
 
 let cached: SessionTokens | null | undefined;
@@ -42,13 +41,21 @@ export const saveTokens = (tokens: SessionTokens) =>
     return ++generation;
   });
 
-export const replaceTokens = (expectedGeneration: number, tokens: SessionTokens) =>
+export const markRefreshPending = (expectedGeneration: number) =>
   serialize(async () => {
-    if (generation !== expectedGeneration) return false;
-    await writeTokens(tokens);
+    const previous = await readTokens();
+    if (generation !== expectedGeneration || !previous || previous.refreshPending) return false;
+    await writeTokens({ ...previous, refreshPending: true });
     return true;
   });
 
+export const replaceTokens = (expectedGeneration: number, tokens: Pick<SessionTokens, "accessToken" | "refreshToken">) =>
+  serialize(async () => {
+    const previous = await readTokens();
+    if (generation !== expectedGeneration || !previous) return false;
+    await writeTokens({ ...previous, ...tokens, refreshPending: false });
+    return true;
+  });
 export const clearTokens = (expectedGeneration?: number) =>
   serialize(async () => {
     if (expectedGeneration !== undefined && generation !== expectedGeneration) return false;
@@ -56,18 +63,4 @@ export const clearTokens = (expectedGeneration?: number) =>
     cached = null;
     if (Platform.OS !== "web") await storage.remove(TOKEN_KEY);
     return true;
-  });
-
-export const migrateLegacyTokens = (allowLegacy: boolean) =>
-  serialize(async () => {
-    if (Platform.OS === "web") return;
-    const old = await storage.getJSON<SessionTokens & AuthSession>(LEGACY_KEY);
-    if (allowLegacy && !(await readTokens()) && old?.accessToken && !old.accessToken.startsWith("demo-")) {
-      await writeTokens({
-        accessToken: old.accessToken,
-        refreshToken: old.refreshToken,
-        legacySession: { userData: old.userData, phone: old.phone },
-      });
-    }
-    await storage.remove(LEGACY_KEY);
   });

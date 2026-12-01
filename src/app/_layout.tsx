@@ -186,6 +186,7 @@ function AuthNavigator({
       <Stack.Screen name="(product)" />
       <Stack.Screen name="legal" />
       <Stack.Screen name="scan-qr" />
+      <Stack.Screen name="search" />
       <Stack.Screen name="cart" />
       <Stack.Screen
         name="address-book"

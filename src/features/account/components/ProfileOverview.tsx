@@ -2,12 +2,12 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import {
-    BadgeCheck,
-    ChevronRight,
-    Crown,
-    History,
-    Leaf,
-    TreePine,
+  BadgeCheck,
+  ChevronRight,
+  Crown,
+  History,
+  Leaf,
+  TreePine,
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";

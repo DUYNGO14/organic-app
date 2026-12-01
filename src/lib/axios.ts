@@ -1,5 +1,6 @@
-import { dummyJsonUrl, env } from "@/config/env";
-import { clearTokens, getTokenSnapshot, replaceTokens } from "@/utils/token";
+import { env } from "@/config/env";
+import { getApiErrorCode } from "@/lib/api-error";
+import { clearTokens, getTokenSnapshot, markRefreshPending, replaceTokens } from "@/utils/token";
 import { create, isAxiosError, type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { z } from "zod";
 
@@ -15,7 +16,7 @@ const api = create({
 });
 
 const authClient = create({
-  baseURL: dummyJsonUrl,
+  baseURL: env.EXPO_PUBLIC_API_URL,
   timeout: 15_000,
   headers: { "Content-Type": "application/json" },
 });
@@ -34,15 +35,15 @@ export function setOnLogout(callback: () => void) {
 }
 
 api.interceptors.request.use(async (config: AuthConfig) => {
-  // Only DummyJSON's private routes receive the DummyJSON bearer token.
-  if (config.baseURL !== dummyJsonUrl || !config.url?.startsWith("/auth/") ||
-      config.url === "/auth/login" || config.url === "/auth/refresh") return config;
+  const baseUrl = env.EXPO_PUBLIC_API_URL;
+  if (!baseUrl || config.baseURL !== baseUrl ||
+      (config.url !== "/auth/session" && config.url !== "/auth/logout")) return config;
 
   const snapshot = await getTokenSnapshot();
   if (config.retried && config.authGeneration !== snapshot.generation) {
     throw new Error("The session changed before the request could be retried.");
   }
-  if (snapshot.tokens && !snapshot.tokens.legacySession) {
+  if (snapshot.tokens?.storefrontBaseUrl === baseUrl) {
     config.authGeneration = snapshot.generation;
     config.headers.set("Authorization", `Bearer ${snapshot.tokens.accessToken}`);
   }
@@ -50,15 +51,25 @@ api.interceptors.request.use(async (config: AuthConfig) => {
 });
 
 let refresh: { generation: number; promise: Promise<boolean> } | undefined;
+let uncertainRefresh: { generation: number; error: unknown } | undefined;
 
 async function refreshSession(generation: number, refreshToken: string) {
+  // Persist this before sending so a restart cannot replay a possibly consumed token.
+  if (!(await markRefreshPending(generation))) return false;
   try {
-    const { data } = await authClient.post("/auth/refresh", { refreshToken });
-    return await replaceTokens(generation, tokenPairSchema.parse(data));
+    const { data } = await authClient.post<unknown>("/auth/refresh", { refreshToken });
+    const result = z.object({
+      success: z.literal(true),
+      code: z.literal("TOKEN_REFRESHED"),
+      data: tokenPairSchema,
+    }).parse(data);
+    return await replaceTokens(generation, result.data);
   } catch (error) {
-    const status = isAxiosError(error) ? error.response?.status : undefined;
-    if (status === 400 || status === 401 || status === 403) {
+    if (isAxiosError(error) && error.response?.status === 401 && getApiErrorCode(error) === "INVALID_SESSION") {
       if (await clearTokens(generation)) onLogout?.();
+    } else {
+      // The server may already have consumed this rotating refresh token.
+      uncertainRefresh = { generation, error };
     }
     throw error;
   }
@@ -66,19 +77,25 @@ async function refreshSession(generation: number, refreshToken: string) {
 
 api.interceptors.response.use(undefined, async (error: AxiosError) => {
   const original = error.config as AuthConfig | undefined;
-  if (error.response?.status !== 401 || original?.authGeneration === undefined || original.retried) {
+  if (error.response?.status !== 401 || getApiErrorCode(error) !== "INVALID_SESSION" ||
+      original?.authGeneration === undefined) {
     throw error;
   }
 
   const { tokens, generation } = await getTokenSnapshot();
   if (original.authGeneration !== generation || !tokens) throw error;
-  if (!tokens.refreshToken) {
+  if (original.retried || !tokens.refreshToken) {
     if (await clearTokens(generation)) onLogout?.();
     throw error;
   }
 
   if (original.headers.get("Authorization") === `Bearer ${tokens.accessToken}`) {
+    if (uncertainRefresh?.generation === generation) throw uncertainRefresh.error;
     if (refresh?.generation !== generation) {
+      if (tokens.refreshPending) {
+        if (await clearTokens(generation)) onLogout?.();
+        throw error;
+      }
       const promise = refreshSession(generation, tokens.refreshToken).finally(() => {
         if (refresh?.promise === promise) refresh = undefined;
       });

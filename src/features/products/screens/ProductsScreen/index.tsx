@@ -11,8 +11,6 @@ import {
   catalogProducts,
   productCategories,
 } from "@/features/products/api/fixtures/catalog.data";
-import { ProductSearchBar } from "@/components/product/ProductSearchBar";
-import { useProductSearchVisibility } from "@/components/product/product-search-visibility";
 import { AppliedProductFilters } from "@/features/products/components/product-list/AppliedProductFilters";
 import { CatalogProductCard } from "@/features/products/components/product-list/CatalogProductCard";
 import { ProductFilterSheet } from "@/features/products/components/product-list/ProductFilterSheet";
@@ -118,7 +116,6 @@ export default function ProductsScreen({
   const queryClient = useQueryClient();
   const listRef = useRef<FlashListRef<CatalogProduct>>(null);
   const { visible: showScrollToTop, onScroll, hide: hideScrollToTop } = useScrollToTopVisibility();
-  const productSearch = useProductSearchVisibility();
   const [search, setSearch] = useState(initialSearch);
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch.trim());
   const [sort, setSort] = useState<ProductSortId>("harvest");
@@ -353,20 +350,6 @@ export default function ProductsScreen({
 
   return (
     <View className="flex-1 bg-canvas">
-      {!productSearch || (productSearch.visible && productSearch.isCatalog) ? (
-        <ProductSearchBar
-          autoFocus={productSearch?.visible}
-          value={search}
-          onChangeText={changeSearch}
-          onScanPress={() => {
-            if (productSearch) productSearch.close();
-            else Keyboard.dismiss();
-            router.push("/scan-qr");
-          }}
-          onSubmitSearch={productSearch?.close}
-        />
-      ) : null}
-
       <FlashList
         ref={listRef}
         className="flex-1 bg-canvas"
