@@ -24,8 +24,6 @@ import "../../global.css";
 void SplashScreen.preventAutoHideAsync();
 SplashScreen.setOptions({ fade: false, duration: 0 });
 
-const shouldShowStartupSplash = __DEV__;
-
 export default function RootLayout() {
   return (
     <AppProviders>
@@ -88,11 +86,6 @@ function AppStartup() {
     )
       return;
 
-    if (!shouldShowStartupSplash) {
-      handOffSplash();
-      return;
-    }
-
     if (!splashComplete) return;
     const frame = requestAnimationFrame(() => setStartupComplete(true));
     return () => cancelAnimationFrame(frame);
@@ -107,11 +100,11 @@ function AppStartup() {
     error,
   ]);
 
-  function handOffSplash() {
+  const handOffSplash = useCallback(() => {
     if (nativeSplashHidden.current) return;
     SplashScreen.hide();
     nativeSplashHidden.current = true;
-  }
+  }, []);
 
   const completeSplash = useCallback(() => setSplashComplete(true), []);
 
@@ -144,7 +137,7 @@ function AppStartup() {
           />
         )
       ) : null}
-      {shouldShowStartupSplash && !startupComplete ? (
+      {!startupComplete ? (
         <StartupSplash
           fontsReady={fontsReady}
           onReady={handOffSplash}

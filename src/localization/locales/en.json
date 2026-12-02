@@ -554,6 +554,7 @@
     "forHomeCooking": "For home cooking",
     "getStartedWithAdigo": "Get started with ADIGO",
     "exploreAsGuest": "Explore now",
+    "permissionsHint": "ADIGO will ask for location to find nearby stores, camera access to scan QR codes, and permission to send updates. You can decline and continue.",
     "byContinuingYouAgreeToAdigo": "By continuing, you agree to ADIGO's Terms of Use and Privacy Policy."
   },
   "orders": {

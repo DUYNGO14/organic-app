@@ -12,9 +12,6 @@
     "preview": {
       "distribution": "internal",
       "channel": "preview",
-      "env": {
-        "EXPO_PUBLIC_API_URL": "https://t-api.adigo.com.vn"
-      },
       "android": {
         "buildType": "apk"
       }

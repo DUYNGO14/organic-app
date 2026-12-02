@@ -544,6 +544,7 @@
     "forHomeCooking": "Cho bữa ăn nhà",
     "getStartedWithAdigo": "Bắt đầu cùng ADIGO",
     "exploreAsGuest": "Khám phá ngay",
+    "permissionsHint": "ADIGO sẽ xin quyền vị trí để tìm cửa hàng gần bạn, camera để quét mã QR và thông báo để gửi cập nhật. Bạn có thể từ chối và tiếp tục.",
     "byContinuingYouAgreeToAdigo": "Bằng cách tiếp tục, bạn đồng ý với Điều khoản sử dụng và Chính sách bảo mật của ADIGO."
   },
   "orders": {

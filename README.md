@@ -1,204 +1,323 @@
-# ADIGO
+# ADIGO --- Hướng dẫn cài đặt và chạy ứng dụng
 
-Ứng dụng di động thương mại nông sản hữu cơ ADIGO, xây dựng bằng Expo và React Native. Ứng dụng hỗ trợ khám phá sản phẩm, truy xuất QR, giỏ hàng, địa chỉ giao nhận, theo dõi đơn hàng, tài khoản và trung tâm pháp lý.
+Tài liệu hướng dẫn cài đặt môi trường và chạy ứng dụng ADIGO bằng **Git
+Bash (UCRT64), VS Code, Android Emulator và Expo Go** trên Windows.
 
-## Công nghệ
+> **Chế độ đang sử dụng:** Expo Go. Khi khởi động dự án, dùng
+> `npx expo start --go` để yêu cầu Expo mở ứng dụng bằng Expo Go thay vì
+> Development Build.
 
-- Expo SDK 58, React Native 0.88, React 19, TypeScript
-- Expo Router cho điều hướng theo file
-- NativeWind 4 + Tailwind CSS 3 cho giao diện light/dark
-- Zustand cho client state, TanStack Query + Axios cho server state/API
-- React Hook Form + Zod cho biểu mẫu
-- FlashList cho danh sách, Expo Image cho ảnh, Lucide cho biểu tượng
-- Expo SecureStore cho phiên đăng nhập và dữ liệu cần mã hoá
-- Gorhom Bottom Sheet, Reanimated và Gesture Handler cho tương tác
+## 1. Tổng quan công nghệ
 
-## Yêu cầu môi trường
+- Expo SDK 58
+- React Native 0.88, React 19, TypeScript
+- Expo Router
+- NativeWind 4 và Tailwind CSS 3
+- Zustand
+- TanStack Query và Axios
+- React Hook Form và Zod
+- FlashList, Expo Image, Lucide
+- Expo SecureStore
+- Gorhom Bottom Sheet, Reanimated và Gesture Handler
 
-- Node.js LTS đang được kích hoạt trong terminal
-- npm (dự án dùng `package-lock.json`)
-- Expo Go cho các tính năng chỉ dùng Expo Go; development build cho native module không có sẵn trong Expo Go
+## 2. Yêu cầu môi trường
 
-## Cài đặt và chạy ứng dụng
+Cần chuẩn bị:
+
+Công cụ Mục đích
+
+---
+
+Node.js LTS Chạy JavaScript/TypeScript
+npm Quản lý dependencies
+Git Quản lý mã nguồn
+VS Code IDE phát triển
+Android Studio Quản lý Android Emulator
+Expo Go Chạy ứng dụng Expo
+
+Dự án sử dụng `package-lock.json`, vì vậy nên dùng npm để cài đặt
+dependencies.
+
+## 3. Clone hoặc mở dự án
+
+Nếu chưa có source code, clone repository:
+
+```bash
+git clone <repository-url>
+cd adigo-app
+```
+
+Nếu source code đã có trên máy, mở Git Bash tại thư mục dự án. Ví dụ:
+
+```bash
+cd /d/organic/adigo-app
+```
+
+Mở dự án bằng VS Code:
+
+```bash
+code .
+```
+
+## 4. Cài đặt dependencies
+
+Tại thư mục gốc dự án, chạy:
 
 ```bash
 npm install
-npx expo start
 ```
 
-Sau khi khởi động, quét QR bằng Expo Go hoặc chọn thiết bị/emulator trong Expo CLI.
+Lệnh này cài đặt các thư viện trong `package.json` theo lockfile
+`package-lock.json`.
 
-Các lệnh thường dùng:
+## 5. Cấu hình Android SDK cho Git Bash
+
+Ví dụ Android SDK được cài tại:
+
+```text
+C:\Users\DELL\AppData\Local\Android\Sdk
+```
+
+Trong Git Bash, khai báo các biến môi trường:
 
 ```bash
-npm run android
-npm run ios
-npm run web
-npm run lint
-npx tsc --noEmit
-npx expo-doctor
+export ANDROID_HOME="/c/Users/DELL/AppData/Local/Android/Sdk"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 ```
 
-> Nếu terminal báo `No active Node.js version is configured`, hãy kích hoạt hoặc cài một phiên bản Node.js trước khi chạy các lệnh Expo.
+Kiểm tra ADB:
 
-## Ngôn ngữ
+```bash
+adb version
+adb devices
+```
 
-Ứng dụng hỗ trợ tiếng Việt và tiếng Anh. Khi chưa có lựa chọn đã lưu, ứng dụng dùng ngôn ngữ được hỗ trợ đầu tiên trong danh sách ưu tiên của thiết bị, hoặc tiếng Việt nếu không có ngôn ngữ phù hợp. Có thể đổi ngôn ngữ ở màn hình chào mừng, phần cuối màn hình đăng nhập hoặc tab **Tài khoản**.
+Nếu emulator đang chạy, kết quả `adb devices` sẽ hiển thị một thiết bị
+có trạng thái `device`, ví dụ:
 
-Thêm cùng một khóa vào `src/localization/locales/vi.json` và `src/localization/locales/en.json`, rồi đọc bằng `t()` từ `useTranslation()`. Dữ liệu mẫu có bản dịch hiển thị trong `src/localization/locales/content.en.json`. Định dạng giá theo ngôn ngữ đang chọn và vẫn dùng VND.
+```text
+List of devices attached
+emulator-5554    device
+```
 
-Nếu đang dùng development build được tạo trước khi thêm `expo-localization`, hãy dựng lại ứng dụng iOS hoặc Android để có mô-đun native mới.
+### Lưu cấu hình Git Bash vĩnh viễn
 
-## Biến môi trường
+Để không phải nhập lại các lệnh `export` mỗi lần mở Git Bash:
 
-Đặt base URL dùng chung cho các API ADIGO trong `.env.development` hoặc ghi đè trong `.env.development.local`.
+```bash
+echo 'export ANDROID_HOME="/c/Users/DELL/AppData/Local/Android/Sdk"' >> ~/.bashrc
+echo 'export ANDROID_SDK_ROOT="$ANDROID_HOME"' >> ~/.bashrc
+echo 'export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"' >> ~/.bashrc
+```
+
+Nạp lại cấu hình:
+
+```bash
+source ~/.bashrc
+```
+
+> Nếu Android SDK của bạn nằm ở vị trí khác, hãy thay đường dẫn ví dụ ở
+> trên bằng đường dẫn thực tế.
+
+## 6. Khởi động Android Emulator
+
+1.  Mở Android Studio.
+2.  Mở **Device Manager**.
+3.  Tìm emulator cần sử dụng, ví dụ `Pixel_10`.
+4.  Nhấn **Start** để khởi động máy ảo.
+5.  Chờ Android khởi động hoàn tất.
+
+Kiểm tra kết nối:
+
+```bash
+adb devices
+```
+
+Chỉ tiếp tục khi emulator xuất hiện với trạng thái `device`.
+
+## 7. Cài đặt Expo Go
+
+Cài ứng dụng Expo Go trên Android Emulator từ Google Play:
+
+<https://play.google.com/store/apps/details?id=host.exp.exponent>
+
+Mở Expo Go sau khi cài đặt.
+
+**Lưu ý về tương thích:** Expo Go chỉ chạy được các native module đã
+được tích hợp trong phiên bản Expo Go tương ứng. Nếu dự án dùng native
+module không có sẵn trong Expo Go, cần dùng Development Build để kiểm
+thử đầy đủ.
+
+## 8. Cấu hình biến môi trường
+
+Tạo file `.env.development` tại thư mục gốc dự án:
 
 ```env
 EXPO_PUBLIC_API_URL=https://t-api.adigo.com.vn
 ```
 
-Tab Khám phá dùng dữ liệu mẫu cho tới khi backend hỗ trợ API danh mục. Khi có API, đặt `EXPO_PUBLIC_CATALOG_API_ENABLED=true` để dùng chung base URL. Không đặt token, khoá riêng tư hoặc bí mật trong biến `EXPO_PUBLIC_*` vì chúng được đóng gói vào ứng dụng.
+Có thể ghi đè cấu hình trên máy cá nhân bằng file
+`.env.development.local`.
 
-### API xác thực
+Lưu ý:
 
-Xác thực và làm mới token dùng `EXPO_PUBLIC_API_URL` của `adigo-api`. Với EAS, đặt cùng biến trong môi trường build và dùng HTTPS.
+- `EXPO_PUBLIC_API_URL` là base URL dùng chung cho API ADIGO.
+- Không đặt token, private key hoặc thông tin bí mật trong biến
+  `EXPO_PUBLIC_*`, vì các giá trị này được đóng gói vào ứng dụng.
+- Tab Khám phá hiện dùng dữ liệu mẫu cho đến khi backend hỗ trợ API
+  danh mục.
+- Khi API danh mục sẵn sàng, có thể bật
+  `EXPO_PUBLIC_CATALOG_API_ENABLED=true`.
 
-- Form dùng email. API nhận email dưới trường `username` ở đăng ký, đăng nhập và gửi OTP.
-- App gọi `POST /auth/register`, rồi `POST /email/send-otp`. Gửi lại mã gọi cùng endpoint gửi OTP. App dùng `data.requestId` mới nhất để gọi `POST /email/verify-otp`.
-- Sau khi xác minh, người dùng đăng nhập qua `POST /auth/login`. Ứng dụng kiểm tra phiên bằng `GET /auth/session`, làm mới bằng `POST /auth/refresh` và thu hồi phiên bằng `POST /auth/logout`.
-- Trên iOS và Android, cặp token và thông tin tối thiểu để hiển thị hồ sơ được lưu trong SecureStore. Trong bản web, phiên chỉ nằm trong bộ nhớ.
-- Giao diện Quên mật khẩu và đăng nhập mạng xã hội vẫn hiển thị. Khi người dùng thao tác, app báo tính năng chưa khả dụng cho đến khi có API.
+## 9. Chạy ứng dụng bằng Expo Go
 
-## Nối dữ liệu API với skeleton
+Đây là quy trình chạy ứng dụng hiện tại.
 
-Dùng `QueryClient` hiện có và giữ dữ liệu máy chủ trong TanStack Query. Khi nối API, truyền `isLoading={query.isLoading && query.data === undefined}` cho màn hình, ví dụ `<ProductsScreen initialSearch="" isLoading={isLoading} />`. Đồng thời thay nguồn dữ liệu mẫu bằng dữ liệu query đã chuyển đổi sang kiểu mà màn hình dùng.
-
-- Lần tải đầu hiện skeleton. Khi refetch nền hoặc chuyển trang bằng `keepPreviousData`, tiếp tục hiện dữ liệu đang có.
-- Nếu request bị tạm dừng khi ngoại tuyến và chưa có dữ liệu, hiện trạng thái ngoại tuyến. Nếu request lỗi và chưa có dữ liệu, hiện lỗi và nút thử lại bằng `refetch()`. Mảng rỗng từ request thành công dùng giao diện trống.
-
-### Phân trang và cuộn vô hạn
-
-`useProducts({ limit: 20, skip: pageIndex * 20 })` dùng cho phân trang theo số trang. Dùng `isPlaceholderData` để nhận biết khi danh sách còn hiển thị trang trước. Với cuộn vô hạn, dùng `useInfiniteProducts({ limit: 20 })` và ghép `data.pages`:
-
-```tsx
-const products = useInfiniteProducts({ limit: 20 });
-
-<FlashList
-  data={products.data?.pages.flatMap((page) => page.products) ?? []}
-  keyExtractor={(product) => String(product.id)}
-  renderItem={renderProduct}
-  onEndReached={() => {
-    if (products.hasNextPage && !products.isFetching) {
-      void products.fetchNextPage({ cancelRefetch: false });
-    }
-  }}
-  ListFooterComponent={
-    products.isFetchingNextPage ? <ActivityIndicator /> : null
-  }
-/>;
-```
-
-### Đồng bộ cache sau khi ghi
-
-Khi có endpoint thêm, sửa hoặc xoá, dùng `useMutation` gọi API. Sau khi máy chủ xác nhận, cập nhật cache chi tiết từ phản hồi hoặc xoá bản ghi chi tiết đã bị xoá. Sau đó gọi `invalidateQueries({ queryKey: productKeys.lists() })` để đồng bộ cả danh sách phân trang và danh sách cuộn vô hạn.
-
-Với optimistic update, ví dụ sau dành cho API sửa một sản phẩm khi endpoint đã sẵn sàng. Khoá nút lưu cho sản phẩm đang gửi để các lượt sửa trên cùng sản phẩm không ghi đè bản sao dùng để rollback.
-
-```tsx
-const updateProduct = useMutation({
-  mutationFn: ({ id, title }: { id: number; title: string }) =>
-    updateProductApi(id, { title }),
-  onMutate: async ({ id, title }) => {
-    const key = productKeys.detail(id);
-    await queryClient.cancelQueries({ queryKey: key, exact: true });
-    const previous = queryClient.getQueryData<Product>(key);
-    if (previous) queryClient.setQueryData(key, { ...previous, title });
-    return { key, previous };
-  },
-  onError: (_error, _variables, context) => {
-    if (context?.previous) {
-      queryClient.setQueryData(context.key, context.previous);
-    }
-  },
-  onSettled: async (_data, _error, { id }) => {
-    await Promise.all([
-      queryClient.invalidateQueries({
-        queryKey: productKeys.detail(id),
-        exact: true,
-      }),
-      queryClient.invalidateQueries({ queryKey: productKeys.lists() }),
-    ]);
-  },
-});
-```
-
-## Cấu trúc dự án
-
-```text
-src/
-├── app/                 # Routes Expo Router
-│   ├── (auth)/          # Đăng nhập và đăng ký
-│   ├── (onboarding)/    # Onboarding
-│   ├── (product)/       # Chi tiết sản phẩm
-│   ├── (tabs)/          # Trang chủ, danh mục, nông trại, đơn hàng, hồ sơ
-│   └── legal/           # Trung tâm pháp lý và tài liệu pháp lý
-├── components/          # Component dùng chung
-├── features/            # Logic và UI theo miền nghiệp vụ
-├── hooks/               # React hooks
-├── lib/                 # Axios, storage, tiện ích nền tảng
-├── providers/           # Provider toàn ứng dụng
-└── stores/              # Client state dùng chung
-assets/                  # Font Be Vietnam Pro, ảnh và biểu tượng
-```
-
-## Quy ước phát triển
-
-- Đọc `AGENTS.md` và `DESIGN.md` trước khi thay đổi UI.
-- Route chỉ nằm trong `src/app`; component, hook và service nằm ngoài route.
-- Dùng token NativeWind đã khai báo trong `global.css` và `tailwind.config.js`; không hard-code màu cho UI.
-- Dùng `FlashList` cho danh sách dài/dynamic, `expo-image` cho ảnh và `@gorhom/bottom-sheet` v5 cho bottom sheet.
-- Dùng `expo-secure-store` cho token/secret; dữ liệu không nhạy cảm có thể dùng MMKV khi phù hợp.
-- Không sửa trực tiếp thư mục `android/` hoặc `ios/`; cấu hình native qua `app.json` và config plugin.
-
-## Quyền thiết bị
-
-Ứng dụng chỉ yêu cầu quyền khi người dùng sử dụng tính năng tương ứng:
-
-- Vị trí: gợi ý địa chỉ giao nhận.
-- Camera: quét mã QR truy xuất nguồn gốc.
-
-Nội dung mô tả quyền nằm trong `app.json`. Khi thay đổi quyền hoặc thêm native module, cần tạo development build mới để kiểm thử đầy đủ.
-
-## Thử quét QR truy xuất nguồn gốc
-
-Mở **Quét mã QR** trong app, rồi dùng camera quét một trong hai ảnh sau trên màn hình khác hoặc trên bản in:
-
-| Ảnh QR                                                    | Nội dung mã         | Thu hoạch (giờ Việt Nam) |
-| --------------------------------------------------------- | ------------------- | ------------------------ |
-| [Lô KL-2408](assets/images/traceability-demo/KL-2408.png) | `ADIGO:LOT:KL-2408` | 05:14 ngày 24/08/2026    |
-| [Lô KL-2508](assets/images/traceability-demo/KL-2508.png) | `ADIGO:LOT:KL-2508` | 06:10 ngày 25/08/2026    |
-
-Cả hai mã mở cùng sản phẩm **Cải Kale Thủy Canh** nhưng tra cứu hai lô khác nhau. QR chứa mã lô để tra cứu trong app. Kết quả có nhãn **Dữ liệu mẫu**.
-
-Khi có backend, thay hàm tra cứu mẫu trong `src/features/products/traceability.queries.ts` bằng lời gọi API có truyền `AbortSignal`. Giữ cache key theo mã lô, trả về `null` cho mã không tồn tại và để lỗi kết nối đi vào trạng thái thử lại. Bỏ `networkMode: "always"` khi tra cứu bắt đầu cần mạng.
-
-## Pháp lý và quyền riêng tư
-
-Trung tâm pháp lý nằm tại `/legal`, gồm Điều khoản sử dụng, Chính sách bảo mật dữ liệu cá nhân, chính sách mua bán/giao hàng/đổi trả và quy chế ưu đãi. Nội dung hiện được đánh dấu là bản dự thảo; cần hoàn tất thông tin pháp nhân, email pháp lý và phê duyệt pháp lý trước khi phát hành chính thức.
-
-## Build và phát hành EAS
+### Bước 1: Mở Git Bash tại thư mục dự án
 
 ```bash
-npx eas-cli@latest build --profile development  -> npx expo start --dev-client
-npx eas-cli@latest build --platform android --profile preview --local
-npx eas-cli@latest build --profile preview
-npx eas-cli@latest build --profile production
-npx eas-cli@latest update --channel production --message "Mô tả bản cập nhật"
+cd /d/organic/adigo-app
 ```
 
-Các profile build và channel được cấu hình tại `eas.json`. Dự án dùng Continuous Native Generation, vì vậy không cần tạo hay chỉnh sửa native project thủ công.
+### Bước 2: Khởi động Metro ở chế độ Expo Go
 
-## Kiểm tra trước khi bàn giao
+```bash
+npx expo start --go
+```
+
+Dùng `--go` để yêu cầu Expo CLI mở ứng dụng bằng Expo Go, thay vì
+Development Build.
+
+### Bước 3: Mở ứng dụng trên Android Emulator
+
+Khi Metro khởi động xong:
+
+- Nhấn `a` trong cửa sổ terminal để mở Android.
+- Hoặc mở Expo Go trên emulator và quét QR code được hiển thị trong
+  terminal.
+
+### Bước 4: Phát triển ứng dụng
+
+Mở và chỉnh sửa code trong VS Code. Fast Refresh sẽ cập nhật ứng dụng
+khi có thay đổi được hỗ trợ.
+
+### Những lần chạy tiếp theo
+
+Mỗi lần làm việc, chỉ cần:
+
+1.  Khởi động Android Emulator.
+2.  Mở terminal tại thư mục dự án.
+3.  Chạy:
+
+```bash
+npx expo start --go
+```
+
+4.  Nhấn `a` để mở Android.
+
+Không cần chạy lại EAS Build nếu chỉ thay đổi JavaScript/TypeScript và
+các module đang dùng tương thích với Expo Go.
+
+## 10. Các lệnh thường dùng
+
+---
+
+Lệnh Chức năng
+
+---
+
+`npm install` Cài dependencies
+
+`npx expo start --go` Khởi động Metro bằng Expo Go
+
+`npx expo start --dev-client` Khởi động Metro cho Development
+Build
+
+`npx expo start -c --go` Xóa cache Metro và chạy Expo Go
+
+`npx expo install --check` Kiểm tra phiên bản dependencies
+
+`npx expo-doctor` Kiểm tra cấu hình dự án
+
+`npx tsc --noEmit` Kiểm tra TypeScript
+
+`npm run lint` Chạy lint
+
+`adb devices` Kiểm tra thiết bị Android
+
+---
+
+## 11. Xử lý một số lỗi thường gặp
+
+### Lỗi `adb: command not found`
+
+Git Bash chưa tìm thấy ADB trong PATH.
+
+Kiểm tra file ADB có tồn tại tại đường dẫn SDK hay không. Với đường dẫn
+mặc định:
+
+```bash
+ls "/c/Users/DELL/AppData/Local/Android/Sdk/platform-tools/adb.exe"
+```
+
+Nếu file tồn tại, chạy các lệnh sau trong Git Bash:
+
+```bash
+export ANDROID_HOME="/c/Users/DELL/AppData/Local/Android/Sdk"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+adb version
+adb devices
+```
+
+Để lưu cấu hình lâu dài, thực hiện phần **Lưu cấu hình Git Bash vĩnh
+viễn** ở mục 5.
+
+### Lỗi `No development build (com.organic.app) ... is installed`
+
+Lỗi này xuất hiện khi Expo CLI đang cố mở Development Build nhưng ứng
+dụng Development Build chưa được cài trên emulator.
+
+Nếu muốn sử dụng Expo Go, dừng Metro bằng `Ctrl + C`, sau đó chạy:
+
+```bash
+npx expo start --go
+```
+
+Rồi nhấn `a`.
+
+### Expo Go không tương thích SDK hoặc thiếu native module
+
+Expo Go không hỗ trợ mọi native module tùy ý. Nếu dự án cần module
+native không có trong Expo Go, hãy dùng Development Build thay vì cố
+chạy bằng Expo Go.
+
+### Muốn thử lại khi Metro bị lỗi cache
+
+Dừng Metro bằng `Ctrl + C`, sau đó chạy:
+
+```bash
+npx expo start -c --go
+```
+
+### Terminal báo `No active Node.js version is configured`
+
+Hãy kích hoạt hoặc cài một phiên bản Node.js trước khi chạy lệnh Expo.
+
+## 12. Quy trình phát triển hằng ngày
+
+```text
+1. Mở Android Studio và khởi động Pixel_10
+2. Mở VS Code tại thư mục adigo-app
+3. Mở Git Bash trong VS Code
+4. Chạy: npx expo start --go
+5. Nhấn: a
+6. Chỉnh sửa code và kiểm tra trên emulator
+```
+
+## 13. Kiểm tra trước khi bàn giao
+
+Chạy các lệnh:
 
 ```bash
 npm run lint
@@ -206,4 +325,46 @@ npx tsc --noEmit
 npx expo-doctor
 ```
 
-Kiểm tra thêm trên Android và iOS: OTP email khi đăng ký và quên mật khẩu, cấp/từ chối quyền camera-vị trí, dark mode, điều hướng tab, checkout và bottom sheet.
+Kiểm tra thêm trên Android và iOS:
+
+- OTP email khi đăng ký và quên mật khẩu.
+- Cấp và từ chối quyền camera, vị trí.
+- Dark mode.
+- Điều hướng tab.
+- Checkout.
+- Bottom Sheet.
+
+## 14. Khi nào cần Development Build?
+
+Expo Go phù hợp khi các thư viện và tính năng cần kiểm thử đều được Expo
+Go hỗ trợ.
+
+Cần tạo Development Build khi:
+
+- Dự án thêm native module không có sẵn trong Expo Go.
+- Thay đổi cấu hình native hoặc config plugin.
+- Cần kiểm thử đầy đủ quyền hoặc hành vi native của ứng dụng.
+- Tài liệu của thư viện yêu cầu custom native build.
+
+Lệnh tạo Development Build trên EAS:
+
+```bash
+npx eas-cli@latest build --profile development
+```
+
+Sau khi cài Development Build lên emulator, khởi động Metro cho chế độ
+này bằng:
+
+```bash
+npx expo start --dev-client
+```
+
+**Không dùng `--dev-client` khi mục tiêu là mở ứng dụng bằng Expo Go.**
+
+---
+
+## Thông tin dự án
+
+- Tên dự án: ADIGO
+- Nền tảng: Expo / React Native
+- Chế độ chạy hướng dẫn: Expo Go

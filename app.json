@@ -16,12 +16,7 @@
       "bundleIdentifier": "com.adigo.app",
       "infoPlist": {
         "ExpoLocalization_supportsRTL": false,
-        "CFBundleLocalizations": [
-          "vi",
-          "en",
-          "vi",
-          "en"
-        ],
+        "CFBundleLocalizations": ["vi", "en", "vi", "en"],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -51,13 +46,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
-          "image": "./assets/images/logo-adigo/logo-adigo.png",
+          "backgroundColor": "./assets/images/backgroud.png",
+          "image": "./assets/images/logo-adigo/logo-dung.png",
           "imageWidth": 160,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#121614",
-            "image": "./assets/images/logo-adigo/logo-adigo.png"
+            "backgroundColor": "./assets/images/backgroud.png",
+            "image": "./assets/images/logo-adigo/logo-dung.png"
           }
         }
       ],
@@ -87,10 +82,7 @@
       [
         "expo-localization",
         {
-          "supportedLocales": [
-            "vi",
-            "en"
-          ],
+          "supportedLocales": ["vi", "en"],
           "supportsRTL": false
         }
       ]

@@ -1,6 +1,5 @@
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, {
@@ -13,6 +12,7 @@ import Animated, {
     withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
+import { LaunchBackdrop } from "../LaunchBackdrop";
 import { StartupTitle, startupTitle } from "./StartupTitle";
 
 const exitAnimation = FadeOut.duration(240).reduceMotion(ReduceMotion.System);
@@ -29,11 +29,13 @@ export function StartupSplash({
   onComplete: () => void;
 }) {
   const colors = useAppColors();
+  const [backgroundReady, setBackgroundReady] = useState(false);
   const [logoReady, setLogoReady] = useState(false);
   const [logoComplete, setLogoComplete] = useState(false);
   const [titleComplete, setTitleComplete] = useState(false);
   const logoProgress = useSharedValue(0);
-  const showTitle = logoReady && fontsReady;
+  const imagesReady = backgroundReady && logoReady;
+  const showTitle = imagesReady && fontsReady;
   const logoStyle = useAnimatedStyle(() => {
     const progress = logoProgress.get();
     return {
@@ -46,7 +48,11 @@ export function StartupSplash({
   const completeTitle = useCallback(() => setTitleComplete(true), []);
 
   useEffect(() => {
-    if (!logoReady) return;
+    if (imagesReady) onReady();
+  }, [imagesReady, onReady]);
+
+  useEffect(() => {
+    if (!imagesReady) return;
     logoProgress.set(
       withTiming(
         1,
@@ -60,7 +66,7 @@ export function StartupSplash({
       ),
     );
     return () => cancelAnimation(logoProgress);
-  }, [logoProgress, logoReady]);
+  }, [imagesReady, logoProgress]);
 
   useEffect(() => {
     if (!logoComplete || !titleComplete) return;
@@ -72,16 +78,12 @@ export function StartupSplash({
   }, [logoComplete, onComplete, titleComplete]);
 
   function handleLogoReady() {
-    onReady();
     setLogoReady(true);
   }
 
   return (
     <Animated.View exiting={exitAnimation} style={StyleSheet.absoluteFill}>
-      <LinearGradient
-        colors={[colors.canvas, colors.surfaceContainer]}
-        style={StyleSheet.absoluteFill}
-      />
+      <LaunchBackdrop onReady={() => setBackgroundReady(true)} />
       <View
         className="flex-1 items-center justify-center"
         accessible

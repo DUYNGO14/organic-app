@@ -3,7 +3,7 @@ import { Eye, EyeOff, Search, X } from "lucide-react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
 import type { ComponentType, ReactNode } from "react";
 import { useState } from "react";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge, twMerge } from "tailwind-merge";
 import {
   Pressable,
   Text,
@@ -59,12 +59,29 @@ type InputControlProps = TextInputProps & {
   inputComponent?: ComponentType<TextInputProps>;
 };
 
+const mergeInputClasses = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "display-xl", "display-lg",
+            "headline-lg", "headline-lg-mobile", "headline-md", "headline-sm",
+            "title-md", "body-lg", "body-md", "body-emphasis", "body-sm",
+            "label-lg", "label-md", "label-sm",
+          ],
+        },
+      ],
+    },
+  },
+});
+
 function InputControl({ inputComponent: Control = TextInput, className, ...props }: InputControlProps) {
   const colors = useAppColors();
   return (
     <Control
       placeholderTextColor={colors.muted}
-      className={twMerge("font-vietnam text-body-md text-ink", className)}
+      className={mergeInputClasses("font-vietnam text-body-md text-ink", className)}
       {...props}
     />
   );

@@ -244,6 +244,7 @@ export function DeliveryAddressForm({
     const { signal } = request;
     locationRequest.current = request;
     let timeout: ReturnType<typeof setTimeout> | undefined;
+    let stage: "permission" | "gps" | "reverse-geocode" | "address-matching" = "permission";
     Keyboard.dismiss();
     setLocating(true);
     setLocationMessage("");
@@ -263,6 +264,7 @@ export function DeliveryAddressForm({
         return;
       }
       setCoordinates(null);
+      stage = "gps";
       const servicesEnabled = await Location.hasServicesEnabledAsync();
       if (signal.aborted) return;
       if (!servicesEnabled) {
@@ -270,6 +272,7 @@ export function DeliveryAddressForm({
         return;
       }
       timeout = setTimeout(() => {
+        if (__DEV__) console.info("[DeliveryLocation] Timed out", { stage });
         request.abort();
         locationRequest.current = null;
         setLocating(false);
@@ -282,10 +285,33 @@ export function DeliveryAddressForm({
       });
       if (signal.aborted) return;
       setCoordinates(coords);
-      const [place] = await Location.reverseGeocodeAsync(coords);
+      if (__DEV__) {
+        console.info("[DeliveryLocation] GPS result", {
+          latitude: Number(coords.latitude.toFixed(4)),
+          longitude: Number(coords.longitude.toFixed(4)),
+          accuracyMeters: coords.accuracy,
+        });
+      }
+      stage = "reverse-geocode";
+      const places = await Location.reverseGeocodeAsync(coords);
       if (signal.aborted) return;
-      const fields = place && await resolveLocationAddress(place, getValues("divisionMode"), signal);
+      const [place] = places;
+      if (__DEV__) {
+        console.info("[DeliveryLocation] Reverse geocode result", {
+          count: places.length,
+          selectedAddress: place ?? null,
+        });
+      }
+      stage = "address-matching";
+      const preferredMode = getValues("divisionMode");
+      const fields = place && await resolveLocationAddress(place, preferredMode, signal);
       if (signal.aborted) return;
+      if (__DEV__) {
+        console.info("[DeliveryLocation] Matched address", {
+          preferredMode,
+          fields: fields ?? null,
+        });
+      }
       if (!fields || (!fields.province && !fields.address)) {
         setLocationMessage(t("cart.weFoundYourLocationButCouldn"));
         return;
@@ -300,8 +326,14 @@ export function DeliveryAddressForm({
       setLocationMessage(hasFullAddress
         ? t("cart.weFilledInTheAddressFrom")
         : t("cart.weFilledInPartOfThe"));
-    } catch {
+    } catch (error) {
       if (!signal.aborted) {
+        if (__DEV__) {
+          console.info("[DeliveryLocation] Failed", {
+            stage,
+            message: error instanceof Error ? error.message : String(error),
+          });
+        }
         setLocationMessage(t("cart.couldNotFindAnAddressFrom"));
       }
     } finally {

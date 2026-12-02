@@ -33,7 +33,7 @@ export function SocialLoginButtons({
   onSelect,
 }: SocialLoginButtonsProps) {
   const { t } = useTranslation();
-  const { primary } = useAppColors();
+  const { cold } = useAppColors();
 
   return (
     <View className="gap-3">
@@ -53,14 +53,14 @@ export function SocialLoginButtons({
               accessibilityLabel={t("auth.signInWith", { label })}
               accessibilityState={{ disabled, busy: loading }}
               className={cn(
-                "items-center justify-center flex-1  rounded-full border border-border bg-surface active:bg-surface-soft",
+                "min-h-12 flex-1 items-center justify-center rounded-full border border-cold/20 bg-surface/80 active:bg-cold-container",
                 disabled && !loading && "opacity-50",
               )}
               disabled={disabled}
               onPress={() => onSelect(id)}
             >
               {loading ? (
-                <ActivityIndicator color={primary} />
+                <ActivityIndicator color={cold} />
               ) : (
                 <View className="flex-row items-center gap-2 px-4 py-2">
                   <Image
@@ -68,7 +68,7 @@ export function SocialLoginButtons({
                     style={styles.logo}
                     contentFit="contain"
                   />
-                  <Text className="text-body-md font-vietnam text-muted">
+                  <Text className="font-vietnam text-body-md text-ink">
                     {label}
                   </Text>
                 </View>

@@ -37,7 +37,6 @@ export function ProductSearchBar({
         autoCapitalize="none"
         autoFocus={autoFocus}
         containerClassName="min-w-0 flex-1"
-        inputClassName="text-body-md"
         inputWrapperClassName="rounded-full border-border bg-surface-soft px-3"
         leadingIcon={<Search color={colors.primary} size={21} />}
         onChangeText={onChangeText}

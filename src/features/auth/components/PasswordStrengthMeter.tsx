@@ -1,12 +1,21 @@
-import { useTranslation } from "react-i18next";
-import { assessPassword, MIN_STRONG_PASSWORD_LENGTH } from "@/features/auth/schemas/password-strength";
+import {
+  assessPassword,
+  MIN_STRONG_PASSWORD_LENGTH,
+} from "@/features/auth/schemas/password-strength";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import { Circle, CircleCheck } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 
 const strengthLevels = {
-  empty: { label: "auth.empty", filled: 0, bar: "bg-border", text: "text-muted", hint: null },
+  empty: {
+    label: "auth.empty",
+    filled: 0,
+    bar: "bg-border",
+    text: "text-muted",
+    hint: null,
+  },
   weak: {
     label: "auth.weak",
     filled: 1,
@@ -72,28 +81,47 @@ export function PasswordStrengthMeter({
     return (
       <View
         accessible
-        accessibilityLabel={[label, met ? t("auth.met") : t("auth.notMet"), detail].filter(Boolean).join(", ")}
+        accessibilityLabel={[
+          label,
+          met ? t("auth.met") : t("auth.notMet"),
+          detail,
+        ]
+          .filter(Boolean)
+          .join(", ")}
         className="flex-row items-start gap-2"
       >
         <View className="pt-1" aria-hidden>
           <Icon color={met ? primary : muted} size={16} />
         </View>
         <View className="min-w-0 flex-1">
-          <Text className={cn("font-vietnam text-body-md", met ? "text-primary" : "text-muted")}>
+          <Text
+            className={cn(
+              "font-vietnam text-body-md",
+              met ? "text-primary" : "text-muted",
+            )}
+          >
             {label}
           </Text>
-          {detail ? <Text className="font-vietnam text-body-sm text-muted">{detail}</Text> : null}
+          {detail ? (
+            <Text className="font-vietnam text-body-sm text-muted">
+              {detail}
+            </Text>
+          ) : null}
         </View>
       </View>
     );
   }
 
   return (
-    <View className={cn("gap-2", panel && "rounded-lg bg-surface-soft p-3")}>
+    <View className={cn("gap-2", panel && "rounded-lg  p-3")}>
       <View className="flex-row flex-wrap items-center justify-between gap-x-2">
-        <Text className="font-vietnam text-label-md text-muted">{t("auth.passwordStrength")}</Text>
+        <Text className="font-vietnam text-label-md text-muted">
+          {t("auth.passwordStrength")}
+        </Text>
         <Text
-          accessibilityLabel={t("auth.passwordStrength2", { value: label.toLowerCase() })}
+          accessibilityLabel={t("auth.passwordStrength2", {
+            value: label.toLowerCase(),
+          })}
           accessibilityLiveRegion="polite"
           className={`font-vietnam text-label-md ${text}`}
         >
@@ -104,18 +132,35 @@ export function PasswordStrengthMeter({
         {Array.from({ length: segmentCount }, (_, segment) => (
           <View
             key={segment}
-            className={cn("h-1 flex-1 rounded-full", segment < filledSegments ? bar : "bg-border")}
+            className={cn(
+              "h-1 flex-1 rounded-full",
+              segment < filledSegments ? bar : "bg-border",
+            )}
           />
         ))}
       </View>
       {panel ? (
         <View className="gap-2">
-          {renderRequirement(t("auth.atLeastCharacters", { minStrongPasswordLength: MIN_STRONG_PASSWORD_LENGTH }), meetsLength)}
-          {renderRequirement(t("auth.atLeastCharacterGroups", { requiredGroups }), meetsGroups, groupDetail)}
-          {renderRequirement(t("auth.avoidPredictablePasswordPatterns"), avoidsPredictablePattern)}
+          {renderRequirement(
+            t("auth.atLeastCharacters", {
+              minStrongPasswordLength: MIN_STRONG_PASSWORD_LENGTH,
+            }),
+            meetsLength,
+          )}
+          {renderRequirement(
+            t("auth.atLeastCharacterGroups", { requiredGroups }),
+            meetsGroups,
+            groupDetail,
+          )}
+          {renderRequirement(
+            t("auth.avoidPredictablePasswordPatterns"),
+            avoidsPredictablePattern,
+          )}
         </View>
       ) : null}
-      {!panel && hint ? <Text className="font-vietnam text-body-sm text-muted">{t(hint)}</Text> : null}
+      {!panel && hint ? (
+        <Text className="font-vietnam text-body-sm text-muted">{t(hint)}</Text>
+      ) : null}
     </View>
   );
 }

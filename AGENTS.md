@@ -9,7 +9,7 @@ This is an Expo / React Native mobile app ("ADIGO", an organic produce commerce 
 - Styling: **NativeWind 4.2.7 + Tailwind CSS 3.4.17** (Tailwind v3, NOT v4). `darkMode: "class"`
 - Lists: `@shopify/flash-list` · Images: `expo-image` · Icons: `lucide-react-native`
 - Server state: `@tanstack/react-query` · HTTP: `axios` · Client state: `zustand`
-- Forms: `react-hook-form` + `zod`
+- Forms: `react-hook-form` + `zod` (+ @hookform/resolvers for zodResolver; confirm it is installed, add with npx expo install if not)
 - Storage: `react-native-mmkv` (non-sensitive), `expo-secure-store` (tokens, secrets)
 - Animation: `react-native-reanimated` 4 + `react-native-worklets`, `react-native-gesture-handler`
 - Class helpers: `clsx` + `tailwind-merge`
