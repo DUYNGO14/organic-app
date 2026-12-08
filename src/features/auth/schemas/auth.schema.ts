@@ -5,21 +5,26 @@ const emailSchema = z
   .string()
   .trim()
   .min(1, "auth.enterYourEmailAddress")
+  .max(254, "auth.enterAValidEmailAddress")
   .pipe(z.email("auth.enterAValidEmailAddress"));
-const passwordSchema = z.string().min(1, "auth.enterYourPassword");
+const passwordSchema = z.string().min(1, "auth.enterYourPassword").max(1024, "auth.passwordTooLong");
 const newPasswordSchema = passwordSchema.refine(
   isStrongPassword,
   "auth.yourPasswordMustBeRatedStrong",
 );
 
-export const loginSchema = z.object({ email: emailSchema, password: passwordSchema });
+export const loginSchema = z.object({
+  email: emailSchema,
+  password: passwordSchema,
+});
 
-export const registerSchema = loginSchema.extend({
-  name: z.string().trim().min(1, "auth.enterYourFullName"),
+export const registerSchema = z.object({
+  email: emailSchema,
+  name: z.string().trim().min(1, "auth.enterYourFullName").max(150, "auth.nameTooLong"),
   password: newPasswordSchema,
 });
 
-export const forgotPasswordSchema = loginSchema.pick({ email: true });
+export const forgotPasswordSchema = registerSchema.pick({ email: true });
 
 export const resetPasswordSchema = z
   .object({

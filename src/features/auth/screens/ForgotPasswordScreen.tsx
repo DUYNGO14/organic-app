@@ -1,12 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { createAuthFormResolver } from "@/features/auth/schemas/auth-form-resolver";
-import { isDemoAuthEnabled } from "@/features/auth/api/auth.config";
 import { forgotPasswordSchema, type ForgotPasswordInput } from "@/features/auth/schemas/auth.schema";
-import { requestPasswordReset } from "@/features/auth/api/auth.service";
-import { demoLoginCredentials } from "@/features/auth/api/fixtures/demo-auth";
-import { useEmailVerification } from "@/features/auth/hooks/email-verification";
-import { Link, router } from "expo-router";
-import { useRef } from "react";
+import { Link } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
 import { AuthEmailInput } from "../components/AuthEmailInput";
@@ -16,36 +11,16 @@ const resolver = createAuthFormResolver<ForgotPasswordInput>(forgotPasswordSchem
 
 export function ForgotPasswordScreen() {
   const { t } = useTranslation();
-  const { setChallenge } = useEmailVerification();
-  const activeRequest = useRef(false);
   const { control, handleSubmit, formState, setError } =
     useForm<ForgotPasswordInput>({
-      defaultValues: { email: isDemoAuthEnabled ? demoLoginCredentials.email : "" },
+      defaultValues: { email: "" },
       resolver,
     });
   const { errors, isSubmitting } = formState;
 
-  async function requestReset({ email }: ForgotPasswordInput) {
-    try {
-      const challenge = await requestPasswordReset(email);
-      setChallenge({ ...challenge, email, purpose: "reset-password" });
-      router.push("/(auth)/verify-otp");
-    } catch {
-      setError("root.server", {
-        message: t("auth.couldNotSendTheRequestPlease"),
-      });
-    }
-  }
-
-  async function submit() {
-    if (activeRequest.current) return;
-    activeRequest.current = true;
-    try {
-      await handleSubmit(requestReset)();
-    } finally {
-      activeRequest.current = false;
-    }
-  }
+  const submit = handleSubmit(() => {
+    setError("root.server", { message: t("auth.passwordRecoveryUnavailable") });
+  });
 
   return (
     <AuthScreenLayout

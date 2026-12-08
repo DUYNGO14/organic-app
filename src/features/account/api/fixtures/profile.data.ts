@@ -1,4 +1,7 @@
-import { dealProducts, homeBanners } from "@/features/home/api/fixtures/home.data";
+import {
+  dealProducts,
+  homeBanners,
+} from "@/features/home/api/fixtures/home.data";
 import type { LucideIcon } from "lucide-react-native";
 import {
   BellRing,
@@ -15,8 +18,14 @@ import {
   WalletCards,
 } from "lucide-react-native";
 
-export const PROFILE_AVATAR =
+export const PROFILE_AVATAR = require("@/assets/images/avatar.png");
+const legacyDefaultAvatar =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuCBnRUjP0qO3tNOPcNjl47A1IGFPy3ox4mXkdGW2JqSLyD0HeO3vofbFDtKMaiTzmIlCyNMG8cre7H_D1oa27UPZXKtF_0bQK41V8sfkeOEup6_vvmWPSfjpC50lRAG19RDgxLBd7LPZeR9-cyug60W2WUzeJxrAad60ryN0T3o6xFcvc3FwvJP_HGqk1IivqcAoY9Cp4yLkCsolJz5TDGrRnF0SyEhL3MWVcWLzYU";
+
+export function getUserAvatarUri(value: unknown) {
+  const uri = typeof value === "string" ? value.trim() : "";
+  return uri && uri !== legacyDefaultAvatar ? uri : undefined;
+}
 
 export type ProfileImpact = {
   id: string;
@@ -27,9 +36,27 @@ export type ProfileImpact = {
 };
 
 export const profileImpacts: readonly ProfileImpact[] = [
-  { id: "plastic", value: "3,8", unit: "kg", label: "Nhựa giảm thải ra đại dương", Icon: Recycle },
-  { id: "harvest", value: "18", unit: "lần", label: "Hái sớm trợ lực nông hộ sạch", Icon: Sprout },
-  { id: "packaging", value: "100", unit: "%", label: "Bao bì bã mía tự phân hủy", Icon: PackageCheck },
+  {
+    id: "plastic",
+    value: "3,8",
+    unit: "kg",
+    label: "Nhựa giảm thải ra đại dương",
+    Icon: Recycle,
+  },
+  {
+    id: "harvest",
+    value: "18",
+    unit: "lần",
+    label: "Hái sớm trợ lực nông hộ sạch",
+    Icon: Sprout,
+  },
+  {
+    id: "packaging",
+    value: "100",
+    unit: "%",
+    label: "Bao bì bã mía tự phân hủy",
+    Icon: PackageCheck,
+  },
 ];
 
 export type GreenReward = {
@@ -76,10 +103,30 @@ export type ProfileShortcut = {
 };
 
 export const profileShortcuts: readonly ProfileShortcut[] = [
-  { id: "orders", title: "Đơn mua gần đây", subtitle: "1 đơn đang đóng gói", Icon: ClipboardList },
-  { id: "addresses", title: "Sổ địa chỉ xanh", subtitle: "2 địa chỉ nhận rau", Icon: MapPinHouse },
-  { id: "farms", title: "Nông trại yêu thích", subtitle: "Đang theo dõi 4 HTX", Icon: Tractor },
-  { id: "wallet", title: "Ví & Thanh toán", subtitle: "VietQR / Apple Pay", Icon: WalletCards },
+  {
+    id: "orders",
+    title: "Đơn mua gần đây",
+    subtitle: "1 đơn đang đóng gói",
+    Icon: ClipboardList,
+  },
+  {
+    id: "addresses",
+    title: "Sổ địa chỉ xanh",
+    subtitle: "2 địa chỉ nhận rau",
+    Icon: MapPinHouse,
+  },
+  {
+    id: "farms",
+    title: "Nông trại yêu thích",
+    subtitle: "Đang theo dõi 4 HTX",
+    Icon: Tractor,
+  },
+  {
+    id: "wallet",
+    title: "Ví & Thanh toán",
+    subtitle: "VietQR / Apple Pay",
+    Icon: WalletCards,
+  },
 ];
 
 export type ProfileSetting = {
@@ -111,9 +158,27 @@ export const profileSettings: readonly ProfileSetting[] = [
 ];
 
 export const pointHistory = [
-  { id: "order", title: "Mua đơn #OVN-261122-1726", date: "22/11/2026", points: 120, Icon: Leaf },
-  { id: "scan", title: "Quét mã truy xuất nguồn gốc", date: "18/11/2026", points: 20, Icon: QrCode },
-  { id: "redeem", title: "Đổi voucher rau hữu cơ", date: "12/11/2026", points: -500, Icon: WalletCards },
+  {
+    id: "order",
+    title: "Mua đơn #OVN-261122-1726",
+    date: "22/11/2026",
+    points: 120,
+    Icon: Leaf,
+  },
+  {
+    id: "scan",
+    title: "Quét mã truy xuất nguồn gốc",
+    date: "18/11/2026",
+    points: 20,
+    Icon: QrCode,
+  },
+  {
+    id: "redeem",
+    title: "Đổi voucher rau hữu cơ",
+    date: "12/11/2026",
+    points: -500,
+    Icon: WalletCards,
+  },
 ] as const;
 
 export const followedFarms = [

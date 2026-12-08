@@ -40,47 +40,18 @@ export function AuthScreenLayout({
 
   return (
     <View className="flex-1 bg-canvas">
-      {colors.isDark ? (
-        <LinearGradient
-          colors={[colors.authBackgroundStart, colors.authBackgroundEnd]}
-          start={[0.5, 0]}
-          end={[0.5, 1]}
-          pointerEvents="none"
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Image
+          accessible={false}
+          source={require("@/assets/images/backgroud.png")}
+          contentFit="cover"
           style={StyleSheet.absoluteFill}
         />
-      ) : (
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          <LinearGradient
-            colors={[
-              `${colors.primary}40`,
-              `${colors.primary}14`,
-              `${colors.primary}00`,
-            ]}
-            locations={[0, 0.38, 0.74]}
-            start={[0.12, 0]}
-            end={[0.94, 0.9]}
-            style={StyleSheet.absoluteFill}
-          />
-          <LinearGradient
-            colors={[
-              `${colors.secondary}00`,
-              `${colors.secondary}24`,
-              `${colors.secondary}00`,
-            ]}
-            locations={[0.15, 0.55, 0.88]}
-            start={[0.95, 0.12]}
-            end={[0.35, 1]}
-            style={StyleSheet.absoluteFill}
-          />
-          <LinearGradient
-            colors={[`${colors.primary}29`, `${colors.primary}00`]}
-            locations={[0.04, 0.57]}
-            start={[0, 0.9]}
-            end={[0.7, 0.24]}
-            style={StyleSheet.absoluteFill}
-          />
-        </View>
-      )}
+        <View
+          className={colors.isDark ? "bg-canvas/80" : "bg-canvas/55"}
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
 
       <SafeAreaView className="flex-1">
         <KeyboardAvoidingView
@@ -117,7 +88,7 @@ export function AuthScreenLayout({
                     style={styles.logo}
                   />
                   {wideLayout ? (
-                    <Text className="text-center font-vietnam text-body-md text-muted">
+                    <Text className="text-center font-vietnam text-body-md text-ink">
                       {t("auth.responsiblyGrownProduce")}
                     </Text>
                   ) : null}
@@ -125,27 +96,20 @@ export function AuthScreenLayout({
 
                 <View
                   className={cn(
-                    "overflow-hidden rounded-xl border",
+                    "overflow-hidden rounded-xl border border-on-photo/40 bg-surface/[0.85] [--color-primary:var(--color-cold)]",
                     wideLayout && "min-w-0 flex-1",
-                    colors.isDark ? "border-border bg-surface" : "bg-surface/90",
-                    !colors.isDark &&
-                      (wideLayout ? "border-card-border" : "border-on-photo/30"),
                   )}
                 >
-                  {!colors.isDark ? (
-                    <LinearGradient
-                      pointerEvents="none"
-                      colors={[
-                        `${colors.onPhoto}16`,
-                        `${colors.secondary}12`,
-                        `${colors.secondary}00`,
-                      ]}
-                      locations={[0, 0.44, 1]}
-                      start={[1, 0]}
-                      end={[0.25, 0.86]}
-                      style={StyleSheet.absoluteFill}
-                    />
-                  ) : null}
+                  <LinearGradient
+                    pointerEvents="none"
+                    colors={[
+                      `${colors.onPhoto}${colors.isDark ? "24" : "B3"}`,
+                      `${colors.onPhoto}00`,
+                    ]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 0.75, y: 0.5 }}
+                    style={StyleSheet.absoluteFill}
+                  />
                   <View className={cn("gap-6", wideLayout ? "p-6" : "p-5")}>
                     <View className="gap-2">
                       <Text
@@ -172,14 +136,14 @@ export function AuthScreenLayout({
               </View>
 
               {!wideLayout ? (
-                <Text className="text-center font-vietnam text-body-sm text-muted">
+                <Text className="text-center font-vietnam text-body-sm text-ink">
                   {t("auth.responsiblyGrownProduce")}
                 </Text>
               ) : null}
             </View>
             <View className="gap-1 px-4 pb-4">
               {appVersion ? (
-                <Text className="text-center font-vietnam text-body-sm text-muted">
+                <Text className="text-center font-vietnam text-body-sm text-ink">
                   {t("auth.version", { appVersion })}
                 </Text>
               ) : null}
@@ -187,7 +151,7 @@ export function AuthScreenLayout({
                 accessibilityRole="link"
                 onPress={() => router.push("/legal/privacy")}
               >
-                <Text className="text-center font-vietnam text-body-sm text-muted">
+                <Text className="text-center font-vietnam text-body-sm text-ink">
                   {t("auth.2026AdigoSecurityAndPrivacy")}
                 </Text>
               </Pressable>
@@ -200,19 +164,7 @@ export function AuthScreenLayout({
 }
 
 export function AuthSubmitButton(props: PrimaryBtnProps) {
-  const { onPhoto } = useAppColors();
-
-  return (
-    <View className="overflow-hidden rounded-lg bg-primary/10">
-      <PrimaryBtn {...props} fullWidth />
-      <LinearGradient
-        pointerEvents="none"
-        colors={[`${onPhoto}29`, `${onPhoto}00`]}
-        locations={[0, 0.7]}
-        style={StyleSheet.absoluteFill}
-      />
-    </View>
-  );
+  return <PrimaryBtn {...props} fullWidth />;
 }
 
 const styles = StyleSheet.create({

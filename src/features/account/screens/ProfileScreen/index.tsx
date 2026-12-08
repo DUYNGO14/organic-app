@@ -3,7 +3,7 @@ import {
   ScreenSkeleton,
   type ScreenLoadingProps,
 } from "@/components/common/Skeleton/ScreenSkeleton";
-import { useAuthStore } from "@/features/auth/auth.store";
+import { useAuthStore, useSignOut } from "@/features/auth";
 import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { useAppTranslation } from "@/localization/content";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
@@ -12,12 +12,17 @@ import { LogOut } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import Toast from "react-native-toast-message";
-import { ManagementSection } from "../../components/ManagementSection";
-import { ImpactSection, ProfileHero } from "../../components/ProfileOverview";
-import { RewardsSection } from "../../components/RewardsSection";
-import { SettingsSection } from "../../components/SettingsSection";
-import { PointHistorySheet } from "../../components/PointHistorySheet";
+
 import { GreenReward } from "../../api/fixtures/profile.data";
+import {
+  ImpactSection,
+  ManagementSection,
+  PointHistorySheet,
+  ProfileHero,
+  ProfileEditSheet,
+  RewardsSection,
+  SettingsSection,
+} from "../../components";
 import { formatPoints } from "./profile.utils";
 
 const profileSections = [
@@ -36,14 +41,15 @@ export default function ProfileScreen({
   const listRef = useRef<FlashListRef<ProfileSection>>(null);
   const scrollToTop = useScrollToTopVisibility();
   const session = useAuthStore((state) => state.session);
-  const signOut = useAuthStore((state) => state.signOut);
+  const signOut = useSignOut();
   const [points, setPoints] = useState(1_450);
   const [redeemedIds, setRedeemedIds] = useState<ReadonlySet<string>>(
     new Set(),
   );
   const [historyVisible, setHistoryVisible] = useState(false);
+  const [profileVisible, setProfileVisible] = useState(false);
   const [signOutVisible, setSignOutVisible] = useState(false);
-  const overlayVisible = historyVisible || signOutVisible;
+  const overlayVisible = historyVisible || profileVisible || signOutVisible;
 
   function redeemReward(reward: GreenReward) {
     if (redeemedIds.has(reward.id)) return;
@@ -78,8 +84,10 @@ export default function ProfileScreen({
           name={session?.userData?.name}
           email={session?.userData?.email}
           phone={session?.phone}
+          avatarUri={typeof session?.userData?.avatarUri === "string" ? session.userData.avatarUri : undefined}
           points={points}
           onHistory={() => setHistoryVisible(true)}
+          onViewProfile={() => setProfileVisible(true)}
         />
       );
     }
@@ -116,10 +124,20 @@ export default function ProfileScreen({
         }
       />
       {scrollToTop.visible && !overlayVisible ? (
-        <ScrollToTopButton onPress={(animated) => listRef.current?.scrollToOffset({ offset: 0, animated })} />
+        <ScrollToTopButton
+          onPress={(animated) =>
+            listRef.current?.scrollToOffset({ offset: 0, animated })
+          }
+        />
       ) : null}
       {historyVisible ? (
         <PointHistorySheet onClose={() => setHistoryVisible(false)} />
+      ) : null}
+      {profileVisible && session ? (
+        <ProfileEditSheet
+          session={session}
+          onClose={() => setProfileVisible(false)}
+        />
       ) : null}
       <ConfirmModal
         visible={signOutVisible}

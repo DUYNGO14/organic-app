@@ -5,25 +5,18 @@ import {
   resetPasswordSchema,
   type ResetPasswordInput,
 } from "@/features/auth/schemas/auth.schema";
-import { resetPassword } from "@/features/auth/api/auth.service";
-import { useEmailVerification } from "@/features/auth/hooks/email-verification";
 import { isStrongPassword } from "@/features/auth/schemas/password-strength";
-import { getApiErrorMessage } from "@/lib/axios";
-import { Link, router } from "expo-router";
-import { useRef } from "react";
+import { Link } from "expo-router";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
-import Toast from "react-native-toast-message";
 import { AuthPasswordInput } from "../components/AuthPasswordInput";
 import { AuthScreenLayout, AuthSubmitButton } from "../components/AuthScreenLayout";
 
 const resolver =
   createAuthFormResolver<ResetPasswordInput>(resetPasswordSchema);
 
-export function ResetPasswordScreen({ resetToken }: { resetToken: string }) {
+export function ResetPasswordScreen() {
   const { t } = useTranslation();
-  const { setChallenge } = useEmailVerification();
-  const submitting = useRef(false);
   const { control, handleSubmit, formState, setError } =
     useForm<ResetPasswordInput>({
       defaultValues: { password: "", confirmation: "" },
@@ -32,36 +25,9 @@ export function ResetPasswordScreen({ resetToken }: { resetToken: string }) {
   const password = useWatch({ control, name: "password" });
   const { errors, isSubmitting } = formState;
 
-  async function save({ password }: ResetPasswordInput) {
-    try {
-      await resetPassword(resetToken, password);
-    } catch (error) {
-      setError("root.server", {
-        message: getApiErrorMessage(
-          error,
-          t("auth.couldNotChangeYourPasswordPlease"),
-        ),
-      });
-      return;
-    }
-
-    Toast.show({
-      type: "success",
-      text1: t("auth.passwordChangedYouCanSignIn"),
-    });
-    router.dismissTo("/(auth)/login");
-    setChallenge(null);
-  }
-
-  async function submit() {
-    if (submitting.current) return;
-    submitting.current = true;
-    try {
-      await handleSubmit(save)();
-    } finally {
-      submitting.current = false;
-    }
-  }
+  const submit = handleSubmit(() => {
+    setError("root.server", { message: t("auth.passwordRecoveryUnavailable") });
+  });
 
   return (
     <AuthScreenLayout

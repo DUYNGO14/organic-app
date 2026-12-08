@@ -1,20 +1,24 @@
 import { createContext, useContext, useState, type PropsWithChildren } from "react";
-import type { EmailOtpChallenge, EmailOtpPurpose } from "../api/auth.service";
+import type { EmailOtp } from "../schemas/storefront-auth.schema";
 
-export type PendingEmailVerification = EmailOtpChallenge & {
+export type PendingEmailVerification = {
   email: string;
-  purpose: EmailOtpPurpose;
+  otp?: EmailOtp;
+  sendError?: string;
 };
 
 const EmailVerificationContext = createContext<{
   challenge: PendingEmailVerification | null;
   setChallenge: (challenge: PendingEmailVerification | null) => void;
+  loginEmail: string;
+  setLoginEmail: (email: string) => void;
 } | null>(null);
 
 export function EmailVerificationProvider({ children }: PropsWithChildren) {
   const [challenge, setChallenge] = useState<PendingEmailVerification | null>(null);
+  const [loginEmail, setLoginEmail] = useState("");
   return (
-    <EmailVerificationContext.Provider value={{ challenge, setChallenge }}>
+    <EmailVerificationContext.Provider value={{ challenge, setChallenge, loginEmail, setLoginEmail }}>
       {children}
     </EmailVerificationContext.Provider>
   );

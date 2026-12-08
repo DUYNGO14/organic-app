@@ -1,42 +1,66 @@
 import { storage } from "@/utils/secure-store";
+import { Platform } from "react-native";
 
-// Key của SecureStore chỉ cho phép chữ, số, ".", "-", "_"
-const ACCESS_KEY = "auth.accessToken";
-const REFRESH_KEY = "auth.refreshToken";
-
-// undefined = chưa đọc từ SecureStore, null = đã đọc và không có
-let accessCache: string | null | undefined;
-let refreshCache: string | null | undefined;
-
-export const getAccessToken = async (): Promise<string | null> => {
-  if (accessCache === undefined)
-    accessCache = await storage.getString(ACCESS_KEY);
-  return accessCache;
+const TOKEN_KEY = "auth.tokens";
+export type SessionTokens = {
+  accessToken: string;
+  refreshToken: string;
+  refreshPending?: boolean;
+  storefrontBaseUrl: string;
+  profile: { userId: string; name?: string; email: string };
 };
 
-export const getRefreshToken = async (): Promise<string | null> => {
-  if (refreshCache === undefined)
-    refreshCache = await storage.getString(REFRESH_KEY);
-  return refreshCache;
-};
+let cached: SessionTokens | null | undefined;
+let queue = Promise.resolve();
+let generation = 0;
 
-export const saveAccessToken = async (token: string) => {
-  accessCache = token;
-  await storage.setString(ACCESS_KEY, token);
-};
+function serialize<T>(operation: () => Promise<T>) {
+  const result = queue.then(operation);
+  queue = result.then(() => undefined, () => undefined);
+  return result;
+}
 
-export const saveRefreshToken = async (token: string) => {
-  refreshCache = token;
-  await storage.setString(REFRESH_KEY, token);
-};
+async function readTokens() {
+  if (cached === undefined) {
+    cached = Platform.OS === "web" ? null : await storage.getJSON<SessionTokens>(TOKEN_KEY);
+  }
+  return cached;
+}
 
-export const saveTokens = async (access: string, refresh?: string | null) => {
-  await saveAccessToken(access);
-  if (refresh) await saveRefreshToken(refresh);
-};
+async function writeTokens(tokens: SessionTokens) {
+  if (Platform.OS !== "web") await storage.setJSON(TOKEN_KEY, tokens);
+  cached = tokens;
+}
 
-export const clearTokens = async () => {
-  accessCache = null;
-  refreshCache = null;
-  await Promise.all([storage.remove(ACCESS_KEY), storage.remove(REFRESH_KEY)]);
-};
+export const getTokenSnapshot = () =>
+  serialize(async () => ({ tokens: await readTokens(), generation }));
+
+export const saveTokens = (tokens: SessionTokens) =>
+  serialize(async () => {
+    await writeTokens(tokens);
+    return ++generation;
+  });
+
+export const markRefreshPending = (expectedGeneration: number) =>
+  serialize(async () => {
+    const previous = await readTokens();
+    if (generation !== expectedGeneration || !previous || previous.refreshPending) return false;
+    await writeTokens({ ...previous, refreshPending: true });
+    return true;
+  });
+
+export const replaceTokens = (expectedGeneration: number, tokens: Pick<SessionTokens, "accessToken" | "refreshToken">) =>
+  serialize(async () => {
+    const previous = await readTokens();
+    if (generation !== expectedGeneration || !previous) return false;
+    await writeTokens({ ...previous, ...tokens, refreshPending: false });
+    return true;
+  });
+export const clearTokens = (expectedGeneration?: number) =>
+  serialize(async () => {
+    if (expectedGeneration !== undefined && generation !== expectedGeneration) return false;
+    generation++;
+    cached = null;
+    if (Platform.OS !== "web") await storage.remove(TOKEN_KEY);
+    return true;
+  });

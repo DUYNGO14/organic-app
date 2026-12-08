@@ -97,8 +97,14 @@ export async function resolveLocationAddress(
       if (ward) {
         return { ...result, divisionMode: mode, province: province.name, district: district?.name ?? "", ward: ward.name };
       }
-    } catch {
+    } catch (error) {
       // The other address format can still resolve when this lookup fails.
+      if (__DEV__ && !signal.aborted) {
+        console.info("[DeliveryLocation] Division lookup failed", {
+          mode,
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
     }
   }
 

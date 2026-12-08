@@ -6,9 +6,9 @@ import { CalendarDays, ChevronRight, ShoppingBag } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
 import {
-    followedFarms,
-    profileShortcuts,
-    type ProfileShortcut,
+  followedFarms,
+  profileShortcuts,
+  type ProfileShortcut,
 } from "../api/fixtures/profile.data";
 import { SectionHeading } from "./SectionHeading";
 

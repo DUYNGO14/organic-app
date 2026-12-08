@@ -2,15 +2,16 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import {
-    BadgeCheck,
-    Crown,
-    History,
-    Leaf,
-    TreePine,
+  BadgeCheck,
+  ChevronRight,
+  Crown,
+  History,
+  Leaf,
+  TreePine,
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { PROFILE_AVATAR, profileImpacts } from "../api/fixtures/profile.data";
+import { getUserAvatarUri, PROFILE_AVATAR, profileImpacts } from "../api/fixtures/profile.data";
 import { formatPoints } from "../screens/ProfileScreen/profile.utils";
 import { SectionHeading } from "./SectionHeading";
 
@@ -30,17 +31,22 @@ export function ProfileHero({
   name,
   email,
   phone,
+  avatarUri,
   points,
   onHistory,
+  onViewProfile,
 }: {
   name?: string;
   email?: string;
   phone?: string;
+  avatarUri?: string;
   points: number;
   onHistory: () => void;
+  onViewProfile: () => void;
 }) {
   const { t } = useTranslation();
   const colors = useAppColors();
+  const photoUri = getUserAvatarUri(avatarUri);
   const displayName =
     name?.trim() || (email ? t("account.adigoMember") : "Minh An");
 
@@ -51,9 +57,9 @@ export function ProfileHero({
           <View className="h-20 w-20 overflow-hidden rounded-full bg-surface-container">
             <Image
               accessibilityLabel={t("account.profilePhotoFor", { displayName })}
-              source={{ uri: PROFILE_AVATAR }}
+              source={photoUri ? { uri: photoUri } : PROFILE_AVATAR}
               contentFit="cover"
-              style={StyleSheet.absoluteFill}
+              style={[StyleSheet.absoluteFill, !photoUri && { transform: [{ scale: 1.14 }] }]}
             />
           </View>
           <View className="absolute bottom-0 right-0 h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-secondary">
@@ -87,6 +93,17 @@ export function ProfileHero({
           </View>
         </View>
       </View>
+
+      <Pressable
+        accessibilityRole="button"
+        className="mt-4 min-h-12 flex-row items-center justify-between gap-2 rounded-lg bg-surface-soft px-3 py-2 active:bg-surface-container"
+        onPress={onViewProfile}
+      >
+        <Text className="min-w-0 flex-1 font-vietnam text-label-lg text-primary">
+          {t("account.accountInformation")}
+        </Text>
+        <ChevronRight color={colors.primary} size={18} />
+      </Pressable>
 
       <View className="mt-4 overflow-hidden rounded-lg bg-primary p-4">
         <View className="flex-row items-start justify-between gap-3">

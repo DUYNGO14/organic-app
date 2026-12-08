@@ -1,6 +1,9 @@
 import { PrimaryBtn } from "@/components/common";
+import { LaunchBackdrop } from "@/components/layout/LaunchBackdrop";
+import { StartupVideo } from "@/components/layout/StartupVideo";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { mmkvStorage } from "@/utils/mmkv";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -10,64 +13,47 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react-native";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { requestOnboardingPermissions } from "../../request-onboarding-permissions";
 
-const logo = require("@/assets/images/logo-adigo/logo-adigo.png");
+const logo = require("@/assets/images/logo-adigo/logo-dung.png");
+const introVideoSeenKey = "onboarding.introVideoSeen";
 
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const completeOnboarding = useAuthStore((state) => state.completeOnboarding);
   const colors = useAppColors();
   const [isStarting, setIsStarting] = useState(false);
+  const [showIntroVideo, setShowIntroVideo] = useState(
+    () => mmkvStorage.getItem(introVideoSeenKey) !== "true",
+  );
+  const starting = useRef(false);
+
+  const completeIntroVideo = useCallback(() => {
+    mmkvStorage.setItem(introVideoSeenKey, "true");
+    setShowIntroVideo(false);
+  }, []);
 
   async function handleStart(destination: "/(tabs)/home" | "/(auth)/login") {
-    if (isStarting) return;
+    if (starting.current) return;
+    starting.current = true;
     setIsStarting(true);
     try {
+      await requestOnboardingPermissions(t("common.notifications"));
       await completeOnboarding();
       router.replace(destination);
     } finally {
+      starting.current = false;
       setIsStarting(false);
     }
   }
 
   return (
     <View className="flex-1 bg-canvas">
-      <LinearGradient
-        colors={
-          colors.isDark
-            ? [colors.canvas, colors.surface, colors.canvas]
-            : [colors.canvas, colors.surfaceContainer, colors.canvas]
-        }
-        locations={[0, 0.52, 1]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        pointerEvents="none"
-        className="absolute -left-20 -top-20 h-64 w-64 rounded-full"
-        style={{
-          backgroundColor: `${colors.logoStart}${colors.isDark ? "2E" : "14"}`,
-        }}
-      />
-      <View
-        pointerEvents="none"
-        className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full"
-        style={{
-          backgroundColor: `${colors.logoEnd}${colors.isDark ? "24" : "16"}`,
-        }}
-      />
-      <View
-        pointerEvents="none"
-        className="absolute right-9 top-[31%] h-24 w-24 rounded-full"
-        style={{
-          backgroundColor: `${colors.logoStart}${colors.isDark ? "18" : "0E"}`,
-        }}
-      />
+      <LaunchBackdrop />
 
       <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
         <ScrollView
@@ -104,22 +90,8 @@ export default function WelcomeScreen() {
                 style={StyleSheet.absoluteFill}
               />
               <View className="items-center">
-                <View
-                  className="h-36 w-36 items-center justify-center rounded-full border border-card-border bg-surface"
-                  style={{
-                    shadowColor: colors.logoStart,
-                    shadowOpacity: 0.12,
-                    shadowRadius: 18,
-                    elevation: 2,
-                  }}
-                >
-                  <View
-                    pointerEvents="none"
-                    className="absolute h-28 w-28 rounded-full"
-                    style={{
-                      backgroundColor: `${colors.logoEnd}${colors.isDark ? "12" : "0A"}`,
-                    }}
-                  />
+                <View className="h-36 w-36 items-center justify-center">
+                  <View pointerEvents="none" />
                   <Image
                     accessibilityLabel="Logo ADIGO"
                     contentFit="contain"
@@ -127,13 +99,6 @@ export default function WelcomeScreen() {
                     style={{ height: 104, width: 104 }}
                   />
                 </View>
-                <Text
-                  accessibilityRole="header"
-                  className="mt-6 font-vietnam text-display-lg"
-                  style={{ color: colors.logoStart }}
-                >
-                  ADIGO
-                </Text>
                 <Text className="mt-3 max-w-[300px] text-center font-vietnam text-body-lg text-ink">
                   {t("onboarding.fromOrganicFarmsToHealthyMeals")}
                 </Text>
@@ -174,6 +139,9 @@ export default function WelcomeScreen() {
           </View>
 
           <View className="gap-3">
+            <Text className="text-center font-vietnam text-body-sm text-ink">
+              {t("onboarding.permissionsHint")}
+            </Text>
             <PrimaryBtn
               fullWidth
               className="min-h-[52px] rounded-xl"
@@ -189,14 +157,20 @@ export default function WelcomeScreen() {
               title={t("auth.signIn")}
               onPress={() => void handleStart("/(auth)/login")}
             />
-            <View className="flex-row flex-wrap items-center justify-center gap-x-4">
+            <View className="flex-row items-center justify-center gap-x-2">
               <PrimaryBtn
+                className="min-w-0 flex-1 px-1"
+                labelClassName="text-center text-label-sm"
                 variant="ghost"
+                disabled={isStarting}
                 title={t("auth.termsOfUse")}
                 onPress={() => router.push("/legal/terms")}
               />
               <PrimaryBtn
+                className="min-w-0 flex-1 px-1"
+                labelClassName="text-center text-label-sm"
                 variant="ghost"
+                disabled={isStarting}
                 title={t("auth.privacyPolicy")}
                 onPress={() => router.push("/legal/privacy")}
               />
@@ -204,6 +178,26 @@ export default function WelcomeScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
+      {showIntroVideo ? (
+        <View style={StyleSheet.absoluteFill}>
+          <StartupVideo onComplete={completeIntroVideo} />
+          <SafeAreaView
+            edges={["top"]}
+            pointerEvents="box-none"
+            style={StyleSheet.absoluteFill}
+          >
+            <Pressable
+              accessibilityRole="button"
+              onPress={completeIntroVideo}
+              className="mr-4 mt-2 min-h-12 self-end items-center justify-center rounded-full bg-surface/90 px-4"
+            >
+              <Text className="font-vietnam text-label-md text-ink">
+                {t("onboarding.skipIntroVideo")}
+              </Text>
+            </Pressable>
+          </SafeAreaView>
+        </View>
+      ) : null}
     </View>
   );
 }

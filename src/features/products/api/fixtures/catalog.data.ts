@@ -1,5 +1,12 @@
-import { dealProducts, recommendedProducts } from "@/features/home/api/fixtures/home.data";
-import type { CatalogProduct, Product, ProductCategoryId } from "@/types/product";
+import {
+  dealProducts,
+  recommendedProducts,
+} from "@/features/home/api/fixtures/home.data";
+import type {
+  CatalogProduct,
+  Product,
+  ProductCategoryId,
+} from "@/types/product";
 import type { LucideIcon } from "lucide-react-native";
 import {
   Apple,
@@ -29,7 +36,10 @@ export const productCategories: ProductCategory[] = [
 ];
 
 const homeProductById = new Map(
-  [...dealProducts, ...recommendedProducts].map((product) => [product.id, product]),
+  [...dealProducts, ...recommendedProducts].map((product) => [
+    product.id,
+    product,
+  ]),
 );
 
 function getHomeProduct(id: string): Product {
@@ -179,7 +189,7 @@ const herbProduct: CatalogProduct = {
   image: greenImages.mustard,
   badge: "Organic",
   certification: "Organic",
-  bottomLabel: "Thu hoạch sáng nay",
+  bottomLabel: "Mới thu hoạch",
   categoryIds: ["herbs"],
   seasonTags: ["in-season", "early-harvest"],
   harvestOrder: 8,

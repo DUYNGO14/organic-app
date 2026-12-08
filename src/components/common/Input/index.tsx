@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Search, X } from "lucide-react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { ComponentType, ReactNode } from "react";
-import { useState } from "react";
-import { twMerge } from "tailwind-merge";
+import type { ComponentRef, ComponentType, ReactNode } from "react";
+import { useRef, useState } from "react";
+import { extendTailwindMerge, twMerge } from "tailwind-merge";
 import {
   Pressable,
   Text,
@@ -59,12 +59,29 @@ type InputControlProps = TextInputProps & {
   inputComponent?: ComponentType<TextInputProps>;
 };
 
+const mergeInputClasses = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "display-xl", "display-lg",
+            "headline-lg", "headline-lg-mobile", "headline-md", "headline-sm",
+            "title-md", "body-lg", "body-md", "body-emphasis", "body-sm",
+            "label-lg", "label-md", "label-sm",
+          ],
+        },
+      ],
+    },
+  },
+});
+
 function InputControl({ inputComponent: Control = TextInput, className, ...props }: InputControlProps) {
   const colors = useAppColors();
   return (
     <Control
       placeholderTextColor={colors.muted}
-      className={twMerge("font-vietnam text-body-md text-ink", className)}
+      className={mergeInputClasses("font-vietnam text-body-md text-ink", className)}
       {...props}
     />
   );
@@ -315,6 +332,7 @@ export function OTPInput({
   variant = "default",
   className = "",
 }: OTPInputProps) {
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const { t } = useTranslation();
   const label = suppliedLabel ?? t("common.verificationCode");
   const digits = value.replace(/\D/g, "").slice(0, length);
@@ -322,7 +340,13 @@ export function OTPInput({
 
   return (
     <FieldFrame label={label} required={required} error={error} className={className}>
-      <View className="relative flex-row justify-between gap-2">
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        disabled={disabled}
+        onPress={() => inputRef.current?.focus()}
+        className="relative flex-row justify-between gap-2"
+      >
         {Array.from({ length }, (_, index) => {
           const digit = digits[index] ?? "";
           const isActive = index === digits.length;
@@ -349,6 +373,7 @@ export function OTPInput({
           );
         })}
         <TextInput
+          ref={inputRef}
           accessibilityLabel={label}
           accessibilityState={{ disabled }}
           autoComplete="one-time-code"
@@ -364,7 +389,7 @@ export function OTPInput({
           underlineColorAndroid="transparent"
           value={digits}
         />
-      </View>
+      </Pressable>
     </FieldFrame>
   );
 }
