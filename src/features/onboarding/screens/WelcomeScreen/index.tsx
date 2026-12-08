@@ -1,7 +1,9 @@
 import { PrimaryBtn } from "@/components/common";
 import { LaunchBackdrop } from "@/components/layout/LaunchBackdrop";
+import { StartupVideo } from "@/components/layout/StartupVideo";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { mmkvStorage } from "@/utils/mmkv";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
@@ -11,20 +13,29 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react-native";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { requestOnboardingPermissions } from "../../request-onboarding-permissions";
 
 const logo = require("@/assets/images/logo-adigo/logo-dung.png");
+const introVideoSeenKey = "onboarding.introVideoSeen";
 
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const completeOnboarding = useAuthStore((state) => state.completeOnboarding);
   const colors = useAppColors();
   const [isStarting, setIsStarting] = useState(false);
+  const [showIntroVideo, setShowIntroVideo] = useState(
+    () => mmkvStorage.getItem(introVideoSeenKey) !== "true",
+  );
   const starting = useRef(false);
+
+  const completeIntroVideo = useCallback(() => {
+    mmkvStorage.setItem(introVideoSeenKey, "true");
+    setShowIntroVideo(false);
+  }, []);
 
   async function handleStart(destination: "/(tabs)/home" | "/(auth)/login") {
     if (starting.current) return;
@@ -167,6 +178,26 @@ export default function WelcomeScreen() {
           </View>
         </ScrollView>
       </SafeAreaView>
+      {showIntroVideo ? (
+        <View style={StyleSheet.absoluteFill}>
+          <StartupVideo onComplete={completeIntroVideo} />
+          <SafeAreaView
+            edges={["top"]}
+            pointerEvents="box-none"
+            style={StyleSheet.absoluteFill}
+          >
+            <Pressable
+              accessibilityRole="button"
+              onPress={completeIntroVideo}
+              className="mr-4 mt-2 min-h-12 self-end items-center justify-center rounded-full bg-surface/90 px-4"
+            >
+              <Text className="font-vietnam text-label-md text-ink">
+                {t("onboarding.skipIntroVideo")}
+              </Text>
+            </Pressable>
+          </SafeAreaView>
+        </View>
+      ) : null}
     </View>
   );
 }

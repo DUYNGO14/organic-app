@@ -19,7 +19,7 @@ import {
   ManagementSection,
   PointHistorySheet,
   ProfileHero,
-  ProfileInformationSheet,
+  ProfileEditSheet,
   RewardsSection,
   SettingsSection,
 } from "../../components";
@@ -84,6 +84,7 @@ export default function ProfileScreen({
           name={session?.userData?.name}
           email={session?.userData?.email}
           phone={session?.phone}
+          avatarUri={typeof session?.userData?.avatarUri === "string" ? session.userData.avatarUri : undefined}
           points={points}
           onHistory={() => setHistoryVisible(true)}
           onViewProfile={() => setProfileVisible(true)}
@@ -133,7 +134,7 @@ export default function ProfileScreen({
         <PointHistorySheet onClose={() => setHistoryVisible(false)} />
       ) : null}
       {profileVisible && session ? (
-        <ProfileInformationSheet
+        <ProfileEditSheet
           session={session}
           onClose={() => setProfileVisible(false)}
         />

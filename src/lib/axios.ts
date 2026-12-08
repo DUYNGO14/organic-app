@@ -1,7 +1,7 @@
 import { env } from "@/config/env";
 import { getApiErrorCode } from "@/lib/api-error";
 import { clearTokens, getTokenSnapshot, markRefreshPending, replaceTokens } from "@/utils/token";
-import { create, isAxiosError, type AxiosError, type InternalAxiosRequestConfig } from "axios";
+import { create, isAxiosError, type AxiosError, type AxiosRequestConfig, type InternalAxiosRequestConfig } from "axios";
 import { z } from "zod";
 
 type AuthConfig = InternalAxiosRequestConfig & {
@@ -20,6 +20,22 @@ const authClient = create({
   timeout: 15_000,
   headers: { "Content-Type": "application/json" },
 });
+
+export async function postWithBearer<TResponse>(
+  url: string,
+  body: FormData,
+  bearerToken: string,
+  config: Pick<AxiosRequestConfig, "params" | "timeout"> = {},
+) {
+  const { data } = await api.post<TResponse>(url, body, {
+    ...config,
+    headers: {
+      Authorization: `Bearer ${bearerToken}`,
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return data;
+}
 
 export const tokenPairSchema = z.object({
   accessToken: z.string().trim().min(1),

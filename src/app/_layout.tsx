@@ -1,5 +1,4 @@
 import { PrimaryBtn } from "@/components/common";
-import { StartupSplash } from "@/components/layout/StartupSplash";
 import {
   resumePendingMemberAction,
   useAuthStore,
@@ -14,7 +13,7 @@ import { useFonts } from "expo-font";
 import { router, Stack, usePathname, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -47,8 +46,6 @@ function AppStartup() {
   } = useSessionBootstrap();
   const isThemeHydrated = useAppStore((state) => state.isThemeHydrated);
   const nativeSplashHidden = useRef(false);
-  const [splashComplete, setSplashComplete] = useState(false);
-  const [startupComplete, setStartupComplete] = useState(false);
   const [fontsLoaded, fontError] = useFonts([
     {
       fontFamily: "BeVietnamPro",
@@ -77,7 +74,6 @@ function AppStartup() {
 
   useEffect(() => {
     if (
-      startupComplete ||
       !fontsReady ||
       !isLanguageReady ||
       isLoading ||
@@ -86,12 +82,13 @@ function AppStartup() {
     )
       return;
 
-    if (!splashComplete) return;
-    const frame = requestAnimationFrame(() => setStartupComplete(true));
+    const frame = requestAnimationFrame(() => {
+      if (nativeSplashHidden.current) return;
+      SplashScreen.hide();
+      nativeSplashHidden.current = true;
+    });
     return () => cancelAnimationFrame(frame);
   }, [
-    startupComplete,
-    splashComplete,
     fontsReady,
     isLanguageReady,
     isLoading,
@@ -99,14 +96,6 @@ function AppStartup() {
     pathname,
     error,
   ]);
-
-  const handOffSplash = useCallback(() => {
-    if (nativeSplashHidden.current) return;
-    SplashScreen.hide();
-    nativeSplashHidden.current = true;
-  }, []);
-
-  const completeSplash = useCallback(() => setSplashComplete(true), []);
 
   return (
     <View className="flex-1 bg-canvas" collapsable={false}>
@@ -136,13 +125,6 @@ function AppStartup() {
             acknowledgeLogin={acknowledgeLogin}
           />
         )
-      ) : null}
-      {!startupComplete ? (
-        <StartupSplash
-          fontsReady={fontsReady}
-          onReady={handOffSplash}
-          onComplete={completeSplash}
-        />
       ) : null}
     </View>
   );

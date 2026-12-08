@@ -30,7 +30,7 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
   const login = useLogin();
   const registration = useRegister();
   const sendOtp = useSendEmailOtp();
-  const { loginEmail, setLoginEmail, setChallenge } = useEmailVerification();
+  const { challenge, loginEmail, setLoginEmail, setChallenge } = useEmailVerification();
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [resumeEmail, setResumeEmail] = useState<string>();
   const activeAction = useRef(false);
@@ -62,12 +62,21 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
   );
 
   async function beginVerification(email: string) {
+    if (challenge?.email === email && challenge.otp &&
+        Date.now() < Math.min(Date.parse(challenge.otp.expiresAt), Date.parse(challenge.otp.codeExpiresAt))) {
+      router.push("/(auth)/verify-otp");
+      return;
+    }
     try {
       const otp = await sendOtp.mutateAsync(email);
       if (mounted.current) setChallenge({ email, otp });
     } catch (error) {
       if (mounted.current) {
-        setChallenge({ email, sendError: getAuthErrorMessage(error, t("auth.couldNotSendTheRequestPlease")) });
+        setChallenge({
+          email,
+          otp: challenge?.email === email ? challenge.otp : undefined,
+          sendError: getAuthErrorMessage(error, t("auth.couldNotSendTheRequestPlease")),
+        });
       }
     }
     if (mounted.current) router.push("/(auth)/verify-otp");
