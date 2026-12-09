@@ -30,8 +30,9 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# Environment values stay local or in EAS.
+.env
+.env.*
 
 # typescript
 *.tsbuildinfo

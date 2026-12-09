@@ -1,0 +1,22 @@
+name: ADIGO Production Builds
+
+# Run manually with eas workflow:run .eas/workflows/build-production.yml.
+concurrency:
+  group: adigo-production
+
+jobs:
+  android_production_build:
+    name: Android Production Build
+    type: build
+    params:
+      platform: android
+      profile: production
+
+  # Configure Apple Developer signing before enabling:
+  # eas credentials:configure-build -p ios -e production
+  # ios_production_build:
+  #   name: iOS Production Build
+  #   type: build
+  #   params:
+  #     platform: ios
+  #     profile: production

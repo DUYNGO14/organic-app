@@ -1,0 +1,34 @@
+name: ADIGO Development Builds
+
+# Run manually with eas workflow:run .eas/workflows/build-development.yml.
+jobs:
+  android_development_build:
+    name: Android Development Build
+    type: build
+    params:
+      platform: android
+      profile: development
+
+  # Enable this job when ready to build for iOS Simulator.
+  # First add this profile under build in eas.json:
+  # "development-ios-simulator": {
+  #   "extends": "development",
+  #   "ios": { "simulator": true }
+  # }
+  # Run the resulting build on macOS with Xcode installed.
+  # ios_simulator_development_build:
+  #   name: iOS Simulator Development Build
+  #   type: build
+  #   params:
+  #     platform: ios
+  #     profile: development-ios-simulator
+
+  # Enable this job after completing Apple Developer credentials and
+  # registering the physical iPhone through the interactive command:
+  # eas credentials:configure-build -p ios -e development
+  # ios_device_development_build:
+  #   name: iOS Device Development Build
+  #   type: build
+  #   params:
+  #     platform: ios
+  #     profile: development

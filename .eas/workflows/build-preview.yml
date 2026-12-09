@@ -1,0 +1,19 @@
+name: ADIGO Preview Builds
+
+# Run manually with eas workflow:run .eas/workflows/build-preview.yml.
+jobs:
+  android_preview_build:
+    name: Android Preview Build
+    type: build
+    params:
+      platform: android
+      profile: preview
+
+  # Configure iOS signing and register test devices before enabling:
+  # eas credentials:configure-build -p ios -e preview
+  # ios_preview_build:
+  #   name: iOS Preview Build
+  #   type: build
+  #   params:
+  #     platform: ios
+  #     profile: preview

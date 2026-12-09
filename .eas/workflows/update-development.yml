@@ -1,0 +1,20 @@
+name: ADIGO Development OTA
+
+# Run manually with eas workflow:run .eas/workflows/update-development.yml.
+jobs:
+  update_android_development:
+    name: Update Android Development
+    type: update
+    environment: development
+    params:
+      platform: android
+      channel: development
+
+  # Enable after configuring and testing a compatible iOS build.
+  # update_ios_development:
+  #   name: Update iOS Development
+  #   type: update
+  #   environment: development
+  #   params:
+  #     platform: ios
+  #     channel: development

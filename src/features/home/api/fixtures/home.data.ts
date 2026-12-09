@@ -55,6 +55,14 @@ export const homeBanners: HomeBanner[] = [
     image: tomatoesImage,
     actionLabel: "Xem sản phẩm",
   },
+  {
+    id: "flash-sale-12-12",
+    eyebrow: "Hẹn bạn ngày 12/12",
+    title: "Flash Sale 12/12",
+    description: "Đón ưu đãi rau củ tươi ngon cho bữa ăn gia đình.",
+    image: tomatoesImage,
+    actionLabel: "Khám phá sản phẩm",
+  },
 ];
 
 export const homeCategories: HomeCategory[] = [

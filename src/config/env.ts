@@ -21,10 +21,12 @@ const schema = z
     EXPO_PUBLIC_APP_ENV: z
       .preprocess(
         (value) => (typeof value === "string" ? value.trim() || undefined : value),
-        z.enum(["development", "staging", "production"]).optional(),
+        z.enum(["development", "preview", "staging", "production"]).optional(),
       ),
     EXPO_PUBLIC_MEDIA_CLIENT_ANDROID: optionalPublicClientId,
     EXPO_PUBLIC_MEDIA_CLIENT_IOS: optionalPublicClientId,
+    // Kept in the client until the backend supports another media auth flow.
+    // EXPO_PUBLIC_ values are readable in the app bundle, including these two.
     EXPO_PUBLIC_MEDIA_CLIENT_SECRET_ANDROID: optionalPublicClientId,
     EXPO_PUBLIC_MEDIA_CLIENT_SECRET_IOS: optionalPublicClientId,
   })
