@@ -352,6 +352,20 @@ Lệnh tạo Development Build trên EAS:
 npx eas-cli@latest build --profile development
 ```
 
+Tạo bản Preview để cài đặt và kiểm thử nội bộ:
+
+```bash
+npx eas-cli@latest build --profile preview --platform all
+```
+
+Tạo bản Production để phát hành:
+
+```bash
+npx eas-cli@latest build --profile production --platform all
+```
+
+Để chỉ build một nền tảng, thay `all` bằng `android` hoặc `ios`.
+
 Sau khi cài Development Build lên emulator, khởi động Metro cho chế độ
 này bằng:
 
