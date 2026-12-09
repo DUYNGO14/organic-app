@@ -4,6 +4,7 @@ import { addToCart } from "@/features/cart";
 import { useAppColors } from "@/hooks/use-app-colors";
 import type { CatalogProduct } from "@/types/product";
 import { router } from "expo-router";
+import { usePostHog } from "posthog-react-native";
 import { History, X } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,6 +27,7 @@ function openProduct(product: CatalogProduct) {
 export default function ProductSearchScreen() {
   const { t } = useTranslation();
   const colors = useAppColors();
+  const posthog = usePostHog();
   const [query, setQuery] = useState("");
   const recent = useProductSearchHistoryStore((state) => state.recent);
   const record = useProductSearchHistoryStore((state) => state.record);
@@ -36,6 +38,10 @@ export default function ProductSearchScreen() {
     const keyword = normalizeProductSearch(value);
     if (!keyword) return;
     record(keyword);
+    posthog?.capture("product_search_submitted", {
+      query: keyword,
+      from_recent: keyword !== normalizeProductSearch(query),
+    });
     Keyboard.dismiss();
     router.dismissTo({
       pathname: "/(tabs)/categories",

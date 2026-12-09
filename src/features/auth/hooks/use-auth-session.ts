@@ -1,4 +1,5 @@
 import { env } from "@/config/env";
+import { posthog } from "@/config/posthog";
 import { useCartStore } from "@/features/cart";
 import { setOnLogout } from "@/lib/axios";
 import { clearTokens, getTokenSnapshot, saveTokens, type SessionTokens } from "@/utils/token";
@@ -10,6 +11,11 @@ import { clearPendingMemberAction } from "../store/member-access";
 import { authKeys } from "./auth.keys";
 
 function activateSession(profile: SessionTokens["profile"]) {
+  posthog?.identify(profile.userId, {
+    email: profile.email,
+    ...(profile.name ? { name: profile.name } : {}),
+  });
+  posthog?.logger.info("auth session activated");
   useAuthStore.getState().setSession({
     userData: { name: profile.name, email: profile.email },
   });
@@ -40,6 +46,8 @@ function resetSession(client: ReturnType<typeof useQueryClient>) {
   clearPendingMemberAction();
   useCartStore.getState().reset();
   client.clear();
+  posthog?.logger.info("auth session reset");
+  posthog?.reset();
   useAuthStore.getState().setSession(null);
 }
 
@@ -50,7 +58,11 @@ export function useSignOut() {
     if (tokens?.storefrontBaseUrl && tokens.storefrontBaseUrl === env.EXPO_PUBLIC_API_URL) {
       await logout();
     }
-    if (await clearTokens(generation)) resetSession(client);
+    if (await clearTokens(generation)) {
+      posthog?.logger.info("user sign-out completed");
+      posthog?.capture("user_signed_out");
+      resetSession(client);
+    }
   };
 }
 

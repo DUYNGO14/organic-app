@@ -9,6 +9,7 @@ import { FlashList } from "@shopify/flash-list";
 import { useState } from "react";
 import { Pressable, Text, View, type ScrollViewProps } from "react-native";
 import { router } from "expo-router";
+import { usePostHog } from "posthog-react-native";
 import Toast from "react-native-toast-message";
 import { AddressBookBottomSheet } from "./AddressBookBottomSheet";
 import { AppSheet, SheetFooter } from "@/components/common/BottomSheet";
@@ -32,6 +33,7 @@ export function CheckoutBottomSheet({
   onQuantityChange,
 }: CheckoutBottomSheetProps) {
   const { t } = useTranslation();
+  const posthog = usePostHog();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [addressBookOpen, setAddressBookOpen] = useState(false);
   const [voucherPickerOpen, setVoucherPickerOpen] = useState(false);
@@ -60,6 +62,12 @@ export function CheckoutBottomSheet({
     }
 
     if (account) await acceptLegalDocuments(account, ["sale", "delivery", "returns"], "checkout");
+
+    posthog?.capture("order_placement_attempted", {
+      fulfillment_method: fulfillment,
+      item_count: lines.length,
+      voucher_count: Object.values(appliedVouchers).filter(Boolean).length,
+    });
 
     Toast.show({
       type: "error",

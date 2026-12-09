@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { useBottomSheetScrollableCreator } from "@gorhom/bottom-sheet";
 import { FlashList } from "@shopify/flash-list";
 import { Tag, Truck } from "lucide-react-native";
+import { usePostHog } from "posthog-react-native";
 import { useCallback, useRef, useState } from "react";
 import { Pressable, Text, View, type ScrollViewProps } from "react-native";
 
@@ -28,6 +29,7 @@ export function VoucherPickerSheet({ includeShipping, onClose }: {
   const { t } = useTranslation();
   const sheetRef = useRef<AppSheetHandle>(null);
   const colors = useAppColors();
+  const posthog = usePostHog();
   const [draft, setDraft] = useState<AppliedVouchers>(() => useCartStore.getState().appliedVouchers);
   const [viewportHeight, setViewportHeight] = useState(0);
   const setAppliedVouchers = useCartStore((state) => state.setAppliedVouchers);
@@ -124,6 +126,12 @@ export function VoucherPickerSheet({ includeShipping, onClose }: {
           fullWidth
           onPress={() => {
             setAppliedVouchers(draft);
+            if (draft.shipping || draft.product) {
+              posthog?.capture("voucher_applied", {
+                ...(draft.shipping ? { shipping_voucher: draft.shipping } : {}),
+                ...(draft.product ? { product_voucher: draft.product } : {}),
+              });
+            }
             dismiss();
           }}
         />
