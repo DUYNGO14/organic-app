@@ -399,7 +399,7 @@ adb devices
 Để lưu cấu hình lâu dài, thực hiện phần **Lưu cấu hình Git Bash vĩnh
 viễn** ở mục 5.
 
-### Lỗi `No development build (com.organic.app) ... is installed`
+### Lỗi `No development build (com.adigo.app) ... is installed`
 
 Lỗi này xuất hiện khi Expo CLI đang cố mở Development Build nhưng ứng
 dụng Development Build chưa được cài trên emulator.
@@ -569,7 +569,7 @@ phiên bản, môi trường Preview, các tính năng cần kiểm thử. Teste
 link trên Android, tải/cài APK rồi mở ADIGO từ màn hình chính. Bản này
 chạy độc lập sau khi cài. Tester cần internet để sử dụng API.
 
-Android development và preview cùng dùng package `com.organic.app`.
+Android development và preview cùng dùng package `com.adigo.app`.
 Khi chuyển giữa các bản, cài đặt có thể thay thế ứng dụng hiện tại.
 Nếu Android báo chữ ký khác nhau, kiểm tra keystore của hai build trước
 khi quyết định gỡ bản cũ. Gỡ app xóa dữ liệu local của bản đó.
@@ -600,7 +600,7 @@ Xem [phân phối nội bộ iOS](https://docs.expo.dev/build/internal-distribut
    `.env.production` với `EXPO_PUBLIC_APP_ENV=production`.
 3. Chạy `npm run env:push:production`, kiểm tra biến trên Dashboard.
 4. Kiểm tra định danh trong `app.json` với ứng dụng trên store.
-   Android hiện là `com.organic.app`, iOS là `com.adigo.app`.
+   Android và iOS đều dùng `com.adigo.app`.
 5. Kiểm tra `expo.version`, quyền truy cập store và signing credentials.
    `eas.json` hiện dùng `appVersionSource: remote` và
    `autoIncrement: true` cho Production để tăng build number/version code.
@@ -833,7 +833,7 @@ Cũng có thể chạy file này thủ công bằng CLI khi đã hoàn thành th
 
 ### Điều kiện trước lần chạy đầu
 
-1. Tạo ứng dụng Google Play với package `com.organic.app`, hoàn thiện
+1. Tạo ứng dụng Google Play với package `com.adigo.app`, hoàn thiện
    store listing, thông tin quyền riêng tư và các yêu cầu phát hành
    trong Play Console. Với ứng dụng mới còn Draft, có thể upload AAB
    đầu tiên vào internal testing trong Play Console, hoàn thiện thiết
