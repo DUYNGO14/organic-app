@@ -1,0 +1,20 @@
+name: ADIGO Preview OTA
+
+# Run manually with eas workflow:run .eas/workflows/update-preview.yml.
+jobs:
+  update_android_preview:
+    name: Update Android Preview
+    type: update
+    environment: preview
+    params:
+      platform: android
+      channel: preview
+
+  # Enable after configuring and testing a compatible iOS build.
+  # update_ios_preview:
+  #   name: Update iOS Preview
+  #   type: update
+  #   environment: preview
+  #   params:
+  #     platform: ios
+  #     channel: preview

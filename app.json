@@ -15,18 +15,11 @@
       },
       "bundleIdentifier": "com.adigo.app",
       "infoPlist": {
-        "ExpoLocalization_supportsRTL": false,
-        "CFBundleLocalizations": [
-          "vi",
-          "en",
-          "vi",
-          "en"
-        ],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "icon": "./assets/images/logo-adigo/android-foreground-1024.png",
+      "icon": "./assets/images/logo-adigo/fresh-1024.png",
       "adaptiveIcon": {
         "backgroundColor": "#E1FDE8",
         "foregroundImage": "./assets/images/logo-adigo/android-foreground-1024.png",
@@ -38,8 +31,7 @@
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.CAMERA"
       ],
-      "package": "com.organic.app",
-      "versionCode": 1
+      "package": "com.adigo.app"
     },
     "web": {
       "bundler": "metro",
@@ -95,10 +87,7 @@
       [
         "expo-localization",
         {
-          "supportedLocales": [
-            "vi",
-            "en"
-          ],
+          "supportedLocales": ["vi", "en"],
           "supportsRTL": false
         }
       ],
@@ -120,7 +109,7 @@
       }
     },
     "runtimeVersion": {
-      "policy": "appVersion"
+      "policy": "fingerprint"
     },
     "updates": {
       "url": "https://u.expo.dev/c27653c9-e692-497d-9e87-f53437d7f6be"

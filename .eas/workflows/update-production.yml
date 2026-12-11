@@ -1,0 +1,23 @@
+name: ADIGO Production OTA
+
+# Run manually with eas workflow:run .eas/workflows/update-production.yml.
+concurrency:
+  group: adigo-production
+
+jobs:
+  update_android_production:
+    name: Update Android Production
+    type: update
+    environment: production
+    params:
+      platform: android
+      channel: production
+
+  # Enable after configuring and testing a compatible iOS build.
+  # update_ios_production:
+  #   name: Update iOS Production
+  #   type: update
+  #   environment: production
+  #   params:
+  #     platform: ios
+  #     channel: production

@@ -1,0 +1,111 @@
+name: ADIGO Deploy to Production
+
+on:
+  push:
+    branches: ['main']
+
+# Production builds and updates share this group across workflow files.
+concurrency:
+  group: adigo-production
+
+jobs:
+  validate:
+    name: Lint and TypeScript
+    runs_on: linux-medium
+    environment: production
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Lint
+        run: npm run lint
+      - name: TypeScript
+        run: npx tsc --noEmit
+
+  fingerprint:
+    name: Production Fingerprint
+    needs: [validate]
+    type: fingerprint
+    environment: production
+
+  get_android_build:
+    name: Find Compatible Android Build
+    needs: [fingerprint]
+    type: get-build
+    params:
+      platform: android
+      profile: production
+      distribution: store
+      channel: production
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}
+      wait_for_in_progress: true
+
+  build_android:
+    name: Build Android Production
+    needs: [get_android_build]
+    if: ${{ !needs.get_android_build.outputs.build_id }}
+    type: build
+    params:
+      platform: android
+      profile: production
+
+  submit_android_build:
+    name: Submit Android to Google Play
+    needs: [build_android]
+    type: submit
+    params:
+      build_id: ${{ needs.build_android.outputs.build_id }}
+      profile: production
+
+  publish_android_update:
+    name: Publish Android Production OTA
+    needs: [get_android_build]
+    if: ${{ needs.get_android_build.outputs.build_id }}
+    type: update
+    environment: production
+    params:
+      channel: production
+      platform: android
+
+  # Before enabling iOS, configure Apple signing and the App Store
+  # Connect API key. Set the iOS submit profile's ascAppId in eas.json.
+  # eas credentials:configure-build -p ios -e production
+  # eas credentials --platform ios
+  # Uncomment all four iOS jobs together.
+  # get_ios_build:
+  #   name: Find Compatible iOS Build
+  #   needs: [fingerprint]
+  #   type: get-build
+  #   params:
+  #     platform: ios
+  #     profile: production
+  #     distribution: store
+  #     channel: production
+  #     fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+  #     wait_for_in_progress: true
+  #
+  # build_ios:
+  #   name: Build iOS Production
+  #   needs: [get_ios_build]
+  #   if: ${{ !needs.get_ios_build.outputs.build_id }}
+  #   type: build
+  #   params:
+  #     platform: ios
+  #     profile: production
+  #
+  # submit_ios_build:
+  #   name: Submit iOS to App Store Connect
+  #   needs: [build_ios]
+  #   type: submit
+  #   params:
+  #     build_id: ${{ needs.build_ios.outputs.build_id }}
+  #     profile: production
+  #
+  # publish_ios_update:
+  #   name: Publish iOS Production OTA
+  #   needs: [get_ios_build]
+  #   if: ${{ needs.get_ios_build.outputs.build_id }}
+  #   type: update
+  #   environment: production
+  #   params:
+  #     channel: production
+  #     platform: ios

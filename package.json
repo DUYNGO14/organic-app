@@ -15,6 +15,7 @@
     "expo-calendar": "~58.0.7",
     "expo-camera": "~58.0.14",
     "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.22",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
     "expo-glass-effect": "~58.0.5",
@@ -72,7 +73,19 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "env:pull:development": "npx eas-cli@latest env:pull --environment development --path .env.development",
+    "env:pull:preview": "npx eas-cli@latest env:pull --environment preview --path .env.preview",
+    "env:pull:production": "npx eas-cli@latest env:pull --environment production --path .env.production",
+    "env:push:development": "npx eas-cli@latest env:push --environment development --path .env.development",
+    "env:push:preview": "npx eas-cli@latest env:push --environment preview --path .env.preview",
+    "env:push:production": "npx eas-cli@latest env:push --environment production --path .env.production",
+    "build:development": "npx eas-cli@latest build --profile development",
+    "build:preview": "npx eas-cli@latest build --profile preview",
+    "build:production": "npx eas-cli@latest build --profile production",
+    "update:development": "npx eas-cli@latest update --channel development --environment development",
+    "update:preview": "npx eas-cli@latest update --channel preview --environment preview",
+    "update:production": "npx eas-cli@latest update --channel production --environment production"
   },
   "private": true
 }

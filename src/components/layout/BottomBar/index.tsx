@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import type { BottomTabBarProps as RouterTabBarProps } from "expo-router/js-tabs";
@@ -10,6 +9,7 @@ import {
   Sprout,
   UserRound,
 } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import Animated, {
   Easing,
