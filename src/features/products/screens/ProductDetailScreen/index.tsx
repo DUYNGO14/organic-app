@@ -29,6 +29,7 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import type { CatalogProduct } from "@/types/product";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
+import { usePostHog } from "posthog-react-native";
 import { Share2, ShoppingBag } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { ScrollView, Share, Text, View } from "react-native";
@@ -39,6 +40,7 @@ export default function ProductDetailScreen({ isLoading = false }: ScreenLoading
   const { t, localize } = useAppTranslation();
   const { productId } = useLocalSearchParams<{ productId: string }>();
   const colors = useAppColors();
+  const posthog = usePostHog();
   const queryClient = useQueryClient();
   const session = useAuthStore((state) => state.session);
   const cartItemsCount = useCartStore(selectCartQuantity);
@@ -118,11 +120,12 @@ export default function ProductDetailScreen({ isLoading = false }: ScreenLoading
                 icon={<Share2 color={colors.ink} size={20} />}
                 label={t("products.shareProduct")}
                 size="sm"
-                onPress={() =>
+                onPress={() => {
+                  posthog?.capture("product_shared", { product_id: product.id });
                   void Share.share({
                     message: `${localize(product.name)} – ${formatPrice(selectedPackage.price)}`,
-                  })
-                }
+                  });
+                }}
               />
               <View className="relative">
                 <IconButton

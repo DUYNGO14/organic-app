@@ -8,6 +8,7 @@ import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { useAppTranslation } from "@/localization/content";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { ClipboardList, PackageSearch } from "lucide-react-native";
+import { usePostHog } from "posthog-react-native";
 import { useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
@@ -26,6 +27,7 @@ export default function OrdersScreen({
 }: ScreenLoadingProps = {}) {
   const { t, localize } = useAppTranslation();
   const colors = useAppColors();
+  const posthog = usePostHog();
   const listRef = useRef<FlashListRef<CustomerOrder>>(null);
   const scrollToTop = useScrollToTopVisibility();
   const [filter, setFilter] = useState<OrderFilter>("all");
@@ -79,6 +81,12 @@ export default function OrdersScreen({
   }
 
   function submitReview(review: OrderReview) {
+    posthog?.capture("order_review_submitted", {
+      order_id: review.orderId,
+      rating: review.rating,
+      has_comment: review.comment.length > 0,
+      photo_count: review.photoUris.length,
+    });
     setReviews((current) => ({ ...current, [review.orderId]: review }));
     setReviewOrder(null);
     Toast.show({

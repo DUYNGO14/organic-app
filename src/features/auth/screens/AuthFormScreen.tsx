@@ -10,6 +10,7 @@ import { cancelSignIn } from "@/features/auth/store/member-access";
 import { isStrongPassword } from "@/features/auth/schemas/password-strength";
 import { getApiErrorCode } from "@/lib/api-error";
 import { Link, router, useFocusEffect } from "expo-router";
+import { usePostHog } from "posthog-react-native";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
@@ -27,6 +28,7 @@ const registerResolver = createAuthFormResolver<AuthFields, AuthCredentials>(reg
 export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
   const { t } = useTranslation();
   const isRegister = mode === "register";
+  const posthog = usePostHog();
   const login = useLogin();
   const registration = useRegister();
   const sendOtp = useSendEmailOtp();
@@ -92,9 +94,11 @@ export function AuthFormScreen({ mode }: { mode: "login" | "register" }) {
       if (registering) {
         await registration.mutateAsync(credentials);
         registration.reset();
+        posthog?.capture("user_registered");
         if (mounted.current) await beginVerification(credentials.email);
       } else {
         await login.mutateAsync(credentials);
+        posthog?.capture("user_logged_in");
       }
     } catch (error) {
       if (mounted.current) {

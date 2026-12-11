@@ -5,6 +5,7 @@ import { catalogProducts } from "@/features/products/api/fixtures/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeSettings } from "expo-camera";
 import { router, useIsFocused } from "expo-router";
+import { usePostHog } from "posthog-react-native";
 import { ScanLine } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, AppState, Linking, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -30,6 +31,7 @@ export default function QrScannerScreen() {
   const { t } = useTranslation();
   const colors = useAppColors();
   const focused = useIsFocused();
+  const posthog = usePostHog();
   const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [appState, setAppState] = useState(AppState.currentState);
   const [requesting, setRequesting] = useState(false);
@@ -70,6 +72,7 @@ export default function QrScannerScreen() {
     const nextResult = readQrResult(data);
     if (!nextResult) return;
     scanned.current = true;
+    posthog?.capture("qr_code_scanned", { result_kind: nextResult.kind });
     setResult(nextResult);
   }
 

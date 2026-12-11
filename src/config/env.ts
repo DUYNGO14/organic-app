@@ -29,6 +29,8 @@ const schema = z
     // EXPO_PUBLIC_ values are readable in the app bundle, including these two.
     EXPO_PUBLIC_MEDIA_CLIENT_SECRET_ANDROID: optionalPublicClientId,
     EXPO_PUBLIC_MEDIA_CLIENT_SECRET_IOS: optionalPublicClientId,
+    EXPO_PUBLIC_POSTHOG_PROJECT_TOKEN: optionalPublicClientId,
+    EXPO_PUBLIC_POSTHOG_HOST: optionalPublicClientId,
   })
   .superRefine((config, context) => {
     if (config.EXPO_PUBLIC_CATALOG_API_ENABLED && !config.EXPO_PUBLIC_API_URL) {
@@ -51,4 +53,7 @@ export const env = schema.parse({
     process.env.EXPO_PUBLIC_MEDIA_CLIENT_SECRET_ANDROID,
   EXPO_PUBLIC_MEDIA_CLIENT_SECRET_IOS:
     process.env.EXPO_PUBLIC_MEDIA_CLIENT_SECRET_IOS,
+  EXPO_PUBLIC_POSTHOG_PROJECT_TOKEN:
+    process.env.EXPO_PUBLIC_POSTHOG_PROJECT_TOKEN,
+  EXPO_PUBLIC_POSTHOG_HOST: process.env.EXPO_PUBLIC_POSTHOG_HOST,
 });

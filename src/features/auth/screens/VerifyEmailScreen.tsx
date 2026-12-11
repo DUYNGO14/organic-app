@@ -3,6 +3,7 @@ import { acceptLegalDocuments } from "@/features/legal/api/legal.service";
 import { useCountdown } from "@/hooks/use-countdown";
 import { getApiErrorCode } from "@/lib/api-error";
 import { Link, Redirect, router, useFocusEffect } from "expo-router";
+import { usePostHog } from "posthog-react-native";
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
@@ -18,6 +19,7 @@ import { otpCodeSchema } from "../schemas/auth.schema";
 
 export function VerifyEmailScreen() {
   const { t } = useTranslation();
+  const posthog = usePostHog();
   const { challenge, setChallenge, setLoginEmail } = useEmailVerification();
   const sendOtp = useSendEmailOtp();
   const verifyOtp = useVerifyEmailOtp();
@@ -69,6 +71,7 @@ export function VerifyEmailScreen() {
     setError(undefined);
     try {
       await verifyOtp.mutateAsync({ requestId: otp.requestId, code });
+      posthog?.capture("email_verified");
       if (version !== routeVersion.current) return;
       setSavingTerms(true);
       const savedTerms = await acceptLegalDocuments(

@@ -10,6 +10,7 @@ import { useLanguageBootstrap } from "@/localization/use-language-bootstrap";
 import { AppProviders } from "@/providers/app-providers";
 import { useAppStore } from "@/stores/app-store";
 import { useFonts } from "expo-font";
+import { usePostHog } from "posthog-react-native";
 import { router, Stack, usePathname, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -34,6 +35,7 @@ export default function RootLayout() {
 function AppStartup() {
   const { t } = useTranslation(undefined, { i18n, useSuspense: false });
   const pathname = usePathname();
+  const posthog = usePostHog();
   const isLanguageReady = useLanguageBootstrap();
   const {
     isLoading,
@@ -71,6 +73,10 @@ function AppStartup() {
   ]);
 
   const fontsReady = fontsLoaded || Boolean(fontError);
+
+  useEffect(() => {
+    posthog?.screen(pathname);
+  }, [posthog, pathname]);
 
   useEffect(() => {
     if (
