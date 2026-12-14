@@ -12,6 +12,19 @@ const reviews = [
 
 export function ProductReviewsCard({ product, colors }: { product: Product; colors: AppColors }) {
   const { t } = useTranslation();
+  if (product.id === "thien-thao-chicken") {
+    return (
+      <DetailCard>
+        <Text className="font-vietnam text-title-md text-ink">
+          {t("products.customerReviews")}
+        </Text>
+        <Text className="mt-2 font-vietnam text-body-md text-muted">
+          {t("products.noReviewsForThisProductYet")}
+        </Text>
+      </DetailCard>
+    );
+  }
+
   return (
     <DetailCard>
       <View className="mb-3 flex-row items-center justify-between">

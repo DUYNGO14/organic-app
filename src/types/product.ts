@@ -2,7 +2,7 @@ export type BaseProduct = {
   id: string;
   name: string;
   subtitle: string;
-  image: string;
+  image: string | number;
   price: number;
   oldPrice?: number;
   certification?: string;
@@ -23,7 +23,8 @@ export type ProductCategoryId =
   | "eggs"
   | "mushrooms"
   | "grains"
-  | "herbs";
+  | "herbs"
+  | "meat";
 
 export type SeasonFilterId =
   | "in-season"

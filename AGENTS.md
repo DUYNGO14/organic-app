@@ -14,7 +14,7 @@ This is an Expo / React Native mobile app ("ADIGO", an organic produce commerce 
 - Animation: `react-native-reanimated` 4 + `react-native-worklets`, `react-native-gesture-handler`
 - Class helpers: `clsx` + `tailwind-merge`
 - Also installed: `expo-linear-gradient`, `react-native-safe-area-context`, `react-native-keyboard-controller`, `expo-camera`, `expo-location`, `expo-notifications`, `expo-calendar`
-- Installed but **do not use** (conflicts with the design rules below): `expo-glass-effect`, `expo-symbols`, `@expo/ui`. They are not cross-platform or produce blur/glass effects.
+- Installed but **do not use** for custom glass or tab-bar effects: `expo-glass-effect`, `expo-symbols`, `@expo/ui`. The iOS tab bar uses the system Liquid Glass provided by Expo Router Native Tabs; do not recreate it with a blur library or custom overlay.
 
 Use what is already installed. Do not add a second library for something already covered (for example another state manager, form library, icon set, or storage). Before adding any new dependency, check the Expo-recommended modules and ask if unsure.
 
@@ -415,6 +415,9 @@ Rules:
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
+- The main mobile tabs use `NativeTabs` from `expo-router/native-tabs` on iOS and Android. Define destinations with `NativeTabs.Trigger`, use translated labels, SF Symbols for iOS and Material icons for Android, and preserve the established route order.
+- Keep the existing JavaScript `Tabs` navigator and `BottomTabBar` for web in `src/app/(tabs)/_layout.web.tsx`. Do not render the custom `BottomTabBar` on iOS or Android.
+- Native tabs manage the platform tab bar and its bottom safe area. Handle the top and horizontal safe areas separately where needed; do not add a custom bottom bar or manual glass/blur layer around Native Tabs.
 - Docs: https://docs.expo.dev/router/introduction.md
 
 ### Guests and protected routes
@@ -521,7 +524,7 @@ Configured values: `rounded` = 8px (buttons, inputs), `rounded-md` = 12px, `roun
 - Mobile-first, thumb-reach layout. Spacing follows the 8pt system (4pt half-steps for compact metadata).
 - Interactive controls are at least 48px tall (buttons, inputs).
 - No heavy drop shadows. Depth comes from tonal layering of surfaces.
-- The bottom tab bar is a **docked, edge-to-edge bar** attached to the bottom of the screen, with rounded top corners. The active tab is marked by an indicator line on the top edge of the bar. It is NOT a floating or inset bar and has no animated pill behind the tab. This decision overrides any "floating bar" wording in the "Bottom Navigation Bar" section of `DESIGN.md`. Follow the existing `BottomBar` component in `src/components/layout/BottomBar`; do not redesign it. Respect device safe-area insets with `useSafeAreaInsets`.
+- On iOS and Android, use Expo Router Native Tabs and let each platform render its native tab bar. iOS 26 and later provide the system Liquid Glass appearance; older iOS versions use the native system appearance available there. Do not build a custom glass effect. On web, follow the docked, edge-to-edge `BottomTabBar` specification in `DESIGN.md` and keep its implementation in `src/components/layout/BottomBar`.
 - Implement components exactly as specified in the "Components" section of `DESIGN.md` (buttons, chips, product cards, inputs, selection controls, bottom navigation, Produce Origin Tracker). Build each once as a reusable component in `src/components` and reuse it; do not re-style per screen. Merge classNames with the existing `clsx` + `tailwind-merge` helper (`src/lib/cn.ts`; look for it before creating a new one).
 
 ### Language

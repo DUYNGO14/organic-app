@@ -182,9 +182,15 @@ export default function ProductDetailScreen({ isLoading = false }: ScreenLoading
             onQuantityChange={setQuantity}
             colors={colors}
           />
-          <ProductCommitmentsCard colors={colors} />
-          <ProductTraceabilityCard colors={colors} onScan={() => router.push("/scan-qr")} />
-
+          <ProductCommitmentsCard
+            colors={colors}
+            isThienThaoChicken={product.id === "thien-thao-chicken"}
+          />
+          <ProductTraceabilityCard
+            colors={colors}
+            isThienThaoChicken={product.id === "thien-thao-chicken"}
+            onScan={() => router.push("/scan-qr")}
+          />
           <ProductNutritionCard spec={spec} colors={colors} />
           <ProductOriginCard spec={spec} colors={colors} />
           <ProductReviewsCard product={product} colors={colors} />

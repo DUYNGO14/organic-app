@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "eas-simulator": {
+      "commit": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
+      "computedHash": "15671d2179a1613756b1a38e53bcadbe1e5d3a6f80c751d0a513809b893a54e1",
+      "skillPath": "plugins/expo/skills/eas-simulator/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

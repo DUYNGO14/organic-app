@@ -1,6 +1,6 @@
 import type { Product } from "@/types/product";
 import type { LucideIcon } from "lucide-react-native";
-import { Apple, Carrot, Egg, Leaf, Sprout, Wheat } from "lucide-react-native";
+import { Apple, Carrot, Drumstick, Egg, Leaf, Sprout, Wheat } from "lucide-react-native";
 
 export type HomeBanner = {
   id: string;
@@ -19,6 +19,36 @@ export type HomeCategory = {
   image: string | number;
 };
 
+export type HomeMiniCampaign = {
+  id: string;
+  image: number;
+  accessibilityLabel: string;
+  target:
+    | { type: "product"; productId: string }
+    | { type: "catalog" };
+};
+
+export const homeMiniCampaigns: HomeMiniCampaign[] = [
+  {
+    id: "chicken-launch",
+    image: require("@/assets/images/popup/popup1.png"),
+    accessibilityLabel: "home.miniCampaignChicken",
+    target: { type: "product", productId: "thien-thao-chicken" },
+  },
+  {
+    id: "christmas-voucher",
+    image: require("@/assets/images/popup/popup2.png"),
+    accessibilityLabel: "home.miniCampaignChristmas",
+    target: { type: "catalog" },
+  },
+  {
+    id: "tet-promotion",
+    image: require("@/assets/images/popup/popup3.png"),
+    accessibilityLabel: "home.miniCampaignTet",
+    target: { type: "catalog" },
+  },
+];
+
 const tomatoesImage =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuCQVakrDhUbzLDowKYIsoC44Af3tYB4h6b1NZv-Ru4dyXLuD3OWkEEc8jX-xicMYukqTr2Zwt8C3KiLXKU7DqOjswKUoVRxr5NjrvH9hya0ofg0saoonpBP9Cx7xY81OPffgeF5Oo4x2Cr9mZSMRtAtP5Pb2T4pAAD4Re7lkSpoWnhkZyYtU34llq__0EbAuo3kGyPqS_C_ui0XyOt9fHEcRhMLlhx57F0Jph-KMC8";
 
@@ -28,20 +58,11 @@ const eggsImage =
 const riceImage =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuDXrUd1PSdH22wJKdyyUGxNURtWZOtnUTjYVbfltNWNt6nXz27RWU8FHeYWysNsZaQ8I336fBZ9cJ7rIBCiFy3TzaXJKgQ1aYwx5lr-eoFEuhc7qQ6dZRWUdF-qAhcYnlBVaWrTZSJJ_-mRFNHm0N6wf3I2HiayD4jn0OdgDowIPVueAgtVlXWv_jtyI42akdTYxUtHZHYFwmza3r0K2JZfKNBaY5b-iNhMWpnDJd0";
 
-const chickenBanner = require("@/assets/images/banner/banner-chicken.png");
 const christmasBanner = require("@/assets/images/banner/banner-mery.png");
 const newYearBanner = require("@/assets/images/banner/banner-mery2.png");
 const tetBanner = require("@/assets/images/banner/banner-tet.png");
 
 export const homeBanners: HomeBanner[] = [
-  {
-    id: "chicken-launch",
-    eyebrow: "Mới tại ADIGO",
-    title: "Gà thảo dược chuẩn sạch",
-    description: "Thực phẩm tự nhiên, thơm ngon cho bữa cơm nhà.",
-    image: chickenBanner,
-    actionLabel: "Khám phá sản phẩm",
-  },
   {
     id: "christmas",
     eyebrow: "Giáng sinh an lành",
@@ -96,6 +117,13 @@ export const homeCategories: HomeCategory[] = [
     subtitle: "Gà ta, sữa hạt",
     Icon: Egg,
     image: eggsImage,
+  },
+  {
+    id: "meat",
+    title: "Thịt",
+    subtitle: "Gà Thiên Thảo",
+    Icon: Drumstick,
+    image: require("@/assets/images/farm/free-range-chickens.jpg"),
   },
   {
     id: "grains",

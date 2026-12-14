@@ -4,7 +4,7 @@ import type { AppColors } from "@/hooks/use-app-colors";
 import { Text, View } from "react-native";
 import { ArrowRight, QrCode } from "lucide-react-native";
 
-export function ProductTraceabilityCard({ colors, onScan }: { colors: AppColors; onScan: () => void }) {
+export function ProductTraceabilityCard({ colors, onScan, isThienThaoChicken = false }: { colors: AppColors; onScan: () => void; isThienThaoChicken?: boolean }) {
   const { t } = useTranslation();
   return (
     <View className="gap-3 rounded-lg border border-card-border bg-surface p-4">
@@ -15,7 +15,7 @@ export function ProductTraceabilityCard({ colors, onScan }: { colors: AppColors;
         <View className="min-w-0 flex-1 gap-1">
           <Text className="font-vietnam text-label-lg text-ink">{t("notifications.traceability")}</Text>
           <Text className="font-vietnam text-body-sm text-muted">
-            {t("products.seeTheFarmGrowingRegionAnd")}</Text>
+            {t(isThienThaoChicken ? "products.seePoultryFarmAndRaisingDetails" : "products.seeTheFarmGrowingRegionAnd")}</Text>
         </View>
       </View>
       <PrimaryBtn

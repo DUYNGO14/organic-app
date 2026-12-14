@@ -10,11 +10,10 @@ jobs:
       platform: android
       channel: preview
 
-  # Enable after configuring and testing a compatible iOS build.
-  # update_ios_preview:
-  #   name: Update iOS Preview
-  #   type: update
-  #   environment: preview
-  #   params:
-  #     platform: ios
-  #     channel: preview
+  update_ios_preview:
+    name: Update iOS Preview
+    type: update
+    environment: preview
+    params:
+      platform: ios
+      channel: preview

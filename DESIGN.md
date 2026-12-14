@@ -314,7 +314,7 @@ Mobile-first, thumb-reach commerce layout.
 - **Tablet (640-1024px):** 8-column grid, `1.5rem` margins, `1.25rem` gutters.
 - **Desktop (>1024px):** 12-column grid, max width `1280px`, `2rem` margins, `1.5rem` gutters.
 - **Rhythm:** 8pt system with 4pt half-steps for compact metadata and badges. `space-xs` (4px) micro-alignment, `space-sm` (8px) icon-text pairs, `space-md` (16px) card padding, `space-lg` (24px) section clusters, `space-xl` (32px) and `space-2xl` (40px) for major market sections.
-- **Sticky zones:** bottom navigation and the "Thêm vào giỏ" (Add to cart) sheet dock with `env(safe-area-inset-bottom)` padding. In dark mode they sit over a semi-translucent `#121614` scrim.
+- **Sticky zones:** native mobile tab bars follow their platform safe-area behavior. The "Thêm vào giỏ" (Add to cart) sheet docks with bottom safe-area padding. Do not add a manually blurred or glass overlay to native navigation.
 
 ## Elevation & Depth
 
@@ -378,13 +378,9 @@ A soft, curvilinear shape language echoing leaves and seed pods.
 
 ### Bottom Navigation Bar
 
-- Docked, edge-to-edge bar attached to the bottom of the screen (not floating, not inset from the screen edges). Top corners are rounded (`rounded-t-xl`, 24px); bottom corners are square.
-- Clean line icons with labels in `label-sm`. Each tab is at least 48px tall and the full tab area is tappable.
-- The active destination is marked by a short, rounded indicator on the top edge of its tab. There is no pill behind the tab and no animated background.
-- Light: pure white surface; active destination in Brand Green `#006B35`; inactive destinations in the muted text color.
-- Dark: opaque `#121614` surface (no blur, no translucency); active destination in `#38C172`; inactive destinations in the muted text color. Same indicator.
-- Depth comes from a hairline top border in the border color, not from a drop shadow.
-- The bar extends into the bottom safe area: content is padded by the device bottom inset so icons and labels stay clear of the home indicator or gesture bar.
+- **iOS and Android:** use Expo Router `NativeTabs` and platform-native tab bar behavior. Preserve the five destinations, localized labels, and recognizable brand icons. Use the app's semantic primary tint for the selected destination; allow the platform to render inactive states and safe-area spacing.
+- **iOS Liquid Glass:** on iOS 26 and later, allow the system tab bar to render its native Liquid Glass material. On earlier iOS versions, use the normal native tab bar. Do not add a separate blur view, translucent custom bar, shadow, or manually drawn selection pill.
+- **Web:** use the custom docked `BottomTabBar`, edge-to-edge and attached to the bottom of the screen. Keep the existing rounded top corners, clean line icons, localized labels, tappable tab areas, active top indicator, semantic light/dark colors, hairline border, and bottom safe-area spacing. Do not apply the web styling rules to iOS or Android.
 
 ### Produce Origin Tracker & Freshness Gauge (domain-specific)
 

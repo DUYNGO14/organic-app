@@ -1,69 +1,89 @@
+import { useAppColors } from "@/hooks/use-app-colors";
+import { MainTabsShell } from "@/components/layout/MainTabsShell";
+import { NativeTabs } from "expo-router/native-tabs";
 import { useTranslation } from "react-i18next";
-import {
-  BottomTabBar,
-  MainHeader,
-  type BottomTabBarProps,
-} from "@/components/layout";
-import {
-  formatDeliveryAddress,
-  selectCartQuantity,
-  selectDeliveryAddress,
-  useCartStore,
-} from "@/features/cart/store/cart.store";
-import { useAuthStore } from "@/features/auth/auth.store";
-import { requestSignIn } from "@/features/auth/store/member-access";
-import { selectUnreadNotificationCount, useNotificationStore } from "@/features/notifications/store/notifications.store";
-import { router } from "expo-router";
-import { Tabs } from "expo-router/js-tabs";
-import { useWindowDimensions, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-
-function renderBottomTabBar(props: BottomTabBarProps) {
-  return <BottomTabBar {...props} />;
-}
 
 export default function MainLayout() {
   const { t } = useTranslation();
-  const { width } = useWindowDimensions();
-  const session = useAuthStore((state) => state.session);
-  const cartItemsCount = useCartStore(selectCartQuantity);
-  const address = useCartStore(selectDeliveryAddress);
-  const unreadNotificationsCount = useNotificationStore(selectUnreadNotificationCount);
-  const frameStyle = { paddingHorizontal: width >= 640 ? 8 : 0 };
+  const colors = useAppColors();
 
   return (
-    <View className="flex-1 bg-canvas">
-      <SafeAreaView className="bg-surface" edges={["top", "left", "right"]}>
-        <View className="w-full max-w-[1000px] self-center" style={frameStyle}>
-          <MainHeader
-            userName={session ? session.userData?.name?.trim() || t("account.adigoMember") : undefined}
-            cartItemsCount={session ? cartItemsCount : 0}
-            currentAddress={
-              session && address ? formatDeliveryAddress(address) : t("common.noDeliveryAddress")
-            }
-            onAddressClick={() => requestSignIn(() => router.navigate("/address-book"))}
-            onCartClick={() => requestSignIn(() => router.push("/cart"))}
-            unreadNotificationsCount={session ? unreadNotificationsCount : 0}
-            onNotificationClick={() => requestSignIn(() => router.push("/notifications"))}
-            onProfileClick={() => router.navigate("/(tabs)/profile")}
+    <MainTabsShell>
+      <NativeTabs
+        backBehavior="history"
+        labelStyle={{ fontFamily: "BeVietnamPro" }}
+        labelVisibilityMode="labeled"
+        tintColor={colors.primary}
+        iconColor={{ default: colors.muted, selected: colors.primary }}
+      >
+        <NativeTabs.Trigger
+          name="home"
+          disablePopToTop
+          disableScrollToTop
+          testID="tab-home"
+          accessibilityLabel={t("common.home")}
+        >
+          <NativeTabs.Trigger.Label>{t("common.home")}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: "house", selected: "house.fill" }}
+            md={{ default: "home", selected: "home_filled" }}
           />
-        </View>
-      </SafeAreaView>
-      <SafeAreaView className="flex-1" edges={["left", "right"]}>
-        <View className="w-full max-w-[1000px] flex-1 self-center" style={frameStyle}>
-          <Tabs
-            backBehavior="history"
-            screenOptions={{ headerShown: false, animation: "none" }}
-            tabBar={renderBottomTabBar}
-          >
-            <Tabs.Screen name="home" />
-            <Tabs.Screen name="categories" />
-            <Tabs.Screen name="farm" />
-            <Tabs.Screen name="orders" />
-            <Tabs.Screen name="profile" />
-          </Tabs>
-        </View>
-      </SafeAreaView>
-    </View>
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger
+          name="categories"
+          disablePopToTop
+          disableScrollToTop
+          testID="tab-categories"
+          accessibilityLabel={t("common.categories")}
+        >
+          <NativeTabs.Trigger.Label>
+            {t("common.categories")}
+          </NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: "square.grid.2x2", selected: "square.grid.2x2.fill" }}
+            md={{ default: "grid_view", selected: "grid_view" }}
+          />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger
+          name="farm"
+          disablePopToTop
+          disableScrollToTop
+          testID="tab-farm"
+          accessibilityLabel={t("common.farms")}
+        >
+          <NativeTabs.Trigger.Label>{t("common.farms")}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: "leaf", selected: "leaf.fill" }}
+            md={{ default: "eco", selected: "eco" }}
+          />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger
+          name="orders"
+          disablePopToTop
+          disableScrollToTop
+          testID="tab-orders"
+          accessibilityLabel={t("common.orders")}
+        >
+          <NativeTabs.Trigger.Label>{t("common.orders")}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: "list.clipboard", selected: "list.clipboard.fill" }}
+            md={{ default: "receipt_long", selected: "receipt_long" }}
+          />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger
+          name="profile"
+          disablePopToTop
+          disableScrollToTop
+          testID="tab-profile"
+          accessibilityLabel={t("common.account")}
+        >
+          <NativeTabs.Trigger.Label>{t("common.account")}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: "person.crop.circle", selected: "person.crop.circle.fill" }}
+            md={{ default: "person", selected: "person" }}
+          />
+        </NativeTabs.Trigger>
+      </NativeTabs>
+    </MainTabsShell>
   );
 }

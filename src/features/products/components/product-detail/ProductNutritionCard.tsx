@@ -5,11 +5,12 @@ import { Activity, Award, Utensils } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { DetailCard } from "./DetailCard";
 
-const mealIdeas = ["products.smoothies", "products.freshSalads", "products.stirFries"];
+const defaultMealIdeas = ["products.smoothies", "products.freshSalads", "products.stirFries"];
 const mealMarks = ["◉", "✿", "⌁"];
 
 export function ProductNutritionCard({ spec, colors }: { spec: ProductDetailSpec; colors: AppColors }) {
   const { t, localize } = useAppTranslation();
+  const servingIdeas = spec.servingIdeas ?? defaultMealIdeas;
   return (
     <DetailCard>
       <View className="mb-3 flex-row items-center gap-2"><Activity color={colors.secondary} size={22} /><Text className="font-vietnam text-title-md text-ink">{t("products.nutritionHighlights")}</Text></View>
@@ -26,7 +27,7 @@ export function ProductNutritionCard({ spec, colors }: { spec: ProductDetailSpec
       <View className="mt-4">
         <View className="mb-2 flex-row items-center gap-2"><Utensils color={colors.primary} size={18} /><Text className="font-vietnam text-body-emphasis text-ink">{t("products.quickServingIdeas")}</Text></View>
         <View className="flex-row gap-2">
-          {mealIdeas.map((label, index) => (
+          {servingIdeas.map((label, index) => (
             <View key={label} className="flex-1 items-center rounded-xl bg-surface-container-low p-3">
               <View className="mb-2 h-10 w-10 items-center justify-center rounded-full bg-surface-container-lowest"><Text className="font-vietnam text-title-md text-secondary">{mealMarks[index]}</Text></View>
               <Text className="text-center font-vietnam text-label-sm text-ink">{t(label)}</Text>

@@ -11,6 +11,7 @@ import type { LucideIcon } from "lucide-react-native";
 import {
   Apple,
   Carrot,
+  Drumstick,
   Egg,
   Flower2,
   Leaf,
@@ -33,6 +34,7 @@ export const productCategories: ProductCategory[] = [
   { id: "mushrooms", label: "Nấm & mầm", count: 12, Icon: Sprout },
   { id: "grains", label: "Gạo ngũ cốc", count: 10, Icon: Wheat },
   { id: "herbs", label: "Gia vị mộc", count: 9, Icon: Flower2 },
+  { id: "meat", label: "Thịt", count: 1, Icon: Drumstick },
 ];
 
 const homeProductById = new Map(
@@ -195,8 +197,22 @@ const herbProduct: CatalogProduct = {
   harvestOrder: 8,
 };
 
+const thienThaoChicken: CatalogProduct = {
+  id: "thien-thao-chicken",
+  name: "Gà Thiên Thảo",
+  subtitle: "Chọn quy cách: nguyên con, nửa con hoặc gà sống",
+  origin: "ADIGO",
+  price: 390_000,
+  image: require("@/assets/images/farm/free-range-chickens.jpg"),
+  badge: "Sản phẩm mới",
+  categoryIds: ["meat"],
+  seasonTags: [],
+  harvestOrder: 9,
+};
+
 export const catalogProducts: CatalogProduct[] = [
   ...baseProducts,
   ...featuredGreenProducts,
   herbProduct,
+  thienThaoChicken,
 ];
