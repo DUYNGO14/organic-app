@@ -60,7 +60,7 @@ export async function resolveLocationAddress(
   const formattedStreet = firstLine && /^\d[\w/.-]*\s+\S/.test(firstLine) ? firstLine : "";
   result.address = street && streetNumber
     ? (street === streetNumber || street.startsWith(`${streetNumber} `) ? street : `${streetNumber} ${street}`)
-    : formattedStreet || street;
+    : street || formattedStreet || firstLine || place.name?.trim() || "";
   const administrativeParts = addressParts([place.district, place.subregion, place.city, ...formattedDivisions]);
   const provinceNames = addressParts([place.region, place.city, ...formattedDivisions]).map((name) =>
     provinceAliases[normalizeDivision(name)] ?? name,
@@ -106,6 +106,22 @@ export async function resolveLocationAddress(
         });
       }
     }
+  }
+
+  // Reverse geocoding can return useful labels that are missing from the
+  // administrative divisions catalog. Keep those values visible so the user
+  // can review or edit them instead of dropping the whole partial address.
+  if (!result.province) result.province = place.region?.trim() || "";
+  if (!result.district) {
+    result.district = place.district?.trim() || place.subregion?.trim() || "";
+  }
+  if (!result.district && place.city?.trim() && normalizeDivision(place.city) !== normalizeDivision(result.province)) {
+    result.district = place.city.trim();
+  }
+  if (!result.ward && result.district && place.city?.trim() &&
+      normalizeDivision(place.city) !== normalizeDivision(result.district) &&
+      normalizeDivision(place.city) !== normalizeDivision(result.province)) {
+    result.ward = place.city.trim();
   }
 
   return result;

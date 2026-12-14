@@ -17,6 +17,8 @@ const schema = z
   .object({
     EXPO_PUBLIC_API_URL: optionalHttpUrl,
     EXPO_PUBLIC_UPLOAD_URL: optionalHttpUrl,
+    EXPO_PUBLIC_URL_GEOAPIFY: optionalHttpUrl,
+    EXPO_PUBLIC_API_KEY_GEOAPIFY: optionalPublicClientId,
     EXPO_PUBLIC_CATALOG_API_ENABLED: z.stringbool().default(false),
     EXPO_PUBLIC_APP_ENV: z
       .preprocess(
@@ -43,6 +45,8 @@ const schema = z
 export const env = schema.parse({
   EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL,
   EXPO_PUBLIC_UPLOAD_URL: process.env.EXPO_PUBLIC_UPLOAD_URL,
+  EXPO_PUBLIC_URL_GEOAPIFY: process.env.EXPO_PUBLIC_URL_GEOAPIFY,
+  EXPO_PUBLIC_API_KEY_GEOAPIFY: process.env.EXPO_PUBLIC_API_KEY_GEOAPIFY,
   EXPO_PUBLIC_CATALOG_API_ENABLED: process.env.EXPO_PUBLIC_CATALOG_API_ENABLED,
   EXPO_PUBLIC_APP_ENV: process.env.EXPO_PUBLIC_APP_ENV,
   EXPO_PUBLIC_MEDIA_CLIENT_ANDROID: process.env.EXPO_PUBLIC_MEDIA_CLIENT_ANDROID,

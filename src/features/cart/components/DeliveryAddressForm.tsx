@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import {
   Checkbox,
   FieldFrame,
@@ -6,10 +5,15 @@ import {
   PhoneInput,
   PrimaryBtn,
 } from "@/components/common";
+import { SheetFooter } from "@/components/common/BottomSheet";
 import { SheetTextInput } from "@/components/common/Input/SheetTextInput";
-import type { DivisionLevel, DivisionMode } from "@/features/cart/api/address-divisions";
-import type { DeliveryAddress } from "@/features/cart/store/cart.store";
+import type {
+  DivisionLevel,
+  DivisionMode,
+} from "@/features/cart/api/address-divisions";
+import { geoapifyApi } from "@/features/cart/api/geoapify.api";
 import { resolveLocationAddress } from "@/features/cart/api/location-address";
+import type { DeliveryAddress } from "@/features/cart/store/cart.store";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import * as Location from "expo-location";
@@ -23,8 +27,15 @@ import {
   Tag,
   UserRound,
 } from "lucide-react-native";
-import { useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PropsWithChildren,
+  type ReactNode,
+} from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   Keyboard,
   Linking,
@@ -37,36 +48,40 @@ import {
 } from "react-native";
 import { NativeViewGestureHandler } from "react-native-gesture-handler";
 import { z } from "zod";
-import { SheetFooter } from "@/components/common/BottomSheet";
-import { AddressDivisionPicker, divisionLabelKeys } from "./AddressDivisionPicker";
+import {
+  AddressDivisionPicker,
+  divisionLabelKeys,
+} from "./AddressDivisionPicker";
 
-const addressSchema = z.object({
-  name: z.string().trim().min(2, "cart.enterTheRecipientSName"),
-  phone: z
-    .string()
-    .transform((value) =>
-      value.replace(/[^\d+]/g, "").replace(/^(?:\+84|0084|0)/, ""),
-    )
-    .pipe(
-      z
-        .string()
-        .regex(
-          /^[35789]\d{8}$/,
-          "cart.enterAValidVietnamesePhoneNumber",
-        ),
-    ),
-  province: z.string().trim().min(2, "cart.enterTheProvinceOrCity"),
-  district: z.string().trim(),
-  divisionMode: z.enum(["current", "legacy"]),
-  ward: z.string().trim().min(2, "cart.enterTheWardOrCommune"),
-  address: z.string().trim().min(5, "cart.enterYourCompleteDeliveryAddress"),
-  label: z.enum(["home", "office"]),
-  note: z.string().trim().max(240, "cart.keepTheNoteTo240Characters"),
-  makeDefault: z.boolean(),
-}).refine((values) => values.divisionMode === "current" || values.district.length > 0, {
-  path: ["district"],
-  message: "cart.chooseADistrict",
-});
+const addressSchema = z
+  .object({
+    name: z.string().trim().min(2, "cart.enterTheRecipientSName"),
+    phone: z
+      .string()
+      .transform((value) =>
+        value.replace(/[^\d+]/g, "").replace(/^(?:\+84|0084|0)/, ""),
+      )
+      .pipe(
+        z
+          .string()
+          .regex(/^[35789]\d{8}$/, "cart.enterAValidVietnamesePhoneNumber"),
+      ),
+    province: z.string().trim().min(2, "cart.enterTheProvinceOrCity"),
+    district: z.string().trim(),
+    divisionMode: z.enum(["current", "legacy"]),
+    ward: z.string().trim().min(2, "cart.enterTheWardOrCommune"),
+    address: z.string().trim().min(5, "cart.enterYourCompleteDeliveryAddress"),
+    label: z.enum(["home", "office"]),
+    note: z.string().trim().max(240, "cart.keepTheNoteTo240Characters"),
+    makeDefault: z.boolean(),
+  })
+  .refine(
+    (values) => values.divisionMode === "current" || values.district.length > 0,
+    {
+      path: ["district"],
+      message: "cart.chooseADistrict",
+    },
+  );
 
 type AddressFormValues = z.input<typeof addressSchema>;
 type AddressTextField = "name" | "address" | "note";
@@ -79,6 +94,23 @@ const quickNotes = [
   "cart.call15MinutesAhead",
   "cart.leaveWithReceptionOrSecurity",
 ];
+
+function waitForTimeoutOrAbort(milliseconds: number, signal: AbortSignal) {
+  return new Promise<"timeout" | "aborted">((resolve) => {
+    if (signal.aborted) {
+      resolve("aborted");
+      return;
+    }
+    const finish = (result: "timeout" | "aborted") => {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", onAbort);
+      resolve(result);
+    };
+    const onAbort = () => finish("aborted");
+    const timer = setTimeout(() => finish("timeout"), milliseconds);
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
 
 function AddressFormSection({
   title,
@@ -127,7 +159,8 @@ export function DeliveryAddressForm({
       address: address?.address ?? "",
       province: address?.province ?? "",
       district: address?.district ?? "",
-      divisionMode: address?.divisionMode ?? (address?.district ? "legacy" : "current"),
+      divisionMode:
+        address?.divisionMode ?? (address?.district ? "legacy" : "current"),
       ward: address?.ward ?? "",
       label: address?.label ?? "home",
       note: address?.note ?? "",
@@ -147,9 +180,12 @@ export function DeliveryAddressForm({
   });
   const firstError = Object.values(errors)[0]?.message;
 
-  useEffect(() => () => {
-    locationRequest.current?.abort();
-  }, []);
+  useEffect(
+    () => () => {
+      locationRequest.current?.abort();
+    },
+    [],
+  );
 
   const submit = handleSubmit((values) => {
     const result = addressSchema.safeParse(values);
@@ -164,7 +200,11 @@ export function DeliveryAddressForm({
     onSave(address, makeDefault);
   });
 
-  function selectDivision(level: DivisionLevel, name: string, mode: DivisionMode) {
+  function selectDivision(
+    level: DivisionLevel,
+    name: string,
+    mode: DivisionMode,
+  ) {
     if (level === "province" && (name !== province || mode !== divisionMode)) {
       setValue("divisionMode", mode, { shouldDirty: true });
       setValue("district", "");
@@ -179,29 +219,50 @@ export function DeliveryAddressForm({
   }
 
   function renderDivision(level: DivisionLevel, value: string) {
-    const helperText = level === "district" && divisionMode === "current"
-      ? t("cart.chooseTheAddressFormatWithA")
-      : level !== "province" && !province
-        ? t("cart.chooseAProvinceOrCityFirst")
-        : level === "ward" && divisionMode === "legacy" && !district
-          ? t("cart.chooseADistrictFirst")
-          : undefined;
+    const helperText =
+      level === "district" && divisionMode === "current"
+        ? t("cart.chooseTheAddressFormatWithA")
+        : level !== "province" && !province
+          ? t("cart.chooseAProvinceOrCityFirst")
+          : level === "ward" && divisionMode === "legacy" && !district
+            ? t("cart.chooseADistrictFirst")
+            : undefined;
     const label = t(divisionLabelKeys[level]);
     return (
-      <FieldFrame label={label} required={level !== "district" || divisionMode === "legacy"} error={errors[level]?.message ? t(errors[level].message) : undefined} helperText={helperText}>
+      <FieldFrame
+        label={label}
+        required={level !== "district" || divisionMode === "legacy"}
+        error={errors[level]?.message ? t(errors[level].message) : undefined}
+        helperText={helperText}
+      >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={value ? `${label}: ${value}` : t("cart.select2", { productLabel: label })}
+          accessibilityLabel={
+            value
+              ? `${label}: ${value}`
+              : t("cart.select2", { productLabel: label })
+          }
           accessibilityState={{ disabled: locating || Boolean(helperText) }}
           disabled={locating || Boolean(helperText)}
-          className={cn("min-h-12 flex-row items-center gap-2 rounded border bg-surface-soft px-4 py-2 active:bg-surface-container", errors[level] ? "border-danger" : "border-border")}
+          className={cn(
+            "min-h-12 flex-row items-center gap-2 rounded border bg-surface-soft px-4 py-2 active:bg-surface-container",
+            errors[level] ? "border-danger" : "border-border",
+          )}
           onPress={() => {
             Keyboard.dismiss();
             setPickerLevel(level);
           }}
         >
-          <Text className={cn("flex-1 font-vietnam text-body-md", value ? "text-ink" : "text-muted")}>
-            {value || t("cart.select2", { productLabel: label.toLocaleLowerCase("vi-VN") })}
+          <Text
+            className={cn(
+              "flex-1 font-vietnam text-body-md",
+              value ? "text-ink" : "text-muted",
+            )}
+          >
+            {value ||
+              t("cart.select2", {
+                productLabel: label.toLocaleLowerCase("vi-VN"),
+              })}
           </Text>
           <ChevronRight color={colors.muted} size={19} />
         </Pressable>
@@ -225,7 +286,11 @@ export function DeliveryAddressForm({
             inputClassName="bg-surface-soft"
             label={label}
             required={name !== "note"}
-            error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
+            error={
+              fieldState.error?.message
+                ? t(fieldState.error.message)
+                : undefined
+            }
             onBlur={field.onBlur}
             onChangeText={(value) => {
               if (fieldState.error) clearErrors(name);
@@ -244,7 +309,12 @@ export function DeliveryAddressForm({
     const { signal } = request;
     locationRequest.current = request;
     let timeout: ReturnType<typeof setTimeout> | undefined;
-    let stage: "permission" | "gps" | "reverse-geocode" | "address-matching" = "permission";
+    let stage:
+      | "permission"
+      | "gps"
+      | "reverse-geocode"
+      | "geoapify"
+      | "address-matching" = "permission";
     Keyboard.dismiss();
     setLocating(true);
     setLocationMessage("");
@@ -252,15 +322,18 @@ export function DeliveryAddressForm({
     try {
       const currentPermission = await Location.getForegroundPermissionsAsync();
       if (signal.aborted) return;
-      const { granted, canAskAgain } = !currentPermission.granted && currentPermission.canAskAgain
-        ? await Location.requestForegroundPermissionsAsync()
-        : currentPermission;
+      const { granted, canAskAgain } =
+        !currentPermission.granted && currentPermission.canAskAgain
+          ? await Location.requestForegroundPermissionsAsync()
+          : currentPermission;
       if (signal.aborted) return;
       if (!granted) {
         setShowLocationSettings(!canAskAgain);
-        setLocationMessage(canAskAgain
-          ? t("cart.allowLocationAccessToFillIn")
-          : t("cart.enableLocationAccessForThisApp"));
+        setLocationMessage(
+          canAskAgain
+            ? t("cart.allowLocationAccessToFillIn")
+            : t("cart.enableLocationAccessForThisApp"),
+        );
         return;
       }
       setCoordinates(null);
@@ -278,7 +351,9 @@ export function DeliveryAddressForm({
         setLocating(false);
         setLocationMessage(t("cart.findingYourAddressTookTooLong"));
       }, 35_000);
-      signal.addEventListener("abort", () => clearTimeout(timeout), { once: true });
+      signal.addEventListener("abort", () => clearTimeout(timeout), {
+        once: true,
+      });
 
       const { coords } = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.High,
@@ -292,19 +367,76 @@ export function DeliveryAddressForm({
           accuracyMeters: coords.accuracy,
         });
       }
+      clearTimeout(timeout);
       stage = "reverse-geocode";
-      const places = await Location.reverseGeocodeAsync(coords);
-      if (signal.aborted) return;
-      const [place] = places;
-      if (__DEV__) {
-        console.info("[DeliveryLocation] Reverse geocode result", {
-          count: places.length,
-          selectedAddress: place ?? null,
-        });
+      let place: Location.LocationGeocodedAddress | null = null;
+      try {
+        const nativeResult = Location.reverseGeocodeAsync(coords).then(
+          ([first]) => first ?? null,
+        );
+        const timeoutController = new AbortController();
+        const stopTimeoutOnCancel = () => timeoutController.abort();
+        signal.addEventListener("abort", stopTimeoutOnCancel, { once: true });
+        try {
+          const nativeTimeout = waitForTimeoutOrAbort(
+            3_000,
+            timeoutController.signal,
+          ).then(() => null);
+          place = await Promise.race([nativeResult, nativeTimeout]);
+        } finally {
+          signal.removeEventListener("abort", stopTimeoutOnCancel);
+          timeoutController.abort();
+        }
+        if (!place && !signal.aborted && __DEV__) {
+          console.info(
+            "[DeliveryLocation] Native reverse geocode unavailable; trying Geoapify",
+          );
+        }
+      } catch (error) {
+        if (!signal.aborted && __DEV__) {
+          console.info("[DeliveryLocation] Native reverse geocode failed", {
+            errorName: error instanceof Error ? error.name : "unknown",
+          });
+        }
       }
+      if (signal.aborted) return;
+      if (!place) {
+        stage = "geoapify";
+        try {
+          place = await geoapifyApi.reverse(coords, signal);
+          if (__DEV__)
+            console.info("[DeliveryLocation] Geoapify fallback result", {
+              found: Boolean(place),
+            });
+        } catch (error) {
+          if (!signal.aborted && __DEV__) {
+            console.info("[DeliveryLocation] Geoapify fallback failed", {
+              status:
+                typeof error === "object" &&
+                error !== null &&
+                "response" in error
+                  ? ((error as { response?: { status?: number } }).response
+                      ?.status ?? null)
+                  : null,
+              errorName: error instanceof Error ? error.name : "unknown",
+            });
+          }
+        }
+      }
+      if (signal.aborted) return;
+      if (!place) {
+        setLocationMessage(t("cart.weFoundYourLocationButCouldn"));
+        return;
+      }
+      if (__DEV__)
+        console.info("[DeliveryLocation] Reverse geocode result", {
+          source: stage,
+          found: true,
+        });
       stage = "address-matching";
       const preferredMode = getValues("divisionMode");
-      const fields = place && await resolveLocationAddress(place, preferredMode, signal);
+      const fields =
+        place ? await resolveLocationAddress(place, preferredMode, signal) : null;
       if (signal.aborted) return;
       if (__DEV__) {
         console.info("[DeliveryLocation] Matched address", {
@@ -312,20 +444,36 @@ export function DeliveryAddressForm({
           fields: fields ?? null,
         });
       }
-      if (!fields || (!fields.province && !fields.address)) {
+      if (
+        !fields ||
+        (!fields.province &&
+          !fields.district &&
+          !fields.ward &&
+          !fields.address)
+      ) {
         setLocationMessage(t("cart.weFoundYourLocationButCouldn"));
         return;
       }
-      const addressFields = ["divisionMode", "province", "district", "ward", "address"] as const;
+      const addressFields = [
+        "divisionMode",
+        "province",
+        "district",
+        "ward",
+        "address",
+      ] as const;
       for (const field of addressFields) {
         setValue(field, fields[field], { shouldDirty: true });
       }
       clearErrors([...addressFields]);
-      const hasFullAddress = fields.ward && fields.address.length >= 5
-        && (fields.divisionMode === "current" || fields.district);
-      setLocationMessage(hasFullAddress
-        ? t("cart.weFilledInTheAddressFrom")
-        : t("cart.weFilledInPartOfThe"));
+      const hasFullAddress =
+        fields.ward &&
+        fields.address.length >= 5 &&
+        (fields.divisionMode === "current" || fields.district);
+      setLocationMessage(
+        hasFullAddress
+          ? t("cart.weFilledInTheAddressFrom")
+          : t("cart.weFilledInPartOfThe"),
+      );
     } catch (error) {
       if (!signal.aborted) {
         if (__DEV__) {
@@ -380,7 +528,11 @@ export function DeliveryAddressForm({
                   required
                   inputComponent={SheetTextInput}
                   label={t("common.phoneNumber")}
-                  error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
+                  error={
+                    fieldState.error?.message
+                      ? t(fieldState.error.message)
+                      : undefined
+                  }
                   onBlur={field.onBlur}
                   onChangeText={(value) => {
                     clearErrors("phone");
@@ -405,7 +557,9 @@ export function DeliveryAddressForm({
                   <PrimaryBtn
                     variant="secondary"
                     title={
-                      locating ? t("cart.gettingYourLocation") : t("cart.useCurrentLocation")
+                      locating
+                        ? t("cart.gettingYourLocation")
+                        : t("cart.useCurrentLocation")
                     }
                     disabled={locating}
                     leadingIcon={
@@ -425,9 +579,13 @@ export function DeliveryAddressForm({
                     <PrimaryBtn
                       variant="ghost"
                       title={t("cart.openAppSettings")}
-                      onPress={() => void Linking.openSettings().catch(() => {
-                        setLocationMessage(t("cart.couldNotOpenAppSettingsOn"));
-                      })}
+                      onPress={() =>
+                        void Linking.openSettings().catch(() => {
+                          setLocationMessage(
+                            t("cart.couldNotOpenAppSettingsOn"),
+                          );
+                        })
+                      }
                     />
                   ) : null}
                   {coordinates ? (
@@ -502,29 +660,31 @@ export function DeliveryAddressForm({
               multiline: true,
             })}
             <View className="flex-row flex-wrap gap-2">
-              {quickNotes.map((key) => t(key)).map((note) => (
-                <NativeViewGestureHandler key={note} disallowInterruption>
-                  <Pressable
-                    accessibilityRole="button"
-                    className="min-h-12 justify-center rounded-full bg-surface-container px-3"
-                    onPress={() => {
-                      const parts = getValues("note")
-                        .split(" · ")
-                        .map((part) => part.trim())
-                        .filter(Boolean);
-                      if (!parts.includes(note))
-                        setValue(
-                          "note",
-                          [...parts, note].join(" · ").slice(0, 240),
-                        );
-                    }}
-                  >
-                    <Text className="font-vietnam text-label-md text-primary">
-                      {note}
-                    </Text>
-                  </Pressable>
-                </NativeViewGestureHandler>
-              ))}
+              {quickNotes
+                .map((key) => t(key))
+                .map((note) => (
+                  <NativeViewGestureHandler key={note} disallowInterruption>
+                    <Pressable
+                      accessibilityRole="button"
+                      className="min-h-12 justify-center rounded-full bg-surface-container px-3"
+                      onPress={() => {
+                        const parts = getValues("note")
+                          .split(" · ")
+                          .map((part) => part.trim())
+                          .filter(Boolean);
+                        if (!parts.includes(note))
+                          setValue(
+                            "note",
+                            [...parts, note].join(" · ").slice(0, 240),
+                          );
+                      }}
+                    >
+                      <Text className="font-vietnam text-label-md text-primary">
+                        {note}
+                      </Text>
+                    </Pressable>
+                  </NativeViewGestureHandler>
+                ))}
             </View>
             <Controller
               control={control}

@@ -28,7 +28,7 @@ function RewardCard({
     <View className="w-64 overflow-hidden rounded-xl border border-card-border bg-surface p-3">
       <View className="h-28 overflow-hidden rounded-lg bg-surface-container">
         <Image
-          source={{ uri: reward.image }}
+          source={typeof reward.image === "string" ? { uri: reward.image } : reward.image}
           contentFit="cover"
           style={StyleSheet.absoluteFill}
         />

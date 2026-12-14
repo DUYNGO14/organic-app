@@ -2,7 +2,7 @@ name: ADIGO Deploy to Production
 
 on:
   push:
-    branches: ['main']
+    branches: ["release/*"]
 
 # Production builds and updates share this group across workflow files.
 concurrency:

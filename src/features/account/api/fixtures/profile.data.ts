@@ -65,7 +65,7 @@ export type GreenReward = {
   description: string;
   badge: string;
   points: number;
-  image: string;
+  image: string | number;
 };
 
 export const greenRewards: readonly GreenReward[] = [

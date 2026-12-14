@@ -7,7 +7,7 @@ export type HomeBanner = {
   eyebrow: string;
   title: string;
   description: string;
-  image: string;
+  image: string | number;
   actionLabel: string;
 };
 
@@ -28,39 +28,42 @@ const eggsImage =
 const riceImage =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuDXrUd1PSdH22wJKdyyUGxNURtWZOtnUTjYVbfltNWNt6nXz27RWU8FHeYWysNsZaQ8I336fBZ9cJ7rIBCiFy3TzaXJKgQ1aYwx5lr-eoFEuhc7qQ6dZRWUdF-qAhcYnlBVaWrTZSJJ_-mRFNHm0N6wf3I2HiayD4jn0OdgDowIPVueAgtVlXWv_jtyI42akdTYxUtHZHYFwmza3r0K2JZfKNBaY5b-iNhMWpnDJd0";
 
+const chickenBanner = require("@/assets/images/banner/banner-chicken.png");
+const christmasBanner = require("@/assets/images/banner/banner-mery.png");
+const newYearBanner = require("@/assets/images/banner/banner-mery2.png");
+const tetBanner = require("@/assets/images/banner/banner-tet.png");
+
 export const homeBanners: HomeBanner[] = [
   {
-    id: "harvest",
-    eyebrow: "100% thuần khiết • VietGAP & USDA",
-    title: "Mùa vụ mới: Hái sớm từ Đà Lạt",
-    description: "Giảm ngay 25% đơn đầu tiên. Nhập mã ORGANICVIET",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDKQcyieg87ITzTbparvQWNaSBbVHOJHopCOPdqs8ip-_Pu_zXO40poAfuhNnmMih5H5IvZo0-WoNIUDHaKS6mzyetvbkVTSWfIJdenZ8lIqk_l5Znhnqk4oK2Uz9bC3r5Cyc61QUYFD67aaUX85qrviHDBO6jRTWfGOf3nss3QKTViveXPDZ9bdOA0w6g-GkqvfPntBoYafm5FDUg5RwYIbyOll3nYoSfcYQMBwzY",
-    actionLabel: "Khám phá ngay",
+    id: "chicken-launch",
+    eyebrow: "Mới tại ADIGO",
+    title: "Gà thảo dược chuẩn sạch",
+    description: "Thực phẩm tự nhiên, thơm ngon cho bữa cơm nhà.",
+    image: chickenBanner,
+    actionLabel: "Khám phá sản phẩm",
   },
   {
-    id: "traceability",
-    eyebrow: "Mỗi sản phẩm đều có câu chuyện",
-    title: "Biết rõ nông trại, an tâm mỗi bữa ăn",
-    description: "Quét mã QR để xem nhật ký canh tác và ngày thu hoạch.",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC9dsDkQYGVSrsNYRLV1FibXi2AAwtlXwyljsUDZQGke6Tfqaf2bmM4i7Yx9HiiX-62MVn8sVVNuOMcLDodbXqIOqC77Ll7LdVUinAIbaLhBr7ZX6o9145OUtK1mQf9_lhRRj8Sl8ek20gzujr6YBxtUStY3foMb4c5h42P2q0ztA6Vo4fa9ZYdyp4H3e6MztsVpEOQss10XjKwuiykQ3aG5bl34N4CXUEcwkjMXGo",
-    actionLabel: "Xem nông trại",
+    id: "christmas",
+    eyebrow: "Giáng sinh an lành",
+    title: "Sống xanh Organic",
+    description: "Thực phẩm hữu cơ cho mùa lễ hội ấm áp.",
+    image: christmasBanner,
+    actionLabel: "Khám phá sản phẩm",
   },
   {
-    id: "fresh",
-    eyebrow: "Tươi ngon mỗi ngày",
-    title: "Thu hoạch buổi sáng, giao đến tận nhà",
-    description: "Rau củ theo mùa được chọn lọc từ các nông trại địa phương.",
-    image: tomatoesImage,
-    actionLabel: "Xem sản phẩm",
+    id: "new-year-2027",
+    eyebrow: "Chào năm mới 2027",
+    title: "Sống xanh Organic",
+    description: "Thực phẩm hữu cơ cho năm mới an lành.",
+    image: newYearBanner,
+    actionLabel: "Khám phá sản phẩm",
   },
   {
-    id: "flash-sale-12-12",
-    eyebrow: "Hẹn bạn ngày 12/12",
-    title: "Flash Sale 12/12",
-    description: "Đón ưu đãi rau củ tươi ngon cho bữa ăn gia đình.",
-    image: tomatoesImage,
+    id: "tet",
+    eyebrow: "Đón Tết xanh",
+    title: "Trọn vị Organic",
+    description: "Thực phẩm xanh cho mâm cơm sum vầy.",
+    image: tetBanner,
     actionLabel: "Khám phá sản phẩm",
   },
 ];
