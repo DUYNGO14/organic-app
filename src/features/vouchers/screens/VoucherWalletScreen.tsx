@@ -1,0 +1,136 @@
+import { ScrollToTopButton } from "@/components/common";
+import { StackHeader } from "@/components/layout";
+import { useAppColors } from "@/hooks/use-app-colors";
+import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
+import { router } from "expo-router";
+import { Ticket } from "lucide-react-native";
+import { useRef, useState } from "react";
+import { Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  demoVouchers,
+  getVoucherStatus,
+  type DemoVoucher,
+} from "../api/fixtures/voucher.data";
+import { VoucherCard } from "../components/VoucherCard";
+import { VoucherConditionsSheet } from "../components/VoucherConditionsSheet";
+import {
+  VoucherFilters,
+  type VoucherFilter,
+} from "../components/VoucherFilters";
+import { useVoucherNow } from "../hooks/use-voucher-now";
+import { useVoucherStore } from "../store/voucher.store";
+import { applyDemoVoucher } from "../voucher.actions";
+
+export function VoucherWalletScreen() {
+  const colors = useAppColors();
+  const listRef = useRef<FlashListRef<DemoVoucher>>(null);
+  const scrollToTop = useScrollToTopVisibility();
+  const now = useVoucherNow();
+  const collectedIds = useVoucherStore((state) => state.collectedIds);
+  const [filter, setFilter] = useState<VoucherFilter>("all");
+  const [selectedVoucher, setSelectedVoucher] = useState<DemoVoucher | null>(
+    null,
+  );
+  const collected = demoVouchers.filter((voucher) =>
+    collectedIds.includes(voucher.id),
+  );
+  const rows = collected.filter(
+    (voucher) => filter === "all" || voucher.category === filter,
+  );
+
+  function changeFilter(value: VoucherFilter) {
+    setFilter(value);
+    listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    scrollToTop.hide();
+  }
+
+  return (
+    <SafeAreaView className="flex-1 bg-canvas">
+      <StackHeader
+        title="Ví Voucher của tôi"
+        onBack={() =>
+          router.canGoBack() ? router.back() : router.replace("/(tabs)/profile")
+        }
+      />
+      <FlashList
+        ref={listRef}
+        data={rows}
+        keyExtractor={(voucher) => voucher.id}
+        renderItem={({ item: voucher }) => (
+          <View className="px-4 pb-3">
+            <VoucherCard
+              voucher={voucher}
+              collected
+              actionLabel="Dùng ngay"
+              onAction={
+                getVoucherStatus(voucher, now) === "active"
+                  ? () => applyDemoVoucher(voucher)
+                  : undefined
+              }
+              onDetails={() => setSelectedVoucher(voucher)}
+              now={now}
+            />
+          </View>
+        )}
+        extraData={now}
+        ListHeaderComponent={
+          <View>
+            <View className="mx-4 mt-4 flex-row items-center gap-3 rounded-lg border border-card-border bg-surface p-4">
+              <View className="h-12 w-12 items-center justify-center rounded-full bg-primary-container">
+                <Ticket color={colors.onPrimaryContainer} size={25} />
+              </View>
+              <View className="min-w-0 flex-1">
+                <Text className="font-vietnam text-body-emphasis text-ink">
+                  Mã ưu đãi đã lưu
+                </Text>
+                <Text className="font-vietnam text-body-sm text-muted">
+                  Sưu tầm và dùng cho đơn hàng tiếp theo.
+                </Text>
+              </View>
+              <Text className="font-vietnam text-headline-sm tabular-nums text-primary">
+                {collected.length}
+              </Text>
+            </View>
+            <View className="my-4">
+              <VoucherFilters value={filter} onChange={changeFilter} />
+            </View>
+          </View>
+        }
+        ListEmptyComponent={
+          <View className="mx-4 mt-4 items-center gap-2 rounded-lg border border-card-border bg-surface p-7">
+            <Ticket color={colors.muted} size={32} />
+            <Text className="text-center font-vietnam text-body-emphasis text-ink">
+              Chưa có voucher nào ở mục này
+            </Text>
+            <Text className="text-center font-vietnam text-body-sm text-muted">
+              Hãy thử nhóm khác hoặc sưu tầm thêm ưu đãi mới.
+            </Text>
+          </View>
+        }
+        contentContainerStyle={{ paddingBottom: 32 }}
+        maintainVisibleContentPosition={{ disabled: true }}
+        onScroll={scrollToTop.onScroll}
+        scrollEventThrottle={32}
+        showsVerticalScrollIndicator={false}
+      />
+      {scrollToTop.visible && !selectedVoucher ? (
+        <ScrollToTopButton
+          onPress={(animated) =>
+            listRef.current?.scrollToOffset({ offset: 0, animated })
+          }
+        />
+      ) : null}
+      {selectedVoucher ? (
+        <VoucherConditionsSheet
+          voucher={selectedVoucher}
+          collected
+          now={now}
+          onClose={() => setSelectedVoucher(null)}
+          onAction={() => applyDemoVoucher(selectedVoucher)}
+        />
+      ) : null}
+    </SafeAreaView>
+  );
+}

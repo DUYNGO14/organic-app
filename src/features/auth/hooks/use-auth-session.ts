@@ -11,6 +11,7 @@ import { authKeys } from "./auth.keys";
 
 function activateSession(profile: SessionTokens["profile"]) {
   useAuthStore.getState().setSession({
+    userId: profile.userId,
     userData: { name: profile.name, email: profile.email },
   });
 }

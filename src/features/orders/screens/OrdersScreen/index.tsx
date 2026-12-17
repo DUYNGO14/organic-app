@@ -9,7 +9,7 @@ import { useAppTranslation } from "@/localization/content";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { ClipboardList, PackageSearch } from "lucide-react-native";
 import { useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
 import { OrderCard } from "../../components/OrderCard";
 import { OrderDetailSheet } from "../../components/OrderDetailSheet";
@@ -156,7 +156,7 @@ export default function OrdersScreen({
       <FlashList
         ref={listRef}
         className="flex-1 bg-canvas"
-        contentContainerStyle={{ padding: 16, paddingBottom: 72 }}
+        contentContainerStyle={{ padding: 16, paddingBottom: Platform.OS === "android" ? 112 : 72 }}
         data={visibleOrders}
         onScroll={scrollToTop.onScroll}
         scrollEventThrottle={32}

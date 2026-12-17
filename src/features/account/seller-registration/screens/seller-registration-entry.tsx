@@ -1,0 +1,56 @@
+import { PrimaryBtn } from "@/components/common";
+import { Redirect } from "expo-router";
+import { ActivityIndicator, Text, View } from "react-native";
+import { getSellerErrorMessage } from "../../seller-errors";
+import { useSellerStatus } from "../../seller-status/hooks/use-seller-status";
+import { useSellerApplication } from "../hooks/use-seller-application";
+import { useSellerOnboardingConfig } from "../hooks/use-seller-onboarding-config";
+import SellerRegistrationScreen from "./SellerRegistrationScreen";
+
+export default function SellerRegistrationEntry() {
+  const status = useSellerStatus();
+  const config = useSellerOnboardingConfig();
+  const resume =
+    status.data?.nextAction === "CONTINUE_APPLICATION" ||
+    status.data?.nextAction === "UPDATE_APPLICATION";
+  const id = resume ? status.data?.application?.id : undefined;
+  const detail = useSellerApplication(id);
+  const error =
+    (!status.data && status.error) ||
+    (!config.data && config.error) ||
+    (resume && !detail.data && detail.error);
+  if (error)
+    return (
+      <View className="flex-1 justify-center gap-4 bg-canvas p-6">
+        <Text className="font-vietnam text-body-md text-danger">
+          {getSellerErrorMessage(error, "Không thể tải hồ sơ.")}
+        </Text>
+        <PrimaryBtn
+          title="Thử lại"
+          onPress={() => {
+            void status.refetch();
+            void config.refetch();
+            if (id) void detail.refetch();
+          }}
+        />
+      </View>
+    );
+  if (status.isPending || config.isPending || (id && detail.isPending))
+    return (
+      <View className="flex-1 justify-center bg-canvas">
+        <ActivityIndicator />
+      </View>
+    );
+  if (!config.data || !status.data)
+    return <Text>Không có dữ liệu đăng ký.</Text>;
+  if (status.data.nextAction !== "START_APPLICATION" && !resume)
+    return <Redirect href="/seller-center" />;
+  if (resume && !id)
+    return <Text>Không tìm thấy mã hồ sơ. Vui lòng quay lại Hồ sơ.</Text>;
+  return (
+    <SellerRegistrationScreen
+      initialApplication={detail.data}
+      config={config.data}
+    />
+  );
+}

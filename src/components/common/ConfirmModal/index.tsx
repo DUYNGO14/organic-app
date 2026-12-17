@@ -2,8 +2,9 @@ import { useTranslation } from "react-i18next";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { CircleHelp, TriangleAlert, type LucideIcon } from "lucide-react-native";
 import { useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { FullWindowOverlay } from "react-native-screens";
 import { PrimaryBtn } from "../Button";
 
 export type ConfirmModalProps = {
@@ -12,6 +13,7 @@ export type ConfirmModalProps = {
   message?: string;
   confirmLabel: string;
   cancelLabel?: string;
+  showCancel?: boolean;
   variant?: "default" | "danger";
   icon?: LucideIcon;
   errorMessage?: string;
@@ -28,6 +30,7 @@ function OpenConfirmModal({
   message,
   confirmLabel,
   cancelLabel,
+  showCancel = true,
   variant = "default",
   icon,
   errorMessage,
@@ -62,8 +65,7 @@ function OpenConfirmModal({
     }
   }
 
-  return (
-    <Modal visible transparent animationType="fade" onRequestClose={requestClose}>
+  const content = (
       <SafeAreaView className="flex-1 bg-photo-scrim/60">
         <View className="flex-1 items-center justify-center px-4 py-6">
           <Pressable
@@ -98,15 +100,9 @@ function OpenConfirmModal({
                   ) : null}
                 </View>
                 <View className="flex-row flex-wrap gap-2">
-                  <View className="min-w-0 grow basis-28">
-                    <PrimaryBtn
-                      fullWidth
-                      title={cancelLabel ?? t("common.cancel")}
-                      variant="secondary"
-                      disabled={confirming}
-                      onPress={requestClose}
-                    />
-                  </View>
+                  {showCancel ? <View className="min-w-0 grow basis-28">
+                    <PrimaryBtn fullWidth title={cancelLabel ?? t("common.cancel")} variant="secondary" disabled={confirming} onPress={requestClose} />
+                  </View> : null}
                   <View className="min-w-0 grow basis-28">
                     <PrimaryBtn
                       fullWidth
@@ -123,8 +119,11 @@ function OpenConfirmModal({
           </View>
         </View>
       </SafeAreaView>
-    </Modal>
   );
+
+  return Platform.OS === "ios"
+    ? <FullWindowOverlay>{content}</FullWindowOverlay>
+    : <Modal visible transparent animationType="fade" onRequestClose={requestClose}>{content}</Modal>;
 }
 
 const styles = StyleSheet.create({

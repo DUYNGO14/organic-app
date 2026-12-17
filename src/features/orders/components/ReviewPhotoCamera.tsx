@@ -2,14 +2,13 @@ import { useTranslation } from "react-i18next";
 import { PermissionPanel, PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { useCameraAccess } from "@/hooks/use-camera-access";
+import { CameraView } from "expo-camera";
 import { Image } from "expo-image";
 import { Camera } from "lucide-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  AppState,
-  Linking,
   Modal,
   StyleSheet,
   Text,
@@ -28,37 +27,13 @@ export function ReviewPhotoCamera({
   const colors = useAppColors();
   const camera = useRef<CameraView>(null);
   const capturing = useRef(false);
-  const [permission, requestPermission, getPermission] = useCameraPermissions();
-  const [appState, setAppState] = useState(AppState.currentState);
-  const [requesting, setRequesting] = useState(false);
   const [ready, setReady] = useState(false);
+  const onBackground = useCallback(() => setReady(false), []);
+  const { permission, appState, requesting, permissionError, requestAccess } = useCameraAccess({ onBackground });
   const [takingPhoto, setTakingPhoto] = useState(false);
   const [cameraError, setCameraError] = useState(false);
   const [message, setMessage] = useState("");
   const [photoUri, setPhotoUri] = useState<string | null>(null);
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener("change", (state) => {
-      setAppState(state);
-      if (state === "active") void getPermission().catch(() => {});
-      else if (state === "background") setReady(false);
-    });
-    return () => subscription.remove();
-  }, [getPermission]);
-
-  async function enableCamera() {
-    if (requesting) return;
-    setMessage("");
-    setRequesting(true);
-    try {
-      if (permission?.canAskAgain === false) await Linking.openSettings();
-      else await requestPermission();
-    } catch {
-      setMessage(t("orders.couldNotGrantCameraAccessPlease"));
-    } finally {
-      setRequesting(false);
-    }
-  }
 
   async function takePhoto() {
     const activeCamera = camera.current;
@@ -97,9 +72,9 @@ export function ReviewPhotoCamera({
             )}
             actionLabel={t(cameraError ? "cart.tryAgain" : permission.canAskAgain ? "orders.allowCameraAccess" : "cart.openAppSettings")}
             cancelLabel={t("permissions.notNow")}
-            error={message}
+            error={permissionError ? t("orders.couldNotGrantCameraAccessPlease") : message}
             loading={requesting}
-            onAction={cameraError ? () => setCameraError(false) : () => void enableCamera()}
+            onAction={cameraError ? () => setCameraError(false) : () => void requestAccess()}
             onCancel={onClose}
           />
         ) : (

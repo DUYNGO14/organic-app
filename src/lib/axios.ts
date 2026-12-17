@@ -7,6 +7,7 @@ import { z } from "zod";
 type AuthConfig = InternalAxiosRequestConfig & {
   authGeneration?: number;
   retried?: boolean;
+  requireSession?: boolean;
 };
 
 const api = create({
@@ -14,6 +15,14 @@ const api = create({
   timeout: 15_000,
   headers: { Accept: "application/json", "Content-Type": "application/json" },
 });
+
+export function getWithSession<TResponse>(url: string, config?: AxiosRequestConfig) {
+  const requestConfig: AxiosRequestConfig & { requireSession: true } = {
+    ...config,
+    requireSession: true,
+  };
+  return api.get<TResponse>(url, requestConfig);
+}
 
 const authClient = create({
   baseURL: env.EXPO_PUBLIC_API_URL,
@@ -53,7 +62,7 @@ export function setOnLogout(callback: () => void) {
 api.interceptors.request.use(async (config: AuthConfig) => {
   const baseUrl = env.EXPO_PUBLIC_API_URL;
   if (!baseUrl || config.baseURL !== baseUrl ||
-      (config.url !== "/auth/session" && config.url !== "/auth/logout")) return config;
+      (!config.requireSession && config.url !== "/auth/session" && config.url !== "/auth/logout")) return config;
 
   const snapshot = await getTokenSnapshot();
   if (config.retried && config.authGeneration !== snapshot.generation) {

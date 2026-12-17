@@ -3,11 +3,12 @@ import { PermissionPanel, PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
 import { catalogProducts } from "@/features/products/api/fixtures/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { CameraView, useCameraPermissions, type BarcodeScanningResult, type BarcodeSettings } from "expo-camera";
+import { useCameraAccess } from "@/hooks/use-camera-access";
+import { CameraView, type BarcodeScanningResult, type BarcodeSettings } from "expo-camera";
 import { router, useIsFocused } from "expo-router";
 import { ScanLine } from "lucide-react-native";
-import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, Linking, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRef, useState } from "react";
+import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BatchResult } from "../../components/BatchResult";
 import { readQrResult } from "./qr-result";
@@ -30,9 +31,7 @@ export default function QrScannerScreen() {
   const { t } = useTranslation();
   const colors = useAppColors();
   const focused = useIsFocused();
-  const [permission, requestPermission, getPermission] = useCameraPermissions();
-  const [appState, setAppState] = useState(AppState.currentState);
-  const [requesting, setRequesting] = useState(false);
+  const { permission, appState, requesting, permissionError, requestAccess } = useCameraAccess({ enabled: focused });
   const [cameraError, setCameraError] = useState(false);
   const [message, setMessage] = useState("");
   const [result, setResult] = useState<ReturnType<typeof readQrResult>>(null);
@@ -42,28 +41,6 @@ export default function QrScannerScreen() {
   const product = otherResult?.productId
     ? catalogProducts.find(({ id }) => id === otherResult.productId)
     : undefined;
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener("change", (state) => {
-      setAppState(state);
-      if (state === "active" && focused) void getPermission().catch(() => {});
-    });
-    return () => subscription.remove();
-  }, [focused, getPermission]);
-
-  async function enableCamera() {
-    if (requesting) return;
-    setMessage("");
-    setRequesting(true);
-    try {
-      if (permission?.canAskAgain === false) await Linking.openSettings();
-      else await requestPermission();
-    } catch {
-      setMessage(t("orders.couldNotGrantCameraAccessPlease"));
-    } finally {
-      setRequesting(false);
-    }
-  }
 
   function scan({ data }: BarcodeScanningResult) {
     if (!active || scanned.current) return;
@@ -130,9 +107,9 @@ export default function QrScannerScreen() {
             : permission.canAskAgain ? "permissions.scannerCameraDescription" : "permissions.cameraSettingsDescription")}
           actionLabel={t(cameraError ? "cart.tryAgain" : permission.canAskAgain ? "orders.allowCameraAccess" : "cart.openAppSettings")}
           cancelLabel={t("permissions.notNow")}
-          error={message}
+          error={permissionError ? t("orders.couldNotGrantCameraAccessPlease") : message}
           loading={requesting}
-          onAction={cameraError ? restart : () => void enableCamera()}
+          onAction={cameraError ? restart : () => void requestAccess()}
           onCancel={closeScanner}
         />
       ) : (

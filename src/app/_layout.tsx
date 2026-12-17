@@ -1,10 +1,12 @@
 import { PrimaryBtn } from "@/components/common";
+import { SellerStatusBootstrap } from "@/features/account";
 import {
   resumePendingMemberAction,
   useAuthStore,
   useSessionBootstrap,
 } from "@/features/auth";
 import { getErrorMessage } from "@/lib/api-error";
+import { VoucherReminderResponseListener } from "@/features/vouchers";
 import { i18n } from "@/localization";
 import { useLanguageBootstrap } from "@/localization/use-language-bootstrap";
 import { AppProviders } from "@/providers/app-providers";
@@ -26,6 +28,8 @@ SplashScreen.setOptions({ fade: false, duration: 0 });
 export default function RootLayout() {
   return (
     <AppProviders>
+      <SellerStatusBootstrap />
+      <VoucherReminderResponseListener />
       <AppStartup />
     </AppProviders>
   );
@@ -173,6 +177,12 @@ function AuthNavigator({
         }}
       />
       <Stack.Screen name="notifications" />
+      <Stack.Protected guard={Boolean(session)}>
+        <Stack.Screen name="seller-registration" />
+        <Stack.Screen name="seller-center" />
+        <Stack.Screen name="voucher-collection" />
+        <Stack.Screen name="voucher-wallet" />
+      </Stack.Protected>
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>

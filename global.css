@@ -29,6 +29,8 @@
   --color-warm: 154 52 18;
   --color-warm-container: 255 237 213;
   --color-rating: 245 158 11;
+  --color-voucher-lime: 164 249 93;
+  --color-on-voucher-lime: 12 32 0;
   --color-ink: 0 0 0;
   --color-muted: 107 114 128;
   --color-primary: 0 107 53;
@@ -74,6 +76,8 @@
   --color-warm: 253 186 116;
   --color-warm-container: 59 26 12;
   --color-rating: 251 191 36;
+  --color-voucher-lime: 164 249 93;
+  --color-on-voucher-lime: 12 32 0;
   --color-ink: 240 253 244;
   --color-muted: 148 163 184;
   --color-primary: 56 193 114;

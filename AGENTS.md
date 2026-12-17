@@ -13,8 +13,8 @@ This is an Expo / React Native mobile app ("ADIGO", an organic produce commerce 
 - Storage: `react-native-mmkv` (non-sensitive), `expo-secure-store` (tokens, secrets)
 - Animation: `react-native-reanimated` 4 + `react-native-worklets`, `react-native-gesture-handler`
 - Class helpers: `clsx` + `tailwind-merge`
-- Also installed: `expo-linear-gradient`, `react-native-safe-area-context`, `react-native-keyboard-controller`, `expo-camera`, `expo-location`, `expo-notifications`, `expo-calendar`
-- Installed but **do not use** for custom glass or tab-bar effects: `expo-glass-effect`, `expo-symbols`, `@expo/ui`. The iOS tab bar uses the system Liquid Glass provided by Expo Router Native Tabs; do not recreate it with a blur library or custom overlay.
+- Also installed: `expo-linear-gradient`, `expo-blur`, `react-native-safe-area-context`, `react-native-keyboard-controller`, `expo-camera`, `expo-location`, `expo-notifications`, `expo-calendar`
+- Installed but **do not use** for custom glass or tab-bar effects: `expo-glass-effect`, `expo-symbols`, `@expo/ui`. The iOS tab bar uses system Liquid Glass provided by Expo Router Native Tabs. The custom Android tab bar uses `expo-blur` with a screen blur target.
 
 Use what is already installed. Do not add a second library for something already covered (for example another state manager, form library, icon set, or storage). Before adding any new dependency, check the Expo-recommended modules and ask if unsure.
 
@@ -98,6 +98,60 @@ Placement rules:
 - Stores export `useXxxStore`.
 - Component and screen folders that contain an `index.tsx` keep the existing **PascalCase** (`components/common/Button/index.tsx`, `ProductsScreen/index.tsx`). Do not rename them. New standalone component files may be PascalCase (`Badge.tsx`) or kebab-case; follow the folder you are in.
 - Do not rename existing files only to satisfy these rules. Apply them to new files.
+
+## File size and splitting
+
+Small files with one responsibility. These rules apply to every file you create or edit.
+
+### Line limits
+
+Counted without blank lines and comments. **Target** is what to aim for. Never exceed **Max**.
+
+| File                                 | Target | Max |
+| ------------------------------------ | ------ | --- |
+| Route screen in `src/app/`           | 15     | 30  |
+| `_layout.tsx`                        | 80     | 150 |
+| Screen (`features/*/screens`)        | 180    | 250 |
+| Component (`.tsx`)                   | 150    | 200 |
+| Hook, API, store, util (`.ts`)       | 80     | 150 |
+| Schema, types, query keys, constants | 100    | 200 |
+
+- A component function is at most 100 lines. Any other function is at most 40 lines.
+- JSX nesting deeper than 4-5 levels is a sign to extract a component.
+
+### One responsibility per file
+
+- One component per file. The only exception is a private, stateless helper under 15 lines that no other file uses.
+- A list item (`renderItem`) always has its own file.
+- Split hooks by use case (`use-products.ts`, `use-product-detail.ts`, `use-create-product.ts`), not one hook file per feature.
+- In the `products` reference implementation, `ProductItem` belongs in `features/products/components/product-item.tsx`. It is inline there only for brevity; do not copy that.
+
+### Where extracted code goes
+
+| Code to extract                       | Destination                        |
+| ------------------------------------- | ---------------------------------- |
+| Section of JSX, list item, modal      | `features/<x>/components/`         |
+| State, effects, event handlers        | `features/<x>/hooks/use-<name>.ts` |
+| Pure functions (formatting, pricing)  | `features/<x>/utils/<name>.ts`     |
+| Static options, labels, config arrays | `features/<x>/constants.ts`        |
+| Zod schemas and inferred types        | `features/<x>/schemas/`            |
+
+Code used by two or more features moves to `src/components`, `src/hooks`, or `src/utils`, following the placement rules above.
+
+### Split with care
+
+- Plan the files **before** writing. Do not write one large file and split it later.
+- Every new file has a name that says what it does. No `part-1.tsx`, `helpers.ts`, or `misc.ts`.
+- Do not split only to pass the line count. If a child would need more than about 7 props, move the state into the child or into a hook instead.
+- Do not add `index.ts` barrel files other than the feature's public `index.ts`.
+
+### Existing large files
+
+- Do not make an over-limit file longer. Put new code in a new file.
+- Extract only the part your task touches. Do not refactor the rest unless asked; mention it in your report.
+- Do not split `lib/api.ts` or generated files.
+
+Before declaring a task done, check the line count of every file you created or edited.
 
 ## Data & API layer
 
@@ -415,9 +469,9 @@ Rules:
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- The main mobile tabs use `NativeTabs` from `expo-router/native-tabs` on iOS and Android. Define destinations with `NativeTabs.Trigger`, use translated labels, SF Symbols for iOS and Material icons for Android, and preserve the established route order.
-- Keep the existing JavaScript `Tabs` navigator and `BottomTabBar` for web in `src/app/(tabs)/_layout.web.tsx`. Do not render the custom `BottomTabBar` on iOS or Android.
-- Native tabs manage the platform tab bar and its bottom safe area. Handle the top and horizontal safe areas separately where needed; do not add a custom bottom bar or manual glass/blur layer around Native Tabs.
+- iOS uses `NativeTabs` from `expo-router/native-tabs` to preserve the system tab bar and Liquid Glass. Keep translated labels, SF Symbols, and the established route order.
+- Android uses JavaScript `Tabs` in `src/app/(tabs)/_layout.android.tsx` with `AndroidBottomTabBar`, providing a rounded bar and restrained pressed colors. Web keeps its existing JavaScript `Tabs` and `BottomTabBar` in `_layout.web.tsx`.
+- Native tabs manage iOS bottom safe area. The Android and web custom bars manage their own bottom safe area. Do not add a manual glass/blur layer around iOS Native Tabs.
 - Docs: https://docs.expo.dev/router/introduction.md
 
 ### Guests and protected routes
@@ -508,23 +562,23 @@ Configured values: `rounded` = 8px (buttons, inputs), `rounded-md` = 12px, `roun
 
 ### Translate web terms to React Native
 
-| `DESIGN.md` says                    | Do this in the app                                                                                                                                                                                                                        |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rem`                               | 1rem = 16px                                                                                                                                                                                                                               |
-| `box-shadow`, glow                  | Check the shadow support for RN 0.88 in the docs (Android also uses `elevation`). Do not assume CSS shadows work. Prefer tonal layering (surface tokens) over shadows.                                                                    |
-| backdrop blur / translucent scrim   | Do NOT use blur or glass effects (`expo-blur`, `expo-glass-effect`, `backdrop-filter`). iOS and Android must look identical. Use opaque surface tokens, or a semi-transparent token such as `bg-surface/90` where translucency is wanted. |
-| `env(safe-area-inset-bottom)`       | `react-native-safe-area-context` (`useSafeAreaInsets` / `SafeAreaView`)                                                                                                                                                                   |
-| `1.5px` / hairline borders          | RN `borderWidth`; `StyleSheet.hairlineWidth` for hairlines                                                                                                                                                                                |
-| hover / pressed states              | Use `Pressable` pressed/focus states; hover does not apply on touch                                                                                                                                                                       |
-| Breakpoints (<640, 640-1024, >1024) | `useWindowDimensions`; mobile is the primary target                                                                                                                                                                                       |
-| gradient (freshness gauge)          | `expo-linear-gradient`                                                                                                                                                                                                                    |
+| `DESIGN.md` says                    | Do this in the app                                                                                                                                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rem`                               | 1rem = 16px                                                                                                                                                                                                                                       |
+| `box-shadow`, glow                  | Check the shadow support for RN 0.88 in the docs (Android also uses `elevation`). Do not assume CSS shadows work. Prefer tonal layering (surface tokens) over shadows.                                                                            |
+| backdrop blur / translucent scrim   | Use opaque or semantic translucent surface tokens by default. The Android tab bar is the exception: use `expo-blur` with `BlurTargetView` and a light surface tint; do not apply `expo-glass-effect` or a custom blur overlay to iOS Native Tabs. |
+| `env(safe-area-inset-bottom)`       | `react-native-safe-area-context` (`useSafeAreaInsets` / `SafeAreaView`)                                                                                                                                                                           |
+| `1.5px` / hairline borders          | RN `borderWidth`; `StyleSheet.hairlineWidth` for hairlines                                                                                                                                                                                        |
+| hover / pressed states              | Use `Pressable` pressed/focus states; hover does not apply on touch                                                                                                                                                                               |
+| Breakpoints (<640, 640-1024, >1024) | `useWindowDimensions`; mobile is the primary target                                                                                                                                                                                               |
+| gradient (freshness gauge)          | `expo-linear-gradient`                                                                                                                                                                                                                            |
 
 ### Layout and components
 
 - Mobile-first, thumb-reach layout. Spacing follows the 8pt system (4pt half-steps for compact metadata).
 - Interactive controls are at least 48px tall (buttons, inputs).
 - No heavy drop shadows. Depth comes from tonal layering of surfaces.
-- On iOS and Android, use Expo Router Native Tabs and let each platform render its native tab bar. iOS 26 and later provide the system Liquid Glass appearance; older iOS versions use the native system appearance available there. Do not build a custom glass effect. On web, follow the docked, edge-to-edge `BottomTabBar` specification in `DESIGN.md` and keep its implementation in `src/components/layout/BottomBar`.
+- On iOS, use Expo Router Native Tabs and let the system render its tab bar. iOS 26 and later provide Liquid Glass; older iOS versions use their native appearance. Android uses `AndroidBottomTabBar`; web uses `BottomTabBar`. Do not build a custom glass effect on iOS.
 - Implement components exactly as specified in the "Components" section of `DESIGN.md` (buttons, chips, product cards, inputs, selection controls, bottom navigation, Produce Origin Tracker). Build each once as a reusable component in `src/components` and reuse it; do not re-style per screen. Merge classNames with the existing `clsx` + `tailwind-merge` helper (`src/lib/cn.ts`; look for it before creating a new one).
 
 ### Language

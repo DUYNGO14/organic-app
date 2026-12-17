@@ -6,6 +6,7 @@ export type AppColors = {
   onPrimaryContainer: string;
   secondary: string;
   onSecondary: string;
+  onSecondaryContainer: string;
   ink: string;
   muted: string;
   danger: string;
@@ -13,6 +14,8 @@ export type AppColors = {
   warning: string;
   cold: string;
   rating: string;
+  voucherLime: string;
+  onVoucherLime: string;
   border: string;
   canvas: string;
   authBackgroundStart: string;
@@ -38,6 +41,7 @@ export function useAppColors(): AppColors {
     onPrimaryContainer: isDark ? "#121614" : "#006B35",
     secondary: "#58A500",
     onSecondary: isDark ? "#121614" : "#FFFFFF",
+    onSecondaryContainer: isDark ? "#F0FDF4" : "#006B35",
     ink: isDark ? "#F0FDF4" : "#000000",
     muted: isDark ? "#94A3B8" : "#6B7280",
     danger: isDark ? "#FFB4AB" : "#BA1A1A",
@@ -45,6 +49,8 @@ export function useAppColors(): AppColors {
     warning: isDark ? "#FCD34D" : "#92400E",
     cold: isDark ? "#7DD3FC" : "#075985",
     rating: isDark ? "#FBBF24" : "#F59E0B",
+    voucherLime: "#A4F95D",
+    onVoucherLime: "#0C2000",
     border: isDark ? "#2D3730" : "#E5E7EB",
     canvas: isDark ? "#121614" : "#FFFFFF",
     authBackgroundStart: isDark ? "#0B130E" : "#FFFFFF",

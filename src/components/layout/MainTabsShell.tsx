@@ -5,6 +5,7 @@ import {
   useCartStore,
 } from "@/features/cart/store/cart.store";
 import { useAuthStore } from "@/features/auth/auth.store";
+import { MiniCampaignPlacement } from "@/features/home/components/MiniCampaignPlacement";
 import { requestSignIn } from "@/features/auth/store/member-access";
 import {
   selectUnreadNotificationCount,
@@ -66,6 +67,7 @@ export function MainTabsShell({ children }: PropsWithChildren) {
           {children}
         </View>
       </SafeAreaView>
+      <MiniCampaignPlacement />
     </View>
   );
 }

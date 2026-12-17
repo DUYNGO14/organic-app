@@ -36,7 +36,7 @@ import {
   Sprout,
 } from "lucide-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState, type SetStateAction } from "react";
-import { ActivityIndicator, Keyboard, Pressable, Text, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, Keyboard, Platform, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 function CatalogStatus({
   message,
@@ -353,7 +353,7 @@ export default function ProductsScreen({
       <FlashList
         ref={listRef}
         className="flex-1 bg-canvas"
-        contentContainerStyle={{ paddingBottom: 72, paddingHorizontal: 10 }}
+        contentContainerStyle={{ paddingBottom: Platform.OS === "android" ? 112 : 72, paddingHorizontal: 10 }}
         data={visibleProducts}
         onScroll={onScroll}
         scrollEventThrottle={32}

@@ -32,7 +32,7 @@ import { router } from "expo-router";
 import { ChevronRight, Store } from "lucide-react-native";
 import { useRef, useState, type ComponentRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Keyboard, ScrollView, View } from "react-native";
+import { Keyboard, Platform, ScrollView, View } from "react-native";
 
 const newCustomerVoucherSeenKey = "home.thien-thao-chicken-popup.seen";
 
@@ -100,7 +100,7 @@ export default function HomeScreen({
       <ScrollView
         ref={scrollRef}
         className="flex-1"
-        contentContainerStyle={{ paddingBottom: 72 }}
+        contentContainerStyle={{ paddingBottom: Platform.OS === "android" ? 112 : 72 }}
         keyboardShouldPersistTaps="handled"
         onScroll={scrollToTop.onScroll}
         scrollEventThrottle={32}

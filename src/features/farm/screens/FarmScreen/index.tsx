@@ -20,6 +20,7 @@ import {
   Alert,
   Linking,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -98,7 +99,7 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
         accessibilityElementsHidden={story !== null}
         importantForAccessibility={story ? "no-hide-descendants" : "auto"}
       >
-        <View className="w-full max-w-3xl self-center gap-6 px-4 pb-[72px] pt-3">
+        <View className="w-full max-w-3xl self-center gap-6 px-4 pt-3" style={{ paddingBottom: Platform.OS === "android" ? 112 : 72 }}>
           <FarmOverview onOpen={setDetail} />
           <ScrollView
             horizontal

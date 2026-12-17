@@ -9,9 +9,9 @@ jobs:
       platform: android
       profile: preview
 
-  ios_preview_build:
-    name: iOS Preview Simulator Build
-    type: build
-    params:
-      platform: ios
-      profile: preview-ios-simulator
+  # ios_preview_build:
+  #   name: iOS Preview Simulator Build
+  #   type: build
+  #   params:
+  #     platform: ios
+  #     profile: preview-ios-simulator

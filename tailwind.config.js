@@ -35,6 +35,8 @@ module.exports = {
         warm: "rgb(var(--color-warm) / <alpha-value>)",
         "warm-container": "rgb(var(--color-warm-container) / <alpha-value>)",
         rating: "rgb(var(--color-rating) / <alpha-value>)",
+        "voucher-lime": "rgb(var(--color-voucher-lime) / <alpha-value>)",
+        "on-voucher-lime": "rgb(var(--color-on-voucher-lime) / <alpha-value>)",
         ink: "rgb(var(--color-ink) / <alpha-value>)",
         muted: "rgb(var(--color-muted) / <alpha-value>)",
         primary: "rgb(var(--color-primary) / <alpha-value>)",

@@ -1,14 +1,14 @@
-import ProfileScreen from "@/features/account/screens/ProfileScreen";
-import { SettingsSection } from "@/features/account/components/SettingsSection";
+import { ProfileScreen, SettingsSection } from "@/features/account";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { MemberPrompt } from "@/features/auth/components/MemberPrompt";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View } from "react-native";
+import { AndroidTabBlurTarget } from "@/components/layout/AndroidTabBlurTarget";
 
 export default function ProfileRoute() {
   const { t } = useTranslation();
   const session = useAuthStore((state) => state.session);
-  return session ? <ProfileScreen /> : (
+  return <AndroidTabBlurTarget>{session ? <ProfileScreen /> : (
     <ScrollView className="flex-1 bg-canvas" contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
       <View className="w-full max-w-md gap-4 self-center">
         <MemberPrompt
@@ -19,5 +19,5 @@ export default function ProfileRoute() {
         <SettingsSection />
       </View>
     </ScrollView>
-  );
+  )}</AndroidTabBlurTarget>;
 }

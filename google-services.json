@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "863102297888",
+    "project_id": "adigo-6dbd5",
+    "storage_bucket": "adigo-6dbd5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:863102297888:android:f2f5d805710879a0de9945",
+        "android_client_info": {
+          "package_name": "com.adigo.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFSdvUlpwSYl6MfmmlMpAprb-I5OvsVn4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

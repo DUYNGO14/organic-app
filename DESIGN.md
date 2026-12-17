@@ -245,6 +245,7 @@ The brand personality embodies freshness, authentic botanical vitality, uncompro
 - **Cold badge**: foreground `#075985` / `#7DD3FC`; container `#E0F2FE` / `#0C2A3D` (light / dark).
 - **Warm badge**: foreground `#9A3412` / `#FDBA74`; container `#FFEDD5` / `#3B1A0C` (light / dark).
 - **Rating star**: `#F59E0B` / `#FBBF24` (light / dark); empty stars use the `border-strong` token.
+- **Voucher launch ticket**: lime `#A4F95D` with dark text `#0C2000` in both themes, reserved for vouchers that have not opened yet.
 
 ### Brand palette (shared identity)
 
@@ -314,7 +315,7 @@ Mobile-first, thumb-reach commerce layout.
 - **Tablet (640-1024px):** 8-column grid, `1.5rem` margins, `1.25rem` gutters.
 - **Desktop (>1024px):** 12-column grid, max width `1280px`, `2rem` margins, `1.5rem` gutters.
 - **Rhythm:** 8pt system with 4pt half-steps for compact metadata and badges. `space-xs` (4px) micro-alignment, `space-sm` (8px) icon-text pairs, `space-md` (16px) card padding, `space-lg` (24px) section clusters, `space-xl` (32px) and `space-2xl` (40px) for major market sections.
-- **Sticky zones:** native mobile tab bars follow their platform safe-area behavior. The "Thêm vào giỏ" (Add to cart) sheet docks with bottom safe-area padding. Do not add a manually blurred or glass overlay to native navigation.
+- **Sticky zones:** iOS native tabs follow the platform safe area. The Android custom tab bar handles its bottom safe area and uses a restrained blur surface. The "Thêm vào giỏ" (Add to cart) sheet docks with bottom safe-area padding. Do not add a manual blur overlay to iOS native navigation.
 
 ## Elevation & Depth
 
@@ -378,7 +379,8 @@ A soft, curvilinear shape language echoing leaves and seed pods.
 
 ### Bottom Navigation Bar
 
-- **iOS and Android:** use Expo Router `NativeTabs` and platform-native tab bar behavior. Preserve the five destinations, localized labels, and recognizable brand icons. Use the app's semantic primary tint for the selected destination; allow the platform to render inactive states and safe-area spacing.
+- **iOS:** use Expo Router `NativeTabs` and the platform-native tab bar. Preserve the five destinations, localized labels, and recognizable brand icons. Use the semantic primary tint for the selected destination.
+- **Android:** use `AndroidBottomTabBar` as a rounded glass surface inset from both sides, floating over the screen content. Keep the space outside its border transparent. Blur the active screen through `expo-blur` and `BlurTargetView` on Android 12+; use a translucent surface fallback on older Android versions. Add a restrained highlight, a soft primary-container capsule behind the selected icon, and a subtle pressed state. Keep labels legible and give scrollable screens enough bottom padding to reveal their last items above the bar.
 - **iOS Liquid Glass:** on iOS 26 and later, allow the system tab bar to render its native Liquid Glass material. On earlier iOS versions, use the normal native tab bar. Do not add a separate blur view, translucent custom bar, shadow, or manually drawn selection pill.
 - **Web:** use the custom docked `BottomTabBar`, edge-to-edge and attached to the bottom of the screen. Keep the existing rounded top corners, clean line icons, localized labels, tappable tab areas, active top indicator, semantic light/dark colors, hairline border, and bottom safe-area spacing. Do not apply the web styling rules to iOS or Android.
 

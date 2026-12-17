@@ -1,3 +1,4 @@
+import { isPersonName } from "@/utils/text-validation";
 import { z } from "zod";
 import { isStrongPassword } from "./password-strength";
 
@@ -20,7 +21,7 @@ export const loginSchema = z.object({
 
 export const registerSchema = z.object({
   email: emailSchema,
-  name: z.string().trim().min(1, "auth.enterYourFullName").max(150, "auth.nameTooLong"),
+  name: z.string().trim().min(1, "auth.enterYourFullName").max(150, "auth.nameTooLong").refine((value) => value === "" || isPersonName(value), "auth.nameInvalidCharacters"),
   password: newPasswordSchema,
 });
 

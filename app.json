@@ -14,6 +14,7 @@
         "tinted": "./assets/images/logo-adigo/monochrome-1024.png"
       },
       "bundleIdentifier": "com.adigo.app",
+      "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -31,7 +32,8 @@
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.CAMERA"
       ],
-      "package": "com.adigo.app"
+      "package": "com.adigo.app",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "bundler": "metro",
