@@ -8,6 +8,7 @@ import { getSellerErrorMessage } from "../../seller-errors";
 import { useSellerContactVerification } from "./use-seller-contact-verification";
 import { useSellerIdentityPhotos } from "./use-seller-identity-photos";
 import { useSellerDraft } from "./use-seller-draft";
+import { useSellerExit } from "./use-seller-exit";
 import { toSellerForm } from "../utils/seller-form-mapping";
 import { sellerStepFields } from "../utils/seller-step-fields";
 import { sellerFieldErrors } from "../utils/seller-validation-errors";
@@ -19,15 +20,12 @@ type SellerDialog = { title: string; message: string; confirmLabel: string; show
 export function useSellerRegistrationForm(initialApplication: SellerApplication | undefined, config: SellerOnboardingConfig) {
   const session = useAuthStore((state) => state.session);
   const accountName = session?.userData?.name?.trim() || "Chưa có họ tên";
-  const accountPhone =
-    session?.phone?.trim() || session?.userData?.phone?.trim() || "";
+  const accountPhone = session?.phone?.trim() || session?.userData?.phone?.trim() || "";
   const accountEmail = session?.userData?.email?.trim() || "";
   const [step, setStep] = useState(1);
   const [footerHeight, setFooterHeight] = useState(0);
   const scrollRef = useRef<ComponentRef<typeof KeyboardAwareScrollView>>(null);
-  const positions = useRef<
-    Partial<Record<keyof SellerRegistrationValues, number>>
-  >({});
+  const positions = useRef<Partial<Record<keyof SellerRegistrationValues, number>>>({});
   const sectionPositions = useRef({ identity: 0, contact: 0 });
   const methods = useForm<SellerRegistrationValues>({
     resolver: zodResolver(sellerRegistrationSchema),
@@ -43,8 +41,7 @@ export function useSellerRegistrationForm(initialApplication: SellerApplication 
   const [confirmed, setConfirmed] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [dialog, setDialog] = useState<SellerDialog | null>(null);
-  const showNotice = (title: string, message: string) =>
-    setDialog({ title, message, confirmLabel: "Đóng", showCancel: false });
+  const showNotice = (title: string, message: string) => setDialog({ title, message, confirmLabel: "Đóng", showCancel: false });
   const { front, back, addPhoto, removePhoto } = useSellerIdentityPhotos(
     showNotice,
     () => setDialog({
@@ -54,9 +51,11 @@ export function useSellerRegistrationForm(initialApplication: SellerApplication 
       onConfirm: () => Linking.openSettings(),
     }),
   );
-  const focusFirstError = (
-    fields: readonly (keyof SellerRegistrationValues)[],
-  ) => {
+  const exit = useSellerExit({
+    getValues: methods.getValues, busy: draft.busy, hasApplication: Boolean(draft.application),
+    hasLocalFiles: Boolean(front || back || form.certificates.length), completed: step === 6,
+  });
+  const focusFirstError = (fields: readonly (keyof SellerRegistrationValues)[]) => {
     const first = fields.find((field) => getFieldState(field).invalid);
     if (!first) return;
     const sectionOffset =
@@ -82,10 +81,7 @@ export function useSellerRegistrationForm(initialApplication: SellerApplication 
   async function next() {
     if (draft.busy) return;
     const fields = sellerStepFields(step, form.business);
-    if (!(await trigger(fields))) {
-      focusFirstError(fields);
-      return;
-    }
+    if (!(await trigger(fields))) return focusFirstError(fields);
     if (
       step === 4 &&
       !form.useOtherContact &&
@@ -121,7 +117,12 @@ export function useSellerRegistrationForm(initialApplication: SellerApplication 
       return;
     }
     try {
-      await draft.run(async () => { await draft.save(step, methods.getValues(), contact.verificationToken); setStep(value => Math.min(value + 1, 5)); });
+      await draft.run(async () => {
+        const values = methods.getValues();
+        await draft.save(step, values, contact.verificationToken);
+        exit.markSaved(step, values);
+        setStep(value => Math.min(value + 1, 5));
+      });
     } catch (error) { reportError(error); }
   }
 
@@ -147,5 +148,5 @@ export function useSellerRegistrationForm(initialApplication: SellerApplication 
 
   const recordPosition = (key: keyof SellerRegistrationValues, y: number) => { positions.current[key] = y; };
   const recordSection = (key: "identity" | "contact", y: number) => { sectionPositions.current[key] = y; };
-  return { step, setStep, footerHeight, setFooterHeight, scrollRef, recordPosition, recordSection, methods, control, form, contact, guide, setGuide, confirmed, setConfirmed, agreed, setAgreed, dialog, setDialog, showNotice, front, back, addPhoto, removePhoto, next, submit, draft, accountName, accountPhone, accountEmail };
+  return { exit, step, setStep, footerHeight, setFooterHeight, scrollRef, recordPosition, recordSection, methods, control, form, contact, guide, setGuide, confirmed, setConfirmed, agreed, setAgreed, dialog, setDialog, showNotice, front, back, addPhoto, removePhoto, next, submit, draft, accountName, accountPhone, accountEmail };
 }

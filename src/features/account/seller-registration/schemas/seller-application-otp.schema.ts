@@ -1,9 +1,8 @@
 import { z } from "zod";
-import { sellerRevisionSchema } from "./seller-application-requests.schema";
 import { sellerObjectIdSchema } from "./seller-onboarding.schema";
 
 export const sellerOtpChannelSchema = z.enum(["EMAIL", "PHONE"]);
-export const sendSellerApplicationOtpSchema = sellerRevisionSchema.extend({
+export const sendSellerApplicationOtpSchema = z.object({
   channel: sellerOtpChannelSchema,
   destination: z.string().min(1),
 });

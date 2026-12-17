@@ -27,20 +27,20 @@ Khi mở form, gọi `GET /seller/onboarding/config` để lấy loại hình, l
 
 ## 3. Chuỗi API lưu hồ sơ
 
-Các thao tác ghi trên cùng một application chạy **tuần tự**. Luôn dùng `id` và `revision` từ response mới nhất; không tự cộng `revision`. API Seller trả envelope `{success, code, message, data}`; các ví dụ dưới chỉ thể hiện phần body hoặc `data` liên quan.
+Các thao tác ghi trên cùng một application chạy **tuần tự**. App dùng `id` từ hồ sơ; backend tự quản lý revision nên app không gửi `expectedRevision`. API Seller trả envelope `{success, code, message, data}`; các ví dụ dưới chỉ thể hiện phần body hoặc `data` liên quan.
 
 | Thứ tự | API | Request chính / dữ liệu cần giữ |
 | --- | --- | --- |
 | 1 | `POST /seller/applications` | `{ "shopName": "Nông sản xanh" }` → `data.id`, `data.revision`, `status: DRAFT`. Nếu đã có hồ sơ mở, lấy chi tiết hồ sơ đó thay vì tạo thêm. |
-| 2 | `PATCH /seller/applications/:id/shop` | Chỉ khi đổi tên shop của hồ sơ đã có: `{expectedRevision, name}` → Application mới. |
-| 3 | `PATCH /seller/applications/:id/legal` | `{expectedRevision, legalType, legalInfo}` theo `INDIVIDUAL`, `HOUSEHOLD` hoặc `BUSINESS` → Application mới. Ngày không có giờ dùng `yyyy-MM-dd`. |
+| 2 | `PATCH /seller/applications/:id/shop` | Chỉ khi đổi tên shop của hồ sơ đã có: `{name}` → Application mới. |
+| 3 | `PATCH /seller/applications/:id/legal` | `{legalType, legalInfo}` theo `INDIVIDUAL`, `HOUSEHOLD` hoặc `BUSINESS` → Application mới. Ngày không có giờ dùng `yyyy-MM-dd`. |
 | 4 | **Upload và liên kết file** | Theo mục 4 → giữ `mediaId` cho từng loại giấy tờ. |
-| 5 | `PATCH /seller/applications/:id/documents` | `{expectedRevision, documents:[{type,mediaIds}]}` → Application mới. Request **thay toàn bộ danh sách**, nên giữ cả file cũ chưa xóa. |
-| 6 | `PATCH /seller/applications/:id/contact` | `{expectedRevision, source, contactName, email, phone, address, emailVerificationToken?}` → Application mới. Token lấy từ response OTP chung, gắn với email và thời hạn. |
+| 5 | `PATCH /seller/applications/:id/documents` | `{documents:[{type,mediaIds}]}` → Application mới. Request **thay toàn bộ danh sách**, nên giữ cả file cũ chưa xóa. |
+| 6 | `PATCH /seller/applications/:id/contact` | `{source, contactName, email, phone, address, emailVerificationToken?}` → Application mới. Token lấy từ response OTP chung, gắn với email và thời hạn. |
 | 7 | `GET /seller/applications/:id/validation` | Chỉ mở thao tác gửi khi `data.valid === true`; hiển thị `errors` ở đúng bước/trường nếu sai. |
-| 8 | `POST /seller/applications/:id/submit` | `{expectedRevision, termsAcceptance:{accepted:true,termsVersion,privacyPolicyVersion}}` → Application `SUBMITTED`. Phiên bản điều khoản lấy từ config. |
+| 8 | `POST /seller/applications/:id/submit` | `{termsAcceptance:{accepted:true,termsVersion,privacyPolicyVersion}}` → Application `SUBMITTED`. Phiên bản điều khoản lấy từ config. |
 
-Với `CONTINUE_APPLICATION`/`UPDATE_APPLICATION`, bắt đầu từ `GET /seller/applications/:id` để điền lại form, giấy tờ và lấy `revision`. Chỉ lưu các phần đã sửa; trước khi submit vẫn gọi validation.
+Với `CONTINUE_APPLICATION`/`UPDATE_APPLICATION`, bắt đầu từ `GET /seller/applications/:id` để điền lại form và giấy tờ. Chỉ lưu các phần đã sửa; trước khi submit vẫn gọi validation. `revision` chỉ được đọc từ response, không gửi trong request.
 
 ## 4. Upload giấy tờ
 
@@ -73,13 +73,13 @@ sequenceDiagram
 
 | Thứ tự | Bên gọi | API / thao tác |
 | --- | --- | --- |
-| 1 | App | Tạo `POST /seller/applications` hoặc lấy `GET /seller/applications/:id`; giữ ID và revision. |
+| 1 | App | Tạo `POST /seller/applications` hoặc lấy `GET /seller/applications/:id`; giữ ID hồ sơ. |
 | 2 | App | Gửi file tới endpoint upload mobile bằng Bearer Storefront. Endpoint này còn cần backend bổ sung. |
 | 3 | Server upload | `POST /seller/applications/:id/media-access` với `{}` để kiểm tra quyền upload và lấy revision. |
 | 4 | Server upload | `POST /media/upload/token` bằng media client credentials trên server. |
 | 5 | Server upload | `POST /media/upload?purpose=document&visibility=private`; FormData chứa `file`, dùng token upload từ bước 4. |
 | 6 | Server upload | Kiểm tra media đã `ready`, đúng purpose/visibility; ký HMAC-SHA256 dạng hex bằng `SELLER_MEDIA_LINK_SECRET` với nội dung `${applicationId}:${mediaId}`. Đây là xử lý nội bộ, không gọi API. |
-| 7 | Server upload | `POST /seller/applications/:id/media-links` với `{expectedRevision, mediaId, receipt}`. |
+| 7 | Server upload | `POST /seller/applications/:id/media-links` với `{mediaId, receipt}`. Backend tự quản lý revision. |
 | 8 | Server upload | Chỉ trả thành công cho app sau khi liên kết thành công; trả `mediaId`, MIME, tên file, kích thước và revision. |
 | 9 | App | Khi có đủ ID, gọi `PATCH /seller/applications/:id/documents` để lưu toàn bộ danh sách giấy tờ muốn giữ. |
 
@@ -106,17 +106,15 @@ Request tối thiểu của endpoint upload mobile là `multipart/form-data` v�
 
 ```json
 {
-  "expectedRevision": 2,
   "mediaId": "65f000000000000000000003",
   "receipt": "<receipt-64-hex-do-server-tra-ve>"
 }
 ```
 
-Response `data` của `media-links` là `{id, revision}`. Lệnh này không tăng revision và **chưa** đưa file vào `documents`. App không gọi lại `media-links` vì server đã liên kết. Sau khi có đủ ID, app gửi body sau tới `PATCH /seller/applications/:id/documents`; dùng revision mới nhất thay cho số minh họa:
+Response `data` của `media-links` là `{id, revision}`. Lệnh này không tăng revision và **chưa** đưa file vào `documents`. App không gọi lại `media-links` vì server đã liên kết. Sau khi có đủ ID, app gửi body sau tới `PATCH /seller/applications/:id/documents`; không gửi revision:
 
 ```json
 {
-  "expectedRevision": 2,
   "documents": [
     { "type": "IDENTITY_FRONT", "mediaIds": ["65f000000000000000000003"] },
     { "type": "IDENTITY_BACK", "mediaIds": ["65f000000000000000000004"] },
@@ -131,15 +129,15 @@ Response `data` của `media-links` là `{id, revision}`. Lệnh này không tă
 
 App gửi file tới endpoint upload đăng ký dành cho mobile (chưa có contract chính thức). Server gọi `POST /seller/registration/media-access` để lấy userId từ phiên, xin token upload và upload với `purpose=document`, `visibility=private`. Sau khi kiểm tra media, server ký HMAC-SHA256 dạng hex với nội dung `seller-registration:${userId}:${mediaId}` rồi trả `{mediaId,receipt}` cùng metadata cho app.
 
-App gửi các cặp này trong `POST /seller/applications` qua `uploads`. Nếu application đã được tạo sau khi upload mà chưa gắn file, app gọi `POST /seller/applications/:id/registration-media` với `{expectedRevision,uploads}` trước `PATCH documents`. Liên kết này không tăng revision, không tự gán nhóm giấy tờ. Receipt đăng ký **khác** receipt cho `media-links`; app chỉ chuyển tiếp receipt và không tự ký hoặc dùng lẫn hai loại.
+App gửi các cặp này trong `POST /seller/applications` qua `uploads`. Nếu application đã được tạo sau khi upload mà chưa gắn file, app gọi `POST /seller/applications/:id/registration-media` với `{uploads}` trước `PATCH documents`. Backend tự quản lý revision; liên kết này không tự gán nhóm giấy tờ. Receipt đăng ký **khác** receipt cho `media-links`; app chỉ chuyển tiếp receipt và không tự ký hoặc dùng lẫn hai loại.
 
 Giấy tờ private đã lưu cần endpoint xem file có kiểm tra quyền. Không tạo URL public từ `mediaId`; file local chỉ dùng để xem trước trước khi lưu.
 
 ## 5. OTP và các trạng thái lỗi
 
-UI hiện dùng `POST /email/send-otp` và `POST /email/verify-otp` với `purpose: SELLER_CONTACT`, `requestId` và mã OTP khi chọn email khác. Xác minh thành công thì ẩn ô OTP; đổi email hoặc đổi chế độ liên hệ sẽ xóa trạng thái xác minh. API OTP theo application (`/seller/applications/:id/contact/otp/*`) là contract khác, dùng `challengeId` và `expectedRevision`; không trộn `requestId` của luồng hiện tại với `challengeId`.
+UI hiện dùng `POST /email/send-otp` và `POST /email/verify-otp` với `purpose: SELLER_CONTACT`, `requestId` và mã OTP khi chọn email khác. Xác minh thành công thì ẩn ô OTP; đổi email hoặc đổi chế độ liên hệ sẽ xóa trạng thái xác minh. API OTP theo application (`/seller/applications/:id/contact/otp/*`) dùng `challengeId`; backend tự quản lý revision. Không trộn `requestId` của luồng hiện tại với `challengeId`.
 
-- `APPLICATION_REVISION_CONFLICT`: tải lại application và `revision`, tránh thử lại mù hoặc ghi đè thay đổi mới.
+- `APPLICATION_REVISION_CONFLICT`: tải lại application trước khi thử lại để tránh ghi đè thay đổi mới; app không gửi `revision`.
 - `APPLICATION_NOT_EDITABLE`: dừng upload/lưu, lấy lại `onboarding/status` để điều hướng theo trạng thái mới.
 - File sai MIME, quá kích thước hoặc upload lỗi: hiện lỗi tại file, cho chọn lại; không coi file local là đã liên kết.
 - Upload thành công nhưng `PATCH documents` thất bại: giữ hồ sơ ở trạng thái chưa hoàn tất; tải lại detail trước khi thử lưu lại.
@@ -200,7 +198,7 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | HTTP | Mã lỗi | Ý nghĩa theo tài liệu | Xử lý app/server |
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 
 ### PATCH /seller/applications/:id/shop
@@ -209,10 +207,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 
 ### PATCH /seller/applications/:id/legal
@@ -221,10 +219,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `INVALID_LEGAL_TYPE` | Loại hình không được hỗ trợ. | Tải lại config và yêu cầu chọn legalType được hỗ trợ. |
 
@@ -234,10 +232,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `INVALID_MEDIA` | Danh sách/file không hợp lệ hoặc chưa liên kết. | Hiện lỗi tại giấy tờ/ảnh; kiểm tra định dạng, quyền sở hữu và liên kết trước khi lưu lại. |
 
@@ -247,10 +245,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 422 | `CONTACT_EMAIL_NOT_VERIFIED` | Thiếu/sai token email hoặc email không khớp. | Kiểm tra email/token; yêu cầu xác minh lại khi cần rồi mới lưu liên hệ. |
 
@@ -259,7 +257,7 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | HTTP | Mã lỗi | Ý nghĩa theo tài liệu | Xử lý app/server |
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 
 ### POST /seller/applications/:id/submit
@@ -268,10 +266,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `TERMS_NOT_ACCEPTED` | accepted phải true. | Yêu cầu người dùng đồng ý điều khoản; không tự đặt accepted=true. |
 | 400 | `TERMS_VERSION_OUTDATED` | Tải config và chấp nhận phiên bản mới. | Tải lại config, hiển thị điều khoản mới và yêu cầu đồng ý lại trước khi submit. |
@@ -285,9 +283,9 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Revision cũ. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 409 | `INVALID_STATUS_TRANSITION` | Chỉ DRAFT/SUBMITTED/CHANGES_REQUIRED. | Tải lại detail/status; cập nhật nút hành động theo trạng thái mới, không tự thử lại. |
 
 ### POST /seller/applications/:id/reopen
@@ -296,9 +294,9 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Revision cũ. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 409 | `INVALID_STATUS_TRANSITION` | Đã được Admin tiếp nhận hoặc không còn SUBMITTED. | Tải lại detail/status; cập nhật nút hành động theo trạng thái mới, không tự thử lại. |
 
 ### POST /seller/applications/:id/profile-update
@@ -307,9 +305,9 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Revision cũ. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 409 | `INVALID_STATUS_TRANSITION` | Cần APPROVED hoặc bản thay thế REJECTED. | Tải lại detail/status; cập nhật nút hành động theo trạng thái mới, không tự thử lại. |
 | 403 | `SELLER_ACCESS_DENIED` | Shop không ACTIVE hoặc ownership không hợp lệ. | Tải lại onboarding/status, khóa thao tác không còn quyền; không tự tạo hồ sơ khác. |
 
@@ -319,10 +317,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `CONTACT_DESTINATION_CHANGED` | Lưu liên hệ trước khi gửi OTP. | Đối chiếu và lưu liên hệ hiện tại trước khi gửi challenge mới; bỏ challenge cũ. |
 | 429 | `OTP_RESEND_COOLDOWN` | Đợi error.details.resendAt. | Đếm ngược tới error.details.resendAt; khóa nút gửi lại trong thời gian chờ. |
@@ -337,10 +335,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `OTP_INVALID` | Sai/hết hạn/đã dùng hoặc quá số lần thử. | Hiện lỗi ở ô OTP; cho nhập lại hoặc gửi mã mới khi đủ điều kiện. |
 | 400 | `CONTACT_DESTINATION_CHANGED` | Liên hệ đã đổi. | Đối chiếu và lưu liên hệ hiện tại trước khi gửi challenge mới; bỏ challenge cũ. |
@@ -359,10 +357,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `INVALID_MEDIA` | Sai purpose, visibility, MIME, dung lượng hoặc ownership. | Hiện lỗi tại giấy tờ/ảnh; kiểm tra định dạng, quyền sở hữu và liên kết trước khi lưu lại. |
 | 403 | `INVALID_MEDIA_RECEIPT` | Receipt sai; upload lại qua BFF đúng luồng. | Cho upload lại qua server đúng ngữ cảnh; app không tự ký hoặc thay receipt. |
@@ -374,7 +372,7 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 404 | `MEDIA_NOT_FOUND` | File không thuộc documents hiện tại hoặc không private/ready. | Hiện file không khả dụng, tải lại hồ sơ; không dựng URL public để bỏ qua kiểm tra quyền. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Upload không có mediaId yêu cầu hồ sơ chỉnh sửa được. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
@@ -385,10 +383,10 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | --- | --- | --- | --- |
 | 401 | `INVALID_SESSION` | Phiên thiếu/hết hạn/bị thu hồi; refresh có kiểm soát hoặc đăng nhập lại. | Để lớp HTTP chung xử lý refresh; nếu không khôi phục được phiên thì yêu cầu đăng nhập lại. |
 | 429 | `SELLER_RATE_LIMITED` | Vượt giới hạn thao tác Seller; chờ trước khi thử lại. | Chờ Retry-After nếu có; khóa nút gửi lặp trong thời gian chờ. |
-| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body/revision hoặc trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
+| 400 | `VALIDATION_ERROR` | Sai định dạng ID/body hoặc có trường ngoài allowlist. | Hiển thị lỗi cạnh trường khi details có chỉ dẫn; kiểm tra ID, body và các trường được phép. |
 | 404 | `APPLICATION_NOT_FOUND` | Không có hồ sơ thuộc người dùng hiện tại. | Dừng lưu theo ID cũ; tải lại onboarding/status để xác định hồ sơ hiện tại. |
 | 409 | `APPLICATION_NOT_EDITABLE` | Chỉ sửa DRAFT hoặc CHANGES_REQUIRED. | Chuyển hồ sơ sang chỉ đọc, tải lại detail/status; không gửi tiếp các lệnh lưu. |
-| 409 | `APPLICATION_REVISION_CONFLICT` | Tải lại detail và dùng revision mới, không retry mù. | Tải detail mới, giữ input để đối chiếu; dùng revision mới sau khi giải quyết khác biệt. |
+| 409 | `APPLICATION_REVISION_CONFLICT` | Revision xung đột khi backend xử lý cập nhật đồng thời. | Tải lại detail mới, giữ input hiện tại và thử lại thao tác sau khi đối chiếu. |
 | 503 | `SELLER_TRANSACTION_REQUIRED` | Môi trường chưa hỗ trợ transaction yêu cầu. | Thông báo chưa thể lưu; backend cần cấu hình môi trường hỗ trợ transaction. |
 | 400 | `INVALID_MEDIA` | Sai purpose, visibility, MIME, dung lượng hoặc ownership. | Hiện lỗi tại giấy tờ/ảnh; kiểm tra định dạng, quyền sở hữu và liên kết trước khi lưu lại. |
 | 403 | `INVALID_MEDIA_RECEIPT` | Receipt sai; upload lại qua BFF đúng luồng. | Cho upload lại qua server đúng ngữ cảnh; app không tự ký hoặc thay receipt. |
@@ -421,7 +419,7 @@ Nguồn đối chiếu: bảng lỗi Storefront trong `seller-api-tham-chieu.md`
 | 503 | `SELLER_MEDIA_UNAVAILABLE` | Chưa cấu hình khóa liên kết media. | Thông báo dịch vụ tệp chưa sẵn sàng; backend kiểm tra cấu hình ký/liên kết media. |
 | 403 | `SELLER_NOT_ACTIVE` | Shop không ACTIVE. | Tải lại onboarding/status và khóa thao tác yêu cầu Seller ACTIVE. |
 | 409 | `SELLER_SHOP_MEDIA_LOCKED` | Application chưa APPROVED, gồm lúc đang sửa hồ sơ thay thế. | Tải lại trạng thái hồ sơ; chờ giải quyết hồ sơ cập nhật trước khi đổi ảnh shop. |
-| 409 | `SELLER_SHOP_MEDIA_REVISION_CONFLICT` | Lấy revision mới qua media-access. | Lấy ngữ cảnh và revision mới qua /seller/me/media-access trước khi liên kết lại. |
+| 409 | `SELLER_SHOP_MEDIA_REVISION_CONFLICT` | Ngữ cảnh media không còn hợp lệ. | Tải lại ngữ cảnh qua /seller/me/media-access rồi thử liên kết lại; không gửi revision. |
 
 ### PATCH /seller/me/shop
 

@@ -180,6 +180,8 @@ function AuthNavigator({
       <Stack.Protected guard={Boolean(session)}>
         <Stack.Screen name="seller-registration" />
         <Stack.Screen name="seller-center" />
+        <Stack.Screen name="seller-application-detail" />
+        <Stack.Screen name="seller-application-history" />
         <Stack.Screen name="voucher-collection" />
         <Stack.Screen name="voucher-wallet" />
       </Stack.Protected>

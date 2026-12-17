@@ -1,13 +1,13 @@
 import { z } from "zod";
 import {
-  sellerRevisionSchema, sellerUploadReceiptSchema,
+  sellerUploadReceiptSchema,
 } from "./seller-application-requests.schema";
 import { sellerObjectIdSchema } from "./seller-onboarding.schema";
 
 export const registrationMediaAccessSchema = z.object({
   userId: z.string(), authorized: z.literal(true),
 });
-export const linkRegistrationMediaSchema = sellerRevisionSchema.extend({
+export const linkRegistrationMediaSchema = z.object({
   uploads: z.array(sellerUploadReceiptSchema).min(1),
 });
 export const sellerMediaAccessSchema = z.object({ mediaId: sellerObjectIdSchema.optional() });
@@ -15,7 +15,7 @@ export const sellerMediaAccessResultSchema = z.object({
   applicationId: z.string(), revision: z.coerce.number(),
   authorized: z.literal(true), mediaPurpose: z.string().optional(),
 });
-export const linkSellerMediaSchema = sellerRevisionSchema.extend({
+export const linkSellerMediaSchema = z.object({
   mediaId: sellerObjectIdSchema,
   receipt: z.string().regex(/^[a-f\d]{64}$/i),
 });

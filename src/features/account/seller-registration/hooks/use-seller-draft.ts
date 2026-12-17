@@ -42,16 +42,17 @@ export function useSellerDraft(initial: SellerApplication | undefined, config: S
     if (!application) throw new Error("Vui lòng lưu tên cửa hàng trước.");
     if (!["DRAFT", "CHANGES_REQUIRED"].includes(application.status)) throw new Error("Hồ sơ hiện không thể chỉnh sửa.");
     const applicationId = application.id;
-    const expectedRevision = application.revision;
-    if (step === 1) await shop.mutateAsync({ applicationId, body: { expectedRevision, name: values.name.trim() } });
+    if (step === 1 && values.name.trim() !== application.shopInfo?.name?.trim()) {
+      await shop.mutateAsync({ applicationId, body: { name: values.name.trim() } });
+    }
     if (step === 3) {
-      const body = toSellerLegal(values, expectedRevision);
+      const body = toSellerLegal(values);
       if (!config.legalTypes.includes(body.legalType)) throw new Error("Loại hình kinh doanh hiện không được hỗ trợ.");
       if (body.legalType === "BUSINESS" && body.legalInfo.enterpriseType && !config.enterpriseTypes.includes(body.legalInfo.enterpriseType)) throw new Error("Loại hình doanh nghiệp hiện không được hỗ trợ.");
       await legal.mutateAsync({ applicationId, body });
     }
     if (step === 4) await contact.mutateAsync({ applicationId, body: {
-      expectedRevision, source: values.useOtherContact ? "OTHER" : "ACCOUNT",
+      source: values.useOtherContact ? "OTHER" : "ACCOUNT",
       contactName: session?.userData?.name || values.fullName,
       email: values.useOtherContact ? values.alternateEmail.trim() : session?.userData?.email ?? "",
       phone: values.contactPhone.trim() || session?.phone || session?.userData?.phone || "",
@@ -68,7 +69,7 @@ export function useSellerDraft(initial: SellerApplication | undefined, config: S
     if (application.legalType !== legalTypes[values.business as keyof typeof legalTypes]) throw new Error("Vui lòng lưu lại thông tin pháp lý.");
     const needed = new Set([...config.requiredDocuments[application.legalType], "IDENTITY_FRONT", "IDENTITY_BACK"]);
     if ([...needed].some(type => !application.documents?.some(d => d.type === type && d.mediaIds.length))) throw new Error("Hồ sơ còn thiếu giấy tờ đã tải lên.");
-    return submit.mutateAsync({ applicationId: application.id, body: { expectedRevision: application.revision,
+    return submit.mutateAsync({ applicationId: application.id, body: {
       termsAcceptance: { accepted: true, termsVersion: config.termsVersion, privacyPolicyVersion: config.privacyPolicyVersion } } });
   }
 

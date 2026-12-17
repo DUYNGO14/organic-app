@@ -29,7 +29,7 @@ Cập nhật: 17/12/2026. Đợt này nối API JSON vào UI; upload và xem gi�
 - `screens/seller-registration-entry.tsx`: cổng tải status, config và detail.
 - `screens/SellerRegistrationScreen.tsx`: hiển thị các bước, tách phần điều phối sang hook.
 - `hooks/use-seller-registration-form.ts`: kiểm tra bước, focus lỗi, modal và gọi lưu/gửi.
-- `hooks/use-seller-draft.ts`: điều phối mutation tạo/lưu/validation/submit với revision từ cache.
+- `hooks/use-seller-draft.ts`: điều phối mutation tạo/lưu/validation/submit; backend tự quản lý revision, app không gửi trường này trong request.
 - `utils/seller-form-mapping.ts`: điền lại form và tạo payload pháp lý.
 - `utils/seller-validation-errors.ts`: map lỗi backend vào tên trường UI.
 - `hooks/use-seller-contact-verification.ts` và schema OTP: giữ bằng chứng xác minh có thời hạn.

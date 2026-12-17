@@ -26,17 +26,17 @@ export function toSellerForm(app?: SellerApplication): Values {
     alternateEmail: app?.contactInfo?.source === "OTHER" ? app.contactInfo.email ?? "" : "",
   };
 }
-export function toSellerLegal(values: Values, revision: number): SaveSellerLegal {
+export function toSellerLegal(values: Values): SaveSellerLegal {
   const identity = { fullName: values.fullName.trim(), identityNumber: values.idNumber,
     dateOfBirth: values.birthDate ? format(values.birthDate, "yyyy-MM-dd") : undefined,
     permanentAddress: addressBody(values.address) };
-  if (values.business === "Cá nhân") return { expectedRevision: revision, legalType: "INDIVIDUAL", legalInfo: { identity } };
+  if (values.business === "Cá nhân") return { legalType: "INDIVIDUAL", legalInfo: { identity } };
   const business = { legalName: values.legalName.trim(), registrationNumber: values.registrationNumber.trim(),
     registeredAddress: addressBody(values.registeredAddress), registeredAt: values.registrationDate ? format(values.registrationDate, "yyyy-MM-dd") : undefined,
     taxCode: values.taxCode.trim() || undefined, owner: identity };
-  if (values.business === "Hộ kinh doanh") return { expectedRevision: revision, legalType: "HOUSEHOLD", legalInfo: business };
+  if (values.business === "Hộ kinh doanh") return { legalType: "HOUSEHOLD", legalInfo: business };
   const enterpriseType = enterpriseTypes[values.companyType as keyof typeof enterpriseTypes];
   if (!enterpriseType || enterpriseType === "OTHER") throw new Error("Loại hình doanh nghiệp này cần bổ sung thông tin trước khi lưu.");
-  return { expectedRevision: revision, legalType: "BUSINESS", legalInfo: { ...business, enterpriseType,
+  return { legalType: "BUSINESS", legalInfo: { ...business, enterpriseType,
     representative: { fullName: values.legalRepresentative.trim(), position: values.representativePosition.trim() } } };
 }

@@ -1,5 +1,6 @@
 export const sellerApplicationKeys = {
   all: (userId: string) => ["account", "seller-applications", userId] as const,
+  infiniteHistory: (userId: string) => ["account", "seller-applications", userId, "infinite-history"] as const,
   detail: (userId: string, applicationId: string) =>
     [...sellerApplicationKeys.all(userId), applicationId] as const,
   history: (userId: string, page: number, limit: number) =>

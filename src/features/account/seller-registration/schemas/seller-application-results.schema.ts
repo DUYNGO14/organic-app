@@ -5,6 +5,8 @@ import { sellerApplicationStatusSchema, sellerStepSchema } from "./seller-onboar
 export const sellerApplicationHistorySchema = z.object({
   items: z.array(z.object({
     id: z.string(),
+    shopInfo: z.object({ name: z.string().nullish() }).nullish(),
+    isProfileUpdate: z.boolean().optional(),
     code: z.string(),
     status: sellerApplicationStatusSchema,
     currentStep: sellerStepSchema,

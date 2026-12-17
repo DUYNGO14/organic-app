@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { sellerRevisionSchema } from "./seller-application-requests.schema";
+import { sellerMutationBodySchema } from "./seller-application-requests.schema";
 
-export const submitSellerApplicationSchema = sellerRevisionSchema.extend({
+export const submitSellerApplicationSchema = sellerMutationBodySchema.extend({
   termsAcceptance: z.object({
     accepted: z.literal(true),
     termsVersion: z.string().min(1),
@@ -9,5 +9,5 @@ export const submitSellerApplicationSchema = sellerRevisionSchema.extend({
   }),
 });
 
-export type SellerRevisionRequest = z.infer<typeof sellerRevisionSchema>;
+export type SellerActionBody = z.infer<typeof sellerMutationBodySchema>;
 export type SubmitSellerApplication = z.infer<typeof submitSellerApplicationSchema>;

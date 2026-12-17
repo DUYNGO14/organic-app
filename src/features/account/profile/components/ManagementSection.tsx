@@ -1,23 +1,18 @@
 import { requestSignIn } from "@/features/auth";
-import { getSellerErrorMessage } from "../../seller-errors";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import {
-  CalendarDays,
-  ChevronRight,
-  ShoppingBag,
-  Store,
-} from "lucide-react-native";
+import { ChevronRight, ShoppingBag } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { type SellerOnboardingStatus } from "../../seller-status/schemas/seller-status.schema";
 import {
   followedFarms,
   profileShortcuts,
   type ProfileShortcut,
 } from "../api/fixtures/profile.data";
+import { ProfileSellerEntry } from "./ProfileSellerEntry";
 import { SectionHeading } from "./SectionHeading";
-import { isActiveSeller, type SellerOnboardingStatus } from "../../seller-status/schemas/seller-status.schema";
 
 function ShortcutCard({
   shortcut,
@@ -64,7 +59,6 @@ export function ManagementSection({
 }) {
   const { t, localize } = useAppTranslation();
   const colors = useAppColors();
-  const activeSeller = isActiveSeller(sellerStatus);
 
   function openShortcut(shortcut: ProfileShortcut) {
     if (shortcut.id === "orders") router.navigate("/(tabs)/orders");
@@ -80,7 +74,7 @@ export function ManagementSection({
         title={t("account.managePurchases")}
       />
 
-      <Pressable
+      {/* <Pressable
         accessibilityRole="button"
         className="mb-3 flex-row items-center gap-3 rounded-xl border border-card-border bg-surface p-4 active:bg-surface-soft"
         onPress={() => router.navigate("/(tabs)/orders")}
@@ -101,7 +95,13 @@ export function ManagementSection({
             {t("account.outForDelivery")}
           </Text>
         </View>
-      </Pressable>
+      </Pressable> */}
+      <ProfileSellerEntry
+        status={sellerStatus}
+        loading={sellerLoading}
+        error={sellerError}
+        retry={onRetrySeller}
+      />
 
       <View className="gap-3">
         <View className="flex-row gap-3">
@@ -123,42 +123,6 @@ export function ManagementSection({
           ))}
         </View>
       </View>
-
-      {sellerLoading ? (
-        <View className="mt-3 rounded-xl border border-card-border bg-surface p-4">
-          <Text className="font-vietnam text-body-md text-muted">{t("account.sellerStatusLoading")}</Text>
-        </View>
-      ) : sellerError ? (
-        <Pressable
-          accessibilityRole="button"
-          className="mt-3 rounded-xl border border-card-border bg-surface p-4 active:bg-surface-soft"
-          onPress={onRetrySeller}
-        >
-          <Text className="font-vietnam text-body-md text-danger">{getSellerErrorMessage(sellerError, "Không thể tải trạng thái gian hàng.")}</Text>
-          <Text className="mt-1 font-vietnam text-label-md text-primary">{t("account.sellerStatusRetry")}</Text>
-        </Pressable>
-      ) : sellerStatus ? (
-        <Pressable
-          accessibilityRole="button"
-          className="mt-3 flex-row items-center gap-3 rounded-xl border border-card-border bg-surface p-4 active:bg-surface-soft"
-          onPress={() => router.push(["START_APPLICATION", "CONTINUE_APPLICATION", "UPDATE_APPLICATION"].includes(sellerStatus.nextAction) ? "/seller-registration" : "/seller-center")}
-        >
-          <View className="h-12 w-12 items-center justify-center rounded-md bg-surface-container">
-            <Store color={colors.secondary} size={22} />
-          </View>
-          <View className="min-w-0 flex-1">
-            <Text className="font-vietnam text-body-emphasis text-ink">
-              {t(activeSeller ? "account.sellerCenter" : "account.sellerRegister")}
-            </Text>
-            <Text className="font-vietnam text-body-sm text-muted">
-              {activeSeller
-                ? sellerStatus.seller?.shopInfo?.name || t("account.sellerCenterDescription")
-                : t("account.sellerRegisterDescription")}
-            </Text>
-          </View>
-          <ChevronRight color={colors.muted} size={20} />
-        </Pressable>
-      ) : null}
 
       <Pressable
         accessibilityRole="button"

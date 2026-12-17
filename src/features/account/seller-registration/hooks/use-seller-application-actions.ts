@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { sellerApplicationActionsApi } from "../api/seller-application-actions.api";
 import type {
-  SellerRevisionRequest, SubmitSellerApplication,
+  SellerActionBody, SubmitSellerApplication,
 } from "../schemas/seller-application-actions.schema";
 import { sellerApplicationKeys } from "./seller-application.keys";
 import { useSyncSellerApplication } from "./use-sync-seller-application";
@@ -22,7 +22,7 @@ export function useCancelSellerApplication() {
   const sync = useSyncSellerApplication();
   return useMutation({
     mutationKey: sellerApplicationKeys.cancel(),
-    mutationFn: ({ applicationId, body }: Action<SellerRevisionRequest>) =>
+    mutationFn: ({ applicationId, body }: Action<SellerActionBody>) =>
       sellerApplicationActionsApi.cancel(applicationId, body),
     onSuccess: sync,
   });
@@ -32,7 +32,7 @@ export function useReopenSellerApplication() {
   const sync = useSyncSellerApplication();
   return useMutation({
     mutationKey: sellerApplicationKeys.reopen(),
-    mutationFn: ({ applicationId, body }: Action<SellerRevisionRequest>) =>
+    mutationFn: ({ applicationId, body }: Action<SellerActionBody>) =>
       sellerApplicationActionsApi.reopen(applicationId, body),
     onSuccess: sync,
   });
@@ -42,7 +42,7 @@ export function useStartSellerProfileUpdate() {
   const sync = useSyncSellerApplication();
   return useMutation({
     mutationKey: sellerApplicationKeys.profileUpdate(),
-    mutationFn: ({ applicationId, body }: Action<SellerRevisionRequest>) =>
+    mutationFn: ({ applicationId, body }: Action<SellerActionBody>) =>
       sellerApplicationActionsApi.startProfileUpdate(applicationId, body),
     onSuccess: sync,
   });

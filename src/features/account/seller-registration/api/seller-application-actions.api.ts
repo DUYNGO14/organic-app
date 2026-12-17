@@ -3,10 +3,10 @@ import type { AxiosRequestConfig } from "axios";
 import { z } from "zod";
 import {
   submitSellerApplicationSchema,
-  type SellerRevisionRequest,
+  type SellerActionBody,
   type SubmitSellerApplication,
 } from "../schemas/seller-application-actions.schema";
-import { sellerRevisionSchema } from "../schemas/seller-application-requests.schema";
+import { sellerMutationBodySchema } from "../schemas/seller-application-requests.schema";
 import { sellerApplicationSchema } from "../schemas/seller-application.schema";
 import { sellerObjectIdSchema } from "../schemas/seller-onboarding.schema";
 
@@ -29,26 +29,26 @@ export const sellerApplicationActionsApi = {
     );
     return responseSchema.parse(data).data;
   },
-  cancel: async (id: string, body: SellerRevisionRequest) => {
+  cancel: async (id: string, body: SellerActionBody) => {
     const { data } = await api.post<z.infer<typeof responseSchema>>(
       path(id, "cancel"),
-      sellerRevisionSchema.parse(body),
+      sellerMutationBodySchema.parse(body),
       sessionConfig,
     );
     return responseSchema.parse(data).data;
   },
-  reopen: async (id: string, body: SellerRevisionRequest) => {
+  reopen: async (id: string, body: SellerActionBody) => {
     const { data } = await api.post<z.infer<typeof responseSchema>>(
       path(id, "reopen"),
-      sellerRevisionSchema.parse(body),
+      sellerMutationBodySchema.parse(body),
       sessionConfig,
     );
     return responseSchema.parse(data).data;
   },
-  startProfileUpdate: async (id: string, body: SellerRevisionRequest) => {
+  startProfileUpdate: async (id: string, body: SellerActionBody) => {
     const { data } = await api.post<z.infer<typeof responseSchema>>(
       path(id, "profile-update"),
-      sellerRevisionSchema.parse(body),
+      sellerMutationBodySchema.parse(body),
       sessionConfig,
     );
     return responseSchema.parse(data).data;

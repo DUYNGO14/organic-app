@@ -24,9 +24,7 @@ const registeredBusinessSchema = z.object({
   registeredAt: z.iso.date().optional(),
 });
 
-export const sellerRevisionSchema = z.object({
-  expectedRevision: z.number().int().nonnegative(),
-});
+export const sellerMutationBodySchema = z.object({});
 export const sellerUploadReceiptSchema = z.object({
   mediaId: sellerObjectIdSchema,
   receipt: z.string().min(1),
@@ -41,17 +39,17 @@ export const createSellerApplicationSchema = z.object({
   uploads: z.array(sellerUploadReceiptSchema).optional(),
 });
 
-export const saveSellerShopSchema = sellerRevisionSchema.extend({ name: shopNameSchema });
+export const saveSellerShopSchema = z.object({ name: shopNameSchema });
 export const saveSellerLegalSchema = z.discriminatedUnion("legalType", [
-  sellerRevisionSchema.extend({
+  z.object({
     legalType: z.literal("INDIVIDUAL"),
     legalInfo: z.object({ identity: identitySchema }),
   }),
-  sellerRevisionSchema.extend({
+  z.object({
     legalType: z.literal("HOUSEHOLD"),
     legalInfo: registeredBusinessSchema.extend({ owner: identitySchema.optional() }),
   }),
-  sellerRevisionSchema.extend({
+  z.object({
     legalType: z.literal("BUSINESS"),
     legalInfo: registeredBusinessSchema.extend({
       owner: identitySchema.optional(),
@@ -62,7 +60,7 @@ export const saveSellerLegalSchema = z.discriminatedUnion("legalType", [
   }),
 ]);
 
-export const saveSellerDocumentsSchema = sellerRevisionSchema.extend({
+export const saveSellerDocumentsSchema = z.object({
   documents: z.array(z.object({
     type: sellerDocumentTypeSchema,
     mediaIds: z.array(z.string().min(1)).min(1),
@@ -81,7 +79,7 @@ export const saveSellerDocumentsSchema = sellerRevisionSchema.extend({
   });
 });
 
-export const saveSellerContactSchema = sellerRevisionSchema.extend({
+export const saveSellerContactSchema = z.object({
   source: z.enum(["ACCOUNT", "OTHER"]).optional(),
   contactName: z.string().max(150).optional(),
   email: z.email().optional(),
