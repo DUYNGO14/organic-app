@@ -14,6 +14,7 @@ import { useAppStore } from "@/stores/app-store";
 import { useFonts } from "expo-font";
 import { router, Stack, usePathname, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import * as SystemUI from "expo-system-ui";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -144,6 +145,12 @@ function AuthNavigator({
   const { colorScheme } = useColorScheme();
   const session = useAuthStore((state) => state.session);
   const segments = useSegments();
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(
+      colorScheme === "dark" ? "#121614" : "#FFFFFF",
+    );
+  }, [colorScheme]);
+
   const hasCompletedOnboarding = useAuthStore(
     (state) => state.hasCompletedOnboarding,
   );

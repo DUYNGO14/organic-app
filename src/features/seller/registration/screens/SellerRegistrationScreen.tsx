@@ -189,7 +189,7 @@ export default function SellerRegistrationScreen({
         title={localizeContent("Thoát đăng ký?")}
         message={localizeContent("Các bước đã lưu vẫn được giữ trong bản nháp. Thay đổi chưa lưu và ảnh, tệp chưa tải lên sẽ không được giữ khi thoát.")}
         confirmLabel={localizeContent("Thoát")}
-        cancelLabel={localizeContent("Ở lại chỉnh sửa")}
+        cancelLabel={localizeContent("Ở lại")}
         showCancel
         onClose={exit.closeExit}
         onConfirm={exit.leave}
