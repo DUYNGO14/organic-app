@@ -4,12 +4,11 @@ import { ConfirmModal } from "@/components/common/ConfirmModal";
 import { AppTextInput, DateTimeInput } from "@/components/common/FormInputs";
 import { useAvatarUpload } from "@/features/account/profile/hooks/use-avatar-upload";
 import { useAuthStore } from "@/features/auth";
+import { getMediaUploadErrorMessage } from "@/features/media";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { getErrorMessage } from "@/lib/api-error";
 import type { AuthSession } from "@/types/user";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { isAxiosError } from "axios";
 import { Image } from "expo-image";
 import type { ImagePickerAsset } from "expo-image-picker";
 import {
@@ -39,52 +38,6 @@ const genders = [
   { value: "Nam", label: "account.profileGenderMale" },
   { value: "Khác", label: "account.profileGenderOther" },
 ] as const;
-
-const avatarUploadErrorMessages: Record<string, string> = {
-  MEDIA_CLIENT_UNAUTHORIZED: "account.profileUploadClientUnauthorized",
-  MEDIA_UPLOAD_TOKEN_REQUIRED: "account.profileUploadTokenRequired",
-  MEDIA_UPLOAD_TOKEN_INVALID: "account.profileUploadTokenInvalid",
-  MEDIA_INVALID_PURPOSE: "account.profileUploadPurposeInvalid",
-  MEDIA_INVALID_TYPE: "account.profileUploadTypeInvalid",
-  MEDIA_FILE_TOO_LARGE: "account.profileUploadFileTooLarge",
-  MEDIA_FILE_REQUIRED: "account.profileUploadFileRequired",
-  MEDIA_IMAGE_TOO_LARGE: "account.profileUploadImageTooLarge",
-};
-
-function getAvatarUploadErrorCode(error: unknown) {
-  if (!isAxiosError(error)) return undefined;
-  const body: unknown = error.response?.data;
-  if (!body || typeof body !== "object") return undefined;
-
-  const candidates: unknown[] = [];
-  if ("code" in body) candidates.push(body.code);
-  if ("message" in body) candidates.push(body.message);
-  if ("error" in body) {
-    if (typeof body.error === "string") candidates.push(body.error);
-    else if (body.error && typeof body.error === "object") {
-      if ("code" in body.error) candidates.push(body.error.code);
-      if ("message" in body.error) candidates.push(body.error.message);
-    }
-  }
-
-  return candidates.find(
-    (candidate): candidate is string =>
-      typeof candidate === "string" && /^MEDIA_[A-Z_]+$/.test(candidate),
-  );
-}
-
-function getAvatarUploadErrorMessage(
-  error: unknown,
-  translate: (key: string) => string,
-) {
-  const code = getAvatarUploadErrorCode(error);
-  if (code && avatarUploadErrorMessages[code])
-    return translate(avatarUploadErrorMessages[code]);
-
-  const fallback = translate("account.profileUploadFallback");
-  const message = getErrorMessage(error, fallback);
-  return /^MEDIA_[A-Z_]+$/.test(message) ? fallback : message;
-}
 
 function formatBirthDate(date: Date) {
   return [date.getDate(), date.getMonth() + 1, date.getFullYear()]
@@ -208,7 +161,7 @@ export function ProfileEditSheet({
         Toast.show({
           type: "error",
           text1: t("account.profileUploadFailed"),
-          text2: getAvatarUploadErrorMessage(error, t),
+          text2: getMediaUploadErrorMessage(error, t("account.profileUploadFallback")),
         }),
     });
   }

@@ -23,8 +23,7 @@ import {
   RewardsSection,
   SettingsSection,
 } from "../../components";
-import { useSellerStatus } from "../../../seller-status/hooks/use-seller-status";
-import { isActiveSeller } from "../../../seller-status/schemas/seller-status.schema";
+import { isActiveSeller, useSellerStatus } from "@/features/seller";
 import { formatPoints } from "./profile.utils";
 
 const profileSections = [

@@ -1,0 +1,20 @@
+import { useTranslation } from "react-i18next";
+import { localizeContent } from "@/localization/content";
+import { AppSheet } from "@/components/common/BottomSheet/index";
+import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import type { SellerApplication } from "../schemas/seller-application.schema";
+import { ApplicationTimeline } from "./ApplicationTimeline";
+
+export function ApplicationTimelineSheet({ app, onClose }: {
+  app: SellerApplication; onClose: () => void;
+}) {
+  useTranslation();
+  return <AppSheet onDismiss={onClose} snapPoints={["70%"]} header={{
+    title: localizeContent("Tiến trình xử lý"),
+    subtitle: app.code ? `${localizeContent("Hồ sơ")} ${app.code}` : undefined,
+  }}>
+    <BottomSheetScrollView contentContainerStyle={{ paddingTop: 16 }}>
+      <ApplicationTimeline status={app.status} timeline={app.timeline} reason={app.review?.reason} />
+    </BottomSheetScrollView>
+  </AppSheet>;
+}

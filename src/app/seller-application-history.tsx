@@ -1,1 +1,1 @@
-export { SellerHistoryScreen as default } from "@/features/account";
+export { SellerHistoryScreen as default } from "@/features/seller";

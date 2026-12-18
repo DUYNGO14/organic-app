@@ -1,1 +1,1 @@
-export { SellerRegistrationScreen as default } from "@/features/account";
+export { SellerRegistrationScreen as default } from "@/features/seller";

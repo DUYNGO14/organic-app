@@ -1,4 +1,5 @@
 import { Eye, EyeOff } from "lucide-react-native";
+import { useAppTranslation } from "@/localization/content";
 import { forwardRef, useState, type ComponentRef } from "react";
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from "react-native";
 import { FormField, type FormFieldProps } from "./FormField";
@@ -13,12 +14,13 @@ export const PasswordInput = forwardRef<ComponentRef<typeof TextInput>, FormPass
   accessibilityLabel, onFocus, onBlur, ...props
 }, ref) {
   const colors = useInputTheme();
+  const { localize } = useAppTranslation();
   const [visible, setVisible] = useState(false);
   const [focused, setFocused] = useState(false);
   return <FormField label={label} required={required} error={error} helperText={helperText} containerStyle={containerStyle}>
     <View style={[styles.row, { backgroundColor: colors.surface, borderColor: error ? colors.danger : focused ? colors.primary : colors.inputBorder, opacity: disabled ? 0.5 : 1 }]}>
       <TextInput ref={ref} {...props} editable={!disabled} secureTextEntry={!visible} autoCapitalize={props.autoCapitalize ?? "none"} autoCorrect={props.autoCorrect ?? false} autoComplete={props.autoComplete ?? "current-password"} placeholderTextColor={props.placeholderTextColor ?? colors.muted} accessibilityLabel={accessibilityLabel ?? label} accessibilityHint={[accessibilityHint, error].filter(Boolean).join(". ") || undefined} accessibilityState={{ disabled, ...props.accessibilityState }} onFocus={(event) => { setFocused(true); onFocus?.(event); }} onBlur={(event) => { setFocused(false); onBlur?.(event); }} style={[styles.input, { color: colors.ink }, style]} />
-      <Pressable accessibilityRole="button" accessibilityLabel={visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"} disabled={disabled} onPress={() => setVisible((current) => !current)} style={styles.toggle}>
+      <Pressable accessibilityRole="button" accessibilityLabel={localize(visible ? "Ẩn mật khẩu" : "Hiện mật khẩu")} disabled={disabled} onPress={() => setVisible((current) => !current)} style={styles.toggle}>
         {visible ? <EyeOff color={colors.muted} size={20} /> : <Eye color={colors.muted} size={20} />}
       </Pressable>
     </View>

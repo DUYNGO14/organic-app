@@ -1,4 +1,5 @@
 import { CircleAlert } from "lucide-react-native";
+import { useAppTranslation } from "@/localization/content";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { useInputTheme, inputMetrics } from "./theme";
@@ -13,12 +14,13 @@ export type FormFieldProps = {
 };
 
 export function FormField({ label, required, helperText, error, containerStyle, children }: FormFieldProps) {
+  const { localize } = useAppTranslation();
   const colors = useInputTheme();
   return <View style={[styles.container, containerStyle]}>
-    {label ? <Text style={[styles.label, { color: colors.ink }]}>{label}{required ? <Text style={{ color: colors.danger }}> *</Text> : null}</Text> : null}
+    {label ? <Text style={[styles.label, { color: colors.ink }]}>{localize(label)}{required ? <Text style={{ color: colors.danger }}> *</Text> : null}</Text> : null}
     {children}
-    {error ? <View style={styles.message} accessibilityRole="alert"><CircleAlert size={15} color={colors.danger} /><Text style={[styles.caption, { color: colors.danger, flex: 1 }]}>{error}</Text></View>
-      : helperText ? <Text style={[styles.caption, { color: colors.muted }]}>{helperText}</Text> : null}
+    {error ? <View style={styles.message} accessibilityRole="alert"><CircleAlert size={15} color={colors.danger} /><Text style={[styles.caption, { color: colors.danger, flex: 1 }]}>{localize(error)}</Text></View>
+      : helperText ? <Text style={[styles.caption, { color: colors.muted }]}>{localize(helperText)}</Text> : null}
   </View>;
 }
 

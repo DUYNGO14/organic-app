@@ -1,4 +1,5 @@
 import { i18n } from "@/localization";
+import { localizeContent } from "@/localization/content";
 import type { ApiError, ApiResponse } from "@/types/api";
 import { isAxiosError } from "axios";
 import { ZodError } from "zod";
@@ -49,13 +50,12 @@ export function getErrorMessage(
   fallback = i18n.t("common.genericRequestError"),
 ) {
   if (error instanceof ZodError) {
-    if (__DEV__) console.warn("[API] Unexpected response", error.issues.map(({ code, path }) => ({ code, path })));
     return i18n.t("common.invalidServerResponse");
   }
   if (isAxiosError(error)) {
     if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") return i18n.t("common.requestTimeout");
     if (!error.response) return i18n.t("common.networkError");
-    return readMessage(error.response.data) ?? fallback;
+    return localizeContent(readMessage(error.response.data) ?? fallback);
   }
-  return error instanceof Error ? error.message : fallback;
+  return localizeContent(error instanceof Error ? error.message : fallback);
 }

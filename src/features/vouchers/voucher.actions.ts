@@ -1,4 +1,5 @@
 import { useCartStore } from "@/features/cart";
+import { localizeContent } from "@/localization/content";
 import { router } from "expo-router";
 import Toast from "react-native-toast-message";
 import { getVoucherStatus, type DemoVoucher } from "./api/fixtures/voucher.data";
@@ -8,8 +9,8 @@ export function saveDemoVoucher(voucher: DemoVoucher) {
   const saved = useVoucherStore.getState().collect(voucher.id);
   Toast.show({
     type: saved ? "success" : "info",
-    text1: saved ? "Đã lưu vào ví voucher" : "Voucher đã có trong ví",
-    text2: voucher.title,
+    text1: localizeContent(saved ? "Đã lưu vào ví voucher" : "Voucher đã có trong ví"),
+    text2: localizeContent(voucher.title),
   });
 }
 
@@ -19,8 +20,8 @@ export function applyDemoVoucher(voucher: DemoVoucher) {
   cart.setAppliedVouchers({ ...cart.appliedVouchers, [voucher.cartType]: voucher.code });
   Toast.show({
     type: "success",
-    text1: `Đã chọn mã ${voucher.code}`,
-    text2: "Chọn sản phẩm rồi xem ưu đãi trong giỏ hàng.",
+    text1: `${localizeContent("Đã chọn mã")} ${voucher.code}`,
+    text2: localizeContent("Chọn sản phẩm rồi xem ưu đãi trong giỏ hàng."),
   });
   router.navigate("/(tabs)/categories");
 }

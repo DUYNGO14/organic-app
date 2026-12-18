@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useAppTranslation } from "@/localization/content";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { CircleHelp, TriangleAlert, type LucideIcon } from "lucide-react-native";
 import { useRef, useState } from "react";
@@ -38,6 +39,7 @@ function OpenConfirmModal({
   onConfirm,
 }: Omit<ConfirmModalProps, "visible">) {
   const { t } = useTranslation();
+  const { localize } = useAppTranslation();
   const colors = useAppColors();
   const inFlight = useRef(false);
   const [confirming, setConfirming] = useState(false);
@@ -90,12 +92,12 @@ function OpenConfirmModal({
                 </View>
                 <View className="gap-2">
                   <Text accessibilityRole="header" className="font-vietnam text-headline-sm text-ink">
-                    {title}
+                    {localize(title)}
                   </Text>
-                  {message ? <Text className="font-vietnam text-body-md text-muted">{message}</Text> : null}
+                  {message ? <Text className="font-vietnam text-body-md text-muted">{localize(message)}</Text> : null}
                   {hasError ? (
                     <Text accessibilityRole="alert" className="font-vietnam text-body-sm text-danger">
-                      {errorMessage ?? t("common.couldNotCompleteTheActionPlease")}
+                      {localize(errorMessage ?? t("common.couldNotCompleteTheActionPlease"))}
                     </Text>
                   ) : null}
                 </View>

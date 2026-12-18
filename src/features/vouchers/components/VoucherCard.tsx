@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { localizeContent } from "@/localization/content";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import { BadgePercent, BellRing, Leaf, Truck } from "lucide-react-native";
@@ -29,6 +31,7 @@ export function VoucherCard({
   onDetails,
   now,
 }: Props) {
+  useTranslation();
   const colors = useAppColors();
   const status = getVoucherStatus(voucher, now);
   const upcoming = status === "upcoming";
@@ -76,7 +79,7 @@ export function VoucherCard({
   );
   const expiringSoon = status === "active" && hoursLeft <= 24;
   const outlined =
-    (collected && actionLabel === "Đã lưu") || (upcoming && reminderScheduled);
+    (collected && actionLabel === localizeContent("Đã lưu")) || (upcoming && reminderScheduled);
   const buttonLabel = upcoming
     ? reminderScheduled
       ? "Đã nhắc"
@@ -112,7 +115,7 @@ export function VoucherCard({
           )}
           numberOfLines={2}
         >
-          {voucher.label}
+          {localizeContent(voucher.label)}
         </Text>
         <View className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-canvas" />
         <View className="absolute -bottom-1 -right-1 h-2 w-2 rounded-full bg-canvas" />
@@ -120,7 +123,7 @@ export function VoucherCard({
       <View className="min-w-0 flex-1 justify-between gap-2 p-3">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Xem điều kiện ${voucher.title}`}
+          accessibilityLabel={`${localizeContent("Xem điều kiện")} ${localizeContent(voucher.title)}`}
           className="min-w-0 flex-1 active:opacity-70"
           onPress={onDetails}
         >
@@ -128,13 +131,13 @@ export function VoucherCard({
             className="font-vietnam text-body-emphasis text-ink"
             numberOfLines={2}
           >
-            {voucher.title}
+            {localizeContent(voucher.title)}
           </Text>
           <Text
             className="font-vietnam text-body-sm text-muted"
             numberOfLines={2}
           >
-            {voucher.summary}
+            {localizeContent(voucher.summary)}
           </Text>
         </Pressable>
         <View className="min-h-10 flex-row items-end justify-between gap-1">
@@ -151,21 +154,19 @@ export function VoucherCard({
               numberOfLines={1}
             >
               {upcoming
-                ? `Mở lưu: ${formatVoucherDate(voucher.startsAt)}`
+                ? `${localizeContent("Mở lưu:")} ${formatVoucherDate(voucher.startsAt)}`
                 : expired
-                  ? "Đã hết hạn"
+                  ? localizeContent("Đã hết hạn")
                   : expiringSoon
-                    ? `Còn ${hoursLeft} giờ`
-                    : `HSD: ${formatVoucherDate(voucher.expiresAt)}`}
+                    ? `${localizeContent("Còn")} ${hoursLeft} ${localizeContent("giờ")}`
+                    : `${localizeContent("HSD:")} ${formatVoucherDate(voucher.expiresAt)}`}
             </Text>
-            <Text className="font-vietnam text-label-sm text-primary">
-              Điều kiện ›
-            </Text>
+            <Text className="font-vietnam text-label-sm text-primary">{localizeContent("\n              Điều kiện ›\n            ")}</Text>
           </Pressable>
           {buttonAction && !expired ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={`${buttonLabel}: ${voucher.title}`}
+              accessibilityLabel={`${localizeContent(buttonLabel)}: ${localizeContent(voucher.title)}`}
               className={cn(
                 "min-h-10 min-w-20 items-center justify-center rounded px-2",
                 outlined || upcoming
@@ -180,15 +181,14 @@ export function VoucherCard({
                   outlined || upcoming ? "text-primary" : "text-on-primary",
                 )}
               >
-                {buttonLabel}
+                {localizeContent(buttonLabel)}
               </Text>
             </Pressable>
           ) : null}
         </View>
         {voucher.claimedPercent && !expired ? (
           <View className="flex-row items-center gap-2">
-            <Text className="font-vietnam text-label-sm text-muted">
-              Đã lưu {voucher.claimedPercent}%
+            <Text className="font-vietnam text-label-sm text-muted">{localizeContent("\n              Đã lưu ")}{voucher.claimedPercent}%
             </Text>
             <View className="h-1 min-w-8 flex-1 overflow-hidden rounded-full bg-surface-container-high">
               <View

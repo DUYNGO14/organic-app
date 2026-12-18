@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { localizeContent } from "@/localization/content";
 import { IconButton, ScrollToTopButton } from "@/components/common";
 import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
@@ -78,6 +80,7 @@ function buildCatalogRows(
 }
 
 export function VoucherCatalogScreen() {
+  useTranslation();
   const colors = useAppColors();
   const listRef = useRef<FlashListRef<CatalogRow>>(null);
   const scrollToTop = useScrollToTopVisibility();
@@ -139,13 +142,13 @@ export function VoucherCatalogScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <StackHeader
-        title="Kho Voucher & Săn Sale"
+        title={localizeContent("Kho Voucher & Săn Sale")}
         onBack={() =>
           router.canGoBack() ? router.back() : router.replace("/(tabs)/home")
         }
         rightAction={
           <IconButton
-            label="Mở ví voucher"
+            label={localizeContent("Mở ví voucher")}
             icon={<Ticket color={colors.primary} size={22} />}
             onPress={() => router.push("/voucher-wallet")}
           />
@@ -165,7 +168,7 @@ export function VoucherCatalogScreen() {
               <View className="flex-row items-center gap-2 px-4 pb-3 pt-5">
                 <Icon color={colors.secondary} size={16} />
                 <Text className="font-vietnam text-body-emphasis text-ink">
-                  {item.title}
+                  {localizeContent(item.title)}
                 </Text>
               </View>
             );
@@ -178,7 +181,7 @@ export function VoucherCatalogScreen() {
               <VoucherCard
                 voucher={voucher}
                 collected={collected}
-                actionLabel={collected ? "Đã lưu" : "Lưu mã"}
+                actionLabel={collected ? localizeContent("Đã lưu") : localizeContent("Lưu mã")}
                 onAction={
                   status === "active" ? () => handleAction(voucher) : undefined
                 }
@@ -198,12 +201,8 @@ export function VoucherCatalogScreen() {
         ListHeaderComponent={
           <View>
             <View className="mx-4 mt-4 rounded-lg bg-primary-container p-4">
-              <Text className="font-vietnam text-title-md text-on-primary-container">
-                Sưu tầm mã ưu đãi xanh
-              </Text>
-              <Text className="mt-1 font-vietnam text-body-sm text-on-primary-container/80">
-                Chọn mã yêu thích và xem điều kiện trước khi mua.
-              </Text>
+              <Text className="font-vietnam text-title-md text-on-primary-container">{localizeContent("\n                Sưu tầm mã ưu đãi xanh\n              ")}</Text>
+              <Text className="mt-1 font-vietnam text-body-sm text-on-primary-container/80">{localizeContent("\n                Chọn mã yêu thích và xem điều kiện trước khi mua.\n              ")}</Text>
             </View>
             <Pressable
               accessibilityRole="button"
@@ -211,9 +210,7 @@ export function VoucherCatalogScreen() {
               onPress={() => router.push("/voucher-wallet")}
             >
               <Ticket color={colors.primary} size={20} />
-              <Text className="flex-1 font-vietnam text-body-emphasis text-ink">
-                Ví voucher của tôi
-              </Text>
+              <Text className="flex-1 font-vietnam text-body-emphasis text-ink">{localizeContent("\n                Ví voucher của tôi\n              ")}</Text>
               <View className="rounded-full bg-primary-container px-2 py-1">
                 <Text className="font-vietnam text-label-sm text-on-primary-container">
                   {collectedIds.length}
@@ -232,9 +229,7 @@ export function VoucherCatalogScreen() {
         }
         ListEmptyComponent={
           <View className="mx-4 mt-5 items-center rounded-lg border border-card-border bg-surface p-6">
-            <Text className="font-vietnam text-body-md text-muted">
-              Chưa có mã trong nhóm này.
-            </Text>
+            <Text className="font-vietnam text-body-md text-muted">{localizeContent("\n              Chưa có mã trong nhóm này.\n            ")}</Text>
           </View>
         }
         ListFooterComponent={

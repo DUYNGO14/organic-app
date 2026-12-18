@@ -1,4 +1,18 @@
 {
+  "mediaUploadErrors": {
+    "clientUnauthorized": "The upload service is not configured correctly. Please try again later.",
+    "tokenRequired": "Upload authorization is missing. Please try again.",
+    "tokenInvalid": "Upload authorization has expired or is invalid. Please try again.",
+    "invalidPurpose": "This upload purpose is invalid. Please try again later.",
+    "fileRequired": "No file was received. Select the file again and retry.",
+    "invalidType": "This file format is not supported. Choose a file of the required type.",
+    "fileTooLarge": "The file exceeds the allowed size. Choose a smaller file.",
+    "imageTooSmall": "The image resolution is too low. Choose a clearer image.",
+    "imageTooLarge": "The image dimensions or resolution exceed the allowed limit. Choose another image.",
+    "storageUnavailable": "The selected file could not be read. Select the file again and retry.",
+    "notFound": "The file could not be found. Upload it again.",
+    "serverUnavailable": "The upload service is currently unavailable. Please try again later."
+  },
   "sellerErrors": {
     "sessionExpired": "Your session has expired. Please sign in again.",
     "accessDenied": "You do not have permission to perform this action on this application or shop.",
@@ -24,7 +38,7 @@
     "otpUnavailable": "The verification service is currently unavailable. Please try again later.",
     "otpDeliveryFailed": "The verification code could not be sent. Please check your email address and try again later.",
     "otpInvalid": "The verification code is incorrect, expired, or no longer valid. Please check it or request a new code.",
-    "invalidMedia": "The file is invalid or has not been linked to the application. Please check and upload it again.",
+    "invalidMedia": "This file cannot be used for your application. It may not meet the requirements or may not belong to your account. Please check it and try again.",
     "invalidMediaReceipt": "The uploaded file could not be verified. Please upload it again.",
     "mediaUnavailable": "The file service is currently unavailable. Please try again later.",
     "mediaNotFound": "The file could not be found or you do not have permission to view it.",

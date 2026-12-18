@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useAppTranslation } from "@/localization/content";
 import { Minus, Plus } from "lucide-react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
 import type { ReactNode } from "react";
@@ -48,6 +49,7 @@ export function PrimaryBtn({
   className = "",
   ...props
 }: PrimaryBtnProps) {
+  const { localize } = useAppTranslation();
   const { onDanger, onPrimary, primary } = useAppColors();
   const isDisabled = disabled || loading;
   const indicatorColor = { primary: onPrimary, secondary: primary, ghost: primary, danger: onDanger }[variant];
@@ -66,7 +68,7 @@ export function PrimaryBtn({
         <>
           {leadingIcon}
           <Text className={`font-vietnam text-label-lg ${labelVariants[variant]} ${labelClassName}`}>
-            {title}
+            {localize(title)}
           </Text>
           {trailingIcon}
         </>

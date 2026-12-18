@@ -1,4 +1,5 @@
 import Constants from "expo-constants";
+import { localizeContent } from "@/localization/content";
 import { useFocusEffect } from "expo-router";
 import * as Notifications from "expo-notifications";
 import { useCallback, useRef, useState } from "react";
@@ -70,10 +71,9 @@ export function useVoucherReminder() {
       await action();
       await refresh();
     } catch (cause) {
-      if (__DEV__) console.warn("[SaleReminder] Action failed", cause);
       const message = getErrorMessage(cause);
       setError(message);
-      Toast.show({ type: "error", text1: "Không thể cập nhật lời nhắc", text2: message });
+      Toast.show({ type: "error", text1: localizeContent("Không thể cập nhật lời nhắc"), text2: localizeContent(message) });
     } finally {
       busyRef.current = false;
       setBusy(false);

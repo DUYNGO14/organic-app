@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { localizeContent } from "@/localization/content";
 import { ScrollToTopButton } from "@/components/common";
 import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
@@ -24,6 +26,7 @@ import { useVoucherStore } from "../store/voucher.store";
 import { applyDemoVoucher } from "../voucher.actions";
 
 export function VoucherWalletScreen() {
+  useTranslation();
   const colors = useAppColors();
   const listRef = useRef<FlashListRef<DemoVoucher>>(null);
   const scrollToTop = useScrollToTopVisibility();
@@ -49,7 +52,7 @@ export function VoucherWalletScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <StackHeader
-        title="Ví Voucher của tôi"
+        title={localizeContent("Ví Voucher của tôi")}
         onBack={() =>
           router.canGoBack() ? router.back() : router.replace("/(tabs)/profile")
         }
@@ -63,7 +66,7 @@ export function VoucherWalletScreen() {
             <VoucherCard
               voucher={voucher}
               collected
-              actionLabel="Dùng ngay"
+              actionLabel={localizeContent("Dùng ngay")}
               onAction={
                 getVoucherStatus(voucher, now) === "active"
                   ? () => applyDemoVoucher(voucher)
@@ -82,12 +85,8 @@ export function VoucherWalletScreen() {
                 <Ticket color={colors.onPrimaryContainer} size={25} />
               </View>
               <View className="min-w-0 flex-1">
-                <Text className="font-vietnam text-body-emphasis text-ink">
-                  Mã ưu đãi đã lưu
-                </Text>
-                <Text className="font-vietnam text-body-sm text-muted">
-                  Sưu tầm và dùng cho đơn hàng tiếp theo.
-                </Text>
+                <Text className="font-vietnam text-body-emphasis text-ink">{localizeContent("\n                  Mã ưu đãi đã lưu\n                ")}</Text>
+                <Text className="font-vietnam text-body-sm text-muted">{localizeContent("\n                  Sưu tầm và dùng cho đơn hàng tiếp theo.\n                ")}</Text>
               </View>
               <Text className="font-vietnam text-headline-sm tabular-nums text-primary">
                 {collected.length}
@@ -101,12 +100,8 @@ export function VoucherWalletScreen() {
         ListEmptyComponent={
           <View className="mx-4 mt-4 items-center gap-2 rounded-lg border border-card-border bg-surface p-7">
             <Ticket color={colors.muted} size={32} />
-            <Text className="text-center font-vietnam text-body-emphasis text-ink">
-              Chưa có voucher nào ở mục này
-            </Text>
-            <Text className="text-center font-vietnam text-body-sm text-muted">
-              Hãy thử nhóm khác hoặc sưu tầm thêm ưu đãi mới.
-            </Text>
+            <Text className="text-center font-vietnam text-body-emphasis text-ink">{localizeContent("\n              Chưa có voucher nào ở mục này\n            ")}</Text>
+            <Text className="text-center font-vietnam text-body-sm text-muted">{localizeContent("\n              Hãy thử nhóm khác hoặc sưu tầm thêm ưu đãi mới.\n            ")}</Text>
           </View>
         }
         contentContainerStyle={{ paddingBottom: 32 }}

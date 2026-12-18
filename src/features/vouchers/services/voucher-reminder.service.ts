@@ -1,4 +1,5 @@
 import * as Notifications from "expo-notifications";
+import { localizeContent } from "@/localization/content";
 import { AndroidImportance, IosAuthorizationStatus } from "expo-notifications";
 import { Platform } from "react-native";
 
@@ -20,8 +21,8 @@ export function canShowReminders(permission: Awaited<ReturnType<typeof getVouche
 export async function ensureVoucherReminderChannel() {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-    name: "Nhắc giờ săn sale Adigo",
-    description: "Lời nhắc chương trình Flash Sale Adigo",
+    name: localizeContent("Nhắc giờ săn sale Adigo"),
+    description: localizeContent("Lời nhắc chương trình Flash Sale Adigo"),
     importance: AndroidImportance.DEFAULT,
   });
 }
@@ -52,8 +53,8 @@ export async function scheduleVoucherReminder() {
   await cancelVoucherReminder();
   return Notifications.scheduleNotificationAsync({
     content: {
-      title: "Adigo: Đến giờ săn mã!",
-      body: "Kho Voucher đang chờ bạn. Chạm để xem các ưu đãi Adigo.",
+      title: localizeContent("Adigo: Đến giờ săn mã!"),
+      body: localizeContent("Kho Voucher đang chờ bạn. Chạm để xem các ưu đãi Adigo."),
       data: { type: SALE_REMINDER_TYPE, saleId: VOUCHER_SALE_ID },
     },
     trigger: {

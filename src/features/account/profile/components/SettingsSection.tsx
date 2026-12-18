@@ -2,7 +2,7 @@ import { PrimaryBtn } from "@/components/common";
 import { SettingRow } from "@/features/account/profile/components/SettingRow";
 import { requestSignIn } from "@/features/auth";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { useAppTranslation } from "@/localization/content";
+import { localizeContent, useAppTranslation } from "@/localization/content";
 import Constants from "expo-constants";
 import { router } from "expo-router";
 import { Headphones, LogOut, Ticket } from "lucide-react-native";
@@ -37,7 +37,7 @@ export function SettingsSection({ onSignOut }: { onSignOut?: () => void }) {
     <View className="gap-4">
       <View className="overflow-hidden rounded-xl border border-card-border bg-surface px-2">
         <PreferencesSheet />
-        <SettingRow title="Kho Voucher & Săn Sale" subtitle="Sưu tầm mã ưu đãi mới" icon={Ticket} divided onPress={() => requestSignIn(() => router.push("/voucher-collection"))} />
+        <SettingRow title={localizeContent("Kho Voucher & Săn Sale")} subtitle={localizeContent("Sưu tầm mã ưu đãi mới")} icon={Ticket} divided onPress={() => requestSignIn(() => router.push("/voucher-collection"))} />
         {profileSettings.filter(({ id }) => onSignOut || id === "policy").map(({ id, title, subtitle, Icon }) => (
           <SettingRow
             key={id}

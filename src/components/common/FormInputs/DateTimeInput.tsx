@@ -1,6 +1,8 @@
 import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { format } from "date-fns";
 import { CalendarDays } from "lucide-react-native";
+import { getFormattingLocale } from "@/localization";
+import { useAppTranslation } from "@/localization/content";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import { Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { FullWindowOverlay } from "react-native-screens";
@@ -29,13 +31,16 @@ export type DateTimeInputProps = Omit<FormFieldProps, "children"> & {
 export const DateTimeInput = forwardRef<PickerFocusHandle, DateTimeInputProps>(function DateTimeInput({
   value, onChange, onBlur, mode = "date", minimumDate, maximumDate, placeholder,
   disabled, label, required, error, helperText, containerStyle, accessibilityLabel, accessibilityHint,
-  pickerTitle, confirmLabel = inputMessagesVi.done, cancelLabel = inputMessagesVi.cancel, pickerLocale = "vi-VN",
+  pickerTitle, confirmLabel = inputMessagesVi.done, cancelLabel = inputMessagesVi.cancel, pickerLocale,
 }, ref) {
   const colors = useInputTheme();
+  const { localize } = useAppTranslation();
+  const effectivePickerLocale = pickerLocale ?? getFormattingLocale();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(value ?? new Date());
-  const pattern = mode === "date" ? "dd/MM/yyyy" : mode === "time" ? "HH:mm" : "dd/MM/yyyy HH:mm";
-  const display = value ? format(value, pattern) : placeholder ?? (mode === "time" ? inputMessagesVi.chooseTime : inputMessagesVi.chooseDate);
+  const datePattern = getFormattingLocale() === "en-US" ? "MM/dd/yyyy" : "dd/MM/yyyy";
+  const pattern = mode === "date" ? datePattern : mode === "time" ? "HH:mm" : `${datePattern} HH:mm`;
+  const display = value ? format(value, pattern) : localize(placeholder ?? (mode === "time" ? inputMessagesVi.chooseTime : inputMessagesVi.chooseDate));
   const inRange = (date: Date) => (!minimumDate || date >= minimumDate) && (!maximumDate || date <= maximumDate);
   const close = () => { setOpen(false); onBlur?.(); };
   const begin = () => {
@@ -49,7 +54,7 @@ export const DateTimeInput = forwardRef<PickerFocusHandle, DateTimeInputProps>(f
     const openTime = (selectedDay: Date) => {
       DateTimePickerAndroid.open({
         value: selectedDay, mode: "time", is24Hour: true,
-        positiveButton: { label: confirmLabel }, negativeButton: { label: cancelLabel },
+        positiveButton: { label: localize(confirmLabel) }, negativeButton: { label: localize(cancelLabel) },
         onValueChange: (_event, selectedTime) => {
           const result = new Date(selectedDay);
           result.setHours(selectedTime.getHours(), selectedTime.getMinutes(), 0, 0);
@@ -62,7 +67,7 @@ export const DateTimeInput = forwardRef<PickerFocusHandle, DateTimeInputProps>(f
     if (mode === "time") { openTime(initial); return; }
     DateTimePickerAndroid.open({
       value: initial, mode: "date", display: "spinner", minimumDate, maximumDate,
-      positiveButton: { label: confirmLabel }, negativeButton: { label: cancelLabel },
+      positiveButton: { label: localize(confirmLabel) }, negativeButton: { label: localize(cancelLabel) },
       onValueChange: (_event, selectedDay) => {
         if (mode === "datetime") {
           const combined = new Date(selectedDay);
@@ -80,15 +85,15 @@ export const DateTimeInput = forwardRef<PickerFocusHandle, DateTimeInputProps>(f
   const pickerOverlay = (
     <View accessibilityViewIsModal onAccessibilityEscape={close} style={[mode === "date" ? styles.centerOverlay : styles.overlay, { backgroundColor: colors.modalScrim }]}>
       <View style={[mode === "date" ? styles.centerDialog : styles.sheet, { backgroundColor: colors.surface }]}>
-        {mode === "date" ? <Text style={[styles.title, { color: colors.ink }]}>{pickerTitle ?? label ?? inputMessagesVi.chooseDate}</Text> : null}
+        {mode === "date" ? <Text style={[styles.title, { color: colors.ink }]}>{localize(pickerTitle ?? label ?? inputMessagesVi.chooseDate)}</Text> : null}
         {mode !== "date" ? <View style={styles.actions}>
-          <Pressable accessibilityRole="button" onPress={close}><Text style={[styles.action, { color: colors.muted }]}>{cancelLabel}</Text></Pressable>
-          <Pressable accessibilityRole="button" onPress={() => { if (inRange(draft)) onChange(draft); close(); }}><Text style={[styles.action, { color: colors.primary }]}>{confirmLabel}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={close}><Text style={[styles.action, { color: colors.muted }]}>{localize(cancelLabel)}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => { if (inRange(draft)) onChange(draft); close(); }}><Text style={[styles.action, { color: colors.primary }]}>{localize(confirmLabel)}</Text></Pressable>
         </View> : null}
-        <DateTimePicker value={draft} mode={mode} display="spinner" locale={mode === "date" ? pickerLocale : "en_GB"} themeVariant={colors.isDark ? "dark" : "light"} minimumDate={minimumDate} maximumDate={maximumDate} onValueChange={(_event, selected) => setDraft(selected)} style={mode === "date" ? styles.datePicker : undefined} />
+        <DateTimePicker value={draft} mode={mode} display="spinner" locale={mode === "date" ? effectivePickerLocale : "en_GB"} themeVariant={colors.isDark ? "dark" : "light"} minimumDate={minimumDate} maximumDate={maximumDate} onValueChange={(_event, selected) => setDraft(selected)} style={mode === "date" ? styles.datePicker : undefined} />
         {mode === "date" ? <View style={[styles.dialogActions, { borderTopColor: colors.border }]}>
-          <Pressable accessibilityRole="button" onPress={close} style={[styles.dialogButton, { borderRightWidth: StyleSheet.hairlineWidth, borderRightColor: colors.border }]}><Text style={[styles.dialogButtonText, { color: colors.ink }]}>{cancelLabel}</Text></Pressable>
-          <Pressable accessibilityRole="button" onPress={() => { if (inRange(draft)) onChange(draft); close(); }} style={styles.dialogButton}><Text style={[styles.dialogButtonText, { color: colors.primary }]}>{confirmLabel}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={close} style={[styles.dialogButton, { borderRightWidth: StyleSheet.hairlineWidth, borderRightColor: colors.border }]}><Text style={[styles.dialogButtonText, { color: colors.ink }]}>{localize(cancelLabel)}</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => { if (inRange(draft)) onChange(draft); close(); }} style={styles.dialogButton}><Text style={[styles.dialogButtonText, { color: colors.primary }]}>{localize(confirmLabel)}</Text></Pressable>
         </View> : null}
       </View>
     </View>

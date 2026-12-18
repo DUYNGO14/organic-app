@@ -1,4 +1,18 @@
 {
+  "mediaUploadErrors": {
+    "clientUnauthorized": "Dịch vụ tải tệp chưa được cấu hình đúng. Vui lòng thử lại sau.",
+    "tokenRequired": "Chưa có quyền tải tệp lên. Vui lòng thử lại.",
+    "tokenInvalid": "Quyền tải tệp đã hết hạn hoặc không hợp lệ. Vui lòng thử lại.",
+    "invalidPurpose": "Mục đích tải tệp không hợp lệ. Vui lòng thử lại sau.",
+    "fileRequired": "Không nhận được tệp. Vui lòng chọn lại tệp và thử lại.",
+    "invalidType": "Định dạng tệp không được hỗ trợ. Vui lòng chọn tệp đúng loại được yêu cầu.",
+    "fileTooLarge": "Tệp vượt quá dung lượng cho phép. Vui lòng chọn tệp nhỏ hơn.",
+    "imageTooSmall": "Độ phân giải ảnh quá thấp. Vui lòng chọn ảnh rõ hơn.",
+    "imageTooLarge": "Kích thước hoặc độ phân giải ảnh vượt giới hạn cho phép. Vui lòng chọn ảnh khác.",
+    "storageUnavailable": "Không thể đọc tệp đã chọn. Vui lòng chọn lại tệp và thử lại.",
+    "notFound": "Không tìm thấy tệp. Vui lòng tải lại tệp.",
+    "serverUnavailable": "Dịch vụ tải tệp hiện chưa khả dụng. Vui lòng thử lại sau."
+  },
   "sellerErrors": {
     "sessionExpired": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
     "accessDenied": "Bạn không có quyền thực hiện thao tác này với hồ sơ hoặc gian hàng.",
@@ -24,7 +38,7 @@
     "otpUnavailable": "Dịch vụ xác minh hiện chưa khả dụng. Vui lòng thử lại sau.",
     "otpDeliveryFailed": "Không gửi được mã xác minh. Vui lòng kiểm tra email và thử lại sau.",
     "otpInvalid": "Mã xác minh không đúng, đã hết hạn hoặc không còn sử dụng được. Vui lòng kiểm tra hoặc yêu cầu mã mới.",
-    "invalidMedia": "Tệp không hợp lệ hoặc chưa được liên kết với hồ sơ. Vui lòng kiểm tra và tải lại tệp.",
+    "invalidMedia": "Không thể sử dụng tệp này cho hồ sơ. Tệp có thể không đáp ứng yêu cầu hoặc không thuộc tài khoản của bạn. Vui lòng kiểm tra và thử lại.",
     "invalidMediaReceipt": "Không thể xác nhận tệp đã tải lên. Vui lòng tải lại tệp.",
     "mediaUnavailable": "Dịch vụ xử lý tệp hiện chưa khả dụng. Vui lòng thử lại sau.",
     "mediaNotFound": "Không tìm thấy tệp hoặc bạn không có quyền xem tệp này.",
@@ -68,6 +82,7 @@
     "kilometers": "{{distance}} km",
     "under100Meters": "Dưới 100 m",
     "distanceHint": "Khoảng cách theo đường chim bay",
+    "resultCount_one": "{{count}} cửa hàng",
     "resultCount_other": "{{count}} cửa hàng",
     "demoData": "Dữ liệu minh họa",
     "hours": "Giờ hoạt động: {{hours}}",
@@ -161,6 +176,7 @@
     "requestTimeout": "Máy chủ phản hồi quá lâu. Vui lòng thử lại.",
     "networkError": "Không thể kết nối máy chủ. Vui lòng kiểm tra mạng.",
     "genericErrorTitle": "Có lỗi xảy ra",
+    "cartItems_one": "Giỏ hàng, {{count}} sản phẩm",
     "cartItems_other": "Giỏ hàng, {{count}} sản phẩm"
   },
   "account": {
@@ -261,6 +277,7 @@
     "profileUploadFileRequired": "Không nhận được tệp ảnh. Vui lòng chọn lại ảnh.",
     "profileUploadImageTooLarge": "Kích thước hoặc độ phân giải ảnh vượt giới hạn cho phép.",
     "profileDatePickerDone": "Xong",
+    "offers_one": "{{count}} ưu đãi",
     "offers_other": "{{count}} ưu đãi"
   },
   "auth": {
@@ -373,6 +390,7 @@
     "waitBeforeRequestingAnotherCode": "Vui lòng đợi trước khi yêu cầu lại mã OTP.",
     "theCodeIsIncorrect": "Mã OTP chưa chính xác.",
     "thePasswordResetSessionHasExpired": "Phiên đặt lại mật khẩu đã hết hiệu lực. Vui lòng yêu cầu mã OTP mới.",
+    "resendInSeconds_one": "Gửi lại mã sau {{count}} giây",
     "resendInSeconds_other": "Gửi lại mã sau {{count}} giây"
   },
   "cart": {
@@ -504,9 +522,13 @@
     "save": "Tiết kiệm {{value}}",
     "checkout": "Thanh Toán ({{selectedCount}})",
     "addedToCart": "Đã thêm vào giỏ",
+    "savedAddresses_one": "{{count}} địa chỉ đã lưu",
     "savedAddresses_other": "{{count}} địa chỉ đã lưu",
+    "subtotalItems_one": "Tạm tính ({{count}} sản phẩm)",
     "subtotalItems_other": "Tạm tính ({{count}} sản phẩm)",
+    "itemsInYourCart_one": "{{count}} sản phẩm trong giỏ",
     "itemsInYourCart_other": "{{count}} sản phẩm trong giỏ",
+    "selectAllItems_one": "Chọn tất cả ({{count}} sản phẩm)",
     "selectAllItems_other": "Chọn tất cả ({{count}} sản phẩm)"
   },
   "farm": {
@@ -618,6 +640,7 @@
     "forExampleWhichDataYouWant": "Ví dụ: phạm vi dữ liệu hoặc thông tin cần chỉnh sửa",
     "leavePasswordsVerificationCodesAndPayment": "Không gửi mật khẩu, mã OTP hoặc thông tin thanh toán trong biểu mẫu này.",
     "submitRequest": "Gửi yêu cầu",
+    "youHavePendingRequestsOnThis_one": "Bạn có {{count}} yêu cầu đang chờ xử lý trên thiết bị này.",
     "youHavePendingRequestsOnThis_other": "Bạn có {{count}} yêu cầu đang chờ xử lý trên thiết bị này."
   },
   "notifications": {
@@ -629,6 +652,7 @@
     "markAllAsRead": "Đọc tất cả",
     "noUnreadNotifications": "Không còn thông báo chưa đọc",
     "noNotificationsYet": "Chưa có thông báo",
+    "unreadNotifications_one": "{{count}} thông báo chưa đọc",
     "unreadNotifications_other": "{{count}} thông báo chưa đọc"
   },
   "onboarding": {
@@ -718,8 +742,11 @@
     "noOrdersWithThisStatusYet": "Chưa có đơn hàng ở trạng thái này",
     "newOrdersWillAppearHereWhen": "Các đơn mới sẽ xuất hiện tại đây khi trạng thái được cập nhật.",
     "viewAllOrders": "Xem tất cả đơn",
+    "starRating_one": "{{count}} sao, {{rating}}",
     "starRating_other": "{{count}} sao, {{rating}}",
+    "items_one": "{{count}} sản phẩm · {{paymentMethod}}",
     "items_other": "{{count}} sản phẩm · {{paymentMethod}}",
+    "andMoreItems_one": "và {{count}} sản phẩm khác",
     "andMoreItems_other": "và {{count}} sản phẩm khác"
   },
   "products": {
@@ -841,6 +868,7 @@
     "searchOrganicVegetablesAndFruit": "Tìm kiếm rau củ, trái cây hữu cơ...",
     "searchByVoice": "Tìm bằng giọng nói",
     "invalidProductPaginationData": "Dữ liệu phân trang sản phẩm không hợp lệ.",
+    "products_one": "{{count}} sản phẩm",
     "products_other": "{{count}} sản phẩm"
   }
 }

@@ -1,4 +1,5 @@
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
 import { cn } from "@/lib/cn";
 import { ChevronRight, type LucideIcon } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
@@ -21,6 +22,7 @@ export function AccountSettingRow({
   onPress,
 }: AccountSettingRowProps) {
   const colors = useAppColors();
+  const { localize } = useAppTranslation();
 
   return (
     <Pressable
@@ -36,8 +38,8 @@ export function AccountSettingRow({
         <Icon color={colors.primary} size={20} />
       </View>
       <View className="min-w-0 flex-1">
-        <Text className="font-vietnam text-body-emphasis text-ink">{title}</Text>
-        <Text className="font-vietnam text-body-sm text-muted">{subtitle}</Text>
+        <Text className="font-vietnam text-body-emphasis text-ink">{localize(title)}</Text>
+        <Text className="font-vietnam text-body-sm text-muted">{localize(subtitle)}</Text>
       </View>
       <ChevronRight color={colors.muted} size={18} />
     </Pressable>

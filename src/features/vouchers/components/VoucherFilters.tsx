@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { useAppTranslation } from "@/localization/content";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import type { VoucherCategory } from "../api/fixtures/voucher.data";
 
@@ -20,6 +21,7 @@ export function VoucherFilters({
   count?: number;
   onChange: (value: VoucherFilter) => void;
 }) {
+  const { localize } = useAppTranslation();
   return (
     <ScrollView
       horizontal
@@ -47,8 +49,8 @@ export function VoucherFilters({
               )}
             >
               {filter.id === "all" && count !== undefined
-                ? `${filter.label} (${count})`
-                : filter.label}
+                ? `${localize(filter.label)} (${count})`
+                : localize(filter.label)}
             </Text>
           </Pressable>
         ))}

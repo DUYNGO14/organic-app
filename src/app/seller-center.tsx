@@ -1,1 +1,1 @@
-export { SellerCenterScreen as default } from "@/features/account";
+export { SellerCenterScreen as default } from "@/features/seller";

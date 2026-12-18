@@ -1,6 +1,7 @@
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Award, BadgeCheck, RefreshCw, Timer } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
+import { localizeContent } from "@/localization/content";
 import { Text, View } from "react-native";
 
 const promises = [
@@ -61,7 +62,7 @@ export function QualityPromise() {
               numberOfLines={1}
               className="self-stretch text-center font-vietnam text-body-sm text-muted"
             >
-              {note}
+              {localizeContent(note)}
             </Text>
           </View>
         ))}

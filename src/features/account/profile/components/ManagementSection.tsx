@@ -5,7 +5,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import { ChevronRight, ShoppingBag } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { type SellerOnboardingStatus } from "../../seller-status/schemas/seller-status.schema";
+import { type SellerOnboardingStatus } from "@/features/seller";
 import {
   followedFarms,
   profileShortcuts,

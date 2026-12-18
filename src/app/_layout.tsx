@@ -1,5 +1,5 @@
 import { PrimaryBtn } from "@/components/common";
-import { SellerStatusBootstrap } from "@/features/account";
+import { SellerStatusBootstrap } from "@/features/seller";
 import {
   resumePendingMemberAction,
   useAuthStore,

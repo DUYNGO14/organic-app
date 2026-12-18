@@ -1,10 +1,10 @@
+import { useTranslation } from "react-i18next";
+import { localizeContent } from "@/localization/content";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
 import { ChevronRight, Store } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { getSellerErrorMessage } from "../../seller-errors";
-import type { SellerOnboardingStatus } from "../../seller-status/schemas/seller-status.schema";
-import { hasSellerHistory } from "../../seller-status/utils/seller-presentation";
+import { getSellerErrorMessage, hasSellerHistory, type SellerOnboardingStatus } from "@/features/seller";
 
 export function ProfileSellerEntry({
   status,
@@ -17,15 +17,14 @@ export function ProfileSellerEntry({
   error: unknown;
   retry: () => void;
 }) {
+  useTranslation();
   const colors = useAppColors();
   const center =
     status &&
     (hasSellerHistory(status) || status.nextAction !== "START_APPLICATION");
   if (loading)
     return (
-      <Text className="mt-4 font-vietnam text-body-md text-muted">
-        Đang tải trạng thái gian hàng…
-      </Text>
+      <Text className="mt-4 font-vietnam text-body-md text-muted">{localizeContent("\n        Đang tải trạng thái gian hàng…\n      ")}</Text>
     );
   if (error)
     return (
@@ -37,9 +36,7 @@ export function ProfileSellerEntry({
         <Text className="font-vietnam text-body-md text-danger">
           {getSellerErrorMessage(error, "Không thể tải trạng thái gian hàng.")}
         </Text>
-        <Text className="mt-2 font-vietnam text-label-lg text-primary">
-          Thử lại
-        </Text>
+        <Text className="mt-2 font-vietnam text-label-lg text-primary">{localizeContent("\n          Thử lại\n        ")}</Text>
       </Pressable>
     );
   if (!status) return null;
@@ -54,13 +51,13 @@ export function ProfileSellerEntry({
       <Store color={colors.primary} size={24} />
       <View className="flex-1">
         <Text className="font-vietnam text-body-emphasis text-ink">
-          {center ? "Trung tâm người bán" : "Đăng ký gian hàng"}
+          {center ? localizeContent("Trung tâm người bán") : localizeContent("Đăng ký gian hàng")}
         </Text>
         <Text className="font-vietnam text-body-sm text-muted">
           {status.seller?.shopInfo?.name ||
             (center
-              ? "Theo dõi trạng thái và lịch sử hồ sơ"
-              : "Bắt đầu đăng ký gian hàng của bạn")}
+              ? localizeContent("Theo dõi trạng thái và lịch sử hồ sơ")
+              : localizeContent("Bắt đầu đăng ký gian hàng của bạn"))}
         </Text>
       </View>
       <ChevronRight color={colors.muted} size={20} />

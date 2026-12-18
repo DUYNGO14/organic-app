@@ -1,3 +1,5 @@
+import { getFormattingLocale } from "@/localization";
+
 export type VoucherCategory = "shipping" | "discount" | "exclusive";
 
 export type DemoVoucher = {
@@ -127,7 +129,7 @@ export function getVoucherStatus(voucher: DemoVoucher, at = Date.now()) {
 }
 
 export function formatVoucherDate(timestamp: number) {
-  return new Intl.DateTimeFormat("vi-VN", {
+  return new Intl.DateTimeFormat(getFormattingLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
