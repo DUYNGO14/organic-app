@@ -142,13 +142,13 @@ export function VoucherCatalogScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <StackHeader
-        title={localizeContent("Kho Voucher & Săn Sale")}
+        title={localizeContent("uiText.voucherCenterDeals", "Kho Voucher & Săn Sale")}
         onBack={() =>
           router.canGoBack() ? router.back() : router.replace("/(tabs)/home")
         }
         rightAction={
           <IconButton
-            label={localizeContent("Mở ví voucher")}
+            label={localizeContent("uiText.openVoucherWallet", "Mở ví voucher")}
             icon={<Ticket color={colors.primary} size={22} />}
             onPress={() => router.push("/voucher-wallet")}
           />
@@ -181,7 +181,7 @@ export function VoucherCatalogScreen() {
               <VoucherCard
                 voucher={voucher}
                 collected={collected}
-                actionLabel={collected ? localizeContent("Đã lưu") : localizeContent("Lưu mã")}
+                actionLabel={collected ? localizeContent("uiText.saved", "Đã lưu") : localizeContent("uiText.saveVoucher", "Lưu mã")}
                 onAction={
                   status === "active" ? () => handleAction(voucher) : undefined
                 }

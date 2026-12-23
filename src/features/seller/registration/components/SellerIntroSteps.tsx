@@ -19,7 +19,7 @@ const businessTypes = [
 export function SellerStoreStep({ control, name, onFieldPosition }: { control: Control<SellerRegistrationValues>; name: string; onFieldPosition: (y: number) => void }) {
   useTranslation();
   return <View className="gap-5">
-    <View onLayout={(event) => onFieldPosition(event.nativeEvent.layout.y)}><ControlledTextInput control={control} name="name" label={localizeContent("Tên cửa hàng")} maxLength={120} required /></View>
+    <View onLayout={(event) => onFieldPosition(event.nativeEvent.layout.y)}><ControlledTextInput control={control} name="name" label={localizeContent("uiText.shopName", "Tên cửa hàng")} maxLength={120} required /></View>
     <Text className="-mt-3 text-right font-vietnam text-body-sm text-muted">{name.length}/120</Text>
     <StoreNamePreview name={name} />
   </View>;

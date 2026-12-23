@@ -79,7 +79,7 @@ export function VoucherCard({
   );
   const expiringSoon = status === "active" && hoursLeft <= 24;
   const outlined =
-    (collected && actionLabel === localizeContent("Đã lưu")) || (upcoming && reminderScheduled);
+    (collected && actionLabel === localizeContent("uiText.saved", "Đã lưu")) || (upcoming && reminderScheduled);
   const buttonLabel = upcoming
     ? reminderScheduled
       ? "Đã nhắc"
@@ -123,7 +123,7 @@ export function VoucherCard({
       <View className="min-w-0 flex-1 justify-between gap-2 p-3">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${localizeContent("Xem điều kiện")} ${localizeContent(voucher.title)}`}
+          accessibilityLabel={`${localizeContent("uiText.viewTerms", "Xem điều kiện")} ${localizeContent(voucher.title)}`}
           className="min-w-0 flex-1 active:opacity-70"
           onPress={onDetails}
         >
@@ -154,12 +154,12 @@ export function VoucherCard({
               numberOfLines={1}
             >
               {upcoming
-                ? `${localizeContent("Mở lưu:")} ${formatVoucherDate(voucher.startsAt)}`
+                ? `${localizeContent("uiText.availableToSave", "Mở lưu:")} ${formatVoucherDate(voucher.startsAt)}`
                 : expired
-                  ? localizeContent("Đã hết hạn")
+                  ? localizeContent("uiText.expired2", "Đã hết hạn")
                   : expiringSoon
-                    ? `${localizeContent("Còn")} ${hoursLeft} ${localizeContent("giờ")}`
-                    : `${localizeContent("HSD:")} ${formatVoucherDate(voucher.expiresAt)}`}
+                    ? `${localizeContent("uiText.remaining", "Còn")} ${hoursLeft} ${localizeContent("uiText.hours", "giờ")}`
+                    : `${localizeContent("uiText.expires", "HSD:")} ${formatVoucherDate(voucher.expiresAt)}`}
             </Text>
             <Text className="font-vietnam text-label-sm text-primary">{localizeContent("\n              Điều kiện ›\n            ")}</Text>
           </Pressable>

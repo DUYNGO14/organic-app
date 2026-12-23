@@ -51,13 +51,13 @@ export function ProfileSellerEntry({
       <Store color={colors.primary} size={24} />
       <View className="flex-1">
         <Text className="font-vietnam text-body-emphasis text-ink">
-          {center ? localizeContent("Trung tâm người bán") : localizeContent("Đăng ký gian hàng")}
+          {center ? localizeContent("uiText.sellerCenter", "Trung tâm người bán") : localizeContent("uiText.registerAShop", "Đăng ký gian hàng")}
         </Text>
         <Text className="font-vietnam text-body-sm text-muted">
           {status.seller?.shopInfo?.name ||
             (center
-              ? localizeContent("Theo dõi trạng thái và lịch sử hồ sơ")
-              : localizeContent("Bắt đầu đăng ký gian hàng của bạn"))}
+              ? localizeContent("uiText.trackApplicationStatusAndHistory", "Theo dõi trạng thái và lịch sử hồ sơ")
+              : localizeContent("uiText.startYourShopRegistration", "Bắt đầu đăng ký gian hàng của bạn"))}
         </Text>
       </View>
       <ChevronRight color={colors.muted} size={20} />

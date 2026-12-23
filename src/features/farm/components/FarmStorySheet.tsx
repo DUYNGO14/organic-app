@@ -111,7 +111,7 @@ export function FarmStorySheet({
           ))}
 
           {story.tags?.length ? (
-            <Text className="font-vietnam text-label-md text-primary">{story.tags.map(localize).join("  ")}</Text>
+            <Text className="font-vietnam text-label-md text-primary">{story.tags.map((tag) => localize(tag)).join("  ")}</Text>
           ) : null}
 
           {relatedProducts.length > 0 ? (

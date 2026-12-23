@@ -10,8 +10,8 @@ export function ApplicationTimelineSheet({ app, onClose }: {
 }) {
   useTranslation();
   return <AppSheet onDismiss={onClose} snapPoints={["70%"]} header={{
-    title: localizeContent("Tiến trình xử lý"),
-    subtitle: app.code ? `${localizeContent("Hồ sơ")} ${app.code}` : undefined,
+    title: localizeContent("uiText.reviewTimeline", "Tiến trình xử lý"),
+    subtitle: app.code ? `${localizeContent("uiText.application", "Hồ sơ")} ${app.code}` : undefined,
   }}>
     <BottomSheetScrollView contentContainerStyle={{ paddingTop: 16 }}>
       <ApplicationTimeline status={app.status} timeline={app.timeline} reason={app.review?.reason} />

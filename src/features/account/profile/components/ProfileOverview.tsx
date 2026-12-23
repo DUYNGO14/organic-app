@@ -12,7 +12,11 @@ import {
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { getUserAvatarUri, PROFILE_AVATAR, profileImpacts } from "../api/fixtures/profile.data";
+import {
+  getUserAvatarUri,
+  PROFILE_AVATAR,
+  profileImpacts,
+} from "../api/fixtures/profile.data";
 import { formatPoints } from "../screens/ProfileScreen/profile.utils";
 import { SectionHeading } from "./SectionHeading";
 
@@ -62,7 +66,10 @@ export function ProfileHero({
               accessibilityLabel={t("account.profilePhotoFor", { displayName })}
               source={photoUri ? { uri: photoUri } : PROFILE_AVATAR}
               contentFit="cover"
-              style={[StyleSheet.absoluteFill, !photoUri && { transform: [{ scale: 1.14 }] }]}
+              style={[
+                StyleSheet.absoluteFill,
+                !photoUri && { transform: [{ scale: 1.14 }] },
+              ]}
             />
           </View>
           <View className="absolute bottom-0 right-0 h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-secondary">
@@ -78,36 +85,38 @@ export function ProfileHero({
             <Text className="font-vietnam text-headline-sm text-ink">
               {displayName}
             </Text>
-            {isSellerActive ? (
+            {/* {isSellerActive ? (
               <View className="flex-row items-center gap-1 rounded-full bg-primary-container px-2 py-1">
                 <Store color={colors.primary} size={14} />
                 <Text className="font-vietnam text-label-sm text-on-primary-container">
                   {t("account.sellerBadge")}
                 </Text>
               </View>
-            ) : null}
-            <View className="flex-row items-center gap-1 rounded-full bg-secondary-container px-2 py-1">
+            ) : null} */}
+            {/* <View className="flex-row items-center gap-1 rounded-full bg-secondary-container px-2 py-1">
               <Crown color={colors.secondary} size={14} />
               <Text className="font-vietnam text-label-sm text-on-secondary-container">
                 {t("account.goldenSprout")}
               </Text>
-            </View>
+            </View> */}
           </View>
           <Text className="font-vietnam text-body-md text-muted">
             {email ?? maskPhone(phone)}
           </Text>
-          <View className="flex-row items-center gap-1">
-            <BadgeCheck color={colors.primary} size={16} />
-            <Text className="font-vietnam text-label-sm text-primary">
-              {t("account.memberSince2023")}
-            </Text>
-          </View>
+          {isSellerActive ? (
+            <View className="flex-row items-center gap-1">
+              <BadgeCheck color={colors.primary} size={16} />
+              <Text className="font-vietnam text-label-sm text-primary">
+                {t("account.sellerBadge")}
+              </Text>
+            </View>
+          ) : null}
         </View>
       </View>
 
       <Pressable
         accessibilityRole="button"
-        className="mt-4 min-h-12 flex-row items-center justify-between gap-2 rounded-lg bg-surface-soft px-3 py-2 active:bg-surface-container"
+        className="mt-4 min-h-12 flex-row items-center justify-between gap-2 rounded-md bg-surface-soft px-3 py-2 active:bg-surface-container"
         onPress={onViewProfile}
       >
         <Text className="min-w-0 flex-1 font-vietnam text-label-lg text-primary">
@@ -116,7 +125,7 @@ export function ProfileHero({
         <ChevronRight color={colors.primary} size={18} />
       </Pressable>
 
-      <View className="mt-4 overflow-hidden rounded-lg bg-primary p-4">
+      {/* <View className="mt-4 overflow-hidden rounded-lg bg-primary p-4">
         <View className="flex-row items-start justify-between gap-3">
           <View className="min-w-0 flex-1">
             <View className="flex-row items-center gap-1">
@@ -167,7 +176,7 @@ export function ProfileHero({
             <View className="h-full w-[72%] rounded-full bg-secondary-container" />
           </View>
         </View>
-      </View>
+      </View> */}
     </View>
   );
 }

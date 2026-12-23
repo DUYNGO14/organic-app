@@ -7,6 +7,7 @@ export function useCreateSellerApplication() {
   const sync = useSyncSellerApplication();
   return useMutation({
     mutationKey: sellerApplicationKeys.create(),
+    meta: { silent: true },
     mutationFn: sellerApplicationApi.create,
     onSuccess: sync,
   });

@@ -89,6 +89,8 @@ Placement rules:
 - Code belongs to a feature by default. Move to `lib/`, `utils/`, `hooks/`, or `components/` only when **two or more features** use it.
 - A feature never imports deep files of another feature (`features/a/hooks/use-x`). Import from `features/a` (its `index.ts`) only.
 - Files in `src/app/` only declare routes and render a screen from `features/*/screens`. No API calls or business logic there.
+- Keep each feature's route entry files together in an Expo Router route group such as `src/app/(seller)/` or `src/app/(product)/`. Route groups use parentheses so organizing files does not add a URL segment. Do not scatter a feature's routes across the `src/app/` root.
+- Keep route groups aligned with feature ownership (`(seller)` routes render `features/seller` screens). Put shared or cross-feature entry routes at the root only when they have no natural feature group. Do not create nested route groups just for visual nesting; add URL-bearing folders only when that URL hierarchy is part of the product.
 - Use the `@/` alias for `src/`.
 
 ### Naming conventions
@@ -125,6 +127,15 @@ Counted without blank lines and comments. **Target** is what to aim for. Never e
 - A list item (`renderItem`) always has its own file.
 - Split hooks by use case (`use-products.ts`, `use-product-detail.ts`, `use-create-product.ts`), not one hook file per feature.
 - In the `products` reference implementation, `ProductItem` belongs in `features/products/components/product-item.tsx`. It is inline there only for brevity; do not copy that.
+
+#### Seller products exception
+
+Within `src/features/seller/products` only, a parent may keep private, module-level
+child components in the same file when they have no other consumers and change
+together. Simple list items may also be local. Do not declare components inside
+render functions. Keep stateful list items, independent business logic, sheets,
+portal context bridges and keyboard infrastructure separate. Existing file and
+function size limits still apply; never compress JSX to satisfy them.
 
 ### Where extracted code goes
 
@@ -477,6 +488,10 @@ Rules:
 ### Guests and protected routes
 
 - Guests can browse public content (products, categories). Login is required for private areas (profile, orders, checkout). Gate those with Expo Router protected routes (check the docs for the SDK 58 API), not with scattered `if (!user)` checks in screens.
+- Register a feature route group once in the root layout. Apply a shared access guard to the group when all its routes have the same access requirement; put feature-specific Stack options in that group's `_layout.tsx`. Do not add one root `Stack.Screen` entry per screen in a feature group.
+- Route files are thin adapters: export the owning feature screen and pass only route params through Expo Router. Keep screen implementation, data loading, and state in `features/<feature>/`. Use route groups to organize files, not to rename public paths accidentally.
+- Before adding a route, check for an existing feature group and route name. Add it to that group, preserve established paths and params unless a URL change is explicitly requested, and update internal links only when the route contract intentionally changes.
+- When finishing routing changes, verify that every route file is in the intended group, root layout declares the group once, protected access is still correct, and typed routes/typecheck pass.
 - In the root layout, register the logout callback once: `setOnLogout(...)` from `lib/api.ts` resets zustand stores, clears the query cache, and navigates to the login route. Call `resetLogoutFlag()` after a successful login.
 - Wait for zustand hydration before rendering routes that depend on the session.
 

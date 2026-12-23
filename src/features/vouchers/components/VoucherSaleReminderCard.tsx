@@ -22,12 +22,12 @@ export function VoucherSaleReminderCard({ scheduled, busy, supported, canOpenSet
           <BellRing color={colors.onPrimaryContainer} size={19} />
         </View>
         <View className="min-w-0 flex-1">
-          <Text className="font-vietnam text-body-emphasis text-ink">{localizeContent("Nhận thông báo săn mã sớm")}</Text>
-          <Text className="font-vietnam text-body-sm text-muted">{scheduled ? localizeContent("Đã đặt lời nhắc. Tắt để hủy.") : `${localizeContent("Bấm để được nhắc sau")} ${SALE_REMINDER_DELAY_SECONDS} ${localizeContent("giây.")}`}</Text>
+          <Text className="font-vietnam text-body-emphasis text-ink">{localizeContent("uiText.getEarlyDealAlerts", "Nhận thông báo săn mã sớm")}</Text>
+          <Text className="font-vietnam text-body-sm text-muted">{scheduled ? localizeContent("uiText.reminderSetTurnItOffToCancel", "Đã đặt lời nhắc. Tắt để hủy.") : `${localizeContent("uiText.tapToGetAReminderIn", "Bấm để được nhắc sau")} ${SALE_REMINDER_DELAY_SECONDS} ${localizeContent("uiText.seconds", "giây.")}`}</Text>
         </View>
         <Pressable
           accessibilityRole="switch"
-          accessibilityLabel={`${localizeContent("Nhận thông báo săn mã sau")} ${SALE_REMINDER_DELAY_SECONDS} ${localizeContent("giây")}`}
+          accessibilityLabel={`${localizeContent("uiText.getADealReminderIn", "Nhận thông báo săn mã sau")} ${SALE_REMINDER_DELAY_SECONDS} ${localizeContent("uiText.seconds2", "giây")}`}
           accessibilityState={{ checked: scheduled, disabled: busy || !supported || canOpenSettings }}
           className={`h-8 w-14 justify-center rounded-full px-1 ${scheduled ? "bg-primary" : "bg-surface-container-high"} ${busy || !supported || canOpenSettings ? "opacity-50" : ""}`}
           hitSlop={8}
@@ -40,10 +40,10 @@ export function VoucherSaleReminderCard({ scheduled, busy, supported, canOpenSet
       {error ? <Text accessibilityRole="alert" className="font-vietnam text-body-sm text-danger">{localizeContent(error)}</Text> : null}
       {canOpenSettings ? (
         <Pressable accessibilityRole="button" className="min-h-11 justify-center self-start px-1" onPress={() => void Linking.openSettings()}>
-          <Text className="font-vietnam text-label-md text-primary">{localizeContent("Mở Cài đặt thông báo")}</Text>
+          <Text className="font-vietnam text-label-md text-primary">{localizeContent("uiText.openNotificationSettings", "Mở Cài đặt thông báo")}</Text>
         </Pressable>
       ) : null}
-      {!supported ? <Text className="font-vietnam text-body-sm text-muted">{localizeContent("Chỉ hỗ trợ Android và iOS.")}</Text> : null}
+      {!supported ? <Text className="font-vietnam text-body-sm text-muted">{localizeContent("uiText.availableOnAndroidAndIosOnly", "Chỉ hỗ trợ Android và iOS.")}</Text> : null}
     </View>
   );
 }

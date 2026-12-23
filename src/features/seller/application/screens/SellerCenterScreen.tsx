@@ -9,14 +9,16 @@ import { SellerNavigationRow } from "../components/SellerNavigationRow";
 import { SellerQueryState } from "../components/SellerQueryState";
 import { useSellerStatus } from "../hooks/use-seller-status";
 import { History, ShieldCheck } from "lucide-react-native";
+import { SellerWorkspaceHome } from "../../shop/screens/SellerWorkspaceHome";
 
 export default function SellerCenterScreen() {
   useTranslation();
   const query = useSellerStatus();
   const status = query.data;
+  if (status?.seller) return <SellerWorkspaceHome />;
   const approvedId = status?.seller?.applicationId;
   return <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
-    <StackHeader title={localizeContent("Hồ sơ nhà bán hàng")} />
+    <StackHeader title={localizeContent("uiText.sellerApplication", "Hồ sơ nhà bán hàng")} />
     {!status ? <SellerQueryState loading={query.isPending} error={query.error} retry={() => void query.refetch()} /> :
       <ScrollView contentContainerStyle={{ padding: 20 }} refreshControl={
         <RefreshControl refreshing={query.isRefetching} onRefresh={() => {
@@ -27,13 +29,13 @@ export default function SellerCenterScreen() {
           <Text className="font-vietnam text-headline-sm text-ink">{localizeContent(status.seller.shopInfo?.name || "Gian hàng của bạn")}</Text>
           <Text className="font-vietnam text-body-md text-muted">{status.seller.code}</Text>
           <Text className="font-vietnam text-label-lg text-primary">
-            {{ ACTIVE: localizeContent("Đang hoạt động"), SUSPENDED: localizeContent("Đang tạm ngưng"), CLOSED: localizeContent("Đã đóng") }[status.seller.status]}
+            {{ ACTIVE: localizeContent("uiText.active", "Đang hoạt động"), SUSPENDED: localizeContent("uiText.suspended", "Đang tạm ngưng"), CLOSED: localizeContent("uiText.closed", "Đã đóng") }[status.seller.status]}
           </Text>
         </View> : null}
         <SellerApplicationStatus status={status} />
-        {approvedId ? <SellerNavigationRow icon={ShieldCheck} title={localizeContent("Hồ sơ pháp lý đã duyệt")} subtitle={localizeContent("Xem thông tin đăng ký hiện hành")}
+        {approvedId ? <SellerNavigationRow icon={ShieldCheck} title={localizeContent("uiText.approvedLegalDocuments", "Hồ sơ pháp lý đã duyệt")} subtitle={localizeContent("uiText.viewCurrentRegistrationInformation", "Xem thông tin đăng ký hiện hành")}
           onPress={() => router.push({ pathname: "/seller-application-detail", params: { applicationId: approvedId } })} /> : null}
-        <SellerNavigationRow icon={History} title={localizeContent("Lịch sử hồ sơ")} subtitle={localizeContent("Xem các hồ sơ đăng ký và cập nhật đã tạo")}
+        <SellerNavigationRow icon={History} title={localizeContent("uiText.applicationHistory", "Lịch sử hồ sơ")} subtitle={localizeContent("uiText.viewPastApplicationsAndUpdates", "Xem các hồ sơ đăng ký và cập nhật đã tạo")}
           onPress={() => router.push("/seller-application-history")} />
       </ScrollView>}
   </SafeAreaView>;

@@ -21,8 +21,8 @@ export function canShowReminders(permission: Awaited<ReturnType<typeof getVouche
 export async function ensureVoucherReminderChannel() {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-    name: localizeContent("Nhắc giờ săn sale Adigo"),
-    description: localizeContent("Lời nhắc chương trình Flash Sale Adigo"),
+    name: localizeContent("uiText.adigoDealReminder", "Nhắc giờ săn sale Adigo"),
+    description: localizeContent("uiText.adigoFlashSaleReminder", "Lời nhắc chương trình Flash Sale Adigo"),
     importance: AndroidImportance.DEFAULT,
   });
 }
@@ -53,8 +53,8 @@ export async function scheduleVoucherReminder() {
   await cancelVoucherReminder();
   return Notifications.scheduleNotificationAsync({
     content: {
-      title: localizeContent("Adigo: Đến giờ săn mã!"),
-      body: localizeContent("Kho Voucher đang chờ bạn. Chạm để xem các ưu đãi Adigo."),
+      title: localizeContent("uiText.adigoTimeToGrabVouchers", "Adigo: Đến giờ săn mã!"),
+      body: localizeContent("uiText.theVoucherCenterIsWaitingTapToSeeAdigoOffers", "Kho Voucher đang chờ bạn. Chạm để xem các ưu đãi Adigo."),
       data: { type: SALE_REMINDER_TYPE, saleId: VOUCHER_SALE_ID },
     },
     trigger: {

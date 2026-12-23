@@ -38,7 +38,7 @@ export function VoucherConditionsSheet({ voucher, collected, now, onClose, onAct
   return (
     <AppSheet
       ref={sheetRef}
-      header={{ title: localizeContent("Điều kiện áp dụng"), actionLabel: localizeContent("Đóng điều kiện") }}
+      header={{ title: localizeContent("uiText.termsAndConditions", "Điều kiện áp dụng"), actionLabel: localizeContent("uiText.closeTerms", "Đóng điều kiện") }}
       snapPoints={["85%"]}
       fullWindowOnIOS
       enableContentPanningGesture={false}
@@ -51,16 +51,16 @@ export function VoucherConditionsSheet({ voucher, collected, now, onClose, onAct
           <Text className="font-vietnam text-body-md text-muted">{localizeContent(voucher.summary)}</Text>
           <Text selectable className="mt-2 self-start rounded bg-primary-container px-3 py-2 font-vietnam text-label-lg text-on-primary-container">{voucher.code}</Text>
         </View>
-        <ConditionRow icon={CalendarDays} title={localizeContent("Thời gian hiệu lực")} text={`${localizeContent("Từ")} ${formatVoucherDate(voucher.startsAt)} ${localizeContent("đến")} ${formatVoucherDate(voucher.expiresAt)}.`} />
-        <ConditionRow icon={Tag} title={localizeContent("Ưu đãi")} text={voucher.benefit} />
-        <ConditionRow icon={ShoppingBasket} title={localizeContent("Đơn hàng tối thiểu")} text={voucher.minimumOrder} />
-        <ConditionRow icon={ShoppingBasket} title={localizeContent("Sản phẩm áp dụng")} text={voucher.products} />
-        <ConditionRow icon={CreditCard} title={localizeContent("Phương thức thanh toán")} text={voucher.paymentMethods} />
-        <ConditionRow icon={Info} title={localizeContent("Lưu ý khác")} text={voucher.notes} />
-        <Text className="mt-2 font-vietnam text-body-sm text-muted">{localizeContent("Dữ liệu voucher minh họa được lưu trên thiết bị này.")}</Text>
+        <ConditionRow icon={CalendarDays} title={localizeContent("uiText.validityPeriod", "Thời gian hiệu lực")} text={`${localizeContent("uiText.from", "Từ")} ${formatVoucherDate(voucher.startsAt)} ${localizeContent("uiText.to", "đến")} ${formatVoucherDate(voucher.expiresAt)}.`} />
+        <ConditionRow icon={Tag} title={localizeContent("uiText.offers", "Ưu đãi")} text={voucher.benefit} />
+        <ConditionRow icon={ShoppingBasket} title={localizeContent("uiText.minimumOrder", "Đơn hàng tối thiểu")} text={voucher.minimumOrder} />
+        <ConditionRow icon={ShoppingBasket} title={localizeContent("uiText.eligibleProducts", "Sản phẩm áp dụng")} text={voucher.products} />
+        <ConditionRow icon={CreditCard} title={localizeContent("uiText.paymentMethod", "Phương thức thanh toán")} text={voucher.paymentMethods} />
+        <ConditionRow icon={Info} title={localizeContent("uiText.otherNotes", "Lưu ý khác")} text={voucher.notes} />
+        <Text className="mt-2 font-vietnam text-body-sm text-muted">{localizeContent("uiText.demoVoucherDataIsStoredOnThisDevice", "Dữ liệu voucher minh họa được lưu trên thiết bị này.")}</Text>
       </BottomSheetScrollView>
       <SheetFooter guardGesture>
-        <PrimaryBtn title={status === "active" ? actionLabel : status === "upcoming" ? localizeContent("Chưa đến giờ lưu") : localizeContent("Voucher đã hết hạn")} fullWidth disabled={status !== "active"} onPress={() => { sheetRef.current?.dismiss(); onAction(); }} />
+        <PrimaryBtn title={status === "active" ? actionLabel : status === "upcoming" ? localizeContent("uiText.notYetAvailableToSave", "Chưa đến giờ lưu") : localizeContent("uiText.voucherExpired", "Voucher đã hết hạn")} fullWidth disabled={status !== "active"} onPress={() => { sheetRef.current?.dismiss(); onAction(); }} />
       </SheetFooter>
     </AppSheet>
   );

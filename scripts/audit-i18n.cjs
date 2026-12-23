@@ -84,7 +84,7 @@ const uncovered = hardcodedFiles.map(([file, values]) => ({
   file,
   values: [...new Set(values.filter(Boolean))].filter(value => !Object.hasOwn(translatedContent, value)),
 })).filter(item => item.values.length);
-console.log(JSON.stringify({
+process.stdout.write(JSON.stringify({
   missingInVi,
   missingInEn,
   usedMissing,
@@ -93,4 +93,4 @@ console.log(JSON.stringify({
   uncoveredLocaleMatch: uncovered.reduce((sum, item) => sum + item.values.filter(value => viToEn.has(value)).length, 0),
   uncovered: process.argv.includes('--uncovered') ? uncovered : undefined,
   visible: process.argv.includes('--visible') ? [...visible].map(([file, values]) => ({file, values: [...new Set(values)].filter(value => !Object.hasOwn(translatedContent, value))})).filter(item => item.values.length) : undefined,
-}, null, 2));
+}, null, 2) + "\n");

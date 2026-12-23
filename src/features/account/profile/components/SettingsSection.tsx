@@ -37,7 +37,7 @@ export function SettingsSection({ onSignOut }: { onSignOut?: () => void }) {
     <View className="gap-4">
       <View className="overflow-hidden rounded-xl border border-card-border bg-surface px-2">
         <PreferencesSheet />
-        <SettingRow title={localizeContent("Kho Voucher & Săn Sale")} subtitle={localizeContent("Sưu tầm mã ưu đãi mới")} icon={Ticket} divided onPress={() => requestSignIn(() => router.push("/voucher-collection"))} />
+        <SettingRow title={localizeContent("uiText.voucherCenterDeals", "Kho Voucher & Săn Sale")} subtitle={localizeContent("uiText.collectNewVouchers", "Sưu tầm mã ưu đãi mới")} icon={Ticket} divided onPress={() => requestSignIn(() => router.push("/voucher-collection"))} />
         {profileSettings.filter(({ id }) => onSignOut || id === "policy").map(({ id, title, subtitle, Icon }) => (
           <SettingRow
             key={id}

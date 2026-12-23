@@ -46,7 +46,7 @@ export function useSellerDocumentUploads(config: SellerOnboardingConfig) {
       asset: { uri: string; fileName: string; mimeType: string; size: number },
     ) => {
       if (asset.size > config.maxFileBytes || !config.mimeTypes.includes(asset.mimeType)) {
-        throw new Error(`${localizeContent("Tệp")} ${asset.fileName} ${localizeContent("không đúng định dạng hoặc vượt dung lượng cho phép.")}`);
+        throw new Error(`${localizeContent("uiText.file", "Tệp")} ${asset.fileName} ${localizeContent("uiText.hasAnUnsupportedFormatOrExceedsTheSizeLimit", "không đúng định dạng hoặc vượt dung lượng cho phép.")}`);
       }
       const key = `${applicationId}:${ownerId}:user:${asset.uri}`;
       let mediaId = pendingLinks.current.get(key);
@@ -96,7 +96,7 @@ export function useSellerDocumentUploads(config: SellerOnboardingConfig) {
 }
 
 function certificateAsset(file: BusinessCertificate) {
-  if (!file.uri || !file.mimeType || !file.size) throw new Error(`${localizeContent("Tệp")} ${file.name} ${localizeContent("không còn trên thiết bị. Vui lòng chọn lại.")}`);
+  if (!file.uri || !file.mimeType || !file.size) throw new Error(`${localizeContent("uiText.file", "Tệp")} ${file.name} ${localizeContent("uiText.isNoLongerOnYourDevicePleaseSelectItAgain", "không còn trên thiết bị. Vui lòng chọn lại.")}`);
   return { uri: file.uri, fileName: file.name, mimeType: file.mimeType, size: file.size };
 }
 
@@ -104,7 +104,7 @@ function photoAsset(photo: SellerIdentityPhoto, side: Side) {
   const asset = photo.asset;
   const size = asset?.fileSize ?? asset?.file?.size;
   const mimeType = asset?.mimeType ?? asset?.file?.type;
-  if (!photo.uri || !size || !mimeType) throw new Error(`${localizeContent("Ảnh")} ${localizeContent(side === "front" ? "mặt trước" : "mặt sau")} ${localizeContent("không còn trên thiết bị. Vui lòng chọn lại.")}`);
+  if (!photo.uri || !size || !mimeType) throw new Error(`${localizeContent("uiText.photo", "Ảnh")} ${localizeContent(side === "front" ? "mặt trước" : "mặt sau")} ${localizeContent("uiText.isNoLongerOnYourDevicePleaseSelectItAgain", "không còn trên thiết bị. Vui lòng chọn lại.")}`);
   const extension = mimeType === "image/png" ? "png" : mimeType === "image/webp" ? "webp" : "jpg";
   return { uri: photo.uri, fileName: asset?.fileName || `cccd-${side}.${extension}`, mimeType, size };
 }

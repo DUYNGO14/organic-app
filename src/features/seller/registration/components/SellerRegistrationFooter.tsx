@@ -15,11 +15,11 @@ export function SellerRegistrationFooter({ step, busy, blocked, onPrevious, onNe
     className="gap-3 border-t border-border bg-surface px-4 py-3">
     <View className={stacked ? "gap-2" : "flex-row items-stretch gap-3"}>
       {step > 1 ? <View className={stacked ? "" : "flex-1"}>
-        <PrimaryBtn fullWidth title={localizeContent("Bước trước")} disabled={busy} variant="secondary"
+        <PrimaryBtn fullWidth title={localizeContent("uiText.previousStep", "Bước trước")} disabled={busy} variant="secondary"
           labelClassName="text-center shrink" onPress={onPrevious} />
       </View> : null}
       <View className={stacked ? "" : "flex-1"}>
-        <PrimaryBtn fullWidth title={step === 4 ? localizeContent("Lưu và xem hồ sơ") : step === 2 ? localizeContent("Tiếp theo") : localizeContent("Lưu và tiếp tục")}
+        <PrimaryBtn fullWidth title={step === 4 ? localizeContent("uiText.saveAndViewApplication", "Lưu và xem hồ sơ") : step === 2 ? localizeContent("uiText.next", "Tiếp theo") : localizeContent("uiText.saveAndContinue", "Lưu và tiếp tục")}
           loading={busy} disabled={blocked} labelClassName="text-center shrink" onPress={onNext} />
       </View>
     </View>

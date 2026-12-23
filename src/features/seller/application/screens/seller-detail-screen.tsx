@@ -142,8 +142,8 @@ export default function SellerDetailScreen() {
     }
   }
   return <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
-    <StackHeader title={localizeContent("Chi tiết hồ sơ")} />
-    {!parsed.success ? <SellerQueryState empty={localizeContent("Mã hồ sơ không hợp lệ.")} /> :
+    <StackHeader title={localizeContent("uiText.applicationDetails", "Chi tiết hồ sơ")} />
+    {!parsed.success ? <SellerQueryState empty={localizeContent("uiText.invalidApplicationId", "Mã hồ sơ không hợp lệ.")} /> :
       !app ? <SellerQueryState loading={query.isPending} error={query.error} retry={() => void query.refetch()} /> :
         <FlashList data={[] as { id: string }[]} keyExtractor={item => item.id}
           contentContainerStyle={{ padding: 20 }} renderItem={() => null}
@@ -157,57 +157,57 @@ export default function SellerDetailScreen() {
             <View className="mb-6 gap-3 rounded-xl bg-surface-soft p-5">
               <Text className="font-vietnam text-title-md text-ink">{localizeContent("Hồ sơ ")}{app.code || app.id}</Text>
               <ApplicationBadge status={app.status} />
-              <Text className="font-vietnam text-body-md text-muted">{app.isProfileUpdate ? localizeContent("Cập nhật pháp lý") : localizeContent("Đăng ký mới")} · {app.submittedAt ? localizeContent("Gửi") : localizeContent("Tạo")}{localizeContent(" ngày ")}{sellerDate(app.submittedAt || app.createdAt)}</Text>
+              <Text className="font-vietnam text-body-md text-muted">{app.isProfileUpdate ? localizeContent("uiText.legalInformationUpdate", "Cập nhật pháp lý") : localizeContent("uiText.newRegistration", "Đăng ký mới")} · {app.submittedAt ? localizeContent("uiText.submitted", "Gửi") : localizeContent("uiText.created", "Tạo")}{localizeContent(" ngày ")}{sellerDate(app.submittedAt || app.createdAt)}</Text>
               {app.review?.reason ? <Text className="font-vietnam text-body-md text-warning">{app.review.reason}</Text> : null}
               {app.review?.issues?.map((issue, i) => <Text key={i} className="font-vietnam text-body-md text-danger">{issue.message}</Text>)}
             </View>
             <ApplicationInformation app={app} />
             <ApplicationDocuments documents={app.documents} />
             {editable ? <View className="mb-5 gap-2 rounded-xl bg-surface-soft p-5">
-              <Text className="font-vietnam text-title-md text-ink">{localizeContent("Kiểm tra trước khi gửi")}</Text>
-              {validation.isPending || validation.isFetching ? <Text className="font-vietnam text-body-md text-muted">{localizeContent("Đang kiểm tra hồ sơ...")}</Text> : null}
+              <Text className="font-vietnam text-title-md text-ink">{localizeContent("uiText.checkBeforeSubmitting", "Kiểm tra trước khi gửi")}</Text>
+              {validation.isPending || validation.isFetching ? <Text className="font-vietnam text-body-md text-muted">{localizeContent("uiText.checkingApplication", "Đang kiểm tra hồ sơ...")}</Text> : null}
               {validation.isError ? <SellerQueryState error={validation.error} retry={() => void validation.refetch()} /> : null}
               {validation.data && !validation.data.valid && !validation.isFetching && !validation.isError ? <>
-                <Text className="font-vietnam text-body-md text-muted">{localizeContent("Bổ sung các mục sau để gửi xét duyệt:")}</Text>
+                <Text className="font-vietnam text-body-md text-muted">{localizeContent("uiText.completeTheFollowingItemsBeforeSubmitting", "Bổ sung các mục sau để gửi xét duyệt:")}</Text>
                 {validation.data.errors.map((issue, index) => <Text key={`${issue.code}-${index}`}
                   className="font-vietnam text-body-md text-danger">• {localizeContent(issue.message)}</Text>)}
               </> : null}
-              {canSubmit ? <Text className="font-vietnam text-body-md text-primary">{localizeContent("Hồ sơ đã đủ điều kiện gửi xét duyệt.")}</Text> : null}
+              {canSubmit ? <Text className="font-vietnam text-body-md text-primary">{localizeContent("uiText.yourApplicationIsReadyToSubmitForReview", "Hồ sơ đã đủ điều kiện gửi xét duyệt.")}</Text> : null}
             </View> : null}
-            <SellerNavigationRow icon={History} title={localizeContent("Xem tiến trình")}
-              subtitle={localizeContent("Theo dõi các cập nhật của hồ sơ")}
+            <SellerNavigationRow icon={History} title={localizeContent("uiText.viewProgress", "Xem tiến trình")}
+              subtitle={localizeContent("uiText.trackApplicationUpdates", "Theo dõi các cập nhật của hồ sơ")}
               onPress={() => setShowTimeline(true)} />
           </View>} />}
     {actionNotice ? <Text accessibilityRole="alert" className={`border-t border-border bg-surface px-4 pt-3 font-vietnam text-body-md ${actionNotice.kind === "error" ? "text-danger" : "text-primary"}`}>{localizeContent(actionNotice.message)}</Text> : null}
     {editable ? <View className="gap-2 border-t border-border bg-surface p-4">
-      <PrimaryBtn fullWidth title={localizeContent("Gửi hồ sơ xét duyệt")} disabled={!canSubmit} variant={canSubmit ? "primary" : "secondary"}
+      <PrimaryBtn fullWidth title={localizeContent("uiText.submitForReview", "Gửi hồ sơ xét duyệt")} disabled={!canSubmit} variant={canSubmit ? "primary" : "secondary"}
         onPress={() => { setActionNotice(undefined); setShowSubmit(true); }} />
-      <PrimaryBtn fullWidth title={localizeContent("Tiếp tục chỉnh sửa")} variant={canSubmit ? "secondary" : "primary"}
+      <PrimaryBtn fullWidth title={localizeContent("uiText.continueEditing", "Tiếp tục chỉnh sửa")} variant={canSubmit ? "secondary" : "primary"}
         onPress={() => router.push("/seller-registration")} />
     </View> : null}
     {canReopen ? <View className="border-t border-border bg-surface p-4">
-      <PrimaryBtn fullWidth title={localizeContent("Rút hồ sơ để chỉnh sửa")} variant="secondary"
+      <PrimaryBtn fullWidth title={localizeContent("uiText.withdrawToEdit", "Rút hồ sơ để chỉnh sửa")} variant="secondary"
         onPress={() => { setReopenError(undefined); setShowReopen(true); }} />
     </View> : null}
     {canCancel ? <View className="border-t border-border bg-surface px-4 pb-4 pt-2">
       <PrimaryBtn fullWidth variant="danger"
-        title={app?.isProfileUpdate ? localizeContent("Hủy bản cập nhật") : localizeContent("Hủy hồ sơ")}
+        title={app?.isProfileUpdate ? localizeContent("uiText.cancelUpdate", "Hủy bản cập nhật") : localizeContent("uiText.cancelApplication", "Hủy hồ sơ")}
         onPress={() => { setCancelError(undefined); setShowCancel(true); }} />
     </View> : null}
     <SellerSubmitModal visible={showSubmit && Boolean(app)} applicationCode={app?.code || app?.id || ""}
       onClose={() => setShowSubmit(false)} onConfirm={confirmSubmit}
       onOpenTerms={() => openLegal("/legal/terms")} onOpenPrivacy={() => openLegal("/legal/privacy")} />
-    <ConfirmModal visible={showReopen} title={localizeContent("Rút hồ sơ để chỉnh sửa?")}
-      message={localizeContent("Hồ sơ sẽ trở lại bản nháp. Bạn cần gửi lại sau khi chỉnh sửa.")}
-      confirmLabel={localizeContent("Rút hồ sơ")} cancelLabel={localizeContent("Giữ hồ sơ")} errorMessage={reopenError}
+    <ConfirmModal visible={showReopen} title={localizeContent("uiText.withdrawThisApplicationToEditIt", "Rút hồ sơ để chỉnh sửa?")}
+      message={localizeContent("uiText.theApplicationWillReturnToDraftYouWillNeedToSubmitItAgainAfterEditing", "Hồ sơ sẽ trở lại bản nháp. Bạn cần gửi lại sau khi chỉnh sửa.")}
+      confirmLabel={localizeContent("uiText.withdrawApplication", "Rút hồ sơ")} cancelLabel={localizeContent("uiText.keepApplication", "Giữ hồ sơ")} errorMessage={reopenError}
       onClose={() => setShowReopen(false)} onConfirm={confirmReopen} />
     <ConfirmModal visible={showCancel}
-      title={app?.isProfileUpdate ? localizeContent("Hủy bản cập nhật hồ sơ?") : localizeContent("Hủy hồ sơ đăng ký?")}
+      title={app?.isProfileUpdate ? localizeContent("uiText.cancelThisApplicationUpdate", "Hủy bản cập nhật hồ sơ?") : localizeContent("uiText.cancelThisRegistrationApplication", "Hủy hồ sơ đăng ký?")}
       message={app?.isProfileUpdate
-        ? localizeContent("Bản cập nhật đang chờ sẽ bị hủy. Thông tin gian hàng đã duyệt vẫn được giữ.")
-        : localizeContent("Hồ sơ sẽ ngừng xét duyệt. Bạn sẽ cần tạo hồ sơ mới nếu muốn đăng ký lại.")}
-      confirmLabel={app?.isProfileUpdate ? localizeContent("Hủy bản cập nhật") : localizeContent("Hủy hồ sơ")}
-      cancelLabel={localizeContent("Giữ hồ sơ")} variant="danger" errorMessage={cancelError}
+        ? localizeContent("uiText.thePendingUpdateWillBeCancelledPreviouslyApprovedShopInformationWillRemainInPlace", "Bản cập nhật đang chờ sẽ bị hủy. Thông tin gian hàng đã duyệt vẫn được giữ.")
+        : localizeContent("uiText.theReviewWillStopYouWillNeedANewApplicationToRegisterAgain", "Hồ sơ sẽ ngừng xét duyệt. Bạn sẽ cần tạo hồ sơ mới nếu muốn đăng ký lại.")}
+      confirmLabel={app?.isProfileUpdate ? localizeContent("uiText.cancelUpdate", "Hủy bản cập nhật") : localizeContent("uiText.cancelApplication", "Hủy hồ sơ")}
+      cancelLabel={localizeContent("uiText.keepApplication", "Giữ hồ sơ")} variant="danger" errorMessage={cancelError}
       onClose={() => setShowCancel(false)} onConfirm={confirmCancel} />
     {showTimeline && app ? <ApplicationTimelineSheet app={app} onClose={() => setShowTimeline(false)} /> : null}
   </SafeAreaView>;

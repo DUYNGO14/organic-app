@@ -57,8 +57,8 @@ function HomeStoreLocator({ onClose }: { onClose: () => void }) {
 export default function HomeScreen({
   isLoading = false,
 }: ScreenLoadingProps = {}) {
-  const { t } = useTranslation();
-  const colors = useAppColors();
+  // const { t } = useTranslation();
+  // const colors = useAppColors();
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const scrollToTop = useScrollToTopVisibility();
   const [showStores, setShowStores] = useState(false);
@@ -106,7 +106,7 @@ export default function HomeScreen({
         scrollEventThrottle={32}
         showsVerticalScrollIndicator={false}
       >
-        <View className="mx-4 mt-2">
+        {/* <View className="mx-4 mt-2">
           <PrimaryBtn
             fullWidth
             variant="secondary"
@@ -118,7 +118,7 @@ export default function HomeScreen({
               setShowStores(true);
             }}
           />
-        </View>
+        </View> */}
         <View className="mt-2">
           <NewsCarousel
             banners={homeBanners}
@@ -168,7 +168,7 @@ export default function HomeScreen({
           onSeeMore={() => router.push("/(tabs)/categories")}
           products={recommendedProducts}
         />
-        <QualityPromise />
+        {/* <QualityPromise /> */}
       </ScrollView>
       {scrollToTop.visible && !showStores ? (
         <ScrollToTopButton

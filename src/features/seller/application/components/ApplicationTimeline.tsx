@@ -39,7 +39,7 @@ export function ApplicationTimeline({ status, timeline, reason }: {
         <View className="flex-1 gap-1 pb-5">
           <View className="flex-row flex-wrap items-center justify-between gap-2">
             <Text className="flex-1 font-vietnam text-body-emphasis text-ink">{localizeContent(label)}</Text>
-            {active ? <Text className="rounded-full bg-warning-container px-2 py-0.5 font-vietnam text-label-sm text-warning">{localizeContent("Hiện tại")}</Text> : null}
+            {active ? <Text className="rounded-full bg-warning-container px-2 py-0.5 font-vietnam text-label-sm text-warning">{localizeContent("uiText.current", "Hiện tại")}</Text> : null}
           </View>
           <Text className="font-vietnam text-body-sm text-muted">{localizeContent(details)}</Text>
           {event.createdAt ? <Text className="font-vietnam text-label-sm text-muted">{sellerDate(event.createdAt, true)}</Text> : null}

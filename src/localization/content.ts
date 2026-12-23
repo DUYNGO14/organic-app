@@ -1,38 +1,33 @@
 import { useTranslation } from "react-i18next";
 
 import { i18n } from "./index";
-import en from "./locales/content.en.json";
-import uiEn from "./locales/ui.en.json";
+import vi from "./locales/vi.json";
 
-const englishContent: Readonly<Record<string, string>> = { ...en, ...uiEn };
+type ContentKey = `uiText.${string}` | `contentText.${string}`;
 
-// Keep catalog and fixture values stable for storage, filtering, and acknowledgments.
-function normalizeContent(value: string) {
-  const normalized = value.includes("\n")
-    ? value.replace(/\s+/g, " ").replace(/^ /, value.startsWith("\n") ? "" : " ")
-      .replace(/ $/, value.endsWith("\n") ? "" : " ")
-    : value;
-  return normalized;
+function isContentKey(value: string): value is ContentKey {
+  return value.startsWith("uiText.") || value.startsWith("contentText.");
 }
 
-function translateContent(value: string) {
-  const normalized = normalizeContent(value);
-  const key = normalized.trim();
-  if (!Object.hasOwn(englishContent, key)) return value;
-  return normalized.replace(key, englishContent[key]);
+const contentKeyByVietnamese = new Map<string, ContentKey>();
+for (const namespace of [vi.contentText, vi.uiText]) {
+  for (const [key, value] of Object.entries(namespace)) {
+    contentKeyByVietnamese.set(value, `${namespace === vi.uiText ? "uiText" : "contentText"}.${key}` as ContentKey);
+  }
 }
 
-const originalContent = (value: string) => {
-  const normalized = normalizeContent(value);
-  return Object.hasOwn(englishContent, normalized.trim()) ? normalized : value;
-};
+function resolveContent(value: string, fallback = value, translate: (key: string, options: { defaultValue: string }) => string) {
+  const key = isContentKey(value) ? value : contentKeyByVietnamese.get(value);
+  return key ? translate(key, { defaultValue: fallback }) : fallback;
+}
 
-export function localizeContent(value: string) {
-  return i18n.resolvedLanguage === "en" ? translateContent(value) : originalContent(value);
+export function localizeContent(value: string, fallback = value) {
+  return resolveContent(value, fallback, (key, options) => i18n.t(key, options));
 }
 
 export function useAppTranslation() {
-  const { i18n, t } = useTranslation();
-  const localize = i18n.resolvedLanguage === "en" ? translateContent : originalContent;
+  const { i18n: currentI18n, t } = useTranslation();
+  const localize = (value: string, fallback = value) =>
+    resolveContent(value, fallback, (key, options) => currentI18n.t(key, options));
   return { t, localize };
 }

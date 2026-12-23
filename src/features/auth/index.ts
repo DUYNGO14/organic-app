@@ -1,5 +1,6 @@
 export { AuthFormScreen } from "./screens/AuthFormScreen";
 export { VerifyEmailScreen } from "./screens/VerifyEmailScreen";
+export { SessionErrorScreen } from "./screens/SessionErrorScreen";
 export { MemberPrompt, MemberRoute } from "./components/MemberPrompt";
 export { EmailVerificationProvider } from "./hooks/email-verification";
 export { useAuthStore } from "./auth.store";

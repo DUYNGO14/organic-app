@@ -25,7 +25,7 @@ export function FieldFrame({ label, required, error, helperText, children, class
   return (
     <View className={`gap-2 ${className}`}>
       {label ? (
-        <Text className="font-vietnam text-label-md text-ink">
+        <Text maxFontSizeMultiplier={1.2} className="font-vietnam text-label-md text-ink">
           {label}
           {required ? <Text className="text-danger"> *</Text> : null}
         </Text>
@@ -80,6 +80,7 @@ function InputControl({ inputComponent: Control = TextInput, className, ...props
   const colors = useAppColors();
   return (
     <Control
+      maxFontSizeMultiplier={1.2}
       placeholderTextColor={colors.muted}
       className={mergeInputClasses("font-vietnam text-body-md text-ink", className)}
       {...props}

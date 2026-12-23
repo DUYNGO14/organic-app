@@ -1,6 +1,6 @@
 import DateTimePicker, { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { format } from "date-fns";
-import { CalendarDays } from "lucide-react-native";
+import { CalendarDays, Clock3 } from "lucide-react-native";
 import { getFormattingLocale } from "@/localization";
 import { useAppTranslation } from "@/localization/content";
 import { forwardRef, useImperativeHandle, useState } from "react";
@@ -101,7 +101,7 @@ export const DateTimeInput = forwardRef<PickerFocusHandle, DateTimeInputProps>(f
   return <FormField label={label} required={required} error={error} helperText={helperText} containerStyle={containerStyle}>
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} accessibilityHint={[accessibilityHint, error].filter(Boolean).join(". ") || undefined} accessibilityState={{ disabled }} disabled={disabled} onPress={begin} style={[styles.trigger, { backgroundColor: colors.surface, borderColor: error ? colors.danger : colors.inputBorder, opacity: disabled ? 0.5 : 1 }]}>
       <Text style={[styles.value, { color: value ? colors.ink : colors.muted }]}>{display}</Text>
-      <CalendarDays size={18} color={colors.primary} />
+      {mode === "time" ? <Clock3 size={18} color={colors.primary} /> : <CalendarDays size={18} color={colors.primary} />}
     </Pressable>
     {open ? Platform.OS === "ios" ? <FullWindowOverlay>{pickerOverlay}</FullWindowOverlay> : <Modal visible transparent animationType={mode === "date" ? "fade" : "slide"} onRequestClose={close}>{pickerOverlay}</Modal> : null}
   </FormField>;

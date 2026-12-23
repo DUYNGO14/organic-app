@@ -1,5 +1,7 @@
 # Trung tâm người bán và hồ sơ
 
+- Seller ACTIVE vào tổng quan Seller Center với lối tắt quản lý sản phẩm, thông tin shop và hồ sơ pháp lý đã duyệt. Seller SUSPENDED/CLOSED chỉ xem trạng thái và thông tin còn được phép; mọi thao tác quản lý yêu cầu Seller ACTIVE.
+- Quản lý sản phẩm nằm trong `features/seller/products`; catalog người mua không được dùng làm module quản lý shop. Seller sản phẩm có luồng kiểm duyệt riêng với hồ sơ pháp lý của Seller.
 - Profile mở Trung tâm người bán nếu đã có Seller hoặc application, kể cả CANCELLED. Chỉ tài khoản chưa có hồ sơ và nextAction START_APPLICATION đi thẳng đến đăng ký.
 - Trung tâm hiển thị trạng thái Seller và trạng thái application riêng. Seller ACTIVE có hồ sơ cập nhật chờ duyệt vẫn hiển thị gian hàng đang hoạt động.
 - START_APPLICATION cho phép người dùng chủ động chọn đăng ký mới. Không tự mở form khi có hồ sơ cũ. Theo contract hiện tại, nextAction quyết định hành động; allowReapply=false không phủ quyết START_APPLICATION. Backend vẫn kiểm tra quyền khi tạo.

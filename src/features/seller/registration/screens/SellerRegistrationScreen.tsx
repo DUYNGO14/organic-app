@@ -57,11 +57,11 @@ export default function SellerRegistrationScreen({
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <StackHeader
-        title={localizeContent("Xác minh")}
+        title={localizeContent("uiText.verification", "Xác minh")}
         onBack={exit.requestExit}
         rightAction={
           <IconButton
-            label={localizeContent("Trợ giúp")}
+            label={localizeContent("uiText.help", "Trợ giúp")}
             icon={<CircleHelp color={colors.primary} size={23} />}
             onPress={() =>
               showNotice(
@@ -186,9 +186,9 @@ export default function SellerRegistrationScreen({
       />
       <ConfirmModal
         visible={exit.confirmExit}
-        title={localizeContent("Thoát đăng ký?")}
-        message={localizeContent("Các bước đã lưu vẫn được giữ trong bản nháp. Thay đổi chưa lưu và ảnh, tệp chưa tải lên sẽ không được giữ khi thoát.")}
-        confirmLabel={localizeContent("Thoát")}
+        title={localizeContent("uiText.leaveRegistration", "Thoát đăng ký?")}
+        message={localizeContent("uiText.savedStepsRemainInYourDraftUnsavedChangesAndFilesThatHaveNotBeenUploadedWillBeLostWhenYouLeave", "Các bước đã lưu vẫn được giữ trong bản nháp. Thay đổi chưa lưu và ảnh, tệp chưa tải lên sẽ không được giữ khi thoát.")}
+        confirmLabel={localizeContent("uiText.exit", "Thoát")}
         cancelLabel={localizeContent("Ở lại")}
         showCancel
         onClose={exit.closeExit}
@@ -206,7 +206,7 @@ export default function SellerRegistrationScreen({
         message={dialog?.message}
         confirmLabel={dialog?.confirmLabel ?? "Đóng"}
         showCancel={dialog?.showCancel}
-        cancelLabel={localizeContent("Hủy")}
+        cancelLabel={localizeContent("uiText.cancel", "Hủy")}
         onClose={() => setDialog(null)}
         onConfirm={dialog?.onConfirm ?? (() => {})}
       />

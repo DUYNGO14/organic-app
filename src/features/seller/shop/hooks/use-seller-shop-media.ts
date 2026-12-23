@@ -1,18 +1,42 @@
 import { useMutation } from "@tanstack/react-query";
-import type { LinkSellerMedia } from "../../contracts/seller-registration-media.schema";
+import { mediaUploadApi } from "@/features/media";
 import { sellerMeApi } from "../api/seller-me.api";
 import { sellerMeKeys } from "./seller-me.keys";
 
-export function useSellerShopMediaAccess() {
-  return useMutation({
-    mutationKey: sellerMeKeys.mediaAccess(),
-    mutationFn: sellerMeApi.checkMediaAccess,
-  });
-}
+type ShopImageAsset = {
+  uri: string;
+  fileName?: string | null;
+  mimeType?: string | null;
+  fileSize?: number;
+};
 
-export function useLinkSellerShopMedia() {
+export function useUploadSellerShopMedia() {
   return useMutation({
     mutationKey: sellerMeKeys.mediaLink(),
-    mutationFn: (body: LinkSellerMedia) => sellerMeApi.linkMedia(body),
+    meta: { silent: true },
+    mutationFn: async ({ asset, purpose }: { asset: ShopImageAsset; purpose: "avatar" | "cover" }) => {
+      const access = await sellerMeApi.checkMediaAccess();
+      if (!access.userId?.trim()) {
+        throw new Error("Không xác định được chủ tài khoản để tải ảnh shop.");
+      }
+      const uploaded = await mediaUploadApi.upload(
+        {
+          uri: asset.uri,
+          fileName: asset.fileName,
+          mimeType: asset.mimeType,
+          size: asset.fileSize,
+        },
+        {
+          purpose,
+          visibility: "public",
+          owner: { uploadedBy: access.userId, uploadedByType: "seller" },
+        },
+      );
+      if (uploaded.purpose !== purpose || uploaded.visibility !== "public" || uploaded.status !== "ready") {
+        throw new Error("Ảnh shop tải lên không hợp lệ. Vui lòng chọn lại ảnh.");
+      }
+      await sellerMeApi.linkMedia({ mediaId: uploaded.id });
+      return uploaded.id;
+    },
   });
 }

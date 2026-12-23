@@ -10,6 +10,7 @@ export function useUpdateSellerShop() {
   const userId = useAuthStore((state) => state.session?.userId);
   return useMutation({
     mutationKey: sellerMeKeys.updateShop(),
+    meta: { silent: true },
     mutationFn: (body: UpdateSellerShop) => sellerMeApi.updateShop(body),
     onSuccess: async (seller) => {
       queryClient.setQueryData(sellerMeKeys.detail(userId ?? ""), (previous: unknown) => {

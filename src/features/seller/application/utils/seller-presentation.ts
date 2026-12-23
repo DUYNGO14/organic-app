@@ -15,7 +15,7 @@ export function sellerDate(value?: string | null, time = false) {
       day: "2-digit", month: "2-digit", year: "numeric",
       ...(time ? { hour: "2-digit", minute: "2-digit" } : {}),
     }).format(date)
-    : localizeContent("Chưa có");
+    : localizeContent("uiText.notAvailable", "Chưa có");
 }
 export function hasSellerHistory(status: SellerOnboardingStatus) {
   return Boolean(status.hasSeller || status.seller || status.application);

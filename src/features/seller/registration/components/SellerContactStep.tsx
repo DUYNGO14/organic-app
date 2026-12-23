@@ -32,11 +32,11 @@ export function SellerContactStep({ control, useOtherContact, accountPhone, acco
   const otpBusy = contact.sendContactOtp.isPending || contact.verifyContactOtpMutation.isPending;
 
   return <View onLayout={(event) => onSectionPosition(event.nativeEvent.layout.y)}>
-    <Text className="mb-3 font-vietnam text-label-lg text-ink">{localizeContent("Số điện thoại")}</Text>
+    <Text className="mb-3 font-vietnam text-label-lg text-ink">{localizeContent("uiText.phoneNumber", "Số điện thoại")}</Text>
     <View accessibilityRole="radiogroup" className="mb-3 flex-row flex-wrap gap-x-5 gap-y-2">
       {[
-        { label: localizeContent("Sử dụng thông tin bên dưới"), other: false },
-        { label: localizeContent("Sử dụng thông tin khác"), other: true },
+        { label: localizeContent("uiText.useTheInformationBelow", "Sử dụng thông tin bên dưới"), other: false },
+        { label: localizeContent("uiText.useDifferentContactInformation", "Sử dụng thông tin khác"), other: true },
       ].map(({ label, other }) => <Pressable
         key={label}
         accessibilityRole="radio"
@@ -53,35 +53,35 @@ export function SellerContactStep({ control, useOtherContact, accountPhone, acco
     </View>
     <View onLayout={locate("contactPhone")}>
       {useOtherContact || !accountPhone ? (
-        <ControlledTextInput control={control} name="contactPhone" type="phone" placeholder={localizeContent("Nhập số điện thoại liên hệ")} accessibilityLabel={localizeContent("Số điện thoại liên hệ")} />
+        <ControlledTextInput control={control} name="contactPhone" type="phone" placeholder={localizeContent("uiText.enterContactPhoneNumber", "Nhập số điện thoại liên hệ")} accessibilityLabel={localizeContent("uiText.contactPhoneNumber", "Số điện thoại liên hệ")} />
       ) : (
-        <AppTextInput type="phone" value={accountPhone} accessibilityLabel={localizeContent("Số điện thoại tài khoản")} disabled />
+        <AppTextInput type="phone" value={accountPhone} accessibilityLabel={localizeContent("uiText.accountPhoneNumber", "Số điện thoại tài khoản")} disabled />
       )}
     </View>
     <View className="mt-5" onLayout={locate("alternateEmail")}>
       {useOtherContact ? (
         <AppTextInput
           ref={contact.alternateEmailField.ref}
-          label={localizeContent("Địa chỉ email")}
+          label={localizeContent("uiText.emailAddress", "Địa chỉ email")}
           type="email"
           value={contact.alternateEmailField.value}
           onChangeText={contact.changeEmail}
           onBlur={contact.alternateEmailField.onBlur}
           error={contact.alternateEmailFieldState.error?.message}
-          placeholder={localizeContent("Nhập địa chỉ email của bạn")}
+          placeholder={localizeContent("uiText.enterYourEmailAddress", "Nhập địa chỉ email của bạn")}
           style={contact.contactEmailVerified ? { paddingRight: 44 } : undefined}
           rightAccessory={contact.contactEmailVerified ? (
-            <Check color={colors.primary} size={20} accessibilityLabel={localizeContent("Email đã xác minh")} />
+            <Check color={colors.primary} size={20} accessibilityLabel={localizeContent("uiText.emailVerified3", "Email đã xác minh")} />
           ) : (
-            <Pressable accessibilityRole="button" accessibilityLabel={localizeContent("Gửi mã xác minh")} disabled={otpBusy || contact.contactEmailVerified || (contact.resendIn !== null && contact.resendIn > 0)} onPress={() => void contact.requestContactOtp()} className="min-h-10 justify-center px-2 disabled:opacity-50">
-              <Text className="font-vietnam text-label-md text-primary">{contact.sendContactOtp.isPending ? localizeContent("Đang gửi") : localizeContent("Gửi mã")}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={localizeContent("uiText.sendVerificationCode", "Gửi mã xác minh")} disabled={otpBusy || contact.contactEmailVerified || (contact.resendIn !== null && contact.resendIn > 0)} onPress={() => void contact.requestContactOtp()} className="min-h-10 justify-center px-2 disabled:opacity-50">
+              <Text className="font-vietnam text-label-md text-primary">{contact.sendContactOtp.isPending ? localizeContent("uiText.sending", "Đang gửi") : localizeContent("uiText.sendCode", "Gửi mã")}</Text>
             </Pressable>
           )}
         />
-      ) : <AppTextInput label={localizeContent("Địa chỉ email")} type="email" value={maskEmail(accountEmail)} placeholder={localizeContent("Chưa có email")} disabled />}
+      ) : <AppTextInput label={localizeContent("uiText.emailAddress", "Địa chỉ email")} type="email" value={maskEmail(accountEmail)} placeholder={localizeContent("uiText.noEmailProvided", "Chưa có email")} disabled />}
       {useOtherContact && contact.contactEmailVerified ? <View accessibilityLiveRegion="polite" className="mt-3 flex-row items-center gap-2">
         <Check color={colors.primary} size={16} />
-        <Text className="font-vietnam text-body-sm text-primary">{localizeContent("Email đã được xác minh.")}</Text>
+        <Text className="font-vietnam text-body-sm text-primary">{localizeContent("uiText.emailVerified", "Email đã được xác minh.")}</Text>
       </View> : null}
     </View>
     {useOtherContact && !contact.contactEmailVerified ? (
@@ -92,20 +92,20 @@ export function SellerContactStep({ control, useOtherContact, accountPhone, acco
           type="number"
           keyboardType="number-pad"
           maxLength={6}
-          placeholder={localizeContent("Nhập mã xác minh")}
-          accessibilityLabel={localizeContent("Mã xác minh email")}
-          rightAccessory={<Pressable accessibilityRole="button" accessibilityLabel={localizeContent("Xác minh mã email")} disabled={otpBusy || contact.contactEmailVerified} onPress={() => void contact.verifyContactOtp()} className="min-h-10 justify-center px-2 disabled:opacity-50">
-            <Text className="font-vietnam text-label-md text-primary">{contact.verifyContactOtpMutation.isPending ? localizeContent("Đang xử lý") : localizeContent("Xác minh mã")}</Text>
+          placeholder={localizeContent("uiText.enterVerificationCode", "Nhập mã xác minh")}
+          accessibilityLabel={localizeContent("uiText.emailVerificationCode", "Mã xác minh email")}
+          rightAccessory={<Pressable accessibilityRole="button" accessibilityLabel={localizeContent("uiText.verifyEmailCode", "Xác minh mã email")} disabled={otpBusy || contact.contactEmailVerified} onPress={() => void contact.verifyContactOtp()} className="min-h-10 justify-center px-2 disabled:opacity-50">
+            <Text className="font-vietnam text-label-md text-primary">{contact.verifyContactOtpMutation.isPending ? localizeContent("uiText.processing", "Đang xử lý") : localizeContent("uiText.verifyCode", "Xác minh mã")}</Text>
           </Pressable>}
         />
         {contact.currentChallenge ? <Text className={`mt-2 font-vietnam text-body-sm ${contact.otpExpired ? "text-danger" : "text-muted"}`}>
           {contact.otpExpired
-            ? localizeContent("Mã đã hết hạn. Hãy gửi lại mã mới.")
+            ? localizeContent("uiText.theCodeHasExpiredRequestANewOne", "Mã đã hết hạn. Hãy gửi lại mã mới.")
             : contact.resendIn !== null && contact.resendIn > 0
-              ? `${localizeContent("Đã gửi mã. Có thể gửi lại sau")} ${contact.resendIn} ${localizeContent("giây.")}`
-              : localizeContent("Đã gửi mã tới email. Kiểm tra hộp thư và nhập mã xác minh.")}
+              ? `${localizeContent("uiText.codeSentYouCanResendItIn", "Đã gửi mã. Có thể gửi lại sau")} ${contact.resendIn} ${localizeContent("uiText.seconds", "giây.")}`
+              : localizeContent("uiText.aCodeWasSentToYourEmailCheckYourInboxAndEnterIt", "Đã gửi mã tới email. Kiểm tra hộp thư và nhập mã xác minh.")}
         </Text> : null}
       </View>
-    ) : accountEmail ? <Text className="mt-3 font-vietnam text-body-sm text-primary">{localizeContent("Email đã được xác thực.")}</Text> : null}
+    ) : accountEmail ? <Text className="mt-3 font-vietnam text-body-sm text-primary">{localizeContent("uiText.emailVerified2", "Email đã được xác thực.")}</Text> : null}
   </View>;
 }

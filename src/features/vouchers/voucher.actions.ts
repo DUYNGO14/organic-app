@@ -20,8 +20,8 @@ export function applyDemoVoucher(voucher: DemoVoucher) {
   cart.setAppliedVouchers({ ...cart.appliedVouchers, [voucher.cartType]: voucher.code });
   Toast.show({
     type: "success",
-    text1: `${localizeContent("Đã chọn mã")} ${voucher.code}`,
-    text2: localizeContent("Chọn sản phẩm rồi xem ưu đãi trong giỏ hàng."),
+    text1: `${localizeContent("uiText.selectedVoucher", "Đã chọn mã")} ${voucher.code}`,
+    text2: localizeContent("uiText.chooseProductsThenViewOffersInYourCart", "Chọn sản phẩm rồi xem ưu đãi trong giỏ hàng."),
   });
   router.navigate("/(tabs)/categories");
 }

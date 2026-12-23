@@ -15,6 +15,6 @@ export function SellerQueryState({ loading, error, retry, empty = "Không tìm t
       <Text accessibilityRole={error ? "alert" : undefined} className="font-vietnam text-body-md text-muted">
         {localizeContent(error ? getSellerErrorMessage(error, "Không thể tải dữ liệu hồ sơ.") : empty)}
       </Text>}
-    {!loading && error && retry ? <PrimaryBtn title={localizeContent("Thử lại")} onPress={retry} /> : null}
+    {!loading && error && retry ? <PrimaryBtn title={localizeContent("uiText.tryAgain", "Thử lại")} onPress={retry} /> : null}
   </View>;
 }

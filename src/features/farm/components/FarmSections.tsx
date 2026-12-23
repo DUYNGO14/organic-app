@@ -122,7 +122,7 @@ export function FarmJournal({ onOpen }: { onOpen: (story: FarmStory) => void }) 
           </View>
           <View className="min-w-0 flex-1 gap-1">
             {story.tags?.length ? (
-              <Text className="font-vietnam text-label-md text-primary">{story.tags.map(localize).join("  ")}</Text>
+              <Text className="font-vietnam text-label-md text-primary">{story.tags.map((tag) => localize(tag)).join("  ")}</Text>
             ) : null}
             <Text className="font-vietnam text-body-emphasis text-ink">{localize(story.title)}</Text>
             <Text className="font-vietnam text-label-sm text-muted">{localize(story.author)}</Text>

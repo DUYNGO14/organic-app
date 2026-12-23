@@ -28,8 +28,8 @@ import { formatPoints } from "./profile.utils";
 
 const profileSections = [
   "hero",
-  "impact",
-  "rewards",
+  // "impact",
+  // "rewards",
   "management",
   "settings",
 ] as const;
@@ -86,7 +86,11 @@ export default function ProfileScreen({
           name={session?.userData?.name}
           email={session?.userData?.email}
           phone={session?.phone}
-          avatarUri={typeof session?.userData?.avatarUri === "string" ? session.userData.avatarUri : undefined}
+          avatarUri={
+            typeof session?.userData?.avatarUri === "string"
+              ? session.userData.avatarUri
+              : undefined
+          }
           points={points}
           isSellerActive={isActiveSeller(sellerStatus.data)}
           onHistory={() => setHistoryVisible(true)}
@@ -94,21 +98,26 @@ export default function ProfileScreen({
         />
       );
     }
-    if (item === "impact") return <ImpactSection />;
-    if (item === "rewards")
+    // if (item === "impact") return <ImpactSection />;
+    // if (item === "rewards")
+    //   return (
+    //     <RewardsSection
+    //       points={points}
+    //       redeemedIds={redeemedIds}
+    //       onRedeem={redeemReward}
+    //     />
+    //   );
+    if (item === "management")
       return (
-        <RewardsSection
-          points={points}
-          redeemedIds={redeemedIds}
-          onRedeem={redeemReward}
+        <ManagementSection
+          sellerStatus={sellerStatus.data}
+          sellerLoading={sellerStatus.isPending}
+          sellerError={sellerStatus.error}
+          onRetrySeller={() => {
+            void sellerStatus.refetch();
+          }}
         />
       );
-    if (item === "management") return <ManagementSection
-      sellerStatus={sellerStatus.data}
-      sellerLoading={sellerStatus.isPending}
-      sellerError={sellerStatus.error}
-      onRetrySeller={() => { void sellerStatus.refetch(); }}
-    />;
     return <SettingsSection onSignOut={() => setSignOutVisible(true)} />;
   }
 

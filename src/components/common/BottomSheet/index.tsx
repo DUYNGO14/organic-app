@@ -10,6 +10,7 @@ import BottomSheet, {
   type BottomSheetBackdropProps,
   type BottomSheetBackgroundProps,
   type BottomSheetProps,
+  type BottomSheetModalProps,
 } from "@gorhom/bottom-sheet";
 import { useIsFocused } from "expo-router";
 import { ChevronLeft, X } from "lucide-react-native";
@@ -54,6 +55,7 @@ type AppSheetProps = PropsWithChildren<{
   enableContentPanningGesture?: boolean;
   keyboardBehavior?: BottomSheetProps["keyboardBehavior"];
   fullWindowOnIOS?: boolean;
+  stackBehavior?: BottomSheetModalProps["stackBehavior"];
   backdropLabel?: string;
   backdropStyle?: StyleProp<ViewStyle>;
   backdropOpacity?: number;
@@ -88,6 +90,7 @@ export function AppSheet({
   enableContentPanningGesture,
   keyboardBehavior,
   fullWindowOnIOS,
+  stackBehavior,
   backdropLabel,
   backdropStyle,
   backdropOpacity,
@@ -232,6 +235,7 @@ export function AppSheet({
     <BottomSheetModal
       {...options}
       ref={modal}
+      stackBehavior={stackBehavior}
       containerComponent={fullWindowOnIOS && Platform.OS === "ios" ? SheetWindow : undefined}
       onDismiss={finishDismiss}
     >

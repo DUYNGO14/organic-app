@@ -25,7 +25,7 @@ export default function SellerHistoryScreen() {
   );
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
-      <StackHeader title={localizeContent("Lịch sử hồ sơ")} />
+      <StackHeader title={localizeContent("uiText.applicationHistory", "Lịch sử hồ sơ")} />
       {!query.data ? (
         <SellerQueryState
           loading={query.isPending}
@@ -50,7 +50,7 @@ export default function SellerHistoryScreen() {
               void query.fetchNextPage();
           }}
           ListEmptyComponent={
-            <SellerQueryState empty={localizeContent("Bạn chưa có hồ sơ nào.")} />
+            <SellerQueryState empty={localizeContent("uiText.youHaveNoApplicationsYet", "Bạn chưa có hồ sơ nào.")} />
           }
           ListHeaderComponent={
             query.isRefetchError ? (
@@ -68,7 +68,7 @@ export default function SellerHistoryScreen() {
                 <>
                   <Text className="mb-3 font-vietnam text-body-md text-danger">{localizeContent("\n                    Không thể tải thêm hồ sơ.\n                  ")}</Text>
                   <PrimaryBtn
-                    title={localizeContent("Thử tải thêm")}
+                    title={localizeContent("uiText.loadMoreAgain", "Thử tải thêm")}
                     onPress={() => void query.fetchNextPage()}
                   />
                 </>

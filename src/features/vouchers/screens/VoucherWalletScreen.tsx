@@ -52,7 +52,7 @@ export function VoucherWalletScreen() {
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <StackHeader
-        title={localizeContent("Ví Voucher của tôi")}
+        title={localizeContent("contentText.myVoucherWallet", "Ví Voucher của tôi")}
         onBack={() =>
           router.canGoBack() ? router.back() : router.replace("/(tabs)/profile")
         }
@@ -66,7 +66,7 @@ export function VoucherWalletScreen() {
             <VoucherCard
               voucher={voucher}
               collected
-              actionLabel={localizeContent("Dùng ngay")}
+              actionLabel={localizeContent("uiText.useNow", "Dùng ngay")}
               onAction={
                 getVoucherStatus(voucher, now) === "active"
                   ? () => applyDemoVoucher(voucher)

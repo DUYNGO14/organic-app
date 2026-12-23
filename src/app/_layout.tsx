@@ -1,13 +1,12 @@
-import { PrimaryBtn } from "@/components/common";
 import { SellerStatusBootstrap } from "@/features/seller";
 import {
   resumePendingMemberAction,
+  SessionErrorScreen,
   useAuthStore,
   useSessionBootstrap,
 } from "@/features/auth";
 import { getErrorMessage } from "@/lib/api-error";
 import { VoucherReminderResponseListener } from "@/features/vouchers";
-import { i18n } from "@/localization";
 import { useLanguageBootstrap } from "@/localization/use-language-bootstrap";
 import { AppProviders } from "@/providers/app-providers";
 import { useAppStore } from "@/stores/app-store";
@@ -17,9 +16,7 @@ import * as SplashScreen from "expo-splash-screen";
 import * as SystemUI from "expo-system-ui";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
-import { useTranslation } from "react-i18next";
-import { Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View } from "react-native";
 import { useColorScheme } from "nativewind";
 import "../../global.css";
 
@@ -37,7 +34,6 @@ export default function RootLayout() {
 }
 
 function AppStartup() {
-  const { t } = useTranslation(undefined, { i18n, useSuspense: false });
   const pathname = usePathname();
   const isLanguageReady = useLanguageBootstrap();
   const {
@@ -106,24 +102,12 @@ function AppStartup() {
     <View className="flex-1 bg-canvas" collapsable={false}>
       {fontsReady && isLanguageReady && !isLoading ? (
         error ? (
-          <SafeAreaView className="flex-1 justify-center gap-4 bg-canvas px-6">
-            <Text
-              accessibilityRole="alert"
-              className="font-vietnam text-body-md text-ink"
-            >
-              {getErrorMessage(error)}
-            </Text>
-            <PrimaryBtn
-              title={t("auth.retrySession")}
-              onPress={retry}
-              loading={isRetrying}
-            />
-            <PrimaryBtn
-              title={t("auth.continueAsGuest")}
-              onPress={() => void discard()}
-              variant="ghost"
-            />
-          </SafeAreaView>
+          <SessionErrorScreen
+            message={getErrorMessage(error)}
+            onRetry={retry}
+            isRetrying={isRetrying}
+            onContinueAsGuest={() => void discard()}
+          />
         ) : (
           <AuthNavigator
             loginRequired={loginRequired}
@@ -185,10 +169,7 @@ function AuthNavigator({
       />
       <Stack.Screen name="notifications" />
       <Stack.Protected guard={Boolean(session)}>
-        <Stack.Screen name="seller-registration" />
-        <Stack.Screen name="seller-center" />
-        <Stack.Screen name="seller-application-detail" />
-        <Stack.Screen name="seller-application-history" />
+        <Stack.Screen name="(seller)" />
         <Stack.Screen name="voucher-collection" />
         <Stack.Screen name="voucher-wallet" />
       </Stack.Protected>

@@ -73,7 +73,7 @@ export function useVoucherReminder() {
     } catch (cause) {
       const message = getErrorMessage(cause);
       setError(message);
-      Toast.show({ type: "error", text1: localizeContent("Không thể cập nhật lời nhắc"), text2: localizeContent(message) });
+      Toast.show({ type: "error", text1: localizeContent("uiText.couldNotUpdateTheReminder", "Không thể cập nhật lời nhắc"), text2: localizeContent(message) });
     } finally {
       busyRef.current = false;
       setBusy(false);

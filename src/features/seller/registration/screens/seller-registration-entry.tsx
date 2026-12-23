@@ -29,7 +29,7 @@ export default function SellerRegistrationEntry() {
           {getSellerErrorMessage(error, "Không thể tải hồ sơ.")}
         </Text>
         <PrimaryBtn
-          title={localizeContent("Thử lại")}
+          title={localizeContent("uiText.tryAgain", "Thử lại")}
           onPress={() => {
             void status.refetch();
             void config.refetch();
@@ -45,11 +45,11 @@ export default function SellerRegistrationEntry() {
       </View>
     );
   if (!config.data || !status.data)
-    return <Text>{localizeContent("Không có dữ liệu đăng ký.")}</Text>;
+    return <Text>{localizeContent("uiText.registrationDataIsUnavailable", "Không có dữ liệu đăng ký.")}</Text>;
   if (status.data.nextAction !== "START_APPLICATION" && !resume)
     return <Redirect href="/seller-center" />;
   if (resume && !id)
-    return <Text>{localizeContent("Không tìm thấy mã hồ sơ. Vui lòng quay lại Hồ sơ.")}</Text>;
+    return <Text>{localizeContent("uiText.applicationIdNotFoundPleaseReturnToProfile", "Không tìm thấy mã hồ sơ. Vui lòng quay lại Hồ sơ.")}</Text>;
   return (
     <SellerRegistrationScreen
       initialApplication={detail.data}

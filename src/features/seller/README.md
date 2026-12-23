@@ -9,17 +9,17 @@
 | `contracts/` | DTO and validation shared by Seller modules |
 | `application/` | Onboarding status, application API, validation, history, submit, reopen and cancel |
 | `registration/` | Registration form, contact verification, document upload and draft saving |
-| `shop/` | Existing `/seller/me` API, shop media and shop update hooks; no management UI yet |
+| `shop/` | Seller overview, shop information screen, `/seller/me` API and shop media/update hooks |
+| `products/` | Seller product API, category selection, product editor, review status and inventory controls |
+| `logistics/` | Seller warehouses, Adigo address catalog, working hours, shipping choices and fee estimates |
+| `orders/` | Seller order UI, fictional fixtures and in-memory workflow simulation |
+| `analytics/` | Gifted Charts overview/reports with demo revenue derived from the shared order source |
 | `deferred/` | Retained unused OTP, media hook and old review components; do not import into active flows |
 
-The current Profile entry and `/seller-center` continue to use onboarding status. The existing routes keep their names and request payloads. Moving code does not change backend behavior.
+The Profile entry routes existing sellers to `/seller-center`. ACTIVE sellers see the Seller overview; SUSPENDED or CLOSED sellers see status with management actions locked. Accounts without a seller application continue through the existing registration and review screens.
 
-## When management UI is built
+## Management UI scope
 
-1. Route an `ACTIVE` Seller from Profile to a Seller overview. The overview links to Shop information, Products and Legal profile. For `SUSPENDED` or `CLOSED`, show status and available read-only information according to backend permissions.
-2. Put overview and shop information screens under `shop/`. Reuse the existing `/seller/me` API and hooks there. Keep the application screens under `application/` for legal history and profile update drafts.
-3. Add `products/` inside this Seller feature for Seller product CRUD and its own query keys, schemas and screens. The existing top-level `features/products` is the buyer catalog and must not become the Seller management module.
-4. Guard actions with server status and permissions. Do not construct a Seller ID from navigation parameters for APIs that resolve it from the authenticated session.
-5. Export only screens and the small set of status types/helpers needed outside Seller from `index.ts`. Keep API, schemas and internal hooks private to their module until another feature genuinely needs them.
+The MVP includes shop profile editing and product drafts, category-driven product details, SKU/inventory, product review states and shop/legal information entry points. Seller actions remain guarded by server status and API permissions; product management stays separate from buyer catalog code.
 
-The management overview and product screens are planned extensions. They are not implemented by this folder move.
+Seller logistics uses the GD4 Seller endpoints. Seller order and revenue screens currently show explicitly labeled demo data; live orders, carrier fulfillment, seller finance and server-side revenue aggregation still require backend contracts.

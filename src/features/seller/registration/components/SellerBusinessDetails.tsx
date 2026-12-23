@@ -94,7 +94,7 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
         autoCapitalize={key === "registrationNumber" ? "characters" : key === "legalRepresentative" ? "words" : "sentences"}
         autoCorrect={key !== "registrationNumber" && key !== "taxCode"}
         keyboardType={key === "taxCode" ? "numbers-and-punctuation" : undefined}
-        helperText={key === "registrationNumber" ? localizeContent("Chỉ nhập chữ và số, không có khoảng trắng") : key === "taxCode" ? localizeContent("Nhập 10 hoặc 12 số; đơn vị phụ thuộc có thể dùng dạng 10-3") : undefined}
+        helperText={key === "registrationNumber" ? localizeContent("uiText.useLettersAndNumbersOnlyWithoutSpaces", "Chỉ nhập chữ và số, không có khoảng trắng") : key === "taxCode" ? localizeContent("uiText.enter10Or12DigitsADependentUnitMayUseThe103Format", "Nhập 10 hoặc 12 số; đơn vị phụ thuộc có thể dùng dạng 10-3") : undefined}
       />
       <Text className="mt-1 text-right font-vietnam text-label-sm text-muted">{value.length}/{maxLength}</Text>
     </View>;
@@ -105,22 +105,22 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
       <View className="mb-3 flex-row items-start justify-between gap-3">
         <Text className="min-w-0 flex-1 font-vietnam text-label-lg text-ink">
           {isCompany
-            ? localizeContent("Tải lên Giấy chứng nhận đăng ký doanh nghiệp của công ty")
-            : localizeContent("Tải lên Giấy chứng nhận đăng ký hộ kinh doanh")}
+            ? localizeContent("uiText.uploadTheCompanySRegistrationCertificate", "Tải lên Giấy chứng nhận đăng ký doanh nghiệp của công ty")
+            : localizeContent("uiText.uploadTheHouseholdBusinessRegistrationCertificate", "Tải lên Giấy chứng nhận đăng ký hộ kinh doanh")}
           <Text className="text-danger"> *</Text>
         </Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={localizeContent("Xem hướng dẫn giấy chứng nhận")}
+          accessibilityLabel={localizeContent("uiText.viewCertificateGuide", "Xem hướng dẫn giấy chứng nhận")}
           onPress={() => setGuideVisible(true)}
           className="min-h-10 justify-center"
         >
-          <Text className="font-vietnam text-label-md text-primary">{localizeContent("Xem mẫu")}</Text>
+          <Text className="font-vietnam text-label-md text-primary">{localizeContent("uiText.viewExample", "Xem mẫu")}</Text>
         </Pressable>
       </View>
       <FormField
         error={certificateState.error?.message ?? pickError ?? undefined}
-        helperText={`JPEG, PNG, WebP ${localizeContent("hoặc PDF · tối đa")} ${Math.floor(Math.min(config.maxFileBytes, MAX_CERTIFICATE_BYTES) / 1_048_576)} ${localizeContent("MB/tệp · tối đa 3 tệp")}`}
+        helperText={`JPEG, PNG, WebP ${localizeContent("uiText.orPdfUpTo", "hoặc PDF · tối đa")} ${Math.floor(Math.min(config.maxFileBytes, MAX_CERTIFICATE_BYTES) / 1_048_576)} ${localizeContent("uiText.mbPerFileUpTo3Files", "MB/tệp · tối đa 3 tệp")}`}
       >
         <View className="flex-row flex-wrap gap-2">
           {certificates.map((file, index) => (
@@ -128,19 +128,19 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
               key={`${file.mediaId ?? file.uri}-${index}`}
               style={{ width: "31%", aspectRatio: 1 }}
               className="relative overflow-hidden rounded-lg border border-border bg-surface"
-              accessibilityLabel={!file.uri ? `${localizeContent("Tệp đã lưu:")} ${file.name}` : file.mimeType === "application/pdf" ? `${localizeContent("Tệp PDF:")} ${file.name}` : `${localizeContent("Ảnh:")} ${file.name}`}
+              accessibilityLabel={!file.uri ? `${localizeContent("uiText.savedFile", "Tệp đã lưu:")} ${file.name}` : file.mimeType === "application/pdf" ? `${localizeContent("uiText.pdfFile", "Tệp PDF:")} ${file.name}` : `${localizeContent("uiText.image", "Ảnh:")} ${file.name}`}
             >
               {!file.uri || file.mimeType === "application/pdf" ? (
                 <View className="flex-1 items-center justify-center gap-1 bg-surface-container-low">
                   <FileText color={colors.primary} size={42} />
-                  <Text className="text-center font-vietnam text-label-sm text-primary">{file.uri ? "PDF" : localizeContent("Đã lưu")}</Text>
+                  <Text className="text-center font-vietnam text-label-sm text-primary">{file.uri ? "PDF" : localizeContent("uiText.saved", "Đã lưu")}</Text>
                 </View>
               ) : (
                 <Image source={{ uri: file.uri }} contentFit="cover" style={StyleSheet.absoluteFill} />
               )}
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${localizeContent("Xóa")} ${file.name}`}
+                accessibilityLabel={`${localizeContent("uiText.delete", "Xóa")} ${file.name}`}
                 onPress={() => {
                   certificateField.onChange(certificates.filter((_, itemIndex) => itemIndex !== index));
                   certificateField.onBlur();
@@ -155,7 +155,7 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
           {certificates.length < MAX_CERTIFICATE_FILES ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={localizeContent("Tải thêm giấy chứng nhận đăng ký kinh doanh")}
+              accessibilityLabel={localizeContent("uiText.uploadAnotherBusinessRegistrationCertificate", "Tải thêm giấy chứng nhận đăng ký kinh doanh")}
               accessibilityHint={certificateState.error?.message ?? pickError ?? undefined}
               onPress={() => void chooseCertificates()}
               style={{ width: "31%", aspectRatio: 1 }}
@@ -171,14 +171,14 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
       {guideVisible ? <DocumentGuide kind={isCompany ? "certificate-company" : "certificate-household"} onClose={() => setGuideVisible(false)} /> : null}
     </View>
     <View onLayout={(event) => { cardOffset.current = event.nativeEvent.layout.y; }} className="gap-4 rounded-lg bg-surface-soft p-4">
-      <Text className="font-vietnam text-title-md text-ink">{isCompany ? localizeContent("Thông tin công ty") : localizeContent("Thông tin hộ kinh doanh")}</Text>
-      {input("legalName", isCompany ? localizeContent("Tên công ty") : localizeContent("Tên hộ kinh doanh"), 300, true)}
-      {input("registrationNumber", isCompany ? localizeContent("Mã doanh nghiệp") : localizeContent("Mã số đăng ký hộ kinh doanh"), isCompany ? 100 : 30, true)}
+      <Text className="font-vietnam text-title-md text-ink">{isCompany ? localizeContent("uiText.companyInformation", "Thông tin công ty") : localizeContent("uiText.householdBusinessInformation", "Thông tin hộ kinh doanh")}</Text>
+      {input("legalName", isCompany ? localizeContent("uiText.companyName", "Tên công ty") : localizeContent("uiText.householdBusinessName", "Tên hộ kinh doanh"), 300, true)}
+      {input("registrationNumber", isCompany ? localizeContent("uiText.companyRegistrationNumber", "Mã doanh nghiệp") : localizeContent("uiText.householdBusinessRegistrationNumber", "Mã số đăng ký hộ kinh doanh"), isCompany ? 100 : 30, true)}
       {input("registeredAddress", "Địa chỉ đăng ký đầy đủ", 200, true)}
-      <View onLayout={locate("registrationDate")}><ControlledDateTimeInput control={control} name="registrationDate" label={localizeContent("Ngày đăng ký (nếu có)")} mode="date" maximumDate={new Date()} /></View>
+      <View onLayout={locate("registrationDate")}><ControlledDateTimeInput control={control} name="registrationDate" label={localizeContent("uiText.registrationDateIfAvailable", "Ngày đăng ký (nếu có)")} mode="date" maximumDate={new Date()} /></View>
       {input("taxCode", "Mã số thuế (nếu có)", 14)}
       {isCompany ? <>
-        <View onLayout={locate("companyType")}><ControlledSelectInput control={control} name="companyType" label={localizeContent("Loại hình doanh nghiệp")} options={companyTypes} /></View>
+        <View onLayout={locate("companyType")}><ControlledSelectInput control={control} name="companyType" label={localizeContent("uiText.companyType", "Loại hình doanh nghiệp")} options={companyTypes} /></View>
         {input("legalRepresentative", "Người đại diện pháp luật", 150)}
         {input("representativePosition", "Chức danh", 150)}
       </> : null}

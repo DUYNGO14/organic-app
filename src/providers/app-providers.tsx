@@ -11,7 +11,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 export function AppProviders({ children }: PropsWithChildren) {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <KeyboardProvider>
+      <KeyboardProvider statusBarTranslucent preserveEdgeToEdge>
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
             <BottomSheetModalProvider>{children}</BottomSheetModalProvider>

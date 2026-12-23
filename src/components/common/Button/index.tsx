@@ -67,7 +67,7 @@ export function PrimaryBtn({
       ) : (
         <>
           {leadingIcon}
-          <Text className={`font-vietnam text-label-lg ${labelVariants[variant]} ${labelClassName}`}>
+          <Text maxFontSizeMultiplier={1.2} className={`font-vietnam text-label-lg ${labelVariants[variant]} ${labelClassName}`}>
             {localize(title)}
           </Text>
           {trailingIcon}

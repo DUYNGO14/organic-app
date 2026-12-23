@@ -8,16 +8,16 @@ import { sellerDate } from "../utils/seller-presentation";
 
 export function ApplicationHistoryItem({ item }: { item: SellerApplicationHistory["items"][number] }) {
   useTranslation();
-  return <Pressable accessibilityRole="button" accessibilityLabel={`${localizeContent("Xem hồ sơ")} ${item.code}`}
+  return <Pressable accessibilityRole="button" accessibilityLabel={`${localizeContent("uiText.viewApplication", "Xem hồ sơ")} ${item.code}`}
     onPress={() => router.push({ pathname: "/seller-application-detail", params: { applicationId: item.id } })}
     className="mb-4 gap-3 rounded-xl bg-surface-soft p-5 active:bg-surface-container">
     <View className="flex-row flex-wrap items-center justify-between gap-2">
       <Text className="font-vietnam text-body-sm text-muted">{item.code}</Text>
       <ApplicationBadge status={item.status} />
     </View>
-    <Text className="font-vietnam text-title-md text-ink">{item.shopInfo?.name || localizeContent("Hồ sơ gian hàng")}</Text>
+    <Text className="font-vietnam text-title-md text-ink">{item.shopInfo?.name || localizeContent("uiText.shopApplication", "Hồ sơ gian hàng")}</Text>
     {item.isProfileUpdate !== undefined ? <Text className="font-vietnam text-body-md text-muted">
-      {item.isProfileUpdate ? localizeContent("Cập nhật pháp lý") : localizeContent("Đăng ký mới")}
+      {item.isProfileUpdate ? localizeContent("uiText.legalInformationUpdate", "Cập nhật pháp lý") : localizeContent("uiText.newRegistration", "Đăng ký mới")}
     </Text> : null}
     {item.review?.reason ? <Text className="font-vietnam text-body-md text-warning">{item.review.reason}</Text> : null}
     <Text className="font-vietnam text-body-md text-muted">

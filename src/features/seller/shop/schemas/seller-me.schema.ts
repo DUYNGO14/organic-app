@@ -33,7 +33,7 @@ export const sellerContextSchema = z.object({
 });
 
 export const sellerShopMediaAccessSchema = z.object({
-  applicationId: z.string(), revision: z.coerce.number(), authorized: z.literal(true),
+  applicationId: z.string(), revision: z.coerce.number(), userId: z.string().optional(), authorized: z.literal(true),
 });
 export const sellerShopMediaLinkSchema = linkSellerMediaSchema;
 export const sellerShopMediaLinkResultSchema = linkedSellerMediaSchema;
