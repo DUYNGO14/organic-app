@@ -1,11 +1,13 @@
 import { useAppColors } from "@/hooks/use-app-colors";
 import { MainTabsShell } from "@/components/layout/MainTabsShell";
+import { selectCartQuantity, useCartStore } from "@/features/cart";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useTranslation } from "react-i18next";
 
 export default function MainLayout() {
   const { t } = useTranslation();
   const colors = useAppColors();
+  const quantity = useCartStore(selectCartQuantity);
 
   return (
     <MainTabsShell>
@@ -45,17 +47,18 @@ export default function MainLayout() {
           />
         </NativeTabs.Trigger>
         <NativeTabs.Trigger
-          name="farm"
+          name="cart"
           disablePopToTop
           disableScrollToTop
-          testID="tab-farm"
-          accessibilityLabel={t("common.farms")}
+          testID="tab-cart"
+          accessibilityLabel={t("common.cart")}
         >
-          <NativeTabs.Trigger.Label>{t("common.farms")}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Label>{t("common.cart")}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon
-            sf={{ default: "leaf", selected: "leaf.fill" }}
-            md={{ default: "eco", selected: "eco" }}
+            sf={{ default: "cart", selected: "cart.fill" }}
+            md={{ default: "shopping_cart", selected: "shopping_cart" }}
           />
+          <NativeTabs.Trigger.Badge hidden={quantity === 0}>{quantity > 99 ? "99+" : String(quantity)}</NativeTabs.Trigger.Badge>
         </NativeTabs.Trigger>
         <NativeTabs.Trigger
           name="orders"
@@ -75,9 +78,9 @@ export default function MainLayout() {
           disablePopToTop
           disableScrollToTop
           testID="tab-profile"
-          accessibilityLabel={t("common.account")}
+          accessibilityLabel={t("common.me")}
         >
-          <NativeTabs.Trigger.Label>{t("common.account")}</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Label>{t("common.me")}</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon
             sf={{ default: "person.crop.circle", selected: "person.crop.circle.fill" }}
             md={{ default: "person", selected: "person" }}

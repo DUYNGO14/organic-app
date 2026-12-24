@@ -143,12 +143,12 @@ export const profileSettings: readonly ProfileSetting[] = [
     subtitle: "Lịch sử kiểm tra nguồn gốc rau củ",
     Icon: ScanLine,
   },
-  {
-    id: "notifications",
-    title: "Thông báo mùa vụ nông sản mới",
-    subtitle: "Nhận tin khi có đợt thu hoạch mới",
-    Icon: BellRing,
-  },
+  // {
+  //   id: "notifications",
+  //   title: "Thông báo mùa vụ nông sản mới",
+  //   subtitle: "Nhận tin khi có đợt thu hoạch mới",
+  //   Icon: BellRing,
+  // },
   {
     id: "policy",
     title: "Trung tâm pháp lý & quyền riêng tư",

@@ -2,7 +2,6 @@ import { PrimaryBtn, type PrimaryBtnProps } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import Constants from "expo-constants";
-import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
@@ -18,6 +17,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AuthBackdrop } from "./AuthBackdrop";
 
 type AuthScreenLayoutProps = {
   title: string;
@@ -40,18 +40,7 @@ export function AuthScreenLayout({
 
   return (
     <View className="flex-1 bg-canvas">
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-        <Image
-          accessible={false}
-          source={require("@/assets/images/backgroud.png")}
-          contentFit="cover"
-          style={StyleSheet.absoluteFill}
-        />
-        <View
-          className={colors.isDark ? "bg-canvas/80" : "bg-canvas/55"}
-          style={StyleSheet.absoluteFill}
-        />
-      </View>
+      <AuthBackdrop />
 
       <SafeAreaView className="flex-1">
         <KeyboardAvoidingView
@@ -69,35 +58,9 @@ export function AuthScreenLayout({
                 wideLayout ? "max-w-[960px] px-6" : "max-w-md px-4",
               )}
             >
-              <View
-                className={
-                  wideLayout ? "flex-row items-stretch gap-5" : "gap-6"
-                }
-              >
-                <View
-                  className={cn(
-                    "items-center justify-center gap-3",
-                    wideLayout && "w-1/3 px-4 py-8",
-                  )}
-                >
-                  <Image
-                    accessible
-                    accessibilityLabel="ADIGO"
-                    source={require("@/assets/images/logo-adigo/logo-dung.png")}
-                    contentFit="contain"
-                    style={styles.logo}
-                  />
-                  {wideLayout ? (
-                    <Text className="text-center font-vietnam text-body-md text-ink">
-                      {t("auth.responsiblyGrownProduce")}
-                    </Text>
-                  ) : null}
-                </View>
-
                 <View
                   className={cn(
                     "overflow-hidden rounded-xl border border-on-photo/40 bg-surface/[0.85] [--color-primary:var(--color-cold)]",
-                    wideLayout && "min-w-0 flex-1",
                   )}
                 >
                   <LinearGradient
@@ -133,8 +96,6 @@ export function AuthScreenLayout({
                     ) : null}
                   </View>
                 </View>
-              </View>
-
               {!wideLayout ? (
                 <Text className="text-center font-vietnam text-body-sm text-ink">
                   {t("auth.responsiblyGrownProduce")}
@@ -168,6 +129,5 @@ export function AuthSubmitButton(props: PrimaryBtnProps) {
 }
 
 const styles = StyleSheet.create({
-  logo: { width: 120, height: 100 },
   scrollContent: { flexGrow: 1 },
 });

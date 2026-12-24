@@ -1,12 +1,11 @@
 import { env } from "@/config/env";
-import { useCartStore } from "@/features/cart";
 import { setOnLogout } from "@/lib/axios";
 import { clearTokens, getTokenSnapshot, saveTokens, type SessionTokens } from "@/utils/token";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 import { getSession, login, logout } from "../api/auth.api";
 import { useAuthStore } from "../auth.store";
-import { clearPendingMemberAction } from "../store/member-access";
+import { resetSession } from "../utils/reset-session";
 import { authKeys } from "./auth.keys";
 
 function activateSession(profile: SessionTokens["profile"]) {
@@ -35,13 +34,6 @@ export function useLogin() {
       activateSession(profile);
     },
   });
-}
-
-function resetSession(client: ReturnType<typeof useQueryClient>) {
-  clearPendingMemberAction();
-  useCartStore.getState().reset();
-  client.clear();
-  useAuthStore.getState().setSession(null);
 }
 
 export function useSignOut() {

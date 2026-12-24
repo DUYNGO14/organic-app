@@ -3,11 +3,16 @@ import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { Modal, Pressable, View, useWindowDimensions } from "react-native";
 import { X } from "lucide-react-native";
+import type { CampaignArtwork } from "@/features/campaigns";
 
 type WelcomeVoucherModalProps = {
   visible: boolean;
   onClose: () => void;
   onUse: () => void;
+  artwork?: CampaignArtwork;
+  label?: string;
+  onImageLoad?: () => void;
+  onImageError?: () => void;
 };
 
 const vietnamesePopup = require("@/assets/images/popup/poup-chicken-vi.png");
@@ -17,17 +22,24 @@ export function WelcomeVoucherModal({
   visible,
   onClose,
   onUse,
+  artwork,
+  label,
+  onImageLoad,
+  onImageError,
 }: WelcomeVoucherModalProps) {
   const { t, i18n } = useTranslation();
   const colors = useAppColors();
   const { width, height } = useWindowDimensions();
   const isEnglish = i18n.resolvedLanguage?.startsWith("en") ?? false;
-  const imageAspectRatio = isEnglish ? 756 / 1344 : 864 / 1152;
+  const imageAspectRatio = artwork?.aspectRatio ?? (isEnglish ? 756 / 1344 : 864 / 1152);
   const imageWidth = Math.max(
     1,
     Math.min(width - 40, 400, (height - 96) * imageAspectRatio),
   );
-  const buttonPosition = isEnglish
+  const buttonPosition = artwork?.button ? {
+    top: `${artwork.button.top}%` as const, height: `${artwork.button.height}%` as const,
+    left: `${artwork.button.left}%` as const, width: `${artwork.button.width}%` as const,
+  } : isEnglish
     ? { top: "69%" as const, height: "7%" as const }
     : { top: "79%" as const, height: "9%" as const };
 
@@ -50,13 +62,15 @@ export function WelcomeVoucherModal({
           style={{ width: imageWidth, aspectRatio: imageAspectRatio }}
         >
           <Image
-            accessibilityLabel={t("home.thienThaoChicken")}
+            accessibilityLabel={label ?? t("home.thienThaoChicken")}
             contentFit="contain"
-            source={isEnglish ? englishPopup : vietnamesePopup}
+            source={artwork ? (typeof artwork.source === "string" ? { uri: artwork.source } : artwork.source) : isEnglish ? englishPopup : vietnamesePopup}
+            onLoad={onImageLoad}
+            onError={onImageError}
             style={{ width: "100%", height: "100%" }}
           />
           <Pressable
-            accessibilityLabel={t("home.orderThienThaoChicken")}
+            accessibilityLabel={label ? `Xem ${label}` : t("home.orderThienThaoChicken")}
             accessibilityRole="button"
             className="absolute left-[14%] w-[72%]"
             onPress={onUse}

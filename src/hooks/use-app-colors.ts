@@ -1,7 +1,10 @@
-import { useColorScheme } from "nativewind";
+import { useAppStore } from "@/stores/app-store";
+import { useColorScheme } from "react-native";
 
 export type AppColors = {
   primary: string;
+  commerceAction: string;
+  onCommerceAction: string;
   onPrimary: string;
   onPrimaryContainer: string;
   secondary: string;
@@ -32,11 +35,14 @@ export type AppColors = {
 
 /** Lucide icons and native props need concrete colors rather than NativeWind classes. */
 export function useAppColors(): AppColors {
-  const { colorScheme } = useColorScheme();
-  const isDark = colorScheme === "dark";
+  const themeMode = useAppStore((state) => state.themeMode);
+  const deviceScheme = useColorScheme();
+  const isDark = (themeMode === "system" ? deviceScheme : themeMode) === "dark";
 
   return {
     primary: isDark ? "#38C172" : "#006B35",
+    commerceAction: isDark ? "#38C172" : "#58A500",
+    onCommerceAction: isDark ? "#121614" : "#FFFFFF",
     onPrimary: isDark ? "#121614" : "#FFFFFF",
     onPrimaryContainer: isDark ? "#121614" : "#006B35",
     secondary: "#58A500",

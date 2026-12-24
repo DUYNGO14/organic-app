@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { connectBrowser, waitFor } from './cdp.mjs';
+const b=await connectBrowser(), run=e=>b.evaluate(e);
+let saved=false;
+const click=async text=>{
+  const result=await run(`(()=>{const n=[...document.querySelectorAll('[role="button"],[role="tab"]')].find(n=>n.checkVisibility()&&!n.closest('[aria-hidden="true"]')&&(n.getAttribute('aria-label')===${JSON.stringify(text)}||n.textContent.trim()===${JSON.stringify(text)}));if(!n)return false;n.click();return true;})()`);
+  assert.ok(result,'Control: '+text);
+};
+const count=()=>run(`document.querySelector('[data-testid="search-results-screen"]')?.querySelectorAll('[data-testid^="search-result-"]').length`);
+const shot=async name=>{await waitFor(b,`[...document.querySelectorAll('[data-testid="search-results-screen"] img')].every(n=>n.complete)`,20000);await new Promise(r=>setTimeout(r,350));await b.screenshot('dist/search/'+name+'.png');};
+try{
+  await mkdir('dist/search',{recursive:true});
+  await b.send('Page.navigate',{url:'http://localhost:8084/home'});
+  await waitFor(b,`typeof __r!=='undefined'&&document.querySelector('[role="tab"]')!==null`,60000);
+  await run(`globalThis.m=n=>[...__r.getModules().values()].filter(m=>m.isInitialized).map(m=>m.publicModule?.exports).find(m=>m?.[n]);globalThis.savedSearch={auth:m('useAuthStore').useAuthStore.getState(),cart:m('useCartStore').useCartStore.getState(),history:m('useProductSearchHistoryStore').useProductSearchHistoryStore.getState(),theme:m('useAppStore').useAppStore.getState().themeMode};m('useAuthStore').useAuthStore.setState({hasCompletedOnboarding:true});m('router').router.push('/search')`);
+  saved=true;
+  await waitFor(b,`document.querySelector('[data-testid="search-screen"]')!==null`,15000);
+  await run(`m('useProductSearchHistoryStore').useProductSearchHistoryStore.setState({recent:m('initialSearchHistory').initialSearchHistory});m('useAppStore').useAppStore.getState().setThemeMode('light')`);
+  assert.equal(await run(`document.querySelectorAll('[data-testid^="popular-search-"]').length`),6);
+  await shot('discovery-light');
+  await click('Xóa lịch sử tìm kiếm');
+  assert.equal(await run(`m('useProductSearchHistoryStore').useProductSearchHistoryStore.getState().recent.length`),0);
+  await run(`document.querySelector('[data-testid="popular-search-tomatoes"]').click()`);
+  await waitFor(b,`location.pathname==='/search/results'&&document.querySelector('[data-testid="search-result-tomatoes"]')!==null`,15000);
+  assert.equal(await count(),4);
+  await shot('results-light');
+  await click('Organic');assert.equal(await count(),1);
+  await click('Organic');assert.equal(await count(),4);
+  await click('Giá ↑');
+  assert.deepEqual(await run(`[...document.querySelector('[data-testid="search-results-screen"]').querySelectorAll('[data-testid^="search-result-"]')].map(n=>n.getAttribute('data-testid'))`),['search-result-tomatoes','search-result-beef-tomatoes','search-result-yellow-tomatoes','search-result-tomato-salad-combo']);
+  await click('Giá ↑');
+  assert.equal(await run(`document.querySelector('[data-testid="search-results-screen"] [data-testid^="search-result-"]').getAttribute('data-testid')`),'search-result-tomato-salad-combo');
+  await click('Bán chạy');
+  assert.equal(await run(`document.querySelector('[data-testid="search-results-screen"] [data-testid^="search-result-"]').getAttribute('data-testid')`),'search-result-tomatoes');
+  await click('VietGAP');assert.equal(await count(),3);await click('VietGAP');
+  await click('Giao nhanh 2H');assert.equal(await count(),2);await click('Giao nhanh 2H');
+  await click('Đang giảm giá');assert.equal(await count(),4);await click('Đang giảm giá');
+  await run(`m('useAppStore').useAppStore.getState().setThemeMode('dark')`);await shot('results-dark');
+  await run(`m('useAppStore').useAppStore.getState().setThemeMode('light')`);
+  await b.send('Emulation.setDeviceMetricsOverride',{width:320,height:844,deviceScaleFactor:1,mobile:true});
+  await shot('results-320');assert.equal(await run(`document.documentElement.scrollWidth>innerWidth`),false);
+  await b.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await run(`m('useAuthStore').useAuthStore.getState().setSession({userId:'search-preview',userData:{name:'Khách thử'}});m('useCartStore').useCartStore.setState({lines:[]})`);
+  await click('Thêm Cà chua bi hữu cơ Đà Lạt 500g vào giỏ hàng');
+  await waitFor(b,`m('useCartStore').useCartStore.getState().lines.length===1`,5000);
+  assert.equal(await run(`m('useCartStore').useCartStore.getState().lines[0].pack.price`),45000);
+  await click('Xem chi tiết Cà chua bi hữu cơ Đà Lạt 500g');
+  await waitFor(b,`document.getElementById('product-detail-tomatoes')!==null`,15000);
+  assert.equal(await run(`document.getElementById('product-detail-tomatoes').querySelector('[data-testid="product-detail-price"]').textContent`),'45.000đ');
+  assert.deepEqual(b.errors,[]);
+  console.log('PASS: discovery/history, supplied mock products, result filters/sorting, 320px, light/dark and consistent detail/cart SKU prices.');
+}finally{
+  if(saved)await run(`m('useAuthStore').useAuthStore.setState(savedSearch.auth);m('useCartStore').useCartStore.setState(savedSearch.cart);m('useProductSearchHistoryStore').useProductSearchHistoryStore.setState(savedSearch.history);m('useAppStore').useAppStore.getState().setThemeMode(savedSearch.theme)`).catch(()=>{});
+  await b.send('Page.close').catch(()=>{});b.close();
+}

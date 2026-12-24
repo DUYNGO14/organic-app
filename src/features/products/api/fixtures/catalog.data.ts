@@ -5,37 +5,12 @@ import {
 import type {
   CatalogProduct,
   Product,
-  ProductCategoryId,
 } from "@/types/product";
-import type { LucideIcon } from "lucide-react-native";
-import {
-  Apple,
-  Carrot,
-  Drumstick,
-  Egg,
-  Flower2,
-  Leaf,
-  Sprout,
-  Wheat,
-} from "lucide-react-native";
-
-export type ProductCategory = {
-  id: ProductCategoryId;
-  label: string;
-  count: number;
-  Icon: LucideIcon;
-};
-
-export const productCategories: ProductCategory[] = [
-  { id: "greens", label: "Rau lá xanh", count: 24, Icon: Leaf },
-  { id: "fruit", label: "Trái cây tươi", count: 18, Icon: Apple },
-  { id: "roots", label: "Củ quả sạch", count: 15, Icon: Carrot },
-  { id: "eggs", label: "Trứng & sữa", count: 8, Icon: Egg },
-  { id: "mushrooms", label: "Nấm & mầm", count: 12, Icon: Sprout },
-  { id: "grains", label: "Gạo ngũ cốc", count: 10, Icon: Wheat },
-  { id: "herbs", label: "Gia vị mộc", count: 9, Icon: Flower2 },
-  { id: "meat", label: "Thịt", count: 1, Icon: Drumstick },
-];
+import { marketplaceDemoProducts } from "./marketplace-products.data";
+import { searchDemoProducts } from "./search-products.data";
+import { purchasableProduct } from "../../utils/purchasable-product";
+export { productCategories } from "./categories.data";
+export type { ProductCategory } from "./categories.data";
 
 const homeProductById = new Map(
   [...dealProducts, ...recommendedProducts].map((product) => [
@@ -211,8 +186,12 @@ const thienThaoChicken: CatalogProduct = {
 };
 
 export const catalogProducts: CatalogProduct[] = [
-  ...baseProducts,
-  ...featuredGreenProducts,
-  herbProduct,
-  thienThaoChicken,
+  ...marketplaceDemoProducts,
+  ...searchDemoProducts,
+  ...[...baseProducts, ...featuredGreenProducts, herbProduct, thienThaoChicken].filter((product) => product.id !== "tomatoes").map((product) => ({
+    ...product, ...purchasableProduct(product), kind: "food" as const,
+    shopId: product.shopId ?? (["eggs", "thien-thao-chicken"].includes(product.id) ? "thien-thao"
+      : ["rice", "fresh-basil"].includes(product.id) ? "bep-viet" : "dalat"),
+    categoryIds: [...product.categoryIds, "food"],
+  })),
 ];

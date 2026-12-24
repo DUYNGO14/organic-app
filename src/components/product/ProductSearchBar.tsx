@@ -1,8 +1,8 @@
-import { useTranslation } from "react-i18next";
-import { IconButton, SearchInput } from "@/components/common";
+import { IconButton } from "@/components/common";
+import { HeaderSearch } from "@/components/layout/AppHeader/HeaderSearch";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { ArrowLeft, QrCode, Search } from "lucide-react-native";
-import { View } from "react-native";
+import { ArrowLeft } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
 
 type ProductSearchBarProps = {
   value: string;
@@ -11,50 +11,24 @@ type ProductSearchBarProps = {
   onBack: () => void;
   onSubmitSearch?: (query: string) => void;
   autoFocus?: boolean;
+  onFocus?: () => void;
+  editable?: boolean;
+  onSearchPress?: () => void;
 };
 
-export function ProductSearchBar({
-  value,
-  onChangeText,
-  onScanPress,
-  onBack,
-  onSubmitSearch,
-  autoFocus = false,
-}: ProductSearchBarProps) {
-  const { t } = useTranslation();
+export function ProductSearchBar({ value, onChangeText, onScanPress, onBack, onSubmitSearch,
+  autoFocus = false, onFocus, editable = true, onSearchPress }: ProductSearchBarProps) {
   const colors = useAppColors();
-
   return (
-    <View className="flex-row items-center gap-2 bg-canvas px-4 py-3">
-      <IconButton
-        label={t("common.back")}
-        size="lg"
-        icon={<ArrowLeft color={colors.ink} size={24} />}
-        onPress={onBack}
-      />
-      <SearchInput
-        accessibilityLabel={t("products.searchProduce")}
-        autoCapitalize="none"
-        autoFocus={autoFocus}
-        containerClassName="min-w-0 flex-1"
-        inputWrapperClassName="rounded-full border-border bg-surface-soft px-3"
-        leadingIcon={<Search color={colors.primary} size={21} />}
-        onChangeText={onChangeText}
-        onClear={() => onChangeText("")}
-        onSubmitEditing={(event) => onSubmitSearch?.(event.nativeEvent.text)}
-        placeholder={t("products.searchOrganicVegetablesAndFruit")}
-        placeholderTextColor={colors.muted}
-        returnKeyType="search"
-        trailingAccessory={
-          <IconButton
-            label={t("products.scanQrCode")}
-            size="lg"
-            icon={<QrCode color={colors.primary} size={20} />}
-            onPress={onScanPress}
-          />
-        }
-        value={value}
-      />
+    <View className="flex-row items-center gap-1 border-b border-card-border bg-surface px-2 py-1">
+      <IconButton label="Quay lại" size="lg" hitSlop={0}
+        icon={<ArrowLeft size={20} color={colors.ink} />} onPress={onBack} />
+      <HeaderSearch input={{ value, onChangeText, onSubmitSearch, autoFocus, onFocus, editable }}
+        onSearch={onSearchPress ?? (() => {})} onScan={onScanPress} />
+      <Pressable accessibilityRole="button" accessibilityLabel="Tìm kiếm" onPress={() => onSubmitSearch?.(value)}
+        className="min-h-12 min-w-10 items-center justify-center">
+        <Text className="font-vietnam text-label-md text-primary">Tìm</Text>
+      </Pressable>
     </View>
   );
 }

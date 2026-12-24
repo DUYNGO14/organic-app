@@ -174,7 +174,6 @@ export function ProfileEditSheet({
           title: t("account.profileUpdateTitle"),
           actionLabel: t("account.profileEditClose"),
         }}
-        backdropLabel={t("common.close")}
         fullWindowOnIOS
         onDismiss={onClose}
       >

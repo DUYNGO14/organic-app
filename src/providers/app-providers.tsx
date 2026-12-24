@@ -2,6 +2,8 @@
 import { AppToast } from "@/components/common/AppToast";
 import { queryClient } from "@/lib/query-client";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { MarketplaceSessionReset } from "@/features/marketplace";
+import { PromotionSession } from "@/features/vouchers";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { QueryClientProvider } from "@tanstack/react-query";
 import type { PropsWithChildren } from "react";
@@ -14,7 +16,7 @@ export function AppProviders({ children }: PropsWithChildren) {
       <KeyboardProvider statusBarTranslucent preserveEdgeToEdge>
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
-            <BottomSheetModalProvider>{children}</BottomSheetModalProvider>
+            <BottomSheetModalProvider><MarketplaceSessionReset /><PromotionSession />{children}</BottomSheetModalProvider>
             <AppToast />
           </ThemeProvider>
         </QueryClientProvider>

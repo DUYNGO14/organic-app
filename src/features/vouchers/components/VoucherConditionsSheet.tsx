@@ -8,6 +8,7 @@ import { CalendarDays, CreditCard, Info, ShoppingBasket, Tag } from "lucide-reac
 import { useRef } from "react";
 import { Text, View } from "react-native";
 import { formatVoucherDate, getVoucherStatus, type DemoVoucher } from "../api/fixtures/voucher.data";
+import { useVoucherStore } from "../store/voucher.store";
 
 function ConditionRow({ icon: Icon, title, text }: { icon: typeof CalendarDays; title: string; text: string }) {
   useTranslation();
@@ -33,6 +34,7 @@ export function VoucherConditionsSheet({ voucher, collected, now, onClose, onAct
   useTranslation();
   const sheetRef = useRef<AppSheetHandle>(null);
   const status = getVoucherStatus(voucher, now);
+  const used = useVoucherStore((state) => state.usedIds.includes(voucher.id));
   const actionLabel = collected ? "Dùng ngay" : "Lưu vào ví";
 
   return (
@@ -60,7 +62,7 @@ export function VoucherConditionsSheet({ voucher, collected, now, onClose, onAct
         <Text className="mt-2 font-vietnam text-body-sm text-muted">{localizeContent("uiText.demoVoucherDataIsStoredOnThisDevice", "Dữ liệu voucher minh họa được lưu trên thiết bị này.")}</Text>
       </BottomSheetScrollView>
       <SheetFooter guardGesture>
-        <PrimaryBtn title={status === "active" ? actionLabel : status === "upcoming" ? localizeContent("uiText.notYetAvailableToSave", "Chưa đến giờ lưu") : localizeContent("uiText.voucherExpired", "Voucher đã hết hạn")} fullWidth disabled={status !== "active"} onPress={() => { sheetRef.current?.dismiss(); onAction(); }} />
+        <PrimaryBtn title={used ? "Đã sử dụng" : status === "active" ? actionLabel : status === "upcoming" ? localizeContent("uiText.notYetAvailableToSave", "Chưa đến giờ lưu") : localizeContent("uiText.voucherExpired", "Voucher đã hết hạn")} fullWidth disabled={used || status !== "active"} onPress={() => { sheetRef.current?.dismiss(); onAction(); }} />
       </SheetFooter>
     </AppSheet>
   );

@@ -9,9 +9,10 @@ import { Text, View } from "react-native";
 type TraceabilityCardProps = {
   onJournalPress?: () => void;
   onScanPress: () => void;
+  journalLabel?: string;
 };
 
-export function TraceabilityCard({ onJournalPress, onScanPress }: TraceabilityCardProps) {
+export function TraceabilityCard({ onJournalPress, onScanPress, journalLabel }: TraceabilityCardProps) {
   const { t } = useTranslation();
   const colors = useAppColors();
 
@@ -26,7 +27,7 @@ export function TraceabilityCard({ onJournalPress, onScanPress }: TraceabilityCa
             {t("home.fullyTraceableProduce")}</Text>
         </View>
         <PrimaryBtn
-          title={t("home.digitalJournal")}
+          title={journalLabel ?? t("home.digitalJournal")}
           variant="ghost"
           className="min-h-0 px-1 py-1"
           labelClassName="text-label-md text-secondary"
@@ -68,7 +69,7 @@ export function TraceabilityCard({ onJournalPress, onScanPress }: TraceabilityCa
             {t("home.latestHarvestTodayAt0430")}</Text>
         </View>
         <PrimaryBtn
-          title={t("home.viewJournal")}
+          title={journalLabel ?? t("home.viewJournal")}
           variant="ghost"
           className="min-h-0 flex-row px-1 py-1"
           labelClassName="text-label-md"

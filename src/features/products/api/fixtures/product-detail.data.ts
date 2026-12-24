@@ -1,3 +1,4 @@
+import { getDefaultProductDetail } from "./detail-defaults";
 import type { PackageOption, Product } from "@/types/product";
 
 export type NutritionItem = {
@@ -236,34 +237,11 @@ const specs: Record<
 };
 
 export function getProductDetailSpec(product: Product): ProductDetailSpec {
-  const spec = specs[product.id];
-  const defaultPackage: PackageOption = {
-    label: product.subtitle.match(/[\d.]+\s?(?:g|kg|quả)/i)?.[0] ?? "1 phần",
-    price: product.price,
-    oldPrice: product.oldPrice,
-    note: "Đóng gói tiêu chuẩn",
-  };
-
+  const spec = product.kind === "general" ? undefined : specs[product.id];
+  const defaults = getDefaultProductDetail(product);
   return {
-    gallery: spec?.gallery ?? [product.image],
-    packages: spec?.packages ?? [defaultPackage],
-    nutrition: spec?.nutrition ?? [
-      {
-        value: "Tươi",
-        title: "Thu hoạch theo mùa",
-        note: "Sản phẩm từ nhà vườn đối tác",
-      },
-      {
-        value: "100%",
-        title: "Nguồn gốc rõ ràng",
-        note: "Thông tin lô hàng minh bạch",
-      },
-    ],
-    highlight:
-      spec?.highlight ??
-      "Sản phẩm được chọn lọc từ nhà vườn đối tác, đóng gói cẩn thận để giữ chất lượng tươi ngon.",
-    farmName: spec?.farmName ?? product.origin,
-    location: spec?.location ?? "Việt Nam",
-    harvestTime: spec?.harvestTime ?? "Hôm nay",
+    ...defaults, ...spec,
+    gallery: spec?.gallery ?? defaults.gallery,
+    packages: product.skus?.length ? product.skus : spec?.packages ?? defaults.packages,
   };
 }

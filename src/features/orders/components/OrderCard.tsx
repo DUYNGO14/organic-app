@@ -1,140 +1,70 @@
-import { useAppTranslation } from "@/localization/content";
-import { i18n } from "@/localization";
-import { PrimaryBtn } from "@/components/common";
-import { formatPrice } from "@/utils/format-price";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { Image } from "expo-image";
-import {
-  CircleCheck,
-  Clock3,
-  CreditCard,
-  PackageCheck,
-  RotateCcw,
-  Truck,
-  type LucideIcon,
-} from "lucide-react-native";
-import { StyleSheet, Text, View } from "react-native";
-import type { OrderReview } from "./OrderReviewSheet";
+import { formatPrice } from "@/utils/format-price";
+import { router } from "expo-router";
+import { ChevronRight, CircleCheck, Package, Truck } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
 import type { CustomerOrder, OrderStatus } from "../api/fixtures/orders.data";
+import { orderSeller } from "../utils/purchase-orders";
+import type { OrderReview } from "./OrderReviewSheet";
+import { PurchaseActionButton } from "./PurchaseActionButton";
+import { PurchaseProductRow } from "./PurchaseProductRow";
 
-const statusStyles: Record<OrderStatus, string> = {
-  "pending-payment": "bg-warning-container text-warning",
-  "awaiting-shipment": "bg-surface-container text-primary",
-  "awaiting-receipt": "bg-cold-container text-cold",
-  review: "bg-secondary-container text-on-secondary-container",
-  return: "bg-danger-container text-on-danger-container",
+const actionLabels: Record<OrderStatus, string> = {
+  "pending-payment": "Xem thanh toán", "awaiting-shipment": "Chi tiết",
+  "awaiting-receipt": "Theo dõi", review: "Đánh giá", return: "Xem tiến trình",
 };
 
-const statusIcons: Record<OrderStatus, LucideIcon> = {
-  "pending-payment": CreditCard,
-  "awaiting-shipment": PackageCheck,
-  "awaiting-receipt": Truck,
-  review: CircleCheck,
-  return: RotateCcw,
-};
-
-function actionLabel(status: OrderStatus) {
-  if (status === "pending-payment") return i18n.t("orders.payNow");
-  if (status === "awaiting-receipt") return i18n.t("orders.trackOrder");
-  if (status === "review") return i18n.t("orders.writeAReview");
-  if (status === "return") return i18n.t("orders.viewProgress");
-  return i18n.t("orders.viewDetails");
-}
-
-export function OrderCard({
-  order,
-  review,
-  onAction,
-}: {
-  order: CustomerOrder;
-  review?: OrderReview;
-  onAction: (order: CustomerOrder) => void;
+export function OrderCard({ order, review, onAction, onReorder, onDetails }: {
+  order: CustomerOrder; review?: OrderReview; onAction: (order: CustomerOrder) => void; onReorder?: (order: CustomerOrder) => void; onDetails: (order: CustomerOrder) => void;
 }) {
-  const { t, localize } = useAppTranslation();
   const colors = useAppColors();
-  const reviewed = Boolean(review);
-  const StatusIcon = statusIcons[order.status];
+  const seller = orderSeller(order);
+  const openShop = () => seller.shop ? router.push({ pathname: "/shop/[shopId]", params: { shopId: seller.shop.id } }) : router.push("/shops");
+  const Icon = order.status === "awaiting-receipt" ? Truck : order.status === "review" ? CircleCheck : Package;
   const quantity = order.items.reduce((sum, item) => sum + item.quantity, 0);
-  const statusIconColor = order.status === "return"
-    ? colors.danger
-    : order.status === "pending-payment"
-      ? colors.warning
-      : order.status === "awaiting-receipt"
-        ? colors.cold
-        : colors.primary;
-
-  return (
-    <View className="w-full max-w-3xl self-center overflow-hidden rounded-lg border border-card-border bg-surface">
-      <View className="flex-row flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <View className="min-w-0 flex-1 gap-0.5">
-          <Text className="font-vietnam text-label-md text-ink">#{order.id}</Text>
-          <Text className="font-vietnam text-label-sm text-muted">{t("orders.placedAt", { placedAt: order.placedAt })}</Text>
-        </View>
-        <View className={`flex-row items-center gap-1.5 rounded-full px-3 py-1.5 ${statusStyles[order.status].split(" ")[0]}`}>
-          <StatusIcon color={statusIconColor} size={15} />
-          <Text className={`font-vietnam text-label-sm ${reviewed ? "text-muted" : statusStyles[order.status].split(" ")[1]}`}>
-            {reviewed ? t("orders.reviewed") : localize(order.statusLabel)}
-          </Text>
+  const statusClass = order.status === "pending-payment" ? "font-vietnam text-card-label text-warning"
+    : order.status === "return" ? "font-vietnam text-card-label text-danger" : "font-vietnam text-card-label text-primary";
+  return <View testID={`purchase-order-${order.id}`} className="mb-3 overflow-hidden rounded-md border border-card-border bg-surface px-3 pb-2">
+    <View className="flex-row flex-wrap items-center justify-between gap-2 border-b border-card-border">
+      <Pressable accessibilityRole="button" accessibilityLabel={`Gian hàng của đơn ${order.id}: ${seller.name}`} onPress={openShop}
+        className="min-h-12 min-w-0 flex-1 flex-row items-center gap-1">
+        <Text numberOfLines={2} className="min-w-0 shrink font-vietnam text-label-sm text-ink">{seller.name}</Text>
+        <ChevronRight size={13} color={colors.muted} />
+      </Pressable>
+      <Text className={statusClass}>{review ? "Đã đánh giá" : order.statusLabel}</Text>
+    </View>
+    <Pressable accessibilityRole="button" accessibilityLabel={`Chi tiết đơn ${order.id}`} onPress={() => onDetails(order)} className="min-h-12 justify-center">
+      <Text numberOfLines={1} className="font-vietnam text-card-meta text-muted">#{order.id} · {order.placedAt}</Text>
+    </Pressable>
+    <View className="gap-3">
+      {order.items.map((item) => <PurchaseProductRow key={item.product.id} item={item} />)}
+    </View>
+    <View className="my-3 flex-row items-center gap-2 rounded bg-secondary-container/60 px-2 py-2">
+      <Icon size={14} color={colors.primary} />
+      <Text numberOfLines={2} className="min-w-0 flex-1 font-vietnam text-card-meta text-on-secondary-container">{order.statusDetail}</Text>
+    </View>
+    {review ? <View className="mb-3 gap-2 rounded bg-surface-soft p-2">
+      <Text className="font-vietnam text-card-label text-primary">Đánh giá của bạn · {review.rating}/5 sao</Text>
+      {review.comment ? <Text className="font-vietnam text-body-sm text-ink">{review.comment}</Text> : null}
+      {review.photoUris.length ? <View className="flex-row flex-wrap gap-2">{review.photoUris.map((uri, index) =>
+        <View key={uri} className="h-12 w-12 overflow-hidden rounded"><ProductPhoto image={uri} label={`Ảnh đánh giá ${index + 1}`} /></View>)}</View> : null}
+    </View> : null}
+    <View className="gap-1 border-t border-card-border pt-2">
+      <View className="flex-row flex-wrap items-center justify-between gap-2">
+        <Text className="font-vietnam text-card-meta text-muted">{quantity} sản phẩm</Text>
+        <View className="flex-row items-baseline gap-1">
+          <Text className="font-vietnam text-card-meta text-ink">Thành tiền:</Text>
+          <Text className="font-vietnam text-card-price-compact tabular-nums text-primary">{formatPrice(order.total)}</Text>
         </View>
       </View>
-
-      <View className="gap-3 p-4">
-        {order.items.map(({ product, quantity: itemQuantity }) => (
-          <View key={product.id} className="flex-row items-center gap-3">
-            <View className="h-16 w-16 overflow-hidden rounded bg-surface-container">
-              <Image source={product.image} contentFit="cover" style={StyleSheet.absoluteFill} />
-            </View>
-            <View className="min-w-0 flex-1 gap-1">
-              <Text numberOfLines={2} className="font-vietnam text-body-emphasis text-ink">
-                {localize(product.name)}
-              </Text>
-              <Text className="font-vietnam text-body-sm text-muted">{localize(product.subtitle)}</Text>
-            </View>
-            <View className="items-end gap-1">
-              <Text className="font-vietnam text-body-sm text-muted">x{itemQuantity}</Text>
-              <Text style={{ fontVariant: ["tabular-nums"] }} className="font-vietnam text-label-md text-ink">
-                {formatPrice(product.price * itemQuantity)}
-              </Text>
-            </View>
-          </View>
-        ))}
-
-        <View className="flex-row items-start gap-2 rounded-md bg-surface-soft p-3">
-          <Clock3 color={statusIconColor} size={17} />
-          <Text className="min-w-0 flex-1 font-vietnam text-body-sm text-muted">{localize(order.statusDetail)}</Text>
-        </View>
-
-        {review?.photoUris.length ? (
-          <View className="gap-2">
-            <Text className="font-vietnam text-label-md text-ink">{t("orders.yourReviewPhotos")}</Text>
-            <View className="flex-row flex-wrap gap-2">
-              {review.photoUris.map((uri, index) => (
-                <View key={uri} className="h-16 w-16 overflow-hidden rounded bg-surface-container">
-                  <Image accessibilityLabel={t("orders.reviewPhoto", { value: index + 1 })} contentFit="cover" source={uri} style={StyleSheet.absoluteFill} />
-                </View>
-              ))}
-            </View>
-          </View>
-        ) : null}
-
-        <View className="flex-row flex-wrap items-end justify-between gap-3 border-t border-border pt-3">
-          <View className="min-w-0 flex-1 gap-1">
-            <Text className="font-vietnam text-body-sm text-muted">
-              {t("orders.items", { count: quantity, paymentMethod: localize(order.paymentMethod) })}
-            </Text>
-            <View className="flex-row flex-wrap items-baseline gap-2">
-              <Text className="font-vietnam text-label-md text-muted">{t("orders.subtotal")}</Text>
-              <Text style={{ fontVariant: ["tabular-nums"] }} className="font-vietnam text-title-md text-primary">
-                {formatPrice(order.total)}
-              </Text>
-            </View>
-          </View>
-          {reviewed ? null : (
-            <PrimaryBtn title={actionLabel(order.status)} variant={order.status === "review" ? "primary" : "secondary"} onPress={() => onAction(order)} />
-          )}
-        </View>
+      <Text numberOfLines={1} className="text-right font-vietnam text-card-meta text-muted">{order.paymentMethod}</Text>
+      <View className="flex-row flex-wrap justify-end gap-2">
+        {order.status === "review" && onReorder ? <PurchaseActionButton label="Mua lại" onPress={() => onReorder(order)} />
+          : <PurchaseActionButton label={seller.shop ? "Liên hệ shop" : "Xem gian hàng"} onPress={openShop} />}
+        <PurchaseActionButton label={review ? "Chi tiết" : actionLabels[order.status]} primary onPress={() => onAction(order)} />
       </View>
     </View>
-  );
+  </View>;
 }
 

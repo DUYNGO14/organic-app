@@ -1,3 +1,5 @@
+import { RouteBadge } from "../tab-badge";
+import { selectCartQuantity, useCartStore } from "@/features/cart";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import type { BottomTabBarProps as RouterTabBarProps } from "expo-router/js-tabs";
@@ -6,7 +8,7 @@ import {
   ClipboardList,
   Home,
   LayoutGrid,
-  Sprout,
+  ShoppingBag,
   UserRound,
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -35,7 +37,7 @@ const tabDefinitions: {
     label: "common.categories",
     Icon: LayoutGrid,
   },
-  { key: "farm", label: "common.farms", Icon: Sprout },
+  { key: "cart", label: "common.cart", Icon: ShoppingBag },
   {
     key: "orders",
     label: "common.orders",
@@ -43,7 +45,7 @@ const tabDefinitions: {
   },
   {
     key: "profile",
-    label: "common.account",
+    label: "common.me",
     Icon: UserRound,
   },
 ];
@@ -55,24 +57,6 @@ const INDICATOR_TIMING = {
   reduceMotion: ReduceMotion.System,
 } as const;
 
-function RouteBadge({ badge }: { badge?: number | boolean }) {
-  if (!badge) return null;
-
-  if (typeof badge === "boolean") {
-    return (
-      <View className="absolute right-1 top-1 h-2 w-2 rounded-full border border-surface bg-secondary dark:bg-primary" />
-    );
-  }
-
-  return (
-    <View className="absolute -right-1 -top-1 min-h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1">
-      <Text className="font-vietnam text-label-sm font-bold text-on-primary">
-        {badge > 99 ? "99+" : badge}
-      </Text>
-    </View>
-  );
-}
-
 export function BottomTabBar({
   state,
   emitter,
@@ -81,6 +65,7 @@ export function BottomTabBar({
 }: BottomTabBarProps) {
   const { t } = useTranslation();
   const colors = useAppColors();
+  const cartQuantity = useCartStore(selectCartQuantity);
   const { width } = useWindowDimensions();
   const activeKey = state.routes[state.index]?.name;
   const activeIndex = Math.max(
@@ -132,7 +117,7 @@ export function BottomTabBar({
           const active = activeKey === key;
           const iconColor = active ? colors.primary : colors.muted;
           const iconFill = key === "home" && active ? colors.primary : "none";
-          const badge = key === "orders" ? orderBadge : undefined;
+          const badge = key === "cart" ? cartQuantity : key === "orders" ? orderBadge : undefined;
 
           return (
             <Pressable

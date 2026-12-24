@@ -163,6 +163,7 @@
     "cart": "Cart",
     "farms": "Farms",
     "account": "Account",
+    "me": "Me",
     "viewDetailsFor": "View details for {{name}}",
     "addToCart": "Add {{name}} to cart",
     "light": "Light",

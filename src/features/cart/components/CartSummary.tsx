@@ -10,13 +10,13 @@ type Totals = ReturnType<typeof getCartTotals>;
 export function CartOffer({ totals }: { totals: Totals }) {
   const { t } = useTranslation();
   const colors = useAppColors();
-  const discount = totals.productVoucherCode === WELCOME_VOUCHER.code ? totals.productDiscount : 0;
+  const discount = totals.productVoucherCode === WELCOME_VOUCHER.code ? totals.platformDiscount : 0;
 
   return (
     <View className="gap-3 rounded-lg border border-card-border bg-surface p-4">
       <View className="flex-row items-center gap-2">
         <Ticket color={colors.primary} size={20} />
-        <Text className="font-vietnam text-body-emphasis text-ink">{t("cart.newCustomerOffer")}</Text>
+        <Text className="font-vietnam text-body-emphasis text-ink">Ưu đãi ADIGO</Text>
       </View>
       <View className="flex-row items-center gap-2 rounded bg-surface-container p-3">
         <View className="h-8 w-8 items-center justify-center rounded-full bg-primary">
@@ -25,7 +25,7 @@ export function CartOffer({ totals }: { totals: Totals }) {
         <View className="min-w-0 flex-1 gap-1">
           <Text className="font-vietnam text-label-lg text-primary">{WELCOME_VOUCHER.code}</Text>
           <Text className="font-vietnam text-body-sm text-muted">
-            {t("cart.saveUpToOnYourFirst", { percent: WELCOME_VOUCHER.percent, value2: formatPrice(WELCOME_VOUCHER.maxDiscount) })}
+            {t("cart.saveUpTo", { percent: WELCOME_VOUCHER.percent, value2: formatPrice(WELCOME_VOUCHER.maxDiscount) })}
           </Text>
         </View>
         {discount > 0 ? (
@@ -60,9 +60,11 @@ export function CartSummary({
   return (
     <View className="gap-3 rounded-lg border border-card-border bg-surface p-4">
       <Text className="font-vietnam text-title-md text-ink">{t("cart.paymentDetails")}</Text>
+      {totals.errors.map((error) => <Text key={error} accessibilityLiveRegion="polite" className="font-vietnam text-body-sm text-danger">{error}</Text>)}
       <SummaryRow label={t("cart.subtotalItems", { count: selectedCount })} amount={formatPrice(totals.subtotal)} />
-      {totals.productDiscount > 0 ? (
-        <SummaryRow label={t("cart.productDiscount", { productVoucherCode: totals.productVoucherCode })} amount={`−${formatPrice(totals.productDiscount)}`} />
+      {totals.shopDiscount > 0 && <SummaryRow label="Ưu đãi của shop" amount={`−${formatPrice(totals.shopDiscount)}`} />}
+      {totals.platformDiscount > 0 ? (
+        <SummaryRow label={t("cart.productDiscount", { productVoucherCode: totals.productVoucherCode })} amount={`−${formatPrice(totals.platformDiscount)}`} />
       ) : null}
       <SummaryRow
         label={t(isPickup ? "cart.pickupFee" : "cart.estimatedChilledDeliveryFee")}

@@ -1,39 +1,75 @@
-import { Pressable, Text, View } from 'react-native';
-import { router } from 'expo-router';
-import { ArrowUpRight } from 'lucide-react-native';
-import { useAppColors } from '@/hooks/use-app-colors';
-import { useSellerDemoOrders } from '../../orders/store/seller-demo.store';
-import { sellerMoney } from '../../orders/utils/seller-order-model';
-import { SELLER_DAY, sellerPeriod } from '../utils/seller-period';
-import { sellerRevenue } from '../utils/seller-revenue';
-import { SellerRevenueChart } from './SellerRevenueChart';
-import { useSellerClock } from '../hooks/use-seller-clock';
+import { router } from "expo-router";
+import { BarChart3, ClipboardCheck, PackageCheck, RotateCcw, Truck } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { useAppColors } from "@/hooks/use-app-colors";
+import { useSellerDemoOrders } from "../../orders/store/seller-demo.store";
+import { sellerMoney } from "../../orders/utils/seller-order-model";
+import { sellerPeriod } from "../utils/seller-period";
+import { sellerRevenue } from "../utils/seller-revenue";
+import { useSellerClock } from "../hooks/use-seller-clock";
 
 export function SellerOverview() {
-  const orders = useSellerDemoOrders(state => state.orders), colors = useAppColors();
-  const now = useSellerClock(), today = sellerPeriod('day', now), data = sellerRevenue(orders, today);
-  const week = sellerRevenue(orders, { from: today.from - 6 * SELLER_DAY, to: today.to, label: '' });
-  const tasks = [
-    { filter: 'pending', label: 'Cần xác nhận', count: orders.filter(order => order.status === 'pending').length },
-    { filter: 'waiting', label: 'Chờ giao hàng', count: orders.filter(order => ['preparing', 'ready'].includes(order.status)).length },
-    { filter: 'shipping', label: 'Đang giao', count: orders.filter(order => order.status === 'shipping').length },
+  const colors = useAppColors();
+  const orders = useSellerDemoOrders(state => state.orders);
+  const today = sellerPeriod("day", useSellerClock());
+  const revenue = sellerRevenue(orders, today);
+  const created = orders.filter(order => Date.parse(order.createdAt) >= today.from && Date.parse(order.createdAt) < today.to).length;
+  const completedToday = orders.filter(order => order.completedAt && Date.parse(order.completedAt) >= today.from && Date.parse(order.completedAt) < today.to).length;
+  const aftercare = orders.filter(order => ["cancelled", "returning", "refunded"].includes(order.status)).length;
+  const waiting = orders.filter(order => ["preparing", "ready"].includes(order.status)).length;
+  const metrics = [
+    { label: "Doanh thu hôm nay", value: sellerMoney(revenue.revenue), note: `${revenue.count} đơn hoàn tất`, icon: BarChart3 },
+    { label: "Đơn tạo hôm nay", value: String(created), note: "Đơn trong ngày", icon: ClipboardCheck },
+    { label: "Đơn hoàn tất", value: String(completedToday), note: "Hoàn tất hôm nay", icon: PackageCheck },
+    { label: "Đơn cần chăm sóc", value: String(aftercare), note: "Hủy, trả hàng, hoàn tiền", icon: RotateCcw },
   ];
-  return <View className="mb-5 gap-4">
-    <View className="flex-row items-center justify-between"><Text className="font-vietnam text-title-md text-ink">Hôm nay của shop</Text><Text className="rounded-full bg-primary-container px-2 py-1 font-vietnam text-label-sm text-primary">Số liệu minh họa</Text></View>
-    <View className="gap-3 rounded-xl bg-primary p-4">
-      <Text className="font-vietnam text-body-sm text-on-primary">Doanh thu đơn hoàn tất hôm nay</Text>
-      <Text className="font-vietnam text-headline-lg-mobile text-on-primary">{sellerMoney(data.revenue)}</Text>
-      <Text className="font-vietnam text-body-sm text-on-primary">{orders.filter(order => Date.parse(order.createdAt) >= today.from).length} đơn mới · {data.count} đơn hoàn tất</Text>
+  const tasks = [
+    { label: "Chờ xác nhận", count: orders.filter(order => order.status === "pending").length, filter: "pending", icon: ClipboardCheck },
+    { label: "Chờ giao hàng", count: waiting, filter: "waiting", icon: PackageCheck },
+    { label: "Đang giao", count: orders.filter(order => order.status === "shipping").length, filter: "shipping", icon: Truck },
+    { label: "Sau bán", count: aftercare, filter: "aftercare", icon: RotateCcw },
+  ];
+
+  return (
+    <View className="mb-5 gap-4">
+      <View className="flex-row items-center justify-between gap-2">
+        <Text className="flex-1 font-vietnam text-title-md text-ink">Hiệu quả kinh doanh</Text>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/seller-analytics")} className="min-h-12 flex-row items-center gap-1 px-1">
+          <Text className="font-vietnam text-label-md text-primary">Xem chi tiết</Text>
+          <BarChart3 size={16} color={colors.primary} />
+        </Pressable>
+      </View>
+      <View className="flex-row flex-wrap gap-2">
+        {metrics.map(({ label, value, note, icon: Icon }) => (
+          <View key={label} style={{ flexBasis: "47%", flexGrow: 1 }} className="min-h-24 gap-1 rounded-md border border-card-border bg-surface p-3">
+            <View className="flex-row items-center gap-1.5">
+              <Icon size={15} color={colors.primary} />
+              <Text numberOfLines={1} className="flex-1 font-vietnam text-body-sm text-muted">{label}</Text>
+            </View>
+            <Text numberOfLines={1} className="font-vietnam text-title-md text-ink">{value}</Text>
+            <Text numberOfLines={1} className="font-vietnam text-body-sm text-muted">{note}</Text>
+          </View>
+        ))}
+      </View>
+      <View className="gap-2">
+        <View className="flex-row items-center justify-between">
+          <Text className="font-vietnam text-title-md text-ink">Công việc cần làm</Text>
+          <Text className="rounded-full bg-primary-container px-2 py-1 font-vietnam text-label-sm text-primary">Minh họa</Text>
+        </View>
+        <View className="flex-row gap-1">
+          {tasks.map(({ label, count, filter, icon: Icon }) => (
+            <Pressable key={filter} accessibilityRole="button" accessibilityLabel={`${count} đơn ${label}`} onPress={() => router.push({ pathname: "/seller-orders", params: { filter } })}
+              className="min-h-20 flex-1 items-center justify-center gap-1 rounded-md bg-surface px-0.5 py-2 active:bg-surface-soft">
+              <View className="relative h-10 w-10 items-center justify-center rounded-md bg-primary-container">
+                <Icon size={19} color={colors.primary} />
+                {count > 0 ? <View className="absolute -right-1 -top-1 min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1"><Text className="font-vietnam text-label-sm text-on-primary">{count}</Text></View> : null}
+              </View>
+              <Text numberOfLines={1} className="text-center font-vietnam text-body-sm text-muted">{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text className="font-vietnam text-body-sm text-muted">Đơn bán và doanh thu đang dùng dữ liệu minh họa trong phiên.</Text>
+      </View>
     </View>
-    <View className="flex-row flex-wrap gap-2">{tasks.map(task => <Pressable key={task.filter} accessibilityRole="button" accessibilityLabel={`${task.count} đơn ${task.label}`} onPress={() => router.push({ pathname: '/seller-orders', params: { filter: task.filter } })}
-      style={{ flexBasis: '30%', flexGrow: 1, minWidth: 90 }} className="min-h-20 gap-2 rounded-md border border-card-border bg-surface p-3">
-      <Text className="font-vietnam text-title-md text-primary">{task.count}</Text><Text className="font-vietnam text-body-sm text-muted">{task.label}</Text>
-    </Pressable>)}</View>
-    <View className="gap-3 rounded-lg border border-card-border p-4">
-      <View className="flex-row items-center justify-between"><View className="flex-1"><Text className="font-vietnam text-label-lg text-ink">Doanh thu 7 ngày</Text><Text className="font-vietnam text-body-sm text-muted">{sellerMoney(week.revenue)}</Text></View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Xem thống kê doanh thu" onPress={() => router.push('/seller-analytics')} className="h-12 w-12 items-center justify-center rounded-full bg-surface-soft"><ArrowUpRight size={20} color={colors.primary} /></Pressable></View>
-      <SellerRevenueChart points={week.points} variant="line" onSelect={point => router.push({ pathname: '/seller-orders', params: { from: String(point.from), to: String(point.to) } })} />
-      <Pressable accessibilityRole="button" onPress={() => router.push('/seller-analytics')} className="min-h-12 justify-center"><Text className="font-vietnam text-label-md text-primary">Xem thống kê chi tiết →</Text></Pressable>
-    </View>
-  </View>;
+  );
 }

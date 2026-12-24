@@ -229,7 +229,25 @@ This system ships with two themes that share the same typography, shape language
 
 ## Brand & Style
 
-The brand personality embodies freshness, authentic botanical vitality, uncompromised purity, and sustainable craftsmanship rooted in Vietnamese agriculture. It serves health-conscious consumers, modern urban families, and eco-aware buyers looking for traceable, organic farm-to-table products. The tone is authentic, vital and reassuring: it confirms origin, organic certification and freshness while keeping navigation effortless.
+### Marketplace home and shared product cards
+
+Home and shared product cards now use a modern, minimal multi-category marketplace layout. This supersedes the former requirement to retain their original produce-specific layout. Preserve the ADIGO logo, green semantic palette and Be Vietnam Pro font.
+
+- Home follows the supplied screen reference: search/notification/cart row, a separate delivery-address row, photographic green campaign banners, an eight-shortcut panel, compact horizontal Flash Sale and a two-column “Gợi ý hôm nay” feed. Keep the existing bottom tabs exactly as they are.
+- Only the five main tabs use the Home header: ADIGO logo at the left of search, QR inside search at the right, notification/cart icons with actual counts and a delivery-address row. The logo returns Home.
+- Child screens do not mount the main header. Search/results use local back/search controls; product details use back, section tabs, share and cart. Seller, voucher, legal and other child pages use a compact title/back toolbar with their contextual actions. Authentication has no top header: keep the form title and its existing guest/cancel actions. MainTabsShell alone owns the main header and its top safe area.
+- Banner pagination sits inside the artwork. Shortcut row one opens Flash Sale, vouchers, shipping-voucher conditions and shops; row two surfaces four actual marketplace categories. Product data remains multi-category.
+- Flash Sale has a segmented absolute-deadline countdown and smaller 3:2-photo cards with one-line titles, current/old prices, genuine discount percentages and sold counts. Do not invent scarcity percentages. “Xem tất cả” opens the active, in-stock flash-sale collection.
+- No promotional popup mounts on Home. Navigation still exposes campaigns and vouchers; existing category-page mini placements remain separate.
+- Cards follow the supplied commerce reference in a compact two-column adaptation: full-bleed 4:3 photography, a thin campaign strip below the image, shop/rating/sales on one metadata line, a two-line 12/18px name, then price and a square cart icon. Use a 48px cart touch target with a 32px visible button.
+- Show one selected campaign as a small sale pill and absolute-deadline countdown in a 22–24px strip. New/sold-out status may remain on the image. The comparable-price percentage sits beside the old price. Show one primary voucher/shipping ticket below price; retain other offers in the data.
+- Expired/future promotions are hidden. Price ranges do not display a percentage. Food certifications are optional verified metadata. Sold-out cards disable quick add and suppress campaign incentives.
+- Main destinations remain Trang chủ, Danh mục, Giỏ hàng, Đơn hàng, Tôi. Preserve native iOS tabs and the existing Android/web tab materials.
+- Catalog, search, shop and campaign screens reuse the shared card; their overall layouts are unchanged in this phase. General product details omit food-specific content and preserve SKU identity.
+- Cart and orders follow the compact buyer layouts below. CheckoutBottomSheet keeps its existing purchase review, voucher validation and local demo behavior. The category discovery screen follows the photographic layout below.
+- See `src/features/home/README.md` for the model, priority rules and API integration boundary.
+
+The brand personality is approachable, clear and dependable. ADIGO connects buyers with multiple sellers across everyday categories. Green anchors the brand; product photography, readable prices and seller identity carry the shopping experience. Category-specific information belongs to the product data.
 
 **Light mood:** modern eco-minimalism. Generous pure white canvas, botanical emerald accents and crisp sprout greens. Organic shapes, breathable compositions and tactile clarity, evoking morning dew on highland tea leaves and freshly harvested greens.
 
@@ -238,6 +256,9 @@ The brand personality embodies freshness, authentic botanical vitality, uncompro
 ## Colors
 
 ### App-specific semantic tokens
+
+- **Commerce action**: light Sprout Green `#58A500` / dark `#38C172`; on-action `#FFFFFF` / `#121614`. Product prices use primary green, percentage/voucher labels use secondary-container with on-secondary-container text. The compact campaign strip transitions primary to secondary, with a surface-colored sale pill and primary countdown capsule.
+- **Compact card typography**: `card-title` 12/18px, `card-price` 16/22px (14/20px below 156px card width), `card-meta` and `card-label` 10/14px, `card-badge` 9/12px. Use these semantic NativeWind tokens and preserve system font scaling.
 
 - **Card border**: light `#F0F4EC`; dark `#173827`.
 - **Luminous**: `#00E676` in both themes, reserved for accents and glow treatments.
@@ -363,8 +384,61 @@ A soft, curvilinear shape language echoing leaves and seed pods.
 
 ### Product & Story Cards
 
-- Light: `#FFFFFF` background, `1px solid #F0F4EC`, `16px` inner padding. Photography at the top edge with an 8px inner radius, clear origin labels and fresh green price badges.
-- Dark: `#1A201C` background, `rounded-2xl`, signature `1px solid #173827` border. Image containers use 1:1 or 4:3 ratios with inset vignette masks so produce photography dissolves into the surface.
+- Shared compact product cards: semantic surface, restrained border, 12px outer corners, full-bleed 4:3 photography and 8px information padding. Keep pricing/cart controls aligned at the bottom of a grid row without fixing card height.
+- Light and dark share the same compact structure and token typography. Campaigns use the thin commerce strip; the primary benefit is a small ticket. Avoid vignette masks, heavy shadows and separate multi-line shop footers.
+
+### Buyer Shop and Reviews
+
+- The shop directory uses a compact child-screen header, URL-backed product previews, a location chip strip, horizontal featured sellers and bordered compact shop cards. Keep main-tab navigation unchanged.
+- Directory search matches Vietnamese names and locations with or without accents; region and keyword filters combine. Counts, review scores, product prices and shop links share the catalog/profile source. Sort by popularity, rating or product count. Show an empty state with a filter reset.
+- Do not invent Mall status, distance, response rates or certification for a shop. Display product-level certifications with their scope; only show active shop vouchers. Directory data mapping lives in `use-shop-directory.ts` for later API integration.
+
+- Shop pages use a compact back/search/share/support/menu toolbar, photographic cover and an overlapping avatar. Preserve the main app's bottom tabs without adding another navigation bar to child routes.
+- Show seller name/location, actual local follower state, review score and product count from that shop's fixtures. Avoid unsupported Mall/verification claims and unrelated farm artwork for general merchandise.
+- Home/products/categories/about tabs operate within the shop; reviews open `/shop-reviews/[shopId]`. Display active eligible vouchers through the existing claim/conditions flow, a bounded horizontal best-seller preview and a virtualized two-column product feed.
+- Review score, star bars, tag counts and filter counts all derive from one shop-scoped review source. Media/star/comment filters combine with text and tag filters. Photos open a full-screen viewer; shop replies sit on a soft surface. Empty and missing-shop states remain readable.
+- Follow state is saved by buyer and shop. Chat currently opens contact/policy information until a messaging service is available. Use existing semantic green tokens, compact Be Vietnam Pro typography, 48px touch targets and HTTPS image URLs in both light/dark themes.
+
+### Notifications and Buyer Profile
+
+- Notifications remain a child route with a compact back/title/read-all toolbar. Use horizontal green category pills, white bordered cards, small tonal icons, unread dots, compact timestamps and optional URL thumbnails. Preserve existing read IDs, persist read/all-read actions, update the header badge and follow each notification's actual route. Introductory fixtures must not claim an order is shipping or a voucher has been credited.
+- Profile retains the shared main-tab header and existing bottom tabs. Use a compact identity/membership card, status-aware seller entry, order shortcuts and a compact menu for vouchers, addresses, account editing, notifications, help and legal pages. Settings opens the existing theme/language selectors; logout retains confirmation and the existing sign-out flow.
+- Seller controls follow the real onboarding status, including loading/error/retry and application states. An active seller gets a green shop card with working management links and category-first product creation. Do not invent revenue, review or product counters when no summary API supplies them.
+- Seller Center uses a registration prompt when no application exists, a status card with real application details and next steps while a review is open, and a compact shop identity with direct management shortcuts for sellers. Suspended and closed shops keep their sales actions locked; seller demo metrics stay clearly labeled until a summary API is available.
+- Use real session name/contact/avatar; missing avatars use an icon. Loyalty tier/points/progress are sample data only for `demo-repeat-buyer`, and ordinary accounts do not inherit mock points or another person's profile. Order shortcuts open the selected purchase-status filter with a fresh query state. All layouts keep 48px touch targets and semantic light/dark styling.
+
+### Buyer Cart and Purchase Orders
+
+- Empty carts use the supplied transparent `assets/images/empty/empty-cart.png` basket illustration; accounts without orders use `empty-orders.png`. Display the original artwork with contain fit on a transparent 224px square stage in both themes, without cropping or tinting. Filter/search misses retain a separate line illustration.
+- Empty carts use concise copy and a shopping CTA, with a bounded horizontal recommendation strip beneath. Hide purchase/address/voucher totals and disable Edit until a line exists. Recommendations reuse catalog prices/stock; multi-SKU items open variant selection.
+- An account without orders gets a dedicated centered illustration and discovery CTA while status tabs remain available. Filter/search misses for an account with orders use distinct copy and reset filters instead. Never append fixture history to ordinary buyers: only the explicit `demo-repeat-buyer` fixture identity includes sample history; new buyers show only orders actually created in their local demo session.
+
+- Main-tab cart/orders retain the shared ADIGO search/logo/QR header and platform bottom tabs. Use a compact local title toolbar, 12px gutters, semantic soft canvas and bordered 12px shop/order cards. Use shared URL-capable `ProductPhoto` with an error fallback.
+- Cart groups lines by actual seller, with selection at line/shop/all levels, a compact address strip, SKU label, unit price, stock-limited quantity controls and removal. Never seed a buyer cart to match a screenshot. Shop vouchers and the platform/shipping voucher picker use the existing wallet and eligibility rules.
+- The cart footer shows merchandise, shipping and discounts from the existing totals engine; the fixed purchase bar shows the same payable estimate and selected line count. Edit mode provides bulk removal. Leave space for the floating Android tabs; controls keep 48px touch targets at 320px widths.
+- Orders use underlined status tabs, a local search field and compact cards with seller, ID, item photos, quantities, unit prices, tracking summary, payment method and recorded total. Keyword/status filters combine and support Vietnamese without accents. Delivered orders remain visible after reviewing.
+- Reuse the existing tracking/detail and review sheets. Reorder uses current catalog prices/stock and an identifiable SKU; ambiguous variants open product detail instead of silently selecting another variant. Recent checkout orders preserve their SKU IDs. Cancellation has an empty tab until supported by order data/actions; do not simulate a successful payment, cancellation or chat request.
+
+### Category Discovery
+
+- The categories main tab retains the shared ADIGO header/search/QR and platform bottom tabs. A compact category toolbar provides seller discovery and a working group picker; do not duplicate the global search/header or add a mock tab bar.
+- Use a horizontal row of circular photo groups, a full-width produce hero, a shorter fruit card, an asymmetric grain/meat/herb block, and a full-width meal-combo card. Keep other marketplace departments available through quick groups and a secondary grid.
+- Photography comes from HTTPS fixture URLs. Cards use 16px corners, restrained semantic photo scrims, on-photo text, 12px spacing and no heavy shadows. Avoid unsupported organic/OCOP/harvest-time claims; counts derive from the same category/query filters as product results.
+- Group selection filters the discovery content; tiles open the existing results screen, supporting OR across grouped category IDs and a query for combos. Handle zero-product categories without fabricated stock; preserve light/dark, text scaling and scrolling clear of the native tabs.
+
+### Buyer Search
+
+Search and results follow the supplied compact produce reference. Search uses history pills, six illustrated popular terms and category suggestions; results use relevant/sold/new/price sorting, certification/delivery/sale filters and a compact two-column card. These remain child screens with local back/search controls. The original five main tabs remain unchanged. Reference produce fixtures and HTTPS photo URLs are shared by catalog, detail and cart; missing remote images show a placeholder. History is seeded only for new local state, and clearing it persists. Shipping speed filters require explicit delivery metadata.
+
+### Buyer Product Detail
+
+- Fixed compact section navigation: overview, seller, reviews, details. Taps scroll to measured section positions; scrolling updates the active section. Preserve back, share and the actual cart quantity.
+- Full-width 5:4 image stage with contain-fit photography, 48px selectable thumbnails when available, an image counter and an error fallback. New photography uses HTTPS URLs in fixture/API data.
+- Only active product promotions appear as compact campaign chips. Flash Sale has a primary-to-commerce-action strip and a countdown based on its absolute deadline, including days when needed.
+- Price precedes the title: `headline-sm` green price, `body-sm` reference price, small green discount. Compare only the selected SKU's prices; show certifications only when verified.
+- Detail cards use semantic surface/card-border, 16px corners, 12px padding and 8px section gaps. Variant pills have 48px touch targets; quantity respects selected SKU stock.
+- Seller metrics derive from the demo catalog. Shipping and policy text come from that seller; reviews are product-scoped fixtures behind a dedicated hook, with working filters and expand/collapse.
+- A persistent bottom action row contains shop, support, outlined add-to-cart and primary buy-now controls. Route safe areas remain owned by the existing product layout. All sections support light/dark and general merchandise.
 
 ### Input Fields
 

@@ -1,46 +1,58 @@
-import { useTranslation } from "react-i18next";
+import { useAppColors } from "@/hooks/use-app-colors";
 import type { Product } from "@/types/product";
-import type { AppColors } from "@/hooks/use-app-colors";
-import { Star } from "lucide-react-native";
-import { Text, View } from "react-native";
+import { ChevronDown, MessageSquare, Star } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { productReviewFilters, useProductReviews } from "../../hooks/use-product-reviews";
 import { DetailCard } from "./DetailCard";
+import { ProductReviewItem } from "./ProductReviewItem";
 
-const reviews = [
-  { initials: "MH", name: "Minh Hằng (Q.7, TP.HCM)", date: "products.yesterday", text: "products.theGreensArrivedWithDewStill" },
-  { initials: "VT", name: "Văn Tuấn (Bình Thạnh)", date: "products.3DaysAgo", text: "products.theOriginWasClearAndThe" },
-];
-
-export function ProductReviewsCard({ product, colors }: { product: Product; colors: AppColors }) {
-  const { t } = useTranslation();
-  if (product.id === "thien-thao-chicken") {
-    return (
-      <DetailCard>
-        <Text className="font-vietnam text-title-md text-ink">
-          {t("products.customerReviews")}
-        </Text>
-        <Text className="mt-2 font-vietnam text-body-md text-muted">
-          {t("products.noReviewsForThisProductYet")}
-        </Text>
-      </DetailCard>
-    );
-  }
-
+export function ProductReviewsCard({ product }: { product: Product }) {
+  const colors = useAppColors();
+  const state = useProductReviews(product);
   return (
     <DetailCard>
-      <View className="mb-3 flex-row items-center justify-between">
-        <Text className="font-vietnam text-title-md text-ink">{t("products.customerReviews")}</Text>
-        <View className="flex-row items-center gap-1 rounded-full bg-secondary-container px-2.5 py-1"><Star color={colors.secondary} fill={colors.secondary} size={14} /><Text className="font-vietnam text-label-sm text-on-secondary-container">{(product.rating ?? 4.9).toFixed(1)}</Text></View>
-      </View>
-      {reviews.map((review) => (
-        <View key={review.initials} className="mb-2.5 rounded-xl bg-surface-container-low p-3 last:mb-0">
-          <View className="flex-row items-center gap-2">
-            <View className="h-9 w-9 items-center justify-center rounded-full bg-secondary-container"><Text className="font-vietnam text-label-sm text-on-secondary-container">{review.initials}</Text></View>
-            <View className="min-w-0 flex-1"><Text className="font-vietnam text-body-emphasis text-ink">{review.name}</Text><View className="mt-0.5 flex-row">{Array.from({ length: 5 }, (_, index) => <Star key={index} color="#F59E0B" fill="#F59E0B" size={12} />)}</View></View>
-            <Text className="font-vietnam text-body-sm text-muted">{t(review.date)}</Text>
+      <View className="flex-row flex-wrap items-center gap-x-2 gap-y-1">
+        <Text accessibilityRole="header" className="font-vietnam text-label-lg text-ink">Đánh giá sản phẩm</Text>
+        {state.rating !== undefined && state.reviewCount > 0 ? (
+          <View className="flex-row items-center gap-1">
+            <Star color={colors.rating} fill={colors.rating} size={13} />
+            <Text className="font-vietnam text-label-md text-ink">{state.rating.toFixed(1)}/5</Text>
+            <Text className="font-vietnam text-label-sm text-muted">({state.reviewCount})</Text>
           </View>
-          <Text className="mt-2 font-vietnam text-body-md text-ink">{t(review.text)}</Text>
+        ) : null}
+      </View>
+      <View className="mt-1 flex-row flex-wrap gap-x-2">
+        {productReviewFilters.map((option) => (
+          <Pressable key={option.id} accessibilityRole="button" accessibilityState={{ selected: state.filter === option.id }}
+            aria-pressed={state.filter === option.id}
+            onPress={() => state.setFilter(option.id)} className="min-h-12 justify-center py-1">
+            <View className={state.filter === option.id
+              ? "rounded-full border border-primary bg-secondary-container px-2.5 py-1"
+              : "rounded-full border border-border bg-surface px-2.5 py-1"}>
+              <Text className={state.filter === option.id
+                ? "font-vietnam text-body-sm text-on-secondary-container"
+                : "font-vietnam text-body-sm text-muted"}>{option.label}</Text>
+            </View>
+          </Pressable>
+        ))}
+      </View>
+      {state.reviews.length ? state.reviews.map((review) => <ProductReviewItem key={review.id} review={review} />) : (
+        <View className="items-center gap-2 border-t border-card-border py-4">
+          <MessageSquare size={22} color={colors.muted} />
+          <Text className="text-center font-vietnam text-body-sm text-muted">
+            {state.filter !== "all" ? "Chưa có đánh giá phù hợp." : state.reviewCount > 0
+              ? "Nội dung đánh giá đang được cập nhật." : "Chưa có đánh giá cho sản phẩm này."}
+          </Text>
         </View>
-      ))}
+      )}
+      {state.total > 2 ? (
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: state.expanded }}
+          aria-expanded={state.expanded}
+          onPress={() => state.setExpanded(!state.expanded)} className="min-h-12 flex-row items-center justify-center gap-1 border-t border-card-border">
+          <Text className="font-vietnam text-body-sm text-primary">{state.expanded ? "Thu gọn" : "Xem thêm đánh giá"}</Text>
+          <ChevronDown size={14} color={colors.primary} style={{ transform: [{ rotate: state.expanded ? "180deg" : "0deg" }] }} />
+        </Pressable>
+      ) : null}
     </DetailCard>
   );
 }

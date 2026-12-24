@@ -1,11 +1,12 @@
 import { useAppTranslation } from "@/localization/content";
 import { getFormattingLocale } from "@/localization";
-import { IconButton, PrimaryBtn } from "@/components/common";
+import { PrimaryBtn } from "@/components/common";
+import { StackHeader } from "@/components/layout/StackHeader";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { requestSignIn } from "@/features/auth/store/member-access";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { router, useLocalSearchParams } from "expo-router";
-import { ArrowLeft, CheckCircle2, FileText, ShieldAlert } from "lucide-react-native";
+import { CheckCircle2, FileText, ShieldAlert } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -60,10 +61,7 @@ export function LegalDocumentScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
-      <View className="min-h-14 flex-row items-center border-b border-border bg-surface px-3">
-        <IconButton icon={<ArrowLeft color={colors.ink} size={21} />} label={t("common.back")} onPress={() => router.back()} />
-        <Text numberOfLines={1} className="ml-1 flex-1 font-vietnam text-title-md text-ink">{localize(document.shortTitle)}</Text>
-      </View>
+      <StackHeader title={localize(document.shortTitle)} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
         <View className="rounded-xl border border-warning/30 bg-warning-container p-4">
           <View className="flex-row items-start gap-2">

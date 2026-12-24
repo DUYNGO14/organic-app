@@ -32,6 +32,7 @@ export function VoucherWalletScreen() {
   const scrollToTop = useScrollToTopVisibility();
   const now = useVoucherNow();
   const collectedIds = useVoucherStore((state) => state.collectedIds);
+  const usedIds = useVoucherStore((state) => state.usedIds);
   const [filter, setFilter] = useState<VoucherFilter>("all");
   const [selectedVoucher, setSelectedVoucher] = useState<DemoVoucher | null>(
     null,
@@ -63,12 +64,13 @@ export function VoucherWalletScreen() {
         keyExtractor={(voucher) => voucher.id}
         renderItem={({ item: voucher }) => (
           <View className="px-4 pb-3">
+            {usedIds.includes(voucher.id) && <Text className="mb-1 font-vietnam text-body-sm text-muted">Đã sử dụng trong đơn thử</Text>}
             <VoucherCard
               voucher={voucher}
               collected
               actionLabel={localizeContent("uiText.useNow", "Dùng ngay")}
               onAction={
-                getVoucherStatus(voucher, now) === "active"
+                getVoucherStatus(voucher, now) === "active" && !usedIds.includes(voucher.id)
                   ? () => applyDemoVoucher(voucher)
                   : undefined
               }
@@ -81,12 +83,12 @@ export function VoucherWalletScreen() {
         ListHeaderComponent={
           <View>
             <View className="mx-4 mt-4 flex-row items-center gap-3 rounded-lg border border-card-border bg-surface p-4">
-              <View className="h-12 w-12 items-center justify-center rounded-full bg-primary-container">
+              <View className="h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-container">
                 <Ticket color={colors.onPrimaryContainer} size={25} />
               </View>
               <View className="min-w-0 flex-1">
-                <Text className="font-vietnam text-body-emphasis text-ink">{localizeContent("\n                  Mã ưu đãi đã lưu\n                ")}</Text>
-                <Text className="font-vietnam text-body-sm text-muted">{localizeContent("\n                  Sưu tầm và dùng cho đơn hàng tiếp theo.\n                ")}</Text>
+                <Text className="font-vietnam text-body-emphasis text-ink">{localizeContent("Mã ưu đãi đã lưu")}</Text>
+                <Text className="font-vietnam text-body-sm text-muted">{localizeContent("Sưu tầm và dùng cho đơn hàng tiếp theo.")}</Text>
               </View>
               <Text className="font-vietnam text-headline-sm tabular-nums text-primary">
                 {collected.length}
@@ -100,8 +102,8 @@ export function VoucherWalletScreen() {
         ListEmptyComponent={
           <View className="mx-4 mt-4 items-center gap-2 rounded-lg border border-card-border bg-surface p-7">
             <Ticket color={colors.muted} size={32} />
-            <Text className="text-center font-vietnam text-body-emphasis text-ink">{localizeContent("\n              Chưa có voucher nào ở mục này\n            ")}</Text>
-            <Text className="text-center font-vietnam text-body-sm text-muted">{localizeContent("\n              Hãy thử nhóm khác hoặc sưu tầm thêm ưu đãi mới.\n            ")}</Text>
+            <Text className="text-center font-vietnam text-body-emphasis text-ink">{localizeContent("Chưa có voucher nào ở mục này")}</Text>
+            <Text className="text-center font-vietnam text-body-sm text-muted">{localizeContent("Hãy thử nhóm khác hoặc sưu tầm thêm ưu đãi mới.")}</Text>
           </View>
         }
         contentContainerStyle={{ paddingBottom: 32 }}

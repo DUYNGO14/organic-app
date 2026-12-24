@@ -81,6 +81,7 @@ export function CartItemCard({ line, variant = "cart", onQuantityChange }: CartI
           label={t("cart.quantityFor", { productLabel })}
           value={quantity}
           min={1}
+          max={pack.stock}
           onValueChange={onQuantityChange ?? ((value) => setQuantity(id, value))}
         />
       </View>

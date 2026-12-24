@@ -1,153 +1,42 @@
-import { IconButton } from "@/components/common";
+import { useAppHeader } from "@/hooks/use-app-header";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { Image } from "expo-image";
-import { router } from "expo-router";
-import { Bell, ChevronDown, MapPin, Search, ShoppingBag } from "lucide-react-native";
-import { useTranslation } from "react-i18next";
+import { Bell, ChevronRight, MapPin, ShoppingCart } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
+import { HeaderAction } from "./HeaderAction";
+import { HeaderLogo } from "./HeaderLogo";
+import { HeaderSearch, type HeaderSearchInput } from "./HeaderSearch";
 
-export type MainHeaderProps = {
-  userName?: string;
-  currentAddress?: string;
-  unreadNotificationsCount?: number;
-  cartItemsCount?: number;
-  userAvatarUrl?: string;
-  onAddressClick?: () => void;
-  onNotificationClick?: () => void;
-  onCartClick?: () => void;
-  onProfileClick?: () => void;
+export type AppHeaderProps = {
+  showAddress?: boolean;
+  search?: HeaderSearchInput;
+  onSearch?: () => void;
+  onScan?: () => void;
 };
 
-function CountBadge({ count }: { count: number }) {
-  if (count < 1) return null;
-
-  return (
-    <View
-      pointerEvents="none"
-      className="absolute -right-0.5 -top-0.5 min-h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-surface bg-primary px-1"
-    >
-      <Text className="font-vietnam text-label-sm font-bold text-on-primary">
-        {count > 99 ? "99+" : count}
-      </Text>
-    </View>
-  );
-}
-
-export function MainHeader({
-  userName,
-  currentAddress: suppliedAddress,
-  unreadNotificationsCount = 0,
-  cartItemsCount = 0,
-  userAvatarUrl,
-  onAddressClick,
-  onNotificationClick,
-  onCartClick,
-  onProfileClick,
-}: MainHeaderProps) {
-  const { t } = useTranslation();
-  const currentAddress = suppliedAddress ?? t("common.district1HoChiMinhCity");
-  const greeting = userName ? t("common.hello", { userName }) : "ADIGO";
-  const addressLabel = t("common.deliveryAddress", { currentAddress });
+export function AppHeader({ showAddress = true, search, onSearch, onScan }: AppHeaderProps = {}) {
   const colors = useAppColors();
-
+  const header = useAppHeader();
   return (
-    <View className="min-h-[76px] flex-row items-center justify-between gap-2 rounded-b-lg border-b border-border bg-surface px-4 py-2">
-      <View className="min-w-0 flex-1 flex-row items-center gap-2">
-        <View className="h-12 w-12 shrink-0 items-center justify-center rounded-md bg-surface-container">
-          <Image
-            accessible
-            accessibilityLabel="ADIGO"
-            contentFit="contain"
-            source={require("@/assets/images/logo-adigo/logo-adigo.png")}
-            style={{ width: 36, height: 32 }}
-          />
+    <View testID="app-header" className="border-b border-card-border bg-surface">
+      <View className="flex-row items-center gap-1 px-2 py-1">
+        <HeaderLogo onPress={header.openHome} />
+        <HeaderSearch input={search} onSearch={onSearch ?? header.openSearch} onScan={onScan ?? header.openScanner} />
+        <View className="flex-row items-center">
+          <HeaderAction icon={Bell} label={header.unread ? `Thông báo, ${header.unread} chưa đọc` : "Thông báo"}
+            count={header.unread} onPress={header.openNotifications} />
+          {/* <HeaderAction icon={ShoppingCart} label={header.quantity ? `Giỏ hàng, ${header.quantity} sản phẩm` : "Giỏ hàng"}
+            count={header.quantity} onPress={header.openCart} /> */}
         </View>
-
-        <Pressable
-          accessibilityHint={t("common.chooseADeliveryAddress")}
-          accessibilityLabel={
-            userName ? `${greeting}. ${addressLabel}` : addressLabel
-          }
-          accessibilityRole="button"
-          className="min-h-12 min-w-0 flex-1 justify-center rounded px-1 active:bg-surface-soft"
-          onPress={onAddressClick}
-        >
-          <Text
-            numberOfLines={2}
-            className="font-vietnam text-body-emphasis text-ink"
-          >
-            {greeting}
-          </Text>
-          <View className="min-w-0 flex-row items-center gap-1">
-            <MapPin color={colors.primary} size={14} />
-            <Text
-              numberOfLines={1}
-              className="shrink font-vietnam text-body-sm text-muted"
-            >
-              {t("common.deliverTo", { currentAddress })}
-            </Text>
-            <ChevronDown color={colors.muted} size={12} />
-          </View>
+      </View>
+      {showAddress ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Chọn địa chỉ nhận hàng"
+          accessibilityHint={header.addressLabel} onPress={header.openAddress}
+          className="min-h-12 flex-row items-center gap-1 border-t border-card-border px-4 active:bg-surface-container-low">
+          <MapPin size={13} color={colors.primary} />
+          <Text numberOfLines={1} className="shrink font-vietnam text-label-sm text-muted">{header.addressLabel}</Text>
+          <ChevronRight size={12} color={colors.muted} />
         </Pressable>
-      </View>
-
-      <View className="shrink-0 flex-row items-center gap-0.5">
-        <IconButton
-          icon={<Search color={colors.ink} size={20} />}
-          label={t("products.searchProduce")}
-          onPress={() => router.push("/search")}
-          size="lg"
-        />
-        <View className="relative">
-          <IconButton
-            icon={<Bell color={colors.ink} size={20} />}
-            label={
-              unreadNotificationsCount > 0
-                ? t("common.notificationsUnread", { unreadNotificationsCount })
-                : t("common.notifications")
-            }
-            onPress={onNotificationClick}
-            size="sm"
-          />
-          {unreadNotificationsCount > 0 ? (
-            <View
-              pointerEvents="none"
-              className="absolute right-2 top-2 h-2 w-2 rounded-full border border-surface bg-danger"
-            />
-          ) : null}
-        </View>
-
-        <View className="relative">
-          <IconButton
-            icon={<ShoppingBag color={colors.ink} size={20} />}
-            label={
-              cartItemsCount > 0
-                ? t("common.cartItems", { count: cartItemsCount })
-                : t("common.cart")
-            }
-            onPress={onCartClick}
-            size="sm"
-          />
-          <CountBadge count={cartItemsCount} />
-        </View>
-
-        {/* <Pressable
-          accessibilityLabel="Tài khoản"
-          accessibilityRole="button"
-          className="ml-1 h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-primary"
-          onPress={onProfileClick}
-        >
-          {userAvatarUrl ? (
-            <Image
-              accessibilityLabel={`Ảnh đại diện ${userName}`}
-              className="h-full w-full"
-              source={{ uri: userAvatarUrl }}
-            />
-          ) : (
-            <UserRound color="#ffffff" size={21} />
-          )}
-        </Pressable> */}
-      </View>
+      ) : null}
     </View>
   );
 }

@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --color-commerce-action: 88 165 0;
+  --color-on-commerce-action: 255 255 255;
   --color-canvas: 255 255 255;
   --color-auth-background-start: 255 255 255;
   --color-auth-background-end: 255 255 255;
@@ -50,6 +52,8 @@
 }
 
 .dark:root {
+  --color-commerce-action: 56 193 114;
+  --color-on-commerce-action: 18 22 20;
   --color-canvas: 18 22 20;
   --color-auth-background-start: 11 19 14;
   --color-auth-background-end: 6 10 8;

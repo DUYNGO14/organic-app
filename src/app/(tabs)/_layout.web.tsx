@@ -16,7 +16,7 @@ export default function MainWebLayout() {
       >
         <Tabs.Screen name="home" />
         <Tabs.Screen name="categories" />
-        <Tabs.Screen name="farm" />
+        <Tabs.Screen name="cart" />
         <Tabs.Screen name="orders" />
         <Tabs.Screen name="profile" />
       </Tabs>

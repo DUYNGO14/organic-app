@@ -1,5 +1,5 @@
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProductCardBadges } from "@/components/product/product-card-badges";
+import { toProductCardModel } from "@/utils/product-card-model";
 import type { CatalogProduct } from "@/types/product";
 
 type CatalogProductCardProps = {
@@ -17,11 +17,10 @@ export function CatalogProductCard({
 }: CatalogProductCardProps) {
   return (
     <ProductCard
-      {...product}
-      {...getProductCardBadges(product, product)}
+      product={toProductCardModel(product)}
       className={className}
       onPress={() => onPress(product)}
-      onAdd={onAdd && (() => onAdd(product))}
+      onAdd={onAdd && (() => product.skus && product.skus.length > 1 ? onPress(product) : onAdd(product))}
     />
   );
 }

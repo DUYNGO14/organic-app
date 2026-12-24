@@ -1,5 +1,6 @@
 import { PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
+import { useHasAppHeader } from "@/components/layout/AppHeader/header-context";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { requestSignIn } from "@/features/auth/store/member-access";
 import { router } from "expo-router";
@@ -40,11 +41,12 @@ export function MemberPrompt({
 
 export function MemberRoute({ title, children }: { title: string; children: ReactNode }) {
   const { t } = useTranslation();
+  const hasAppHeader = useHasAppHeader();
   const session = useAuthStore((state) => state.session);
   if (session) return children;
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas" edges={["top", "bottom"]}>
+    <SafeAreaView className="flex-1 bg-canvas" edges={hasAppHeader ? ["bottom"] : ["top", "bottom"]}>
       <StackHeader
         title={title}
         onBack={() => {

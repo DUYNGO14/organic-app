@@ -1,0 +1,42 @@
+import { router, type Href } from "expo-router";
+import { BarChart3, ChevronRight, ClipboardList, Package, Sprout, Store } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { useAppColors } from "@/hooks/use-app-colors";
+import { isActiveSeller, type SellerOnboardingStatus } from "@/features/seller";
+import { ProfileSellerEntry } from "./ProfileSellerEntry";
+
+const links: { label: string; href: Href; Icon: typeof Store }[] = [
+  { label: "Đơn bán", href: "/seller-orders", Icon: ClipboardList }, { label: "Sản phẩm", href: "/seller-products", Icon: Package },
+  { label: "Doanh thu", href: "/seller-analytics", Icon: BarChart3 }, { label: "Gian hàng", href: "/seller-shop", Icon: Store },
+];
+
+export function ProfileSellerCard({ status, loading, error, retry }: { status?: SellerOnboardingStatus; loading: boolean; error: unknown; retry: () => void }) {
+  const colors = useAppColors();
+  if (!isActiveSeller(status)) return <View testID="profile-seller-entry" className="gap-1">
+    <Text className="font-vietnam text-card-label text-muted">BÁN HÀNG CÙNG ADIGO</Text>
+    <ProfileSellerEntry status={status} loading={loading} error={error} retry={retry} />
+  </View>;
+  return <View testID="profile-seller-active" className="gap-2">
+    <Text className="font-vietnam text-card-label text-muted">QUẢN LÝ GIAN HÀNG</Text>
+    <View className="gap-3 overflow-hidden rounded-md bg-primary p-3">
+      <View className="flex-row items-start gap-2"><Sprout size={18} color={colors.onPrimary} />
+        <View className="min-w-0 flex-1 gap-1"><Text className="font-vietnam text-label-sm text-on-primary">GIAN HÀNG CỦA TÔI</Text>
+          <Text numberOfLines={2} className="font-vietnam text-card-meta text-on-primary">{status?.seller?.shopInfo?.name || "Gian hàng ADIGO"} · Đang hoạt động</Text></View>
+      </View>
+      <View className="flex-row gap-1">
+        {links.map(({ label, href, Icon }) => <Pressable key={label} accessibilityRole="button" accessibilityLabel={`Quản lý ${label.toLocaleLowerCase("vi-VN")}`}
+          onPress={() => router.push(href)} className="min-h-16 min-w-0 flex-1 items-center justify-center gap-2 rounded bg-on-primary/10 px-1 py-2">
+          <Icon size={18} color={colors.onPrimary} /><Text numberOfLines={2} className="text-center font-vietnam text-card-meta text-on-primary">{label}</Text>
+        </Pressable>)}
+      </View>
+      <View className="flex-row gap-2">
+        <Pressable accessibilityRole="button" accessibilityLabel="Đăng sản phẩm mới" onPress={() => router.push("/seller-product-category")} className="min-h-12 flex-1 items-center justify-center rounded-full bg-surface px-2">
+          <Text className="text-center font-vietnam text-card-label text-primary">Đăng sản phẩm mới</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/seller-center")} className="min-h-12 flex-1 flex-row items-center justify-center gap-1 rounded-full border border-on-primary/60 px-2">
+          <Text className="text-center font-vietnam text-card-label text-on-primary">Trang quản trị</Text><ChevronRight size={13} color={colors.onPrimary} />
+        </Pressable>
+      </View>
+    </View>
+  </View>;
+}

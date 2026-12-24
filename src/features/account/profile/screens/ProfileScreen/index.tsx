@@ -1,173 +1,55 @@
-import { ConfirmModal, ScrollToTopButton } from "@/components/common";
-import {
-  ScreenSkeleton,
-  type ScreenLoadingProps,
-} from "@/components/common/Skeleton/ScreenSkeleton";
+import { ConfirmModal, IconButton } from "@/components/common";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
 import { useAuthStore, useSignOut } from "@/features/auth";
-import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
-import { useAppTranslation } from "@/localization/content";
-import { FlashList, type FlashListRef } from "@shopify/flash-list";
+import { useSellerStatus } from "@/features/seller";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
-import { LogOut } from "lucide-react-native";
-import { useRef, useState } from "react";
-import { View } from "react-native";
-import Toast from "react-native-toast-message";
+import { LogOut, Settings } from "lucide-react-native";
+import { useState } from "react";
+import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { PointHistorySheet } from "../../components/PointHistorySheet";
+import { ProfileEditSheet } from "../../components/ProfileEditSheet";
+import { ProfileHelpPanel } from "../../components/ProfileHelpPanel";
+import { ProfileIdentityCard } from "../../components/ProfileIdentityCard";
+import { ProfileOrderShortcuts } from "../../components/ProfileOrderShortcuts";
+import { ProfilePreferencesPanel } from "../../components/ProfilePreferencesPanel";
+import { ProfileQuickMenu } from "../../components/ProfileQuickMenu";
+import { ProfileSellerCard } from "../../components/ProfileSellerCard";
 
-import { GreenReward } from "../../api/fixtures/profile.data";
-import {
-  ImpactSection,
-  ManagementSection,
-  PointHistorySheet,
-  ProfileHero,
-  ProfileEditSheet,
-  RewardsSection,
-  SettingsSection,
-} from "../../components";
-import { isActiveSeller, useSellerStatus } from "@/features/seller";
-import { formatPoints } from "./profile.utils";
+type Panel = "edit" | "history" | "preferences" | "help" | "logout" | null;
 
-const profileSections = [
-  "hero",
-  // "impact",
-  // "rewards",
-  "management",
-  "settings",
-] as const;
-type ProfileSection = (typeof profileSections)[number];
-
-export default function ProfileScreen({
-  isLoading = false,
-}: ScreenLoadingProps = {}) {
-  const { t, localize } = useAppTranslation();
-  const listRef = useRef<FlashListRef<ProfileSection>>(null);
-  const scrollToTop = useScrollToTopVisibility();
+export default function ProfileScreen({ isLoading = false }: ScreenLoadingProps = {}) {
+  const colors = useAppColors();
   const session = useAuthStore((state) => state.session);
   const signOut = useSignOut();
-  const sellerStatus = useSellerStatus();
-  const [points, setPoints] = useState(1_450);
-  const [redeemedIds, setRedeemedIds] = useState<ReadonlySet<string>>(
-    new Set(),
-  );
-  const [historyVisible, setHistoryVisible] = useState(false);
-  const [profileVisible, setProfileVisible] = useState(false);
-  const [signOutVisible, setSignOutVisible] = useState(false);
-  const overlayVisible = historyVisible || profileVisible || signOutVisible;
-
-  function redeemReward(reward: GreenReward) {
-    if (redeemedIds.has(reward.id)) return;
-    if (points < reward.points) {
-      Toast.show({
-        type: "error",
-        text1: t("account.notEnoughGreenPoints"),
-        text2: t("account.youNeedMorePoints", {
-          value: formatPoints(reward.points - points),
-        }),
-      });
-      return;
-    }
-    setPoints((current) => current - reward.points);
-    setRedeemedIds((current) => new Set(current).add(reward.id));
-    Toast.show({
-      type: "success",
-      text1: t("account.redeemed2", { title: localize(reward.title) }),
-      text2: t("account.theOfferWasSavedToYour"),
-    });
-  }
-
-  async function confirmSignOut() {
-    await signOut();
-    router.replace("/(tabs)/home");
-  }
-
-  function renderSection(item: ProfileSection) {
-    if (item === "hero") {
-      return (
-        <ProfileHero
-          name={session?.userData?.name}
-          email={session?.userData?.email}
-          phone={session?.phone}
-          avatarUri={
-            typeof session?.userData?.avatarUri === "string"
-              ? session.userData.avatarUri
-              : undefined
-          }
-          points={points}
-          isSellerActive={isActiveSeller(sellerStatus.data)}
-          onHistory={() => setHistoryVisible(true)}
-          onViewProfile={() => setProfileVisible(true)}
-        />
-      );
-    }
-    // if (item === "impact") return <ImpactSection />;
-    // if (item === "rewards")
-    //   return (
-    //     <RewardsSection
-    //       points={points}
-    //       redeemedIds={redeemedIds}
-    //       onRedeem={redeemReward}
-    //     />
-    //   );
-    if (item === "management")
-      return (
-        <ManagementSection
-          sellerStatus={sellerStatus.data}
-          sellerLoading={sellerStatus.isPending}
-          sellerError={sellerStatus.error}
-          onRetrySeller={() => {
-            void sellerStatus.refetch();
-          }}
-        />
-      );
-    return <SettingsSection onSignOut={() => setSignOutVisible(true)} />;
-  }
-
+  const seller = useSellerStatus();
+  const [panel, setPanel] = useState<Panel>(null);
+  function closePanel(expected: Panel) { setPanel((current) => current === expected ? null : current); }
+  async function confirmSignOut() { await signOut(); router.replace("/(tabs)/home"); }
   if (isLoading) return <ScreenSkeleton variant="profile" />;
-
-  return (
-    <View className="flex-1 bg-canvas">
-      <FlashList
-        ref={listRef}
-        data={profileSections}
-        onScroll={scrollToTop.onScroll}
-        scrollEventThrottle={32}
-        keyExtractor={(item) => item}
-        renderItem={({ item }) => renderSection(item)}
-        ItemSeparatorComponent={() => <View className="h-6" />}
-        contentContainerStyle={{ padding: 16, paddingBottom: 128 }}
-        showsVerticalScrollIndicator={false}
-        accessibilityElementsHidden={overlayVisible}
-        importantForAccessibility={
-          overlayVisible ? "no-hide-descendants" : "auto"
-        }
-      />
-      {scrollToTop.visible && !overlayVisible ? (
-        <ScrollToTopButton
-          onPress={(animated) =>
-            listRef.current?.scrollToOffset({ offset: 0, animated })
-          }
-        />
-      ) : null}
-      {historyVisible ? (
-        <PointHistorySheet onClose={() => setHistoryVisible(false)} />
-      ) : null}
-      {profileVisible && session ? (
-        <ProfileEditSheet
-          session={session}
-          onClose={() => setProfileVisible(false)}
-        />
-      ) : null}
-      <ConfirmModal
-        visible={signOutVisible}
-        title={t("account.signOutOfYourAccount")}
-        message={t("account.youCanSignInAgainWith")}
-        cancelLabel={t("account.staySignedIn")}
-        confirmLabel={t("account.signOut2")}
-        variant="danger"
-        icon={LogOut}
-        errorMessage={t("account.couldNotSignOutPleaseTry")}
-        onClose={() => setSignOutVisible(false)}
-        onConfirm={confirmSignOut}
-      />
+  if (!session) return null;
+  return <View testID="buyer-profile-screen" className="flex-1 bg-surface-soft">
+    <View className="flex-1" accessibilityElementsHidden={panel !== null} importantForAccessibility={panel ? "no-hide-descendants" : "auto"}>
+      <View className="min-h-12 flex-row items-center justify-between border-b border-card-border bg-surface pl-3 pr-1">
+        <Text accessibilityRole="header" className="font-vietnam text-label-lg text-primary">Tài khoản</Text>
+        <IconButton label="Cài đặt tài khoản" size="lg" icon={<Settings size={19} color={colors.primary} />} onPress={() => setPanel("preferences")} />
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: 12, gap: 12, paddingBottom: Platform.OS === "android" ? 112 : 80 }}>
+        <ProfileIdentityCard session={session} onEdit={() => setPanel("edit")} onHistory={() => setPanel("history")} />
+        <ProfileSellerCard status={seller.data} loading={seller.isPending} error={seller.error} retry={() => { void seller.refetch(); }} />
+        <ProfileOrderShortcuts />
+        <ProfileQuickMenu onEdit={() => setPanel("edit")} onHelp={() => setPanel("help")} />
+        <Pressable accessibilityRole="button" onPress={() => setPanel("logout")} className="min-h-12 items-center justify-center rounded border border-card-border bg-surface px-3">
+          <Text className="font-vietnam text-body-sm text-muted">Đăng xuất</Text>
+        </Pressable>
+      </ScrollView>
     </View>
-  );
+    {panel === "edit" ? <ProfileEditSheet session={session} onClose={() => closePanel("edit")} /> : null}
+    {panel === "history" ? <PointHistorySheet onClose={() => closePanel("history")} /> : null}
+    {panel === "preferences" ? <ProfilePreferencesPanel onClose={() => closePanel("preferences")} /> : null}
+    {panel === "help" ? <ProfileHelpPanel onClose={() => closePanel("help")} /> : null}
+    <ConfirmModal visible={panel === "logout"} title="Đăng xuất khỏi tài khoản?" message="Bạn có thể đăng nhập lại để tiếp tục mua sắm và quản lý đơn hàng."
+      cancelLabel="Ở lại" confirmLabel="Đăng xuất" variant="danger" icon={LogOut} errorMessage="Không thể đăng xuất. Vui lòng thử lại."
+      onClose={() => closePanel("logout")} onConfirm={confirmSignOut} />
+  </View>;
 }

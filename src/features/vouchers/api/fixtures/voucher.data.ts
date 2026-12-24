@@ -1,4 +1,6 @@
 import { getFormattingLocale } from "@/localization";
+import { promotionDemoEpoch } from "@/utils/demo-promotion-clock";
+import { campaignVouchers } from "./campaign-vouchers.data";
 
 export type VoucherCategory = "shipping" | "discount" | "exclusive";
 
@@ -21,10 +23,11 @@ export type DemoVoucher = {
 };
 
 const day = 24 * 60 * 60 * 1000;
-const now = Date.now();
+const now = promotionDemoEpoch;
 
-// These offers are local demo data. Dates are relative so the demo remains usable.
+// Dates are anchored once per installation, not renewed when the app restarts.
 export const demoVouchers: readonly DemoVoucher[] = [
+  ...campaignVouchers,
   {
     id: "cold-freeship",
     code: "FREESHIP",
@@ -128,12 +131,12 @@ export function getVoucherStatus(voucher: DemoVoucher, at = Date.now()) {
   return "active" as const;
 }
 
-export function formatVoucherDate(timestamp: number) {
+export function formatVoucherDate(timestamp: number, dateOnly = false) {
   return new Intl.DateTimeFormat(getFormattingLocale(), {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+    hour: dateOnly ? undefined : "2-digit",
+    minute: dateOnly ? undefined : "2-digit",
   }).format(timestamp);
 }

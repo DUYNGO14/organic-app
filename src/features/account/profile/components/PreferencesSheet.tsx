@@ -4,7 +4,7 @@ import { setAppLanguage } from "@/localization";
 import { useAppStore } from "@/stores/app-store";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Languages, Palette } from "lucide-react-native";
-import { useColorScheme } from "nativewind";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions } from "react-native";
@@ -14,7 +14,7 @@ import { ThemeOptions } from "./ThemeToggle";
 
 export function PreferencesSheet() {
   const { t, i18n } = useTranslation();
-  const { colorScheme } = useColorScheme();
+  const { isDark } = useAppColors();
   const { height, fontScale } = useWindowDimensions();
   const { bottom } = useSafeAreaInsets();
   const themeMode = useAppStore((state) => state.themeMode);
@@ -24,7 +24,7 @@ export function PreferencesSheet() {
   const language = i18n.resolvedLanguage === "en" ? "en" : "vi";
   const themeTitle = t("common.appearance");
   const languageTitle = t("language.title");
-  const effectiveTheme = t(colorScheme === "dark" ? "common.dark" : "common.light");
+  const effectiveTheme = t(isDark ? "common.dark" : "common.light");
   const themeSubtitle = themeMode === "system"
     ? t("common.deviceSetting", { effectiveTheme })
     : t(`common.${themeMode}`);
@@ -52,7 +52,6 @@ export function PreferencesSheet() {
           ref={sheet}
           snapPoints={[sheetHeight]}
           header={{ title: active === "theme" ? themeTitle : languageTitle }}
-          backdropLabel={t("common.close")}
           fullWindowOnIOS
           enableContentPanningGesture={false}
           onDismiss={() => setActive(null)}

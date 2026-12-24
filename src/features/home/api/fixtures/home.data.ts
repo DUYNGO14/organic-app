@@ -19,36 +19,6 @@ export type HomeCategory = {
   image: string | number;
 };
 
-export type HomeMiniCampaign = {
-  id: string;
-  image: number;
-  accessibilityLabel: string;
-  target:
-    | { type: "product"; productId: string }
-    | { type: "catalog" };
-};
-
-export const homeMiniCampaigns: HomeMiniCampaign[] = [
-  {
-    id: "chicken-launch",
-    image: require("@/assets/images/popup/popup1.png"),
-    accessibilityLabel: "home.miniCampaignChicken",
-    target: { type: "product", productId: "thien-thao-chicken" },
-  },
-  {
-    id: "christmas-voucher",
-    image: require("@/assets/images/popup/popup2.png"),
-    accessibilityLabel: "home.miniCampaignChristmas",
-    target: { type: "catalog" },
-  },
-  {
-    id: "tet-promotion",
-    image: require("@/assets/images/popup/popup3.png"),
-    accessibilityLabel: "home.miniCampaignTet",
-    target: { type: "catalog" },
-  },
-];
-
 const tomatoesImage =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuCQVakrDhUbzLDowKYIsoC44Af3tYB4h6b1NZv-Ru4dyXLuD3OWkEEc8jX-xicMYukqTr2Zwt8C3KiLXKU7DqOjswKUoVRxr5NjrvH9hya0ofg0saoonpBP9Cx7xY81OPffgeF5Oo4x2Cr9mZSMRtAtP5Pb2T4pAAD4Re7lkSpoWnhkZyYtU34llq__0EbAuo3kGyPqS_C_ui0XyOt9fHEcRhMLlhx57F0Jph-KMC8";
 

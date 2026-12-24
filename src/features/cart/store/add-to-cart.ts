@@ -5,9 +5,13 @@ import { requestSignIn } from "@/features/auth/store/member-access";
 import type { PackageOption, Product } from "@/types/product";
 import Toast from "react-native-toast-message";
 
-export function addToCart(product: Product, pack?: PackageOption, quantity = 1) {
+export function addToCart(product: Product, pack?: PackageOption, quantity = 1, onAdded?: () => void) {
   requestSignIn(() => {
-    if (!useCartStore.getState().addProduct(product, pack, quantity)) return;
+    if (!useCartStore.getState().addProduct(product, pack, quantity)) {
+      Toast.show({ type: "error", text1: "Không thể thêm vào giỏ", text2: "Số lượng đã vượt tồn kho hoặc quy cách không còn khả dụng." });
+      return;
+    }
+    onAdded?.();
 
     Toast.show({
       type: "success",

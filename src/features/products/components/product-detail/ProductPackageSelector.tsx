@@ -1,10 +1,8 @@
 import { useAppTranslation } from "@/localization/content";
 import { StepperBtn } from "@/components/common";
-import type { ProductDetailSpec } from "@/features/products/api/fixtures/product-detail.data";
-import type { AppColors } from "@/hooks/use-app-colors";
-import { Pressable, Text, View, useWindowDimensions } from "react-native";
+import type { ProductDetailSpec } from "../../api/fixtures/product-detail.data";
+import { Pressable, Text, View } from "react-native";
 import { DetailCard } from "./DetailCard";
-import { formatPrice } from "@/utils/format-price";
 
 type ProductPackageSelectorProps = {
   spec: ProductDetailSpec;
@@ -12,35 +10,44 @@ type ProductPackageSelectorProps = {
   onPackageChange: (index: number) => void;
   quantity: number;
   onQuantityChange: (quantity: number) => void;
-  colors: AppColors;
+  general?: boolean;
+  unavailable?: boolean;
 };
 
-export function ProductPackageSelector({ spec, packageIndex, onPackageChange, quantity, onQuantityChange, colors }: ProductPackageSelectorProps) {
-  const { t, localize } = useAppTranslation();
-  const { width, fontScale } = useWindowDimensions();
-  const compact = width < 370 || fontScale > 1.15;
-  const selectedPackage = spec.packages[packageIndex] ?? spec.packages[0];
-
+export function ProductPackageSelector({ spec, packageIndex, onPackageChange, quantity,
+  onQuantityChange, general = false, unavailable = false }: ProductPackageSelectorProps) {
+  const { localize } = useAppTranslation();
+  const selected = spec.packages[packageIndex] ?? spec.packages[0];
   return (
     <DetailCard>
-      <View className={`mb-3 gap-1 ${compact ? "" : "flex-row items-center justify-between"}`}>
-        <Text className="flex-1 font-vietnam text-body-emphasis text-ink">{t("products.packageWeight")}</Text>
-        <Text className={`font-vietnam text-label-sm text-primary ${compact ? "" : "text-right"}`}>{localize(selectedPackage.label)} · {localize(selectedPackage.note)}</Text>
+      <Text className="font-vietnam text-label-md text-ink">{general ? "Phân loại sản phẩm" : "Quy cách"}</Text>
+      <View accessibilityRole="radiogroup" className="mt-1 flex-row flex-wrap gap-x-2">
+        {spec.packages.map((option, index) => (
+          <Pressable key={option.id ?? option.label} testID={`product-option-${index}`}
+            accessibilityRole="radio" accessibilityLabel={localize(option.label)}
+            aria-checked={packageIndex === index}
+            accessibilityState={{ checked: packageIndex === index, disabled: option.stock === 0 }}
+            disabled={option.stock === 0} onPress={() => onPackageChange(index)}
+            className={`min-h-12 justify-center py-1 ${option.stock === 0 ? "opacity-40" : ""}`}>
+            <View className={packageIndex === index
+              ? "rounded-full border border-commerce-action bg-commerce-action px-3 py-1.5"
+              : "rounded-full border border-border bg-surface px-3 py-1.5"}>
+              <Text className={packageIndex === index
+                ? "font-vietnam text-body-sm text-on-commerce-action"
+                : "font-vietnam text-body-sm text-ink"}>{localize(option.label)}{option.stock === 0 ? " · Hết hàng" : ""}</Text>
+            </View>
+          </Pressable>
+        ))}
       </View>
-      <View className={`flex-row flex-wrap gap-y-2 ${compact ? "justify-between" : "gap-2"}`}>
-        {spec.packages.map((option, index) => {
-          const selected = packageIndex === index;
-          return (
-            <Pressable key={option.label} accessibilityRole="radio" accessibilityState={{ checked: selected }} onPress={() => onPackageChange(index)} className={`min-h-[68px] items-center justify-center rounded-xl border px-1 py-2 ${compact ? "w-[48%]" : "flex-1"}`} style={{ backgroundColor: selected ? colors.primary : colors.surfaceRaised, borderColor: selected ? colors.primary : colors.border }}>
-              <Text className="font-vietnam text-body-emphasis" style={{ color: selected ? colors.onPrimary : colors.ink }}>{localize(option.label)}</Text>
-              <Text className="mt-1 font-vietnam text-body-sm" style={{ color: selected ? colors.onPrimary : colors.muted }}>{formatPrice(option.price)}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-      <View className={`mt-4 gap-2 ${compact ? "" : "flex-row items-center justify-between"}`}>
-        <Text className="font-vietnam text-body-emphasis text-ink">{t("products.selectAQuantity")}</Text>
-        <StepperBtn className={compact ? "self-end" : ""} label={t("products.itemQuantity")} value={quantity} min={1} onValueChange={onQuantityChange} />
+      <View className="mt-1 flex-row flex-wrap items-center justify-between gap-2 border-t border-card-border pt-2">
+        <View className="min-w-0 flex-1">
+          <Text className="font-vietnam text-body-sm text-ink">Số lượng</Text>
+          <Text className="font-vietnam text-label-sm text-muted">
+            {unavailable ? "Hết hàng" : selected.stock !== undefined ? `Còn ${selected.stock} sản phẩm` : localize(selected.note)}
+          </Text>
+        </View>
+        <StepperBtn label="Số lượng sản phẩm" value={quantity} min={1} max={selected.stock ?? 99}
+          disabled={unavailable} onValueChange={onQuantityChange} />
       </View>
     </DetailCard>
   );

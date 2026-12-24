@@ -1,4 +1,6 @@
-import { useCartStore } from "@/features/cart";
+import { requestSignIn } from "@/features/auth";
+import { findVoucherRule } from "@/constants/buyer-vouchers";
+import { recordPromotionEvent } from "@/utils/promotion-events";
 import { localizeContent } from "@/localization/content";
 import { router } from "expo-router";
 import Toast from "react-native-toast-message";
@@ -6,22 +8,23 @@ import { getVoucherStatus, type DemoVoucher } from "./api/fixtures/voucher.data"
 import { useVoucherStore } from "./store/voucher.store";
 
 export function saveDemoVoucher(voucher: DemoVoucher) {
-  const saved = useVoucherStore.getState().collect(voucher.id);
-  Toast.show({
-    type: saved ? "success" : "info",
-    text1: localizeContent(saved ? "Đã lưu vào ví voucher" : "Voucher đã có trong ví"),
-    text2: localizeContent(voucher.title),
+  requestSignIn(() => {
+    const state = useVoucherStore.getState();
+    const reason = state.collectResult(voucher.id);
+    if (!reason) recordPromotionEvent({ kind: "claim", buyerId: state.buyerId, subjectId: voucher.id, at: Date.now() });
+    Toast.show({ type: reason ? "info" : "success", text1: reason ?? "Đã lưu vào ví voucher", text2: localizeContent(voucher.title) });
   });
 }
 
 export function applyDemoVoucher(voucher: DemoVoucher) {
-  if (getVoucherStatus(voucher) !== "active" || !voucher.cartType || !useVoucherStore.getState().collectedIds.includes(voucher.id)) return;
-  const cart = useCartStore.getState();
-  cart.setAppliedVouchers({ ...cart.appliedVouchers, [voucher.cartType]: voucher.code });
-  Toast.show({
-    type: "success",
-    text1: `${localizeContent("uiText.selectedVoucher", "Đã chọn mã")} ${voucher.code}`,
-    text2: localizeContent("uiText.chooseProductsThenViewOffersInYourCart", "Chọn sản phẩm rồi xem ưu đãi trong giỏ hàng."),
+  requestSignIn(() => {
+    const state = useVoucherStore.getState(), rule = findVoucherRule(voucher.id);
+    if (getVoucherStatus(voucher) !== "active" || !rule || !state.collectedIds.includes(voucher.id) || state.usedIds.includes(voucher.id)) {
+      Toast.show({ type: "info", text1: "Voucher chưa nhận, đã dùng hoặc hết hạn." });
+      return;
+    }
+    if (rule.productIds?.length === 1) router.push({ pathname: "/product/[productId]", params: { productId: rule.productIds[0] } });
+    else if (rule.shopId) router.push({ pathname: "/shop/[shopId]", params: { shopId: rule.shopId } });
+    else router.navigate("/(tabs)/categories");
   });
-  router.navigate("/(tabs)/categories");
 }

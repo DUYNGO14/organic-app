@@ -1,4 +1,5 @@
 import { mmkvStorage } from "@/utils/mmkv";
+import { initialSearchHistory } from "../api/fixtures/search-discovery.data";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -7,7 +8,7 @@ export function normalizeProductSearch(value: string) {
 }
 
 function comparisonKey(value: string) {
-  return value.normalize("NFC").toLocaleLowerCase("vi-VN");
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLocaleLowerCase("vi-VN");
 }
 
 type ProductSearchHistory = {
@@ -20,7 +21,7 @@ type ProductSearchHistory = {
 export const useProductSearchHistoryStore = create<ProductSearchHistory>()(
   persist(
     (set) => ({
-      recent: [],
+      recent: initialSearchHistory,
       record: (value) => {
         const query = normalizeProductSearch(value);
         if (!query) return;

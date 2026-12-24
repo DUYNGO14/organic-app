@@ -11,6 +11,7 @@ export type OrderStatus =
 export type OrderItem = {
   product: CatalogProduct;
   quantity: number;
+  skuId?: string;
 };
 
 export type DeliveryTracking = {
@@ -28,6 +29,7 @@ export type DeliveryTracking = {
 };
 
 export type CustomerOrder = {
+  shopName?: string;
   id: string;
   placedAt: string;
   status: OrderStatus;

@@ -1,10 +1,11 @@
+import { selectCartQuantity, useCartStore } from "@/features/cart";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import type { BottomTabBarProps } from "./BottomBar";
 import { useAndroidTabBlur } from "./AndroidTabBlurContext";
 import {
-  ClipboardList, Home, LayoutGrid, Sprout, UserRound,
+  ClipboardList, Home, LayoutGrid, ShoppingBag, UserRound,
   type LucideIcon,
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -14,14 +15,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const tabs: { key: string; label: string; Icon: LucideIcon }[] = [
   { key: "home", label: "common.home", Icon: Home },
   { key: "categories", label: "common.categories", Icon: LayoutGrid },
-  { key: "farm", label: "common.farms", Icon: Sprout },
+  { key: "cart", label: "common.cart", Icon: ShoppingBag },
   { key: "orders", label: "common.orders", Icon: ClipboardList },
-  { key: "profile", label: "common.account", Icon: UserRound },
+  { key: "profile", label: "common.me", Icon: UserRound },
 ];
 
 export function AndroidBottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { t } = useTranslation();
   const colors = useAppColors();
+  const cartQuantity = useCartStore(selectCartQuantity);
   const blurTarget = useAndroidTabBlur()?.target;
   const activeKey = state.routes[state.index]?.name;
 
@@ -82,6 +84,7 @@ export function AndroidBottomTabBar({ state, emitter, navigateToTab }: BottomTab
                       size={21}
                       strokeWidth={active ? 2.2 : 1.8}
                     />
+                    {key === "cart" && cartQuantity > 0 && <View className="absolute right-0 top-0 min-w-4 items-center rounded-full bg-primary px-1"><Text className="font-vietnam text-label-sm text-on-primary">{cartQuantity > 99 ? "99+" : cartQuantity}</Text></View>}
                   </View>
                   <Text numberOfLines={1} className={`text-center font-vietnam text-label-sm ${active ? "text-primary" : "text-muted"}`}>
                     {t(label)}

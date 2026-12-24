@@ -13,6 +13,7 @@ import {
 } from "../api/fixtures/profile.data";
 import { ProfileSellerEntry } from "./ProfileSellerEntry";
 import { SectionHeading } from "./SectionHeading";
+import { marketplaceShops } from "@/constants/marketplace-shops";
 
 function ShortcutCard({
   shortcut,
@@ -63,7 +64,7 @@ export function ManagementSection({
   function openShortcut(shortcut: ProfileShortcut) {
     if (shortcut.id === "orders") router.navigate("/(tabs)/orders");
     else if (shortcut.id === "addresses") router.navigate("/address-book");
-    else if (shortcut.id === "farms") router.navigate("/(tabs)/farm");
+    else if (shortcut.id === "farms") router.navigate("/shops");
     else requestSignIn(() => router.push("/voucher-wallet"));
   }
 
@@ -108,7 +109,7 @@ export function ManagementSection({
           {profileShortcuts.slice(0, 2).map((shortcut) => (
             <ShortcutCard
               key={shortcut.id}
-              shortcut={shortcut}
+              shortcut={shortcut.id === "farms" ? { ...shortcut, title: "Gian hàng", subtitle: "Khám phá nhà bán hàng" } : shortcut}
               onPress={() => openShortcut(shortcut)}
             />
           ))}
@@ -127,11 +128,11 @@ export function ManagementSection({
       <Pressable
         accessibilityRole="button"
         className="mt-3 rounded-xl border border-card-border bg-surface p-4 active:bg-surface-soft"
-        onPress={() => router.navigate("/(tabs)/farm")}
+        onPress={() => router.navigate("/shops")}
       >
         <View className="mb-3 flex-row items-center justify-between gap-2">
           <Text className="min-w-0 flex-1 font-vietnam text-label-md text-ink">
-            {t("account.harvestsFromFarmsYouFollow")}
+            {"Khám phá gian hàng"}
           </Text>
           <ChevronRight color={colors.muted} size={18} />
         </View>
@@ -153,13 +154,13 @@ export function ManagementSection({
                   numberOfLines={1}
                   className="font-vietnam text-label-md text-ink"
                 >
-                  {farm.name}
+                  {marketplaceShops[index]?.name ?? farm.name}
                 </Text>
                 <Text
                   numberOfLines={2}
                   className="font-vietnam text-label-sm text-primary"
                 >
-                  {localize(farm.status)}
+                  {marketplaceShops[index]?.location ?? localize(farm.status)}
                 </Text>
               </View>
             </View>

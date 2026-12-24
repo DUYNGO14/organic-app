@@ -1,8 +1,14 @@
 import { useEffect, useEffectEvent } from "react";
 import { BackHandler } from "react-native";
+import { usePromotionOverlays } from "@/utils/promotion-overlays";
 
 /** Keeps later-mounted sheets ahead of their parents in Android Back dispatch. */
 export function useBottomSheetBackHandler(onBack: () => void, enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    usePromotionOverlays.getState().change(1);
+    return () => usePromotionOverlays.getState().change(-1);
+  }, [enabled]);
   const handleBack = useEffectEvent(() => {
     if (!enabled) return false;
     onBack();
