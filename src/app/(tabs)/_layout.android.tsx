@@ -1,5 +1,5 @@
-import { AndroidBottomTabBar } from "@/components/layout/AndroidBottomTabBar";
-import { AndroidTabBlurProvider } from "@/components/layout/AndroidTabBlurContext";
+import { AndroidBottomTabBar } from "@/components/layout/BottomBar/AndroidBottomTabBar";
+import { AndroidTabBlurProvider } from "@/components/layout/BottomBar/AndroidTabBlurContext";
 import { MainTabsShell } from "@/components/layout/MainTabsShell";
 import { Tabs } from "expo-router/js-tabs";
 

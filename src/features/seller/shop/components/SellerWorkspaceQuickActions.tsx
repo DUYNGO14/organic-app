@@ -1,5 +1,5 @@
-import { Label, router } from "expo-router";
-import { BarChart3, ClipboardList, Package, PlusCircle, ShelvingUnit, ShieldCheck, Store } from "lucide-react-native";
+import { router } from "expo-router";
+import { BarChart3, ClipboardList, Package, PlusCircle, ShelvingUnit, ShieldCheck } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
 

@@ -1,4 +1,5 @@
 import type { Product } from "@/types/product";
+import { farmImageUrls } from "@/features/farm/api/fixtures/farm-images";
 import type { LucideIcon } from "lucide-react-native";
 import { Apple, Carrot, Drumstick, Egg, Leaf, Sprout, Wheat } from "lucide-react-native";
 
@@ -65,14 +66,14 @@ export const homeCategories: HomeCategory[] = [
     title: "Rau lá xanh",
     subtitle: "Cải Kale, xà lách",
     Icon: Leaf,
-    image: require("@/assets/images/farm/kale.jpg"),
+    image: farmImageUrls.kale,
   },
   {
     id: "fruit",
     title: "Trái cây sạch",
     subtitle: "Bơ sáp, cam ngọt",
     Icon: Apple,
-    image: require("@/assets/images/farm/strawberries.jpg"),
+    image: farmImageUrls.strawberries,
   },
   {
     id: "roots",
@@ -93,7 +94,7 @@ export const homeCategories: HomeCategory[] = [
     title: "Thịt",
     subtitle: "Gà Thiên Thảo",
     Icon: Drumstick,
-    image: require("@/assets/images/farm/free-range-chickens.jpg"),
+    image: farmImageUrls.freeRangeChickens,
   },
   {
     id: "grains",
@@ -107,7 +108,7 @@ export const homeCategories: HomeCategory[] = [
     title: "Nông trại",
     subtitle: "Nhật ký vườn",
     Icon: Sprout,
-    image: require("@/assets/images/farm/greenhouse.jpg"),
+    image: farmImageUrls.greenhouse,
   },
 ];
 

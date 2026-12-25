@@ -8,9 +8,10 @@ import { getErrorMessage } from "@/lib/api-error";
 import { VoucherReminderResponseListener } from "@/features/vouchers";
 import { useLanguageBootstrap } from "@/localization/use-language-bootstrap";
 import { AppProviders } from "@/providers/app-providers";
+import { ServerErrorScreen } from "@/features/errors";
 import { useAppStore } from "@/stores/app-store";
 import { useFonts } from "expo-font";
-import { usePathname } from "expo-router";
+import { usePathname, type ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useRef } from "react";
 import { View } from "react-native";
@@ -27,6 +28,10 @@ export default function RootLayout() {
       <AppStartup />
     </AppProviders>
   );
+}
+
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return <ServerErrorScreen onRetry={retry} />;
 }
 
 function AppStartup() {

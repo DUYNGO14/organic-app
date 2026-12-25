@@ -1,4 +1,5 @@
 import { getDefaultProductDetail } from "./detail-defaults";
+import { farmImageUrls } from "@/features/farm/api/fixtures/farm-images";
 import type { PackageOption, Product } from "@/types/product";
 
 export type NutritionItem = {
@@ -27,7 +28,7 @@ const kaleGallery = [
   "https://lh3.googleusercontent.com/aida-public/AB6AXuDiron7MCZfBXaf926UA4YTr69Sxi9qsEMZCo0_f0dwnHJSegwDC1IQ0y5hU54aGV-8vGjadk2Re59EOW4FN82C44D7wEi5t08Q9n6e_q27Cw3zCkWSviT4CB7xSNXpOR3AJ0hQ8XtCCrQvuEc2jjbd7p0Lh2wF90PRBz5ZIQ5eiBGaQiKpsKunwc1N_KvKNUrVLEPMKR2-Lr9z3JZyIs67uqwn5qf1PUMtJZQpZRM",
 ];
 
-const thienThaoChickenImage = require("@/assets/images/farm/free-range-chickens.jpg");
+const thienThaoChickenImage = farmImageUrls.freeRangeChickens;
 
 const specs: Record<
   string,

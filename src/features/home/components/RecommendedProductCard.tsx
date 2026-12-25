@@ -6,24 +6,23 @@ import { HomeSectionHeading } from "./HomeSectionHeading";
 
 type RecommendedProductCardProps = {
   product: Product; className?: string;
-  onPress?: (product: Product) => void; onAdd?: (product: Product) => void;
+  onPress?: (product: Product) => void;
 };
 
-export function RecommendedProductCard({ product, className, onPress, onAdd }: RecommendedProductCardProps) {
+export function RecommendedProductCard({ product, className, onPress }: RecommendedProductCardProps) {
   return <ProductCard product={toProductCardModel(product)} className={className}
-    onPress={onPress && (() => onPress(product))}
-    onAdd={onAdd && (() => product.skus && product.skus.length > 1 && onPress ? onPress(product) : onAdd(product))} />;
+    onPress={onPress && (() => onPress(product))} />;
 }
 
-export function RecommendationSection({ products, onProductPress, onAddProduct, onSeeMore }: {
+export function RecommendationSection({ products, onProductPress, onSeeMore }: {
   products: Product[]; onSeeMore?: () => void;
-  onProductPress?: (product: Product) => void; onAddProduct?: (product: Product) => void;
+  onProductPress?: (product: Product) => void;
 }) {
   return <View className="mt-6">
     <HomeSectionHeading title="Khám phá sản phẩm" actionLabel="Xem tất cả" onActionPress={onSeeMore} />
     <View className="flex-row flex-wrap justify-between gap-y-3 px-4">
       {products.slice(0, 8).map((product) => <RecommendedProductCard key={product.id} product={product}
-        className="w-[48%]" onPress={onProductPress} onAdd={onAddProduct} />)}
+        className="w-[48%]" onPress={onProductPress} />)}
     </View>
   </View>;
 }

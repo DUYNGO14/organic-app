@@ -5,7 +5,6 @@ import {
   ScreenSkeleton,
   type ScreenLoadingProps,
 } from "@/components/common/Skeleton/ScreenSkeleton";
-import { addToCart } from "@/features/cart/store/add-to-cart";
 import { QualityPromise } from "@/components/product/QualityPromise";
 import {
   catalogProducts,
@@ -246,7 +245,6 @@ export default function ProductsScreen({
     ({ item }) => (
       <CatalogProductCard
         className="mx-1.5 flex-1"
-        onAdd={addToCart}
         onPress={openProduct}
         product={item}
       />

@@ -14,12 +14,11 @@ export type ProductCardProps = {
   product: ProductCardModel;
   className?: string;
   onPress?: () => void;
-  onAdd?: () => void;
   onPromotionPress?: (promotion: ProductPromotion) => void;
   onLayout?: (event: LayoutChangeEvent) => void;
 };
 
-export function ProductCard({ product, className, onPress, onAdd, onPromotionPress, onLayout }: ProductCardProps) {
+export function ProductCard({ product, className, onPress, onPromotionPress, onLayout }: ProductCardProps) {
   const now = usePromotionTime();
   const [width, setWidth] = useState(176);
   const { imageLabel, benefits } = selectProductPromotions(product, now);
@@ -44,7 +43,7 @@ export function ProductCard({ product, className, onPress, onAdd, onPromotionPre
           <ProductCardSummary product={product} compact={width < 156} />
         </Pressable>
         <View className="mt-auto gap-1 pt-1">
-          <ProductCardPrice product={product} now={now} compact={width < 156} onAdd={onAdd} />
+          <ProductCardPrice product={product} now={now} compact={width < 156} />
           <ProductCardBenefits benefits={benefits} onPress={onPromotionPress} />
         </View>
       </View>

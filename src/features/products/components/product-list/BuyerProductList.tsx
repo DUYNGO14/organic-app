@@ -1,5 +1,4 @@
 import { IconButton, PrimaryBtn } from "@/components/common";
-import { addToCart } from "@/features/cart";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { BuyerList } from "@/components/product/BuyerList";
 import { router } from "expo-router";
@@ -53,7 +52,6 @@ export function BuyerProductList({
           <CatalogProductCard
             product={item}
             className="mx-1.5 flex-1"
-            onAdd={addToCart}
             onPress={(product) =>
               router.push({
                 pathname: "/(product)/product/[productId]",

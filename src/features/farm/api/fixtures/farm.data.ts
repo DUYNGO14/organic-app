@@ -1,13 +1,15 @@
+import { farmImageUrls } from "./farm-images";
+
 export type FarmDetail = {
   title: string;
   description: string;
-  image?: number;
+  image?: string;
   mapQuery?: string;
   productIds?: readonly string[];
 };
 
 export type FarmStory = Omit<FarmDetail, "image" | "mapQuery"> & {
-  image: number;
+  image: string;
   author: string;
   label?: string;
   location?: string;
@@ -18,14 +20,14 @@ export type FarmStory = Omit<FarmDetail, "image" | "mapQuery"> & {
 export const greenhouse: FarmDetail = {
   title: "Nhà màng A3 · Lạc Dương",
   description: "Ảnh minh họa khu thu hoạch xà lách thủy canh tại cao nguyên Lạc Dương, Lâm Đồng.",
-  image: require("@/assets/images/farm/greenhouse.jpg"),
+  image: farmImageUrls.greenhouse,
   productIds: ["lettuce-lollo"],
 };
 
 export const featuredStory = {
   title: "Đợt hái dâu tây Hana sương sớm Mộc Châu chính thức bắt đầu",
   description: "Dâu tây Hana được thu hái lúc 5 giờ 30, khi trời còn mát. Người trồng chọn những quả chín đều và xếp nhẹ vào khay để giữ vị ngọt tự nhiên. Lô thu hoạch trong ký sự có độ ngọt 12,8°Bx.",
-  image: require("@/assets/images/farm/strawberries.jpg"),
+  image: farmImageUrls.strawberries,
   productIds: ["strawberries"],
   author: "Kỹ sư Trần Bình",
   label: "Đợt hái đầu mùa",
@@ -46,7 +48,7 @@ export const stories: readonly FarmStory[] = [
   {
     title: "Bí quyết chăm cải Kale bằng đạm cá ủ men tự nhiên",
     description: "Ký sự của HTX An Nhiên giới thiệu cách dùng đạm cá ủ men để chăm cải Kale, cùng thời điểm thu hái giúp lá giữ độ giòn.",
-    image: require("@/assets/images/farm/kale.jpg"),
+    image: farmImageUrls.kale,
     productIds: ["kale"],
     author: "HTX An Nhiên",
     tags: ["#HữuCơ", "#ĐàLạt"],
@@ -64,7 +66,7 @@ export const stories: readonly FarmStory[] = [
   {
     title: "Nuôi gà thả đồi với giun quế và bắp hạt",
     description: "Trại Gà Đồi Eakao chia sẻ cách bố trí bãi thả có bóng mát và bổ sung giun quế, bắp hạt vào khẩu phần của đàn gà.",
-    image: require("@/assets/images/farm/free-range-chickens.jpg"),
+    image: farmImageUrls.freeRangeChickens,
     author: "Trại Gà Đồi Eakao",
     tags: ["#ThảoMộc", "#ChănNuôi"],
     sections: [

@@ -9,12 +9,12 @@ import {
   Leaf,
   Store,
   TreePine,
+  UserRound,
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import {
   getUserAvatarUri,
-  PROFILE_AVATAR,
   profileImpacts,
 } from "../api/fixtures/profile.data";
 import { formatPoints } from "../screens/ProfileScreen/profile.utils";
@@ -62,15 +62,21 @@ export function ProfileHero({
       <View className="flex-row items-center gap-4">
         <View className="relative">
           <View className="h-20 w-20 overflow-hidden rounded-full bg-surface-container">
-            <Image
-              accessibilityLabel={t("account.profilePhotoFor", { displayName })}
-              source={photoUri ? { uri: photoUri } : PROFILE_AVATAR}
-              contentFit="cover"
-              style={[
-                StyleSheet.absoluteFill,
-                !photoUri && { transform: [{ scale: 1.14 }] },
-              ]}
-            />
+            {photoUri ? (
+              <Image
+                accessibilityLabel={t("account.profilePhotoFor", { displayName })}
+                source={{ uri: photoUri }}
+                contentFit="cover"
+                style={StyleSheet.absoluteFill}
+              />
+            ) : (
+              <View
+                accessibilityLabel={t("account.profilePhotoFor", { displayName })}
+                className="h-full w-full items-center justify-center bg-primary-container"
+              >
+                <UserRound color={colors.primary} size={36} strokeWidth={1.8} />
+              </View>
+            )}
           </View>
           <View className="absolute bottom-0 right-0 h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-secondary">
             <Leaf

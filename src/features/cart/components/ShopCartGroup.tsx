@@ -30,7 +30,7 @@ export function ShopCartGroup({ group, checkout = false, onQuantityChange }: {
         {!checkout && <Checkbox accessibilityLabel={`Chọn shop ${shop?.name}`} className="w-6" checked={selected > 0 && selected === selectable.length}
           indeterminate={selected > 0 && selected < selectable.length} onCheckedChange={(value) => selectable.forEach((line) => setSelected(line.id, value))} />}
         <Pressable accessibilityRole="button" className="min-h-12 flex-1 justify-center" onPress={() => router.push({ pathname: "/shop/[shopId]", params: { shopId: group.shopId } })}>
-          <Text className="font-vietnam text-body-emphasis text-ink">{shop?.name ?? "Nhà bán hàng"} →</Text>
+          <Text className={`font-vietnam ${checkout ? "text-body-md" : "text-body-emphasis"} text-ink`}>{shop?.name ?? "Nhà bán hàng"} →</Text>
         </Pressable>
       </View>
       {group.lines.map((line) => <CartItemCard key={line.id} line={line} variant={checkout ? "checkout" : "cart"}

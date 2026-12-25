@@ -4,14 +4,14 @@
     "slug": "organic-corporate-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo-adigo/fresh-1024.png",
+    "icon": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
     "scheme": "organiccorporateapp",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": {
-        "light": "./assets/images/logo-adigo/fresh-1024.png",
-        "dark": "./assets/images/logo-adigo/dark-1024.png",
-        "tinted": "./assets/images/logo-adigo/monochrome-1024.png"
+        "light": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
+        "dark": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
+        "tinted": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png"
       },
       "bundleIdentifier": "com.adigo.app",
       "googleServicesFile": "./GoogleService-Info.plist",
@@ -20,11 +20,10 @@
       }
     },
     "android": {
-      "icon": "./assets/images/logo-adigo/fresh-1024.png",
+      "icon": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
       "adaptiveIcon": {
-        "backgroundColor": "#E1FDE8",
-        "foregroundImage": "./assets/images/logo-adigo/android-foreground-1024.png",
-        "monochromeImage": "./assets/images/logo-adigo/android-monochrome-1024.png"
+        "backgroundColor": "#FFF8E8",
+        "foregroundImage": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -38,7 +37,7 @@
     "web": {
       "bundler": "metro",
       "output": "server",
-      "favicon": "./assets/images/logo-adigo/fresh-1024.png"
+      "favicon": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png"
     },
     "plugins": [
       "expo-router",

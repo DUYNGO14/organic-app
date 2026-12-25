@@ -1,5 +1,4 @@
 import { PrimaryBtn } from "@/components/common";
-import { addToCart } from "@/features/cart";
 import { BuyerList } from "@/components/product/BuyerList";
 import type { CatalogProduct } from "@/types/product";
 import { router, useLocalSearchParams } from "expo-router";
@@ -17,7 +16,7 @@ import {
 } from "../store/product-search-history.store";
 
 function renderProduct({ item }: { item: CatalogProduct }) {
-  return <SearchResultCard product={item} onAdd={addToCart} />;
+  return <SearchResultCard product={item} />;
 }
 
 export function SearchResultsScreen() {

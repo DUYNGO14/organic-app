@@ -22,6 +22,18 @@ function config() {
 }
 
 export const mediaUploadApi = {
+  getPrivateReadCredentials: async (purpose: string, signal?: AbortSignal) => {
+    const { baseUrl, client, secret } = config();
+    const { data } = await api.post<unknown>(`${baseUrl}/media/upload/token`, { purpose }, {
+      headers: { "x-media-client": client, "x-media-client-secret": secret },
+      signal,
+    });
+    const token = mediaUploadTokenSchema.parse(unwrap(data));
+    return {
+      url: `${baseUrl}/media/private/`,
+      accessToken: token.accessToken,
+    };
+  },
   upload: async (asset: UploadAsset, options: UploadOptions) => {
     const tokenBody = { purpose: options.purpose, ...options.owner };
     const { baseUrl, client, secret } = config();

@@ -3,59 +3,45 @@ import { StackHeader } from "@/components/layout";
 import { useHasAppHeader } from "@/components/layout/AppHeader/header-context";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { requestSignIn } from "@/features/auth/store/member-access";
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export function MemberPrompt({
-  title,
-  description,
-  allowRegistration = false,
-}: {
-  title: string;
-  description: string;
-  allowRegistration?: boolean;
-}) {
+export function MemberPrompt() {
   const { t } = useTranslation();
 
   return (
-    <View className="w-full max-w-md gap-4 self-center rounded-xl border border-card-border bg-surface p-4">
-      <View className="gap-2">
-        <Text accessibilityRole="header" className="font-vietnam text-headline-sm text-ink">{title}</Text>
-        <Text className="font-vietnam text-body-md text-muted">{description}</Text>
+    <View testID="member-login-required" className="w-full max-w-md items-center gap-4 self-center px-3 py-6">
+      <Image source={require("@/assets/images/auth/req-login.png")} contentFit="contain" accessibilityLabel="Minh họa người làm vườn ADIGO" style={{ width: 184, height: 184 }} />
+      <View className="items-center gap-2">
+        <Text accessibilityRole="header" className="text-center font-vietnam text-headline-sm text-ink">{t("auth.membersOnlyTitle")}</Text>
+        <Text className="text-center font-vietnam text-body-md leading-6 text-muted">{t("auth.membersOnlyDescription")}</Text>
       </View>
       <PrimaryBtn fullWidth title={t("auth.signIn")} onPress={() => requestSignIn()} />
-      {allowRegistration ? (
-        <PrimaryBtn
-          fullWidth
-          variant="secondary"
-          title={t("auth.signUp")}
-          onPress={() => router.push("/(auth)/register")}
-        />
-      ) : null}
+      <PrimaryBtn fullWidth variant="secondary" title={t("auth.signUp")} onPress={() => router.push("/(auth)/register")} />
     </View>
   );
 }
 
-export function MemberRoute({ title, children }: { title: string; children: ReactNode }) {
-  const { t } = useTranslation();
+export function MemberRoute({ title, children, showHeader = true }: { title: string; children: ReactNode; showHeader?: boolean }) {
   const hasAppHeader = useHasAppHeader();
   const session = useAuthStore((state) => state.session);
   if (session) return children;
 
   return (
     <SafeAreaView className="flex-1 bg-canvas" edges={hasAppHeader ? ["bottom"] : ["top", "bottom"]}>
-      <StackHeader
+      {showHeader ? <StackHeader
         title={title}
         onBack={() => {
           if (router.canGoBack()) router.back();
           else router.replace("/(tabs)/home");
         }}
-      />
+      /> : null}
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 16 }}>
-        <MemberPrompt title={t("auth.membersOnlyTitle")} description={t("auth.membersOnlyDescription")} />
+        <MemberPrompt />
       </ScrollView>
     </SafeAreaView>
   );

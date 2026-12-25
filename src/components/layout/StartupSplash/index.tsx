@@ -12,7 +12,7 @@ import Animated, {
     withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { LaunchBackdrop } from "../LaunchBackdrop";
+import { LaunchBackdrop } from "./LaunchBackdrop";
 import { StartupTitle, startupTitle } from "./StartupTitle";
 
 const exitAnimation = FadeOut.duration(240).reduceMotion(ReduceMotion.System);

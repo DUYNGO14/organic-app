@@ -1,10 +1,10 @@
+import { farmImageUrls } from "@/features/farm/api/fixtures/farm-images";
 import {
   dealProducts,
   homeBanners,
 } from "@/features/home/api/fixtures/home.data";
 import type { LucideIcon } from "lucide-react-native";
 import {
-  BellRing,
   ClipboardList,
   Leaf,
   MapPinHouse,
@@ -18,7 +18,6 @@ import {
   WalletCards,
 } from "lucide-react-native";
 
-export const PROFILE_AVATAR = require("@/assets/images/avatar.jpg");
 const legacyDefaultAvatar =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuCBnRUjP0qO3tNOPcNjl47A1IGFPy3ox4mXkdGW2JqSLyD0HeO3vofbFDtKMaiTzmIlCyNMG8cre7H_D1oa27UPZXKtF_0bQK41V8sfkeOEup6_vvmWPSfjpC50lRAG19RDgxLBd7LPZeR9-cyug60W2WUzeJxrAad60ryN0T3o6xFcvc3FwvJP_HGqk1IivqcAoY9Cp4yLkCsolJz5TDGrRnF0SyEhL3MWVcWLzYU";
 
@@ -186,12 +185,12 @@ export const followedFarms = [
     id: "highland",
     name: "HTX Cao Nguyên Xanh",
     status: "Mùa Cải Kale mới thu",
-    image: require("@/assets/images/farm/greenhouse.jpg"),
+    image: farmImageUrls.greenhouse,
   },
   {
     id: "hana",
     name: "Vườn Dâu Hana",
     status: "Bắt đầu hái sớm",
-    image: require("@/assets/images/farm/strawberries.jpg"),
+    image: farmImageUrls.strawberries,
   },
 ] as const;

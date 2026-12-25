@@ -7,12 +7,15 @@ import { recordPromotionEvent } from "@/utils/promotion-events";
 
 type QuoteGroup = ReturnType<typeof quoteCart>["groups"][number];
 export type DemoOrder = QuoteGroup & {
-  id: string; checkoutId: string; createdAt: string; address: DeliveryAddress; status: "pending"; paymentMethod?: PaymentMethod;
+  id: string; checkoutId: string; createdAt: string; address: DeliveryAddress; status: "pending" | "confirmed" | "cancelled";
+  cancelReason?: string; cancelDetails?: string; paymentMethod?: PaymentMethod;
 };
 type Draft = { id: string; lines: CartLine[]; fromCart: boolean; orderIds: string[] };
 type DemoState = {
   orders: DemoOrder[]; draft: Draft | null;
   startCheckout: (lines: CartLine[], fromCart: boolean) => void;
+  setDraftQuantity: (id: string, quantity: number) => void;
+  cancelOrder: (id: string, reason: string, details?: string) => boolean;
   placeOrder: (address: DeliveryAddress | null, vouchers: Record<string, boolean>, platform: boolean, buyerVouchers?: AppliedVouchers, paymentMethod?: PaymentMethod) => DemoOrder[] | null;
   reset: () => void;
 };
@@ -21,8 +24,19 @@ let sequence = 0;
 export const useDemoOrderStore = create<DemoState>((set, get) => ({
   orders: [], draft: null,
   startCheckout: (lines, fromCart) => set({ draft: {
-    id: `THU-${Date.now()}-${++sequence}`, lines: lines.map((line) => ({ ...line, pack: { ...line.pack } })), fromCart, orderIds: [],
+    id: `THU-${Date.now().toString().slice(-6)}-${++sequence}`, lines: lines.map((line) => ({ ...line, pack: { ...line.pack } })), fromCart, orderIds: [],
   } }),
+  setDraftQuantity: (id, quantity) => set((state) => state.draft ? ({
+    draft: { ...state.draft, lines: state.draft.lines.map((line) => line.id === id ? { ...line, quantity } : line) },
+  }) : {}),
+  cancelOrder: (id, reason, details = "") => {
+    const order = get().orders.find((item) => item.id === id);
+    if (!order || order.status !== "pending") return false;
+    set((state) => ({ orders: state.orders.map((item) => item.id === id
+      ? { ...item, status: "cancelled", cancelReason: reason, cancelDetails: details.trim() || undefined }
+      : item) }));
+    return true;
+  },
   placeOrder: (address, vouchers, platform, buyerVouchers, paymentMethod = "cash") => {
     const { draft, orders } = get();
     if (!draft) return null;

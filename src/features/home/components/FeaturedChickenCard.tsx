@@ -1,5 +1,6 @@
 import { PrimaryBtn } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { farmImageUrls } from "@/features/farm/api/fixtures/farm-images";
 import { router } from "expo-router";
 import { ShoppingCart, Sparkles } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -17,7 +18,7 @@ export function FeaturedChickenCard() {
           accessibilityLabel={t("home.chickenFarmImage")}
           cachePolicy="disk"
           contentFit="cover"
-          source={require("@/assets/images/farm/free-range-chickens.jpg")}
+          source={{ uri: farmImageUrls.freeRangeChickens }}
           style={{ position: "absolute", width: "100%", height: "100%" }}
           transition={200}
         />

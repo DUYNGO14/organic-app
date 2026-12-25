@@ -1,6 +1,8 @@
-import { requestSignIn, useAuthStore } from "@/features/auth";
-import { CheckoutBottomSheet, type CartLine } from "@/features/cart";
+import { requestSignIn } from "@/features/auth";
+import { type CartLine } from "@/features/cart";
+import { useDemoOrderStore } from "@/features/marketplace";
 import type { Product } from "@/types/product";
+import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { getProductDetailSpec } from "../../api/fixtures/product-detail.data";
@@ -11,7 +13,6 @@ import { useProductDetailNavigation } from "../../hooks/use-product-detail-navig
 import { resolveProductPack } from "../../utils/purchasable-product";
 
 export function ProductDetailContent({ product, onBack }: { product: Product; onBack: () => void }) {
-  const session = useAuthStore((state) => state.session);
   const spec = useMemo(() => {
     const detail = getProductDetailSpec(product);
     return { ...detail, packages: detail.packages.map((pack) => resolveProductPack(product, pack).sku ?? pack) };
@@ -20,8 +21,6 @@ export function ProductDetailContent({ product, onBack }: { product: Product; on
   const [imageIndex, setImageIndex] = useState(0);
   const [packageIndex, setPackageIndex] = useState(() => Math.max(0, spec.packages.findIndex((pack) => pack.stock !== 0)));
   const [quantity, setQuantity] = useState(1);
-  const [buyNowLine, setBuyNowLine] = useState<CartLine | null>(null);
-  const activeCheckoutLine = session ? buyNowLine : null;
   const selectedPackage = spec.packages[packageIndex] ?? spec.packages[0];
   const resolved = resolveProductPack(product, selectedPackage);
 
@@ -35,27 +34,20 @@ export function ProductDetailContent({ product, onBack }: { product: Product; on
     if (product.available === false || selectedPackage.stock === 0) return;
     const line: CartLine = { id: product.id, product: resolved.product,
       pack: resolved.sku ?? selectedPackage, quantity, selected: true };
-    requestSignIn(() => setBuyNowLine(line));
+    requestSignIn(() => {
+      useDemoOrderStore.getState().startCheckout([line], false);
+      router.push("/checkout");
+    });
   }
   return (
     <>
-      <View testID="product-detail-screen" nativeID={`product-detail-${product.id}`} className="flex-1 bg-surface-soft"
-        accessibilityElementsHidden={activeCheckoutLine !== null}
-        importantForAccessibility={activeCheckoutLine ? "no-hide-descendants" : "auto"}>
+      <View testID="product-detail-screen" nativeID={`product-detail-${product.id}`} className="flex-1 bg-surface-soft">
         <ProductDetailHeader product={product} selectedPackage={selectedPackage} onBack={onBack} navigation={navigation} />
         <ProductDetailBody product={product} spec={spec} navigation={navigation}
           selection={{ imageIndex, packageIndex, quantity }} onSelectImage={setImageIndex}
           onSelectPackage={selectPackage} onQuantityChange={setQuantity} />
         <ProductPurchaseBar product={product} selectedPackage={selectedPackage} quantity={quantity} onBuyNow={buyNow} />
       </View>
-      {activeCheckoutLine ? (
-        <CheckoutBottomSheet lines={[activeCheckoutLine]} onClose={() => setBuyNowLine(null)}
-          onQuantityChange={(_, nextQuantity) => {
-            const next = Math.max(1, Math.min(nextQuantity, activeCheckoutLine.pack.stock ?? 99));
-            setQuantity(next);
-            setBuyNowLine((line) => line && { ...line, quantity: next });
-          }} />
-      ) : null}
     </>
   );
 }

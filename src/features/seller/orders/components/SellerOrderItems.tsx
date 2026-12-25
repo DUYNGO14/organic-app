@@ -2,11 +2,12 @@ import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 import type { SellerOrderItem } from '../seller-order.types';
 import { sellerMoney } from '../utils/seller-order-model';
+import { farmImageUrls } from '@/features/farm/api/fixtures/farm-images';
 
 const images = {
-  chicken: require('../../../../../assets/images/farm/free-range-chickens.jpg'),
-  kale: require('../../../../../assets/images/farm/kale.jpg'),
-  strawberry: require('../../../../../assets/images/farm/strawberries.jpg'),
+  chicken: farmImageUrls.freeRangeChickens,
+  kale: farmImageUrls.kale,
+  strawberry: farmImageUrls.strawberries,
 };
 export function SellerOrderItems({ items }: { items: SellerOrderItem[] }) {
   return <View className="gap-3">{items.map(item => <View key={item.id} className="flex-row items-center gap-3">

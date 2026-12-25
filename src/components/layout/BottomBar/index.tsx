@@ -1,4 +1,4 @@
-import { RouteBadge } from "../tab-badge";
+import { RouteBadge } from "./tab-badge";
 import { selectCartQuantity, useCartStore } from "@/features/cart";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";

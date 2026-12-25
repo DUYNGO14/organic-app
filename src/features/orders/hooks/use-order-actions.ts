@@ -7,12 +7,14 @@ import type { CustomerOrder } from "../api/fixtures/orders.data";
 import type { OrderReview } from "../components/OrderReviewSheet";
 
 export function useOrderActions() {
-  const [detailOrder, setDetailOrder] = useState<CustomerOrder | null>(null);
   const [reviewOrder, setReviewOrder] = useState<CustomerOrder | null>(null);
   const [reviews, setReviews] = useState<Partial<Record<string, OrderReview>>>({});
   function action(order: CustomerOrder) {
     if (order.status === "review" && !reviews[order.id]) setReviewOrder(order);
-    else setDetailOrder(order);
+    else router.push({ pathname: "/orders/[orderId]", params: { orderId: order.id } });
+  }
+  function openDetails(order: CustomerOrder) {
+    router.push({ pathname: "/orders/[orderId]", params: { orderId: order.id } });
   }
   function submit(review: OrderReview) {
     setReviews((current) => ({ ...current, [review.orderId]: review }));
@@ -32,5 +34,5 @@ export function useOrderActions() {
     if (added) router.navigate("/(tabs)/cart");
     else if (order.items[0]) router.push({ pathname: "/product/[productId]", params: { productId: order.items[0].product.id } });
   }
-  return { detailOrder, setDetailOrder, reviewOrder, setReviewOrder, reviews, action, submit, reorder };
+  return { reviewOrder, setReviewOrder, reviews, action, openDetails, submit, reorder };
 }

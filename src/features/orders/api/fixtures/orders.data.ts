@@ -38,7 +38,13 @@ export type CustomerOrder = {
   paymentMethod: string;
   shippingAddress: string;
   total: number;
+  subtotal?: number;
+  shippingFee?: number;
+  discount?: number;
   items: readonly OrderItem[];
+  canCancel?: boolean;
+  isCancelled?: boolean;
+  cancellationReason?: string;
   tracking?: DeliveryTracking;
 };
 

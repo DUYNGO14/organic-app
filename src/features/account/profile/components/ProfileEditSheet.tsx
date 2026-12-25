@@ -24,7 +24,7 @@ import { useTranslation } from "react-i18next";
 import { Linking, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { getUserAvatarUri, PROFILE_AVATAR } from "../api/fixtures/profile.data";
+import { getUserAvatarUri } from "../api/fixtures/profile.data";
 import { pickAccountImage } from "../../shared/pick-account-image";
 import {
   profileFormSchema,
@@ -193,16 +193,17 @@ export function ProfileEditSheet({
               className="w-full items-center gap-1 pb-1"
             >
               <View className="relative h-20 w-20 items-center justify-center rounded-full border-2 border-secondary">
-                <View className="h-[68px] w-[68px] overflow-hidden rounded-full bg-surface-container">
-                  <Image
-                    key={avatarUri}
-                    source={avatarUri ? { uri: avatarUri } : PROFILE_AVATAR}
-                    contentFit="cover"
-                    style={[
-                      { width: "100%", height: "100%" },
-                      !avatarUri && { transform: [{ scale: 1.14 }] },
-                    ]}
-                  />
+                <View className="h-[68px] w-[68px] items-center justify-center overflow-hidden rounded-full bg-surface-container">
+                  {avatarUri ? (
+                    <Image
+                      key={avatarUri}
+                      source={{ uri: avatarUri }}
+                      contentFit="cover"
+                      style={{ width: "100%", height: "100%" }}
+                    />
+                  ) : (
+                    <UserRound size={30} color={colors.primary} />
+                  )}
                 </View>
                 <View className="absolute bottom-0 right-0 h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-primary">
                   <Camera color={colors.onPrimary} size={14} />

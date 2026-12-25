@@ -53,10 +53,15 @@ export function RootNavigator({
         }}
       />
       <Stack.Screen name="notifications" />
+      <Stack.Screen name="support-center" />
+      <Stack.Screen name="checkout" />
+      <Stack.Screen name="orders/[orderId]" />
       <Stack.Protected guard={Boolean(session)}>
         <Stack.Screen name="(seller)" />
         <Stack.Screen name="voucher-collection" />
         <Stack.Screen name="voucher-wallet" />
+        <Stack.Screen name="account-security" />
+        <Stack.Screen name="notification-settings" />
       </Stack.Protected>
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)" />

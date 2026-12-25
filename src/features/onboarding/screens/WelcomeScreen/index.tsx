@@ -1,6 +1,6 @@
 import { PrimaryBtn } from "@/components/common";
-import { LaunchBackdrop } from "@/components/layout/LaunchBackdrop";
-import { StartupVideo } from "@/components/layout/StartupVideo";
+import { LaunchBackdrop } from "@/components/layout/StartupSplash/LaunchBackdrop";
+import { StartupVideo } from "@/components/layout/StartupSplash/StartupVideo";
 import { useAuthStore } from "@/features/auth/auth.store";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { mmkvStorage } from "@/utils/mmkv";

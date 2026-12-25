@@ -1,5 +1,4 @@
 import { StackHeader } from "@/components/layout";
-import { addToCart } from "@/features/cart";
 import { BuyerList } from "@/components/product/BuyerList";
 import { SearchResultCard } from "@/features/products";
 import type { CatalogProduct } from "@/types/product";
@@ -14,7 +13,7 @@ import type { ShopTab } from "../components/shop/ShopTabs";
 import { useShopProfile } from "../hooks/use-shop-profile";
 
 function renderProduct({ item }: { item: CatalogProduct }) {
-  return <View className="px-1"><SearchResultCard product={item} onAdd={addToCart} /></View>;
+  return <View className="px-1"><SearchResultCard product={item} /></View>;
 }
 
 export function ShopScreen() {

@@ -23,7 +23,8 @@ export function OrderCard({ order, review, onAction, onReorder, onDetails }: {
   const openShop = () => seller.shop ? router.push({ pathname: "/shop/[shopId]", params: { shopId: seller.shop.id } }) : router.push("/shops");
   const Icon = order.status === "awaiting-receipt" ? Truck : order.status === "review" ? CircleCheck : Package;
   const quantity = order.items.reduce((sum, item) => sum + item.quantity, 0);
-  const statusClass = order.status === "pending-payment" ? "font-vietnam text-card-label text-warning"
+  const statusClass = order.isCancelled ? "font-vietnam text-card-label text-danger"
+    : order.status === "pending-payment" ? "font-vietnam text-card-label text-warning"
     : order.status === "return" ? "font-vietnam text-card-label text-danger" : "font-vietnam text-card-label text-primary";
   return <View testID={`purchase-order-${order.id}`} className="mb-3 overflow-hidden rounded-md border border-card-border bg-surface px-3 pb-2">
     <View className="flex-row flex-wrap items-center justify-between gap-2 border-b border-card-border">

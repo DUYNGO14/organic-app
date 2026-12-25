@@ -48,13 +48,13 @@ export function CartItemCard({ line, variant = "cart", onQuantityChange }: CartI
           />
         </View>
         <View className="min-w-0 flex-1 gap-1 pb-1 pl-3 pt-2">
-          <Text className="font-vietnam text-body-emphasis text-ink">
+          <Text className={`font-vietnam ${isCheckout ? "text-body-md" : "text-body-emphasis"} text-ink`}>
             {localize(product.name)}
           </Text>
-          <Text className="font-vietnam text-body-sm text-muted">
+          <Text className={`font-vietnam ${isCheckout ? "text-label-sm" : "text-body-sm"} text-muted`}>
             {localize(pack.label)}
           </Text>
-          <StatusChip label={product.badge} tone="success" />
+          {!isCheckout ? <StatusChip label={product.badge} tone="success" /> : null}
         </View>
         {!isCheckout ? (
           <IconButton
@@ -67,11 +67,11 @@ export function CartItemCard({ line, variant = "cart", onQuantityChange }: CartI
       </View>
       <View className="mt-2 flex-row flex-wrap items-center justify-between gap-2 px-2 pb-1">
         <View className="flex-row flex-wrap items-center gap-x-2">
-          <Text className="font-vietnam text-body-emphasis tabular-nums text-primary">
+          <Text className={`font-vietnam ${isCheckout ? "text-body-md" : "text-body-emphasis"} tabular-nums text-primary`}>
             {formatPrice(pack.price * quantity)}
           </Text>
           {pack.oldPrice !== undefined && pack.oldPrice > pack.price ? (
-            <Text className="font-vietnam text-body-sm tabular-nums text-muted line-through">
+            <Text className={`font-vietnam ${isCheckout ? "text-label-sm" : "text-body-sm"} tabular-nums text-muted line-through`}>
               {formatPrice(pack.oldPrice * quantity)}
             </Text>
           ) : null}

@@ -9,11 +9,13 @@ export function ProfileSellerEntry({
   loading,
   error,
   retry,
+  onSupport,
 }: {
   status?: SellerOnboardingStatus;
   loading: boolean;
   error: unknown;
   retry: () => void;
+  onSupport?: () => void;
 }) {
   const colors = useAppColors();
   const hasCenter = status && (hasSellerHistory(status) || status.nextAction !== "START_APPLICATION");
@@ -34,5 +36,5 @@ export function ProfileSellerEntry({
     );
   }
   if (!status) return null;
-  return hasCenter ? <ProfileSellerStatusCard status={status} /> : <ProfileSellerRegistrationCard />;
+  return hasCenter ? <ProfileSellerStatusCard status={status} onSupport={onSupport} /> : <ProfileSellerRegistrationCard />;
 }

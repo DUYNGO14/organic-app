@@ -6,7 +6,7 @@ import type { LayoutChangeEvent } from "react-native";
 export function HomeProductCard({ product, horizontal = false, onLayout }: {
   product: ProductCardModel; horizontal?: boolean; onLayout?: (event: LayoutChangeEvent) => void;
 }) {
-  const { openProduct, addProduct } = useHomeActions();
+  const { openProduct } = useHomeActions();
   return <ProductCard product={product} className={horizontal ? "w-44" : "mx-1.5 mb-3 flex-1"}
-    onLayout={onLayout} onPress={() => openProduct(product)} onAdd={() => addProduct(product)} />;
+    onLayout={onLayout} onPress={() => openProduct(product)} />;
 }

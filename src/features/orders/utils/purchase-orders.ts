@@ -17,7 +17,7 @@ export function orderSeller(order: CustomerOrder) {
 
 export function filterPurchaseOrders(orders: readonly CustomerOrder[], filter: PurchaseFilter, query: string) {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
-  return orders.filter((order) => (filter === "all" || order.status === filter)
+  return orders.filter((order) => (filter === "all" || (filter === "cancelled" ? order.isCancelled : order.status === filter))
     && terms.every((term) => normalize(`${order.id} ${orderSeller(order).name} ${order.items.map(({ product }) =>
       `${product.name} ${product.subtitle} ${marketplaceShops.find((shop) => shop.id === product.shopId)?.name ?? ""}`).join(" ")}`).includes(term)));
 }

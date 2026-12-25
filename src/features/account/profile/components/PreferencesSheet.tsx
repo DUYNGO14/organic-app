@@ -1,5 +1,4 @@
 import { AppSheet, type AppSheetHandle } from "@/components/common/BottomSheet";
-import { SettingRow } from "@/features/account/profile/components/SettingRow";
 import { setAppLanguage } from "@/localization";
 import { useAppStore } from "@/stores/app-store";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
@@ -10,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LanguageOptions, languageNames } from "../../../../components/common/LanguageToggle";
+import { ProfileMenuRow } from "./ProfileMenuRow";
 import { ThemeOptions } from "./ThemeToggle";
 
 export function PreferencesSheet() {
@@ -32,17 +32,17 @@ export function PreferencesSheet() {
 
   return (
     <>
-      <SettingRow
-        title={themeTitle}
+      <ProfileMenuRow
+        label={themeTitle}
         subtitle={themeSubtitle}
-        icon={Palette}
+        Icon={Palette}
         expanded={active === "theme"}
         onPress={() => setActive("theme")}
       />
-      <SettingRow
-        title={languageTitle}
+      <ProfileMenuRow
+        label={languageTitle}
         subtitle={languageNames[language]}
-        icon={Languages}
+        Icon={Languages}
         divided
         expanded={active === "language"}
         onPress={() => setActive("language")}

@@ -1,3 +1,4 @@
+import { farmImageUrls } from "@/features/farm/api/fixtures/farm-images";
 import {
   dealProducts,
   recommendedProducts,
@@ -178,7 +179,7 @@ const thienThaoChicken: CatalogProduct = {
   subtitle: "Chọn quy cách: nguyên con, nửa con hoặc gà sống",
   origin: "ADIGO",
   price: 390_000,
-  image: require("@/assets/images/farm/free-range-chickens.jpg"),
+  image: farmImageUrls.freeRangeChickens,
   badge: "Sản phẩm mới",
   categoryIds: ["meat"],
   seasonTags: [],

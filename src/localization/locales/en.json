@@ -170,15 +170,19 @@
     "dark": "Dark",
     "system": "System",
     "appearance": "Appearance",
+    "appPreferences": "App preferences",
     "deviceSetting": "Device setting · {{effectiveTheme}}",
     "selected": "Selected: {{value}}",
     "invalidServerResponse": "The server returned an invalid response.",
     "genericRequestError": "Something went wrong. Please try again.",
     "requestTimeout": "The server took too long to respond. Please try again.",
     "networkError": "Could not reach the server. Check your connection.",
+    "serverErrorTitle": "Connection interrupted",
+    "serverErrorDescription": "The system is temporarily busy or under maintenance. Please try again later.",
     "genericErrorTitle": "Something went wrong",
     "cartItems_other": "Cart, {{count}} items",
-    "cartItems_one": "Cart, {{count}} item"
+    "cartItems_one": "Cart, {{count}} item",
+    "tryAgain": "Try again"
   },
   "account": {
     "sellerBadge": "Seller",
@@ -320,8 +324,8 @@
     "couldNotSignInPleaseTry": "Could not sign in. Please try again.",
     "createAnAccount": "Create an account",
     "signIn": "Sign in",
-    "membersOnlyTitle": "Sign-in required",
-    "membersOnlyDescription": "Sign in to your ADIGO account to use this feature.",
+    "membersOnlyTitle": "You are not signed in",
+    "membersOnlyDescription": "Sign in to track your orders and get exclusive offers from Organic Vietnam.",
     "enterYourInformationToReceiveA": "Enter your information to receive a verification code by email.",
     "welcomeToAdigo": "Welcome to ADIGO.",
     "fullName": "Full name",
@@ -1386,7 +1390,11 @@
     "dateOfBirth2": "Date of birth:",
     "bothSidesOfTheId": "Both sides of the ID:",
     "phone2": "Phone:",
-    "files": "files"
+    "files": "files",
+    "attachedDocuments": "Attached documents",
+    "shopAndLegal": "STORE & LEGAL",
+    "information": "Information",
+    "sellerProducts": "Shop products"
   },
   "contentText": {
     "protein": "Protein",

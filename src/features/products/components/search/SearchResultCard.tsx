@@ -5,11 +5,11 @@ import { formatPrice } from "@/utils/format-price";
 import { toProductCardModel } from "@/utils/product-card-model";
 import { selectProductPromotions } from "@/utils/product-card-promotions";
 import { router } from "expo-router";
-import { ShoppingCart, Star } from "lucide-react-native";
+import { Star } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { SearchPhoto } from "./SearchPhoto";
 
-export function SearchResultCard({ product, onAdd }: { product: CatalogProduct; onAdd: (product: CatalogProduct) => void }) {
+export function SearchResultCard({ product }: { product: CatalogProduct }) {
   const colors = useAppColors();
   const now = usePromotionTime();
   const card = toProductCardModel(product);
@@ -37,13 +37,6 @@ export function SearchResultCard({ product, onAdd }: { product: CatalogProduct; 
             {card.rating !== undefined ? <><Star size={11} color={colors.rating} fill={colors.rating} /><Text className="font-vietnam text-card-meta text-ink">{card.rating}</Text></> : null}
             {card.soldCount !== undefined ? <Text numberOfLines={1} className="shrink font-vietnam text-card-meta text-muted">({card.soldCount.toLocaleString("vi-VN")} đã bán)</Text> : null}
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Thêm ${product.name} vào giỏ hàng`} disabled={!card.available}
-            accessibilityState={{ disabled: !card.available }} className="h-12 w-12 items-center justify-center"
-            onPress={() => product.skus && product.skus.length > 1 ? open() : onAdd(product)}>
-            <View className={card.available ? "h-7 w-7 items-center justify-center rounded-full bg-commerce-action" : "h-7 w-7 items-center justify-center rounded-full bg-surface-container"}>
-              <ShoppingCart size={15} color={card.available ? colors.onCommerceAction : colors.muted} />
-            </View>
-          </Pressable>
         </View>
       </View>
     </View>

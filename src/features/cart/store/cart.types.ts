@@ -7,7 +7,7 @@ export type DeliveryAddress = {
   ward?: string; divisionMode?: DivisionMode; label?: "home" | "office"; note?: string;
 };
 export type SavedDeliveryAddress = DeliveryAddress & { id: string };
-export type PaymentMethod = "cash" | "bank-transfer";
+export type PaymentMethod = "cash" | "momo" | "zalopay" | "vnpay" | "card" | "bank-transfer";
 export type FulfillmentMethod = "delivery" | "pickup";
 export type VoucherType = "shipping" | "product";
 export type AppliedVouchers = Record<VoucherType, string | null> & { shops?: Record<string, string | null> };
