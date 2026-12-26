@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { PrimaryBtn } from "@/components/common/index";
+import { PrimaryBtn } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
 import { Check } from "lucide-react-native";

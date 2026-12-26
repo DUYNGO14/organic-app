@@ -1,12 +1,13 @@
-import { useMemo } from "react";
-import { marketplaceShops } from "@/constants/marketplace-shops";
-import { buyerVoucherRules } from "@/constants/buyer-vouchers";
-import { catalogProducts, productCategories } from "@/features/products";
-import { demoVouchers } from "@/features/vouchers";
+import { summarizeShopReviews } from "@/features/marketplace/utils/shop-review-summary";
+import { getShopReviews } from "@/features/marketplace/utils/shop-reviews";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
+import { productCategories } from "@/fixtures/products/categories.data";
+import { buyerVoucherRules } from "@/fixtures/promotions/buyer-vouchers.data";
+import { demoVouchers } from "@/fixtures/promotions/vouchers.data";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
+import { shopProfileArtwork } from "@/fixtures/shops/shop-profile.data";
 import { usePromotionTime } from "@/hooks/use-promotion-time";
-import { shopProfileArtwork } from "../api/fixtures/shop-profile.data";
-import { summarizeShopReviews } from "../utils/shop-review-summary";
-import { getShopReviews } from "../utils/shop-reviews";
+import { useMemo } from "react";
 
 export function useShopProfile(shopId: string) {
   const now = usePromotionTime();

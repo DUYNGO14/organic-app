@@ -4,9 +4,9 @@ import { Text, View } from 'react-native';
 import { IconButton, Input } from '@/components/common';
 import { Plus, Trash2 } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { SheetTextInput } from '@/components/common/Input/SheetTextInput';
-import type { ProductAxis } from '../../schemas/product-draft.schema';
-import { addVariantOption } from '../../utils/product-variant-draft';
+import { SheetTextInput } from '@/components/forms/Input/SheetTextInput';
+import type { ProductAxis } from '@/features/seller/products/schemas/product-draft.schema';
+import { addVariantOption } from '@/features/seller/products/utils/product-variant-draft';
 export function ProductVariantGroupEditor({ axis, index, onChange, onRemove, inSheet = true, disabled = false }: {
   axis: ProductAxis; index: number; onChange: (axis: ProductAxis) => void; onRemove?: () => void;
   inSheet?: boolean; disabled?: boolean;

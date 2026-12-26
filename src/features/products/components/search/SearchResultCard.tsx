@@ -1,13 +1,13 @@
+import { SearchPhoto } from "@/features/products/components/search/SearchPhoto";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { usePromotionTime } from "@/hooks/use-promotion-time";
 import type { CatalogProduct } from "@/types/product";
-import { formatPrice } from "@/utils/format-price";
-import { toProductCardModel } from "@/utils/product-card-model";
-import { selectProductPromotions } from "@/utils/product-card-promotions";
+import { formatPrice } from "@/utils/pricing/format-price";
+import { toProductCardModel } from "@/utils/products/product-card-model";
+import { selectProductPromotions } from "@/utils/promotions/product-card-promotions";
 import { router } from "expo-router";
 import { Star } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { SearchPhoto } from "./SearchPhoto";
 
 export function SearchResultCard({ product }: { product: CatalogProduct }) {
   const colors = useAppColors();

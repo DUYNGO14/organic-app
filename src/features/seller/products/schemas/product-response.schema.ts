@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { productPackageSchema, productShippingSchema, productSkuSchema } from './product-draft.schema';
+import { productPackageSchema, productShippingSchema, productSkuSchema } from '@/features/seller/products/schemas/product-draft.schema';
 
 // Persisted optional fields may be null; form values represent absence as
 // undefined. Never coerce missing prices to zero or change required fields.

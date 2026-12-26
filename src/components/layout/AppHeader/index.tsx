@@ -2,9 +2,9 @@ import { useAppHeader } from "@/hooks/use-app-header";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Bell, ChevronRight, MapPin, ShoppingCart } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { HeaderAction } from "./HeaderAction";
-import { HeaderLogo } from "./HeaderLogo";
-import { HeaderSearch, type HeaderSearchInput } from "./HeaderSearch";
+import { HeaderAction } from "@/components/layout/AppHeader/HeaderAction";
+import { HeaderLogo } from "@/components/layout/AppHeader/HeaderLogo";
+import { HeaderSearch, type HeaderSearchInput } from "@/components/layout/AppHeader/HeaderSearch";
 
 export type AppHeaderProps = {
   showAddress?: boolean;

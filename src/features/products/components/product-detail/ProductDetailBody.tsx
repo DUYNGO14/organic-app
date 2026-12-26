@@ -1,16 +1,16 @@
+import { ProductAdditionalInfo } from "@/features/products/components/product-detail/ProductAdditionalInfo";
+import { ProductDetailPromotions } from "@/features/products/components/product-detail/ProductDetailPromotions";
+import { ProductFulfillmentCard } from "@/features/products/components/product-detail/ProductFulfillmentCard";
+import { ProductGallery } from "@/features/products/components/product-detail/ProductGallery";
+import { ProductInfoCard } from "@/features/products/components/product-detail/ProductInfoCard";
+import { ProductPackageSelector } from "@/features/products/components/product-detail/ProductPackageSelector";
+import { ProductReviewsCard } from "@/features/products/components/product-detail/ProductReviewsCard";
+import { ProductSellerCard } from "@/features/products/components/product-detail/ProductSellerCard";
+import type { ProductDetailNavigation } from "@/features/products/hooks/use-product-detail-navigation";
+import { useProductDetailOffers } from "@/features/products/hooks/use-product-detail-offers";
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
 import type { Product } from "@/types/product";
 import { ScrollView, View } from "react-native";
-import type { ProductDetailSpec } from "../../api/fixtures/product-detail.data";
-import type { ProductDetailNavigation } from "../../hooks/use-product-detail-navigation";
-import { useProductDetailOffers } from "../../hooks/use-product-detail-offers";
-import { ProductAdditionalInfo } from "./ProductAdditionalInfo";
-import { ProductDetailPromotions } from "./ProductDetailPromotions";
-import { ProductFulfillmentCard } from "./ProductFulfillmentCard";
-import { ProductGallery } from "./ProductGallery";
-import { ProductInfoCard } from "./ProductInfoCard";
-import { ProductPackageSelector } from "./ProductPackageSelector";
-import { ProductReviewsCard } from "./ProductReviewsCard";
-import { ProductSellerCard } from "./ProductSellerCard";
 
 type ProductDetailBodyProps = {
   product: Product;

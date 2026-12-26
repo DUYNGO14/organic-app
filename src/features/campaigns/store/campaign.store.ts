@@ -1,9 +1,9 @@
+import { type CampaignHistory, type CampaignSlot } from "@/types/campaign";
+import { mmkvStorage } from "@/utils/mmkv";
+import { vietnamDay } from "@/utils/promotions/demo-promotion-clock";
+import { recordPromotionEvent } from "@/utils/promotions/promotion-events";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { mmkvStorage } from "@/utils/mmkv";
-import { vietnamDay } from "@/utils/demo-promotion-clock";
-import { recordPromotionEvent } from "@/utils/promotion-events";
-import type { CampaignHistory, CampaignSlot } from "../campaign.types";
 
 type State = {
   history: Record<string, CampaignHistory>;
@@ -23,21 +23,27 @@ export const useCampaignStore = create<State>()(persist((set, get) => ({
     const key = campaignHistoryKey(buyerId, slot.campaign.id, slot.placement);
     const previous = get().history[key];
     const count = previous?.day === vietnamDay(at) ? previous.count + 1 : 1;
-    set({ history: { ...get().history, [key]: { day: vietnamDay(at), count } },
-      modalShown: get().modalShown || slot.placement === "modal" });
+    set({
+      history: { ...get().history, [key]: { day: vietnamDay(at), count } },
+      modalShown: get().modalShown || slot.placement === "modal"
+    });
     recordPromotionEvent({ kind: "impression", buyerId, subjectId: `${slot.campaign.id}:${slot.placement}`, at });
   },
   finish: (slot, buyerId, kind, at) => {
-    if (kind !== "timeout") recordPromotionEvent({ kind, buyerId, subjectId: slot.campaign.id, at });
-    set({ dismissed: kind === "timeout" ? get().dismissed : { ...get().dismissed, [slot.campaign.id]: true },
-      miniAfter: slot.placement === "mini" ? at + 90_000 : Math.max(get().miniAfter, at + 500) });
+    if(kind !== "timeout") recordPromotionEvent({ kind, buyerId, subjectId: slot.campaign.id, at });
+    set({
+      dismissed: kind === "timeout" ? get().dismissed : { ...get().dismissed, [slot.campaign.id]: true },
+      miniAfter: slot.placement === "mini" ? at + 90_000 : Math.max(get().miniAfter, at + 500)
+    });
   },
   migrateLegacy: (buyerId) => {
     const key = campaignHistoryKey(buyerId, "chicken-launch", "modal");
-    if (get().history[key] || mmkvStorage.getItem("home.thien-thao-chicken-popup.seen") !== "true") return;
+    if(get().history[key] || mmkvStorage.getItem("home.thien-thao-chicken-popup.seen") !== "true") return;
     set({ history: { ...get().history, [key]: { day: vietnamDay(Date.now()), count: 1 } } });
     mmkvStorage.removeItem?.("home.thien-thao-chicken-popup.seen");
   },
   resetDemo: () => set({ history: {}, dismissed: {}, modalShown: false, miniAfter: 0 }),
-}), { name: "adigo.campaign-history.v1", storage: createJSONStorage(() => mmkvStorage),
-  partialize: ({ history }) => ({ history }) }));
+}), {
+  name: "adigo.campaign-history.v1", storage: createJSONStorage(() => mmkvStorage),
+  partialize: ({ history }) => ({ history })
+}));

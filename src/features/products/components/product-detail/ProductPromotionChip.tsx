@@ -2,7 +2,7 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import type { ProductPromotion } from "@/schemas/product-card.schema";
 import { TicketPercent, Truck, Zap } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { openProductPromotion } from "../../utils/open-product-promotion";
+import { openProductPromotion } from "@/features/products/utils/open-product-promotion";
 
 export function ProductPromotionChip({ promotion }: { promotion: ProductPromotion }) {
   const colors = useAppColors();

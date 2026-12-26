@@ -1,15 +1,25 @@
 import { PrimaryBtn } from "@/components/common";
+import { farmImageUrls } from "@/fixtures/images/farm-images";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { farmImageUrls } from "@/features/farm/api/fixtures/farm-images";
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import { ShoppingCart, Sparkles } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
-import { Image } from "expo-image";
+import { useEffect } from "react";
 import { Text, View } from "react-native";
+
+const featuredProductHref = {
+  pathname: "/(product)/product/[productId]" as const,
+  params: { productId: "thien-thao-chicken" },
+};
 
 export function FeaturedChickenCard() {
   const { t } = useTranslation();
   const colors = useAppColors();
+
+  useEffect(() => {
+    router.prefetch(featuredProductHref);
+  }, []);
 
   return (
     <View className="mx-4 mt-4 flex-row overflow-hidden rounded-lg border border-card-border bg-surface">
@@ -45,7 +55,7 @@ export function FeaturedChickenCard() {
           className="min-h-12 self-start px-0"
           labelClassName="text-label-md text-primary"
           trailingIcon={<ShoppingCart color={colors.primary} size={18} />}
-          onPress={() => router.push({ pathname: "/(product)/product/[productId]", params: { productId: "thien-thao-chicken" } })}
+          onPress={() => router.push(featuredProductHref, { inTransition: true })}
         />
       </View>
     </View>

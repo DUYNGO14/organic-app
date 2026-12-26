@@ -1,19 +1,18 @@
-import { useAppTranslation } from "@/localization/content";
-import { getFormattingLocale } from "@/localization";
 import { PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout/StackHeader";
-import { useAuthStore } from "@/features/auth/auth.store";
-import { requestSignIn } from "@/features/auth/store/member-access";
+import { requestSignIn, useAuthStore } from "@/features/auth/public";
+import { acceptLegalDocuments, getLegalAcceptances, getLegalAccount } from "@/features/legal/api/legal.service";
+import { LEGAL_DRAFT_NOTICE, getLegalDocument } from "@/fixtures/legal/legal.data";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { getFormattingLocale } from "@/localization";
+import { useAppTranslation } from "@/localization/content";
+import { type LegalAcceptance } from "@/types/legal";
 import { router, useLocalSearchParams } from "expo-router";
 import { CheckCircle2, FileText, ShieldAlert } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { LEGAL_DRAFT_NOTICE, getLegalDocument } from "../api/fixtures/legal.data";
-import { acceptLegalDocuments, getLegalAcceptances, getLegalAccount } from "../api/legal.service";
-import type { LegalAcceptance } from "../api/legal.types";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat(getFormattingLocale(), { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -29,16 +28,16 @@ export function LegalDocumentScreen() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (!account || !document) return;
+    if(!account || !document) return;
     let active = true;
     void getLegalAcceptances(account).then((items) => {
-      if (active) setAcceptance(items.find((item) => item.documentId === document.id && item.version === document.version) ?? null);
+      if(active) setAcceptance(items.find((item) => item.documentId === document.id && item.version === document.version) ?? null);
     });
     return () => { active = false; };
   }, [document, account]);
 
   async function accept() {
-    if (!account || !document) return;
+    if(!account || !document) return;
     setSaving(true);
     try {
       const items = await acceptLegalDocuments(account, [document.id], "legal-center");
@@ -49,7 +48,7 @@ export function LegalDocumentScreen() {
     }
   }
 
-  if (!document) {
+  if(!document) {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-canvas px-6" edges={["top", "bottom"]}>
         <FileText color={colors.muted} size={32} />

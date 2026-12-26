@@ -1,14 +1,16 @@
-import { useTranslation } from "react-i18next";
-import { localizeContent } from "@/localization/content";
 import { PrimaryBtn } from "@/components/common";
 import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
+import { useVoucherStore } from "@/features/vouchers/store/voucher.store";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { localizeContent } from "@/localization/content";
+import { type DemoVoucher } from "@/types/voucher";
+import { formatVoucherDate } from "@/utils/promotions/format-voucher-date";
+import { getVoucherStatus } from "@/utils/promotions/voucher-status";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { CalendarDays, CreditCard, Info, ShoppingBasket, Tag } from "lucide-react-native";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
-import { formatVoucherDate, getVoucherStatus, type DemoVoucher } from "../api/fixtures/voucher.data";
-import { useVoucherStore } from "../store/voucher.store";
 
 function ConditionRow({ icon: Icon, title, text }: { icon: typeof CalendarDays; title: string; text: string }) {
   useTranslation();

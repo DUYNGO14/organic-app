@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useAuthStore } from "@/features/auth/index";
-import { sellerApplicationApi } from "../api/seller-application.api";
-import { sellerApplicationKeys } from "./seller-application.keys";
+import { useAuthStore } from "@/features/auth/public";
+import { sellerApplicationApi } from "@/features/seller/application/api/seller-application.api";
+import { sellerApplicationKeys } from "@/features/seller/shared/query-keys/seller-application.keys";
 
 export function useSellerHistoryFeed() {
   const userId = useAuthStore(s => s.session?.userId);

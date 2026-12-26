@@ -6,12 +6,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { localizeContent } from "@/localization/content";
-import { SellerNavigationRow } from "../components/SellerNavigationRow";
-import { SellerQueryState } from "../components/SellerQueryState";
-import { SellerRegistrationPrompt } from "../components/SellerRegistrationPrompt";
-import { SellerApplicationStatus } from "../components/SellerApplicationStatus";
-import { useSellerStatus } from "../hooks/use-seller-status";
-import { SellerWorkspaceHome } from "../../shop/screens/SellerWorkspaceHome";
+import { SellerNavigationRow } from "@/features/seller/shared/components/SellerNavigationRow";
+import { SellerQueryState } from "@/features/seller/shared/components/SellerQueryState";
+import { SellerRegistrationPrompt } from "@/features/seller/application/components/SellerRegistrationPrompt";
+import { SellerApplicationStatus } from "@/features/seller/shared/components/SellerApplicationStatus";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
+import { SellerWorkspaceHome } from "@/features/seller/shop/screens/SellerWorkspaceHome";
 
 export default function SellerCenterScreen() {
   useTranslation();

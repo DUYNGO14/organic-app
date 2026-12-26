@@ -1,5 +1,5 @@
 // Gom QueryClient, SafeArea, Gesture...
-import { AppToast } from "@/components/common/AppToast";
+import { AppToast } from "@/components/feedback/AppToast";
 import { queryClient } from "@/lib/query-client";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { MarketplaceSessionReset } from "@/features/marketplace";

@@ -1,5 +1,5 @@
-import { resolveMediaUrl } from '@/features/media';
-import type { ProductUploads } from './use-product-uploads';
+import { resolveMediaUrl } from "@/features/media";
+import type { ProductUploads } from '@/features/seller/products/hooks/use-product-uploads';
 
 export type ProductImageDraft = { id: string; uri?: string };
 export function useProductImages(uploads: ProductUploads) {

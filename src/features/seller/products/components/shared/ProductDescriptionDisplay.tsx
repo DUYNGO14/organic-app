@@ -1,7 +1,7 @@
 import { Platform, Text, UIManager } from 'react-native';
 import { EnrichedText } from 'react-native-enriched-html';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { descriptionText } from '../../utils/product-html';
+import { descriptionText } from '@/features/seller/products/utils/product-html';
 function supportsDisplay() {
   if (Platform.OS === 'web') return true;
   try { return !!UIManager.getViewManagerConfig('EnrichedTextView'); } catch { return false; }

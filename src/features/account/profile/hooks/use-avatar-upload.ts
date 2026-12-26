@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import type { ImagePickerAsset } from "expo-image-picker";
-import { useAuthStore } from "@/features/auth";
-import { avatarUploadApi } from "../api/avatar-upload.api";
-import { avatarUploadKeys } from "./avatar-upload.keys";
+import { useAuthStore } from "@/features/auth/public";
+import { avatarUploadApi } from "@/features/account/profile/api/avatar-upload.api";
+import { avatarUploadKeys } from "@/features/account/profile/hooks/avatar-upload.keys";
 
 export const useAvatarUpload = () =>
   useMutation({

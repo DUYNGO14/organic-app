@@ -1,16 +1,16 @@
-import { useTranslation } from "react-i18next";
 import { PrimaryBtn } from "@/components/common";
-import { SheetTextInput } from "@/components/common/Input/SheetTextInput";
-import { useAuthStore } from "@/features/auth/auth.store";
+import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
+import { SheetTextInput } from "@/components/forms/Input/SheetTextInput";
+import { useAuthStore } from "@/features/auth/public";
+import { createPrivacyRequest, getLegalAccount } from "@/features/legal/api/legal.service";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { type PrivacyRequestKind } from "@/types/legal";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { FilePenLine, Send } from "lucide-react-native";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
-import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
-import { createPrivacyRequest, getLegalAccount } from "../api/legal.service";
-import type { PrivacyRequestKind } from "../api/legal.types";
 
 const requestKinds: readonly { id: PrivacyRequestKind; label: string }[] = [
   { id: "access", label: "legal.accessData" },
@@ -29,7 +29,7 @@ export function PrivacyRequestSheet({ onClose }: { onClose: () => void }) {
   const [submitting, setSubmitting] = useState(false);
 
   async function submit() {
-    if (!account) {
+    if(!account) {
       Toast.show({ type: "error", text1: t("legal.signInRequired"), text2: t("legal.signInToSubmitAData") });
       return;
     }

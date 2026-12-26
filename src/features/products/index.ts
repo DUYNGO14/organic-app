@@ -1,9 +1,8 @@
-export { catalogProducts, productCategories } from "./api/fixtures/catalog.data";
-export { marketplaceCategories } from "./api/fixtures/categories.data";
-export { demoFlashSale } from "./api/fixtures/marketplace-promotions.data";
-export { CatalogProductCard } from "./components/product-list/CatalogProductCard";
-export { getProductDetailSpec } from "./api/fixtures/product-detail.data";
-export { normalizeProductSearch, useProductSearchHistoryStore } from "./store/product-search-history.store";
-export { productShopId, purchasableProduct, resolveProductPack } from "./utils/purchasable-product";
-export { SearchResultCard } from "./components/search/SearchResultCard";
-export { productReviewFixtures } from "./api/fixtures/product-reviews.data";
+export { CatalogProductCard } from "@/features/products/components/product-list/CatalogProductCard";
+export { SearchResultCard } from "@/features/products/components/search/SearchResultCard";
+export { BuyerCatalogScreen } from "@/features/products/screens/buyer-catalog-screen";
+export { default as ProductSearchScreen } from "@/features/products/screens/product-search-screen";
+export { SearchResultsScreen } from "@/features/products/screens/search-results-screen";
+export { default as ProductDetailScreen } from "@/features/products/screens/ProductDetailScreen";
+export { CategoriesScreen } from "@/features/products/screens/categories-screen";
+export { default as QrScannerScreen } from "@/features/products/screens/QrScannerScreen";

@@ -1,14 +1,14 @@
-import { mediaUploadApi } from "@/features/media/index";
+import { mediaUploadApi } from "@/features/media";
 import { localizeContent } from "@/localization/content";
-import { sellerStatusApi } from "../../application/api/seller-status.api";
+import { sellerStatusApi } from "@/features/seller/shared/api/seller-status.api";
 import { useRef } from "react";
-import { sellerApplicationApi } from "../../application/api/seller-application.api";
-import { sellerRegistrationMediaApi } from "../api/seller-registration-media.api";
-import type { SellerIdentityPhoto } from "./use-seller-identity-photos";
-import type { BusinessCertificate } from "../utils/validate-business-certificate";
-import { sellerObjectIdSchema, type SellerOnboardingConfig, type SellerDocumentType, type SellerLegalType } from "../../contracts/seller-onboarding.schema";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import { useSaveSellerDocuments } from "../../application/hooks/use-save-seller-application";
+import { sellerApplicationApi } from "@/features/seller/application/api/seller-application.api";
+import { sellerRegistrationMediaApi } from "@/features/seller/shared/api/seller-registration-media.api";
+import type { SellerIdentityPhoto } from "@/features/seller/registration/hooks/use-seller-identity-photos";
+import type { BusinessCertificate } from "@/features/seller/registration/utils/validate-business-certificate";
+import { sellerObjectIdSchema, type SellerOnboardingConfig, type SellerDocumentType, type SellerLegalType } from "@/features/seller/contracts/seller-onboarding.schema";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import { useSaveSellerDocuments } from "@/features/seller/application/hooks/use-save-seller-application";
 
 type Side = "front" | "back";
 

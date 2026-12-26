@@ -1,2 +1,2 @@
-export { default as NotificationsScreen } from "./screens/NotificationsScreen";
-export { selectUnreadNotificationCount, useNotificationStore } from "./store/notifications.store";
+export { default as NotificationsScreen } from "@/features/notifications/screens/NotificationsScreen";
+export { NotificationSettingsScreen } from "@/features/notifications/screens/NotificationSettingsScreen";

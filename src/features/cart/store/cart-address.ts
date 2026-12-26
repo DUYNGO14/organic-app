@@ -1,5 +1,5 @@
 import type { StateCreator } from "zustand";
-import type { AddressState, CartState, DeliveryAddress } from "./cart.types";
+import type { AddressState, CartState, DeliveryAddress } from "@/features/cart/store/cart.types";
 
 export const initialDeliveryState = {
   addresses: [], selectedAddressId: null, defaultAddressId: null, paymentMethod: "cash",

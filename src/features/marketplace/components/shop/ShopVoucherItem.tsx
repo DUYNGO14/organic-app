@@ -1,7 +1,8 @@
-import { findVoucherRule } from "@/constants/buyer-vouchers";
-import { saveDemoVoucher, useVoucherStore, type DemoVoucher } from "@/features/vouchers";
+import { saveDemoVoucher, useVoucherStore } from "@/features/vouchers/public";
+import { type DemoVoucher } from "@/types/voucher";
+import { formatPrice } from "@/utils/pricing/format-price";
+import { findVoucherRule } from "@/utils/promotions/voucher-rules";
 import { router } from "expo-router";
-import { formatPrice } from "@/utils/format-price";
 import { Pressable, Text, View } from "react-native";
 
 export function ShopVoucherItem({ voucher }: { voucher: DemoVoucher }) {

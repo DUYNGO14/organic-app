@@ -1,8 +1,8 @@
 import { z } from "zod";
 import {
   sellerUploadReceiptSchema,
-} from "../application/schemas/seller-application-requests.schema";
-import { sellerObjectIdSchema } from "./seller-onboarding.schema";
+} from "@/features/seller/contracts/seller-application-requests.schema";
+import { sellerObjectIdSchema } from "@/features/seller/contracts/seller-onboarding.schema";
 
 export const registrationMediaAccessSchema = z.object({
   userId: z.string(), authorized: z.literal(true),

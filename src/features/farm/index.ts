@@ -1,1 +1,1 @@
-export { default as FarmScreen } from "./screens/FarmScreen";
+export { default as FarmScreen } from "@/features/farm/screens/FarmScreen";

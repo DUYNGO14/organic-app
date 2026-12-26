@@ -1,7 +1,7 @@
 import { localizeContent } from "@/localization/content";
 import { i18n } from "@/localization";
 import { useCartStore } from "@/features/cart/store/cart.store";
-import { requestSignIn } from "@/features/auth/store/member-access";
+import { requestSignIn } from "@/features/auth/public";
 import type { PackageOption, Product } from "@/types/product";
 import Toast from "react-native-toast-message";
 

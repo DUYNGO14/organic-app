@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { productShippingResponseSchema, productSkuResponseSchema, responseOptionalText } from './product-response.schema';
-import { sellerProductFieldSchema } from "./product-field.schema";
+import { productShippingResponseSchema, productSkuResponseSchema, responseOptionalText } from '@/features/seller/products/schemas/product-response.schema';
+import { sellerProductFieldSchema } from "@/features/seller/products/schemas/product-field.schema";
 
 export const sellerProductStatuses = [
   "DRAFT",

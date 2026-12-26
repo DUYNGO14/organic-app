@@ -1,12 +1,12 @@
+import { createAddressState, initialDeliveryState } from "@/features/cart/store/cart-address";
+import type { CartState } from "@/features/cart/store/cart.types";
+import { addLine, changeLineSku, isAvailable } from "@/features/cart/utils/cart-lines";
+import { resolveProductPack } from "@/utils/products/purchasable-product";
 import { create } from "zustand";
-import { resolveProductPack } from "@/features/products";
-import { addLine, changeLineSku, isAvailable } from "../utils/cart-lines";
-import { createAddressState, initialDeliveryState } from "./cart-address";
-import type { CartState } from "./cart.types";
-export type * from "./cart.types";
-export { formatDeliveryAddress, selectDeliveryAddress } from "./cart-address";
-export { CART_VOUCHERS, WELCOME_VOUCHER, getCartTotals } from "./cart-totals";
-export { isAvailable } from "../utils/cart-lines";
+export { formatDeliveryAddress, selectDeliveryAddress } from "@/features/cart/store/cart-address";
+export { CART_VOUCHERS, getCartTotals, WELCOME_VOUCHER } from "@/features/cart/store/cart-totals";
+export type * from "@/features/cart/store/cart.types";
+export { isAvailable } from "@/features/cart/utils/cart-lines";
 
 const initialVouchers = { product: null, shipping: null };
 
@@ -17,24 +17,26 @@ export const useCartStore = create<CartState>((set, get, api) => ({
   addProduct: (product, pack, quantity = 1) => {
     const resolved = resolveProductPack(product, pack);
     const sku = resolved.sku;
-    if (!sku) return false;
+    if(!sku) return false;
     const lines = addLine(get().lines, resolved.product, sku, quantity);
-    if (!lines) return false;
+    if(!lines) return false;
     set({ lines });
     return true;
   },
   changeSku: (id, skuId) => {
     const lines = changeLineSku(get().lines, id, skuId);
-    if (!lines) return false;
+    if(!lines) return false;
     set({ lines });
     return true;
   },
   setQuantity: (id, quantity) => {
-    if (!Number.isSafeInteger(quantity) || quantity < 1) return;
-    set(({ lines }) => ({ lines: lines.map((line) => {
-      const next = { ...line, quantity };
-      return line.id === id && isAvailable(next) ? next : line;
-    }) }));
+    if(!Number.isSafeInteger(quantity) || quantity < 1) return;
+    set(({ lines }) => ({
+      lines: lines.map((line) => {
+        const next = { ...line, quantity };
+        return line.id === id && isAvailable(next) ? next : line;
+      })
+    }));
   },
   setSelected: (id, selected) => set(({ lines }) => ({
     lines: lines.map((line) => line.id === id ? { ...line, selected: selected && isAvailable(line) } : line),

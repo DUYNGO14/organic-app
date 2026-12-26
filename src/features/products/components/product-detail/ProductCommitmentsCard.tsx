@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { AppColors } from "@/hooks/use-app-colors";
 import { AlarmClock, BadgeCheck, Drumstick, Leaf, RefreshCw, ShieldCheck } from "lucide-react-native";
 import { Text, View, useWindowDimensions } from "react-native";
-import { DetailCard } from "./DetailCard";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
 
 const commitments = [
   { Icon: AlarmClock, title: "products.freshlyHarvestedEveryMorning", note: "products.packedPromptlyToPreserveCrispnessAnd" },

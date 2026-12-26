@@ -1,13 +1,13 @@
 import { Pressable, Switch, Text, View } from 'react-native';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { PrimaryBtn } from '@/components/common';
-import { MultiSelectInput } from '@/components/common/FormInputs';
+import { MultiSelectInput } from '@/components/forms';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductLogistics } from '../../hooks/use-product-logistics';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
-import { validateShippingOptions } from '../../utils/product-logistics';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductLogistics } from '@/features/seller/products/hooks/use-product-logistics';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
+import { validateShippingOptions } from '@/features/seller/products/utils/product-logistics';
 
 export function ProductShippingServices() {
   const { control, setValue } = useFormContext<ProductDraft>();

@@ -1,4 +1,4 @@
-import type { ShopReview, ShopReviewFilter } from "../types/shop-review";
+import { type ShopReview, type ShopReviewFilter } from "@/types/shop-review";
 
 export function summarizeShopReviews(reviews: ShopReview[]) {
   const total = reviews.length;

@@ -1,6 +1,6 @@
 import { usePromotionTime } from "@/hooks/use-promotion-time";
 import type { PackageOption, Product } from "@/types/product";
-import { getProductDetailOffers } from "../utils/product-detail-offers";
+import { getProductDetailOffers } from "@/features/products/utils/product-detail-offers";
 
 export function useProductDetailOffers(product: Product, pack: PackageOption) {
   const now = usePromotionTime();

@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { ControlledDateTimeInput, ControlledTextInput } from "@/components/common/FormInputs/index";
+import { ControlledDateTimeInput, ControlledTextInput } from "@/components/forms";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
 import { Camera, Check, ImagePlus } from "lucide-react-native";
 import type { Control } from "react-hook-form";
 import { Pressable, Text, View, type LayoutChangeEvent } from "react-native";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import { latestAdultBirthDate } from "../../../account/shared/utils/age-validation";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import { latestAdultBirthDate } from "@/utils/age-validation";
 
 type Props = {
   control: Control<SellerRegistrationValues>;

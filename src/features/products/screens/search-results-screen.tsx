@@ -4,16 +4,16 @@ import type { CatalogProduct } from "@/types/product";
 import { router, useLocalSearchParams } from "expo-router";
 import { Keyboard, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { SearchResultHeader } from "../components/search/SearchResultHeader";
-import { SearchResultFilters } from "../components/search/SearchResultFilters";
-import { SearchResultCard } from "../components/search/SearchResultCard";
-import { SearchShopMatches } from "../components/search/SearchShopMatches";
-import { ProductFilterSheet } from "../components/product-list/ProductFilterSheet";
-import { useSearchResults } from "../hooks/use-search-results";
+import { SearchResultHeader } from "@/features/products/components/search/SearchResultHeader";
+import { SearchResultFilters } from "@/features/products/components/search/SearchResultFilters";
+import { SearchResultCard } from "@/features/products/components/search/SearchResultCard";
+import { SearchShopMatches } from "@/features/products/components/search/SearchShopMatches";
+import { ProductFilterSheet } from "@/features/products/components/product-list/ProductFilterSheet";
+import { useSearchResults } from "@/features/products/hooks/use-search-results";
 import {
   normalizeProductSearch,
   useProductSearchHistoryStore,
-} from "../store/product-search-history.store";
+} from "@/features/products/store/product-search-history.store";
 
 function renderProduct({ item }: { item: CatalogProduct }) {
   return <SearchResultCard product={item} />;

@@ -1,6 +1,5 @@
-import type { ProductDraft, ProductSku, ProductAxis } from '../schemas/product-draft.schema';
-import { productDraftSchema } from '../schemas/product-draft.schema';
-import type { SellerProduct } from '../schemas/seller-product.schema';
+import { type ProductDraft, type ProductSku, type ProductAxis, productDraftSchema } from "@/features/seller/products/schemas/product-draft.schema";
+import type { SellerProduct } from '@/features/seller/products/schemas/seller-product.schema';
 export const newProductId = () => `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 export const skuKey = (ids: string[]) => [...ids].sort().join('|');
 export const normalizedLabel = (s: string) => s.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi-VN');

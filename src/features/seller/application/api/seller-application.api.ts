@@ -13,13 +13,13 @@ import {
   type SaveSellerDocuments,
   type SaveSellerLegal,
   type SaveSellerShop,
-} from "../schemas/seller-application-requests.schema";
+} from "@/features/seller/contracts/seller-application-requests.schema";
 import {
   sellerApplicationHistorySchema,
   sellerValidationResultSchema,
-} from "../schemas/seller-application-results.schema";
-import { sellerApplicationSchema } from "../schemas/seller-application.schema";
-import { sellerObjectIdSchema } from "../../contracts/seller-onboarding.schema";
+} from "@/features/seller/contracts/seller-application-results.schema";
+import { sellerApplicationSchema } from "@/features/seller/contracts/seller-application.schema";
+import { sellerObjectIdSchema } from "@/features/seller/contracts/seller-onboarding.schema";
 
 const applicationResponseSchema = z.object({
   success: z.literal(true),

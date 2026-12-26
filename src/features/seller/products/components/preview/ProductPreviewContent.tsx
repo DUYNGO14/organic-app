@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import type { SellerProduct, SellerProductFormSchema } from '../../schemas/seller-product.schema';
-import { skuDisplayName } from '../../utils/product-sku-display';
-import { ProductSkuPriceDisplay } from '../shared/ProductSkuPriceDisplay';
-import { ProductDescriptionDisplay } from '../shared/ProductDescriptionDisplay';
-import { ProductGallery } from '../media/ProductGallery';
-import { previewAttributeRows, previewSkuPrice } from '../../utils/product-preview';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProduct, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { skuDisplayName } from '@/features/seller/products/utils/product-sku-display';
+import { ProductSkuPriceDisplay } from '@/features/seller/products/components/shared/ProductSkuPriceDisplay';
+import { ProductDescriptionDisplay } from '@/features/seller/products/components/shared/ProductDescriptionDisplay';
+import { ProductGallery } from '@/features/seller/products/components/media/ProductGallery';
+import { previewAttributeRows, previewSkuPrice } from '@/features/seller/products/utils/product-preview';
 
 export type ProductPreviewContentProps = {
   draft: ProductDraft;

@@ -1,8 +1,8 @@
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { getSellerErrorMessage, hasSellerHistory, type SellerOnboardingStatus } from "@/features/seller";
-import { ProfileSellerRegistrationCard } from "./ProfileSellerRegistrationCard";
-import { ProfileSellerStatusCard } from "./ProfileSellerStatusCard";
+import { getSellerErrorMessage, hasSellerHistory, type SellerOnboardingStatus } from "@/features/seller/public";
+import { ProfileSellerRegistrationCard } from "@/features/account/profile/components/ProfileSellerRegistrationCard";
+import { ProfileSellerStatusCard } from "@/features/account/profile/components/ProfileSellerStatusCard";
 
 export function ProfileSellerEntry({
   status,

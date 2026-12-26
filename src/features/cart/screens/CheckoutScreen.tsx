@@ -1,22 +1,22 @@
 import { Checkbox, PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { useDemoCheckout, useDemoOrderStore } from "@/features/marketplace";
-import { useVoucherBuyer } from "@/features/vouchers";
+import { useDemoCheckout, useDemoOrderStore } from "@/features/marketplace/public";
+import { useVoucherBuyer } from "@/features/vouchers/public";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { AddressBookBottomSheet } from "../components/AddressBookBottomSheet";
-import { CartSummary } from "../components/CartSummary";
-import { CartAddressStrip } from "../components/CartAddressStrip";
-import { CheckoutShopTotals } from "../components/CheckoutShopTotals";
-import { PaymentMethodPicker } from "../components/PaymentMethodPicker";
-import { ShopCartGroup, groupCartLines } from "../components/ShopCartGroup";
-import { VoucherPickerSheet } from "../components/VoucherPickerSheet";
-import { VoucherSection } from "../components/VoucherSection";
-import { getCartTotals, selectDeliveryAddress, useCartStore } from "../store/cart.store";
+import { AddressBookBottomSheet } from "@/features/cart/components/AddressBookBottomSheet";
+import { CartSummary } from "@/features/cart/components/CartSummary";
+import { CartAddressStrip } from "@/features/cart/components/CartAddressStrip";
+import { CheckoutShopTotals } from "@/features/cart/components/CheckoutShopTotals";
+import { PaymentMethodPicker } from "@/features/cart/components/PaymentMethodPicker";
+import { ShopCartGroup, groupCartLines } from "@/features/cart/components/ShopCartGroup";
+import { VoucherPickerSheet } from "@/features/cart/components/VoucherPickerSheet";
+import { VoucherSection } from "@/features/cart/components/VoucherSection";
+import { getCartTotals, selectDeliveryAddress, useCartStore } from "@/features/cart/store/cart.store";
 
 export default function CheckoutScreen() {
   const { t } = useTranslation();

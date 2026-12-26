@@ -1,8 +1,8 @@
 import { ProductPhoto } from "@/components/product/ProductPhoto";
-import { formatPrice } from "@/utils/format-price";
+import { type OrderItem } from "@/fixtures/orders/orders.data";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { router } from "expo-router";
-import { Pressable, Text, View } from "react-native";
-import type { OrderItem } from "../api/fixtures/orders.data";
+import { Pressable,Text,View } from "react-native";
 
 export function PurchaseProductRow({ item }: { item: OrderItem }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={`Xem ${item.product.name}`} className="min-h-16 flex-row items-start gap-2"

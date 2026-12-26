@@ -1,6 +1,6 @@
 import { ConfirmModal, IconButton } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { useAuthStore } from "@/features/auth";
+import { useAuthStore } from "@/features/auth/public";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
 import {
@@ -25,7 +25,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { ProfileEditSheet } from "../components/ProfileEditSheet";
+import { ProfileEditSheet } from "@/features/account/profile/components/ProfileEditSheet";
 
 type RowProps = {
   title: string;

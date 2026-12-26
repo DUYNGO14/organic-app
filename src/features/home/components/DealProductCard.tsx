@@ -1,8 +1,8 @@
 import { ProductCard } from "@/components/product/ProductCard";
-import { toProductCardModel } from "@/utils/product-card-model";
+import { HomeSectionHeading } from "@/features/home/components/HomeSectionHeading";
 import type { Product } from "@/types/product";
+import { toProductCardModel } from "@/utils/products/product-card-model";
 import { ScrollView, View } from "react-native";
-import { HomeSectionHeading } from "./HomeSectionHeading";
 
 type DealProductCardProps = {
   product: Product; className?: string;

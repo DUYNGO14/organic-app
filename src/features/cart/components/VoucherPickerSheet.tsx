@@ -1,16 +1,17 @@
-import { AppSheet, SheetFooter } from "@/components/common/BottomSheet";
 import { PrimaryBtn } from "@/components/common";
-import { SheetTextInput } from "@/components/common/Input/SheetTextInput";
-import { buyerVoucherRules, findVoucherRule } from "@/constants/buyer-vouchers";
-import { useVoucherBuyer } from "@/features/vouchers";
+import { AppSheet, SheetFooter } from "@/components/common/BottomSheet";
+import { SheetTextInput } from "@/components/forms/Input/SheetTextInput";
+import { CheckoutVoucherRow } from "@/features/cart/components/CheckoutVoucherRow";
+import { getCartTotals, useCartStore, type CartLine } from "@/features/cart/store/cart.store";
+import { useVoucherBuyer } from "@/features/vouchers/public";
+import { buyerVoucherRules } from "@/fixtures/promotions/buyer-vouchers.data";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { voucherUseReason } from "@/utils/voucher-eligibility";
-import { getCartTotals, useCartStore, type CartLine } from "../store/cart.store";
-import { CheckoutVoucherRow } from "./CheckoutVoucherRow";
+import { voucherUseReason } from "@/utils/promotions/voucher-eligibility";
+import { findVoucherRule } from "@/utils/promotions/voucher-rules";
+import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Check, Ticket, TicketPercent } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import Toast from "react-native-toast-message";
 
 export function VoucherPickerSheet({ lines, shopId, includeShipping, onClose }: {
@@ -31,16 +32,16 @@ export function VoucherPickerSheet({ lines, shopId, includeShipping, onClose }: 
   function applyPromoCode() {
     const code = promoCode.trim().toUpperCase();
     const rule = findVoucherRule(code);
-    if (!rule || !rules.some((item) => item.id === rule.id)) {
+    if(!rule || !rules.some((item) => item.id === rule.id)) {
       Toast.show({ type: "info", text1: "Không tìm thấy mã", text2: "Mã không áp dụng cho các sản phẩm trong đơn." });
       return;
     }
-    if (!buyer.collectedIds.includes(rule.id)) {
+    if(!buyer.collectedIds.includes(rule.id)) {
       Toast.show({ type: "info", text1: "Mã chưa có trong ví", text2: "Hãy nhận voucher vào ví trước khi áp dụng." });
       return;
     }
     const reason = voucherUseReason(rule, items, buyer);
-    if (reason) {
+    if(reason) {
       Toast.show({ type: "info", text1: "Chưa đủ điều kiện", text2: reason });
       return;
     }

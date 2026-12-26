@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { PrimaryBtn,SearchInput } from '@/components/common';
+import { SellerDemoScreen } from '@/features/seller/shared/components/SellerDemoScreen';
+import { SellerOrderCard } from '@/features/seller/shared/components/orders/SellerOrderCard';
+import { useSellerDemoOrders } from '@/features/seller/shared/store/seller-demo.store';
+import { matchesOrderFilter,selectSellerOrders,sellerDate } from '@/features/seller/shared/utils/seller-order-model';
+import { sellerOrderFilters,type SellerOrderFilter } from "@/types/seller-order";
 import { FlashList } from '@shopify/flash-list';
-import { router, useLocalSearchParams } from 'expo-router';
-import { SearchInput, PrimaryBtn } from '@/components/common';
-import { sellerOrderFilters, type SellerOrderFilter } from '../seller-order.types';
-import { useSellerDemoOrders } from '../store/seller-demo.store';
-import { matchesOrderFilter, selectSellerOrders, sellerDate } from '../utils/seller-order-model';
-import { SellerDemoScreen } from '../components/SellerDemoScreen';
-import { SellerOrderCard } from '../components/SellerOrderCard';
+import { router,useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Pressable,ScrollView,Text,View } from 'react-native';
 
 export default function SellerOrdersScreen() {
   const params = useLocalSearchParams<{ filter?: string; from?: string; to?: string }>();

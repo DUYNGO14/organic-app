@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Keyboard } from 'react-native';
-import type { ConfirmModalProps } from '@/components/common/ConfirmModal';
+import type { ConfirmModalProps } from '@/components/feedback/ConfirmModal';
 
 type ProductConfirmation = Omit<ConfirmModalProps, 'visible' | 'onClose'>;
 export type RequestProductConfirmation = (options: ProductConfirmation) => void;

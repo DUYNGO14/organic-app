@@ -1,14 +1,14 @@
+import { useAuthStore } from "@/features/auth/public";
+import { useCampaignEnvironment } from "@/features/campaigns/hooks/use-campaign-environment";
+import { loadCampaigns } from "@/features/campaigns/services/campaigns.service";
+import { campaignHistoryKey, useCampaignStore } from "@/features/campaigns/store/campaign.store";
+import { campaignIsActive, canDisplayCampaign } from "@/features/campaigns/utils/campaign-eligibility";
+import { campaignActionValid } from "@/features/campaigns/utils/campaign.actions";
+import { useVoucherBuyer } from "@/features/vouchers/public";
+import { type CampaignSlot } from "@/types/campaign";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { useAuthStore } from "@/features/auth";
-import { useVoucherBuyer } from "@/features/vouchers";
-import { loadCampaigns } from "../services/campaigns.service";
-import { campaignHistoryKey, useCampaignStore } from "../store/campaign.store";
-import { canDisplayCampaign, campaignIsActive } from "../utils/campaign-eligibility";
-import type { CampaignSlot } from "../campaign.types";
-import { useCampaignEnvironment } from "./use-campaign-environment";
-import { campaignActionValid } from "../campaign.actions";
 
 export function useCampaignPlayback() {
   const path = usePathname();
@@ -32,63 +32,69 @@ export function useCampaignPlayback() {
     return () => clearInterval(timer);
   }, []);
   useEffect(() => {
-    const task = setTimeout(() => { if (identity.current !== buyerId) {
-      identity.current = buyerId;
-      shown.current = false;
-      setSlot(null);
-      setAfter(Date.now() + 500);
-    } }, 0);
+    const task = setTimeout(() => {
+      if(identity.current !== buyerId) {
+        identity.current = buyerId;
+        shown.current = false;
+        setSlot(null);
+        setAfter(Date.now() + 500);
+      }
+    }, 0);
     return () => clearTimeout(task);
   }, [buyerId]);
   useEffect(() => {
     const task = setTimeout(() => {
-    if (slot && (!enabled || !campaignIsActive(slot.campaign, now) || (slot.placement === "modal" && path !== "/home"))) {
-      if (slot.placement === "mini" && shown.current) state.finish(slot, buyerId, "timeout", now);
-      shown.current = false;
-      setSlot(null);
-      setAfter(now + 500);
-      return;
-    }
-    if (slot || !enabled || now < after) return;
-    const sorted = [...data].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
-    const placements = path === "/home" ? ["modal", "mini"] as const : ["mini"] as const;
-    for (const placement of placements) {
-      if (placement === "mini" && now < state.miniAfter) continue;
-      const candidate = sorted.find((campaign) => !failed.current.has(`${campaign.id}:${placement}`)
-        && campaignActionValid(campaign.action)
-        && Boolean(campaign.artwork[placement === "mini" ? "mini" : "vi"])
-        && canDisplayCampaign(campaign, placement, { at: now, signedIn: buyer.signedIn,
-          purchasedShopIds: buyer.purchasedShopIds, dismissed: Boolean(state.dismissed[campaign.id]),
-          history: state.history[campaignHistoryKey(buyerId, campaign.id, placement)], modalShown: state.modalShown }));
-      if (candidate) { shown.current = false; setLoadedAt(0); setSlot({ campaign: candidate, placement }); break; }
-    }
+      if(slot && (!enabled || !campaignIsActive(slot.campaign, now) || (slot.placement === "modal" && path !== "/home"))) {
+        if(slot.placement === "mini" && shown.current) state.finish(slot, buyerId, "timeout", now);
+        shown.current = false;
+        setSlot(null);
+        setAfter(now + 500);
+        return;
+      }
+      if(slot || !enabled || now < after) return;
+      const sorted = [...data].sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
+      const placements = path === "/home" ? ["modal", "mini"] as const : ["mini"] as const;
+      for(const placement of placements) {
+        if(placement === "mini" && now < state.miniAfter) continue;
+        const candidate = sorted.find((campaign) => !failed.current.has(`${campaign.id}:${placement}`)
+          && campaignActionValid(campaign.action)
+          && Boolean(campaign.artwork[placement === "mini" ? "mini" : "vi"])
+          && canDisplayCampaign(campaign, placement, {
+            at: now, signedIn: buyer.signedIn,
+            purchasedShopIds: buyer.purchasedShopIds, dismissed: Boolean(state.dismissed[campaign.id]),
+            history: state.history[campaignHistoryKey(buyerId, campaign.id, placement)], modalShown: state.modalShown
+          }));
+        if(candidate) { shown.current = false; setLoadedAt(0); setSlot({ campaign: candidate, placement }); break; }
+      }
     }, 0);
     return () => clearTimeout(task);
   }, [after, buyer, buyerId, data, enabled, now, path, slot, state]);
   const imageLoaded = () => {
-    if (!slot || shown.current || !enabled) return;
+    if(!slot || shown.current || !enabled) return;
     shown.current = true;
     setLoadedAt(Date.now());
     state.markShown(slot, buyerId, Date.now());
   };
   const close = (kind: "click" | "dismiss" | "timeout") => {
-    if (!slot) return;
+    if(!slot) return;
     state.finish(slot, buyerId, kind, Date.now());
     shown.current = false;
     setSlot(null);
     setAfter(Date.now() + 500);
   };
   useEffect(() => {
-    if (!slot) return;
-    if (loadedAt && slot.placement === "modal") return;
+    if(!slot) return;
+    if(loadedAt && slot.placement === "modal") return;
     const timer = setTimeout(() => {
-      if (loadedAt) close("timeout");
+      if(loadedAt) close("timeout");
       else { failed.current.add(`${slot.campaign.id}:${slot.placement}`); setSlot(null); }
     }, loadedAt ? 12_000 : 15_000);
     return () => clearTimeout(timer);
     // Timer belongs to this slot, not to the 500 ms eligibility clock.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slot, loadedAt]);
-  return { slot: enabled ? slot : null, imageLoaded, close,
-    imageFailed: () => { if (slot) failed.current.add(`${slot.campaign.id}:${slot.placement}`); setSlot(null); } };
+  return {
+    slot: enabled ? slot : null, imageLoaded, close,
+    imageFailed: () => { if(slot) failed.current.add(`${slot.campaign.id}:${slot.placement}`); setSlot(null); }
+  };
 }

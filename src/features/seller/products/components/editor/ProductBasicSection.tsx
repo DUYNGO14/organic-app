@@ -1,14 +1,14 @@
 import { useController } from 'react-hook-form';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductSection } from '../shared/ProductSection';
-import { ProductFormInput } from '../fields/ProductFormInput';
-import { ProductDescriptionEditor } from '../fields/ProductDescriptionEditor';
-import { ProductCategoryPicker } from '../category/ProductCategoryPicker';
-import { ProductLookupField } from '../fields/ProductLookupField';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductSection } from '@/features/seller/products/components/shared/ProductSection';
+import { ProductFormInput } from '@/features/seller/products/components/fields/ProductFormInput';
+import { ProductDescriptionEditor } from '@/features/seller/products/components/fields/ProductDescriptionEditor';
+import { ProductCategoryPicker } from '@/features/seller/products/components/category/ProductCategoryPicker';
+import { ProductLookupField } from '@/features/seller/products/components/fields/ProductLookupField';
 import { Text, View } from 'react-native';
 import type { ReactNode } from 'react';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 export function ProductBasicSection({ children }: { children?: ReactNode }) {
   const { config } = useProductEditor();
   return <ProductSection path="basic" title="Thông tin cơ bản" subtitle="Giới thiệu rõ ràng để khách hàng dễ nhận biết sản phẩm.">

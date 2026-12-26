@@ -1,9 +1,9 @@
-import { useAppTranslation } from "@/localization/content";
-import type { HomeCategory } from "@/features/home/api/fixtures/home.data";
+import { HomeSectionHeading } from "@/features/home/components/HomeSectionHeading";
+import { type HomeCategory } from "@/fixtures/home/home.data";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
-import { Pressable, ScrollView, Text, View } from "react-native";
-import { HomeSectionHeading } from "./HomeSectionHeading";
+import { Pressable,ScrollView,Text,View } from "react-native";
 
 type CategorySectionProps = {
   categories: HomeCategory[];

@@ -1,6 +1,6 @@
 import { isAxiosError } from "axios";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import type { SellerApplication } from "../../application/schemas/seller-application.schema";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
 
 export class SellerValidationFailure extends Error {
   constructor(public issues: NonNullable<SellerApplication["review"]>["issues"]) {

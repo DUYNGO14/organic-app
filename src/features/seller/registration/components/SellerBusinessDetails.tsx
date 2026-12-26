@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { ControlledDateTimeInput, ControlledSelectInput, ControlledTextInput, FormField } from "@/components/common/FormInputs/index";
+import { ControlledDateTimeInput, ControlledSelectInput, ControlledTextInput, FormField } from "@/components/forms";
 import { useAppColors } from "@/hooks/use-app-colors";
 import * as DocumentPicker from "expo-document-picker";
 import { Image } from "expo-image";
@@ -8,10 +8,10 @@ import { FileText, Plus, X } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { useController, useWatch, type Control } from "react-hook-form";
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import type { SellerOnboardingConfig } from "../../contracts/seller-onboarding.schema";
-import { CERTIFICATE_MIME_TYPES, MAX_CERTIFICATE_BYTES, MAX_CERTIFICATE_FILES, validateBusinessCertificate } from "../utils/validate-business-certificate";
-import { DocumentGuide } from "./SellerRegistrationDetails";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import type { SellerOnboardingConfig } from "@/features/seller/contracts/seller-onboarding.schema";
+import { CERTIFICATE_MIME_TYPES, MAX_CERTIFICATE_BYTES, MAX_CERTIFICATE_FILES, validateBusinessCertificate } from "@/features/seller/registration/utils/validate-business-certificate";
+import { DocumentGuide } from "@/features/seller/registration/components/SellerRegistrationDetails";
 
 const companyTypes = [
   { value: "TNHH_MTV", label: "Công ty TNHH một thành viên" },
@@ -20,6 +20,8 @@ const companyTypes = [
   { value: "HOP_DANH", label: "Công ty hợp danh" },
   { value: "TU_NHAN", label: "Doanh nghiệp tư nhân" },
 ];
+
+const certificateTileStyle = StyleSheet.create({ tile: { width: "48%", aspectRatio: 1.2, minHeight: 112 } }).tile;
 
 type FieldName = keyof SellerRegistrationValues;
 type Props = {
@@ -126,7 +128,7 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
           {certificates.map((file, index) => (
             <View
               key={`${file.mediaId ?? file.uri}-${index}`}
-              style={{ width: "31%", aspectRatio: 1 }}
+              style={certificateTileStyle}
               className="relative overflow-hidden rounded-lg border border-border bg-surface"
               accessibilityLabel={!file.uri ? `${localizeContent("uiText.savedFile", "Tệp đã lưu:")} ${file.name}` : file.mimeType === "application/pdf" ? `${localizeContent("uiText.pdfFile", "Tệp PDF:")} ${file.name}` : `${localizeContent("uiText.image", "Ảnh:")} ${file.name}`}
             >
@@ -158,11 +160,15 @@ export function SellerBusinessDetails({ control, business, config, onFieldPositi
               accessibilityLabel={localizeContent("uiText.uploadAnotherBusinessRegistrationCertificate", "Tải thêm giấy chứng nhận đăng ký kinh doanh")}
               accessibilityHint={certificateState.error?.message ?? pickError ?? undefined}
               onPress={() => void chooseCertificates()}
-              style={{ width: "31%", aspectRatio: 1 }}
-              className="items-center justify-center gap-1 rounded-lg border border-dashed border-primary bg-surface px-1 active:bg-surface-soft"
+              style={certificateTileStyle}
+              className="items-center justify-center gap-1 rounded-lg border border-dashed border-primary bg-surface px-2 active:bg-surface-soft"
             >
               <Plus color={colors.primary} size={24} />
-              <Text className="text-center font-vietnam text-label-md text-primary">{localizeContent("\n                Tải lên (")}{certificates.length}/{MAX_CERTIFICATE_FILES})
+              <Text numberOfLines={1} className="text-center font-vietnam text-label-md text-primary">
+                {localizeContent("uiText.chooseFiles", "Chọn tệp")}
+              </Text>
+              <Text className="text-center font-vietnam text-label-sm text-muted">
+                {certificates.length}/{MAX_CERTIFICATE_FILES}
               </Text>
             </Pressable>
           ) : null}

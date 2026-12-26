@@ -12,7 +12,7 @@ import {
   getVoucherReminderPermission,
   requestVoucherReminderPermission,
   scheduleVoucherReminder,
-} from "../services/voucher-reminder.service";
+} from "@/features/vouchers/services/voucher-reminder.service";
 
 type Permission = Awaited<ReturnType<typeof getVoucherReminderPermission>>;
 

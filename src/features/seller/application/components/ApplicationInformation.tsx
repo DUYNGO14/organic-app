@@ -2,9 +2,9 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import { localizeContent } from "@/localization/content";
 import { ContactRound, IdCard, Store } from "lucide-react-native";
 import { Text, View } from "react-native";
-import type { SellerApplication } from "../schemas/seller-application.schema";
-import { ApplicationInfoRow as Row } from "./ApplicationInfoRow";
-import { sellerDate } from "../utils/seller-presentation";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import { ApplicationInfoRow as Row } from "@/features/seller/application/components/ApplicationInfoRow";
+import { sellerDate } from "@/features/seller/shared/utils/seller-presentation";
 
 function InformationCard({ title, icon: Icon, children }: {
   title: string; icon: typeof Store; children: React.ReactNode;

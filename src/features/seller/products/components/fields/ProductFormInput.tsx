@@ -1,13 +1,13 @@
 import { useController, type FieldPath } from 'react-hook-form';
 import { Input } from '@/components/common';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductNumericInput } from './ProductNumericInput';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductNumericInput } from '@/features/seller/products/components/fields/ProductNumericInput';
 import { Text, View } from 'react-native';
 import { useContext } from 'react';
-import { SheetTextInput } from '@/components/common/Input/SheetTextInput';
-import { ProductSkuInputContext } from '../../contexts/product-sku-input-context';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import { SheetTextInput } from '@/components/forms/Input/SheetTextInput';
+import { ProductSkuInputContext } from '@/features/seller/products/contexts/product-sku-input-context';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 export function ProductFormInput({ name, label, numeric, multiline, maxLength, suffix, placeholder }: { name: FieldPath<ProductDraft>; label: string; numeric?: boolean; multiline?: boolean; maxLength?: number; suffix?: string; placeholder?: string }) {
   const { field, fieldState } = useController<ProductDraft>({ name });
   const { disabled } = useProductEditor();

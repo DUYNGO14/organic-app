@@ -1,16 +1,9 @@
-import { RouteBadge } from "./tab-badge";
-import { selectCartQuantity, useCartStore } from "@/features/cart";
+import { RouteBadge } from "@/components/layout/BottomBar/tab-badge";
+import { selectCartQuantity, useCartStore } from "@/features/cart/public";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import type { BottomTabBarProps as RouterTabBarProps } from "expo-router/js-tabs";
-import type { LucideIcon } from "lucide-react-native";
-import {
-  ClipboardList,
-  Home,
-  LayoutGrid,
-  ShoppingBag,
-  UserRound,
-} from "lucide-react-native";
+import { type LucideIcon, ClipboardList, Home, LayoutGrid, ShoppingBag, UserRound } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import Animated, {

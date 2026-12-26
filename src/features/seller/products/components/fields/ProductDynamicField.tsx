@@ -1,15 +1,15 @@
 import { Text, View } from 'react-native';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { Input, PrimaryBtn } from '@/components/common';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import type { ResolvedProductField } from '../../utils/product-fields';
-import { ProductChoiceField } from './ProductChoiceField';
-import { ProductMediaField } from './ProductMediaField';
-import { ProductNumericInput } from './ProductNumericInput';
-import { DateTimeInput, formatApiDate, SelectInput } from '@/components/common/FormInputs';
-import { parseProductDate } from '../../utils/product-date';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { productFieldError } from '../../utils/validate-product-field';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { ResolvedProductField } from '@/features/seller/products/utils/product-fields';
+import { ProductChoiceField } from '@/features/seller/products/components/fields/ProductChoiceField';
+import { ProductMediaField } from '@/features/seller/products/components/fields/ProductMediaField';
+import { ProductNumericInput } from '@/features/seller/products/components/fields/ProductNumericInput';
+import { DateTimeInput, formatApiDate, SelectInput } from '@/components/forms';
+import { parseProductDate } from '@/features/seller/products/utils/product-date';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { productFieldError } from '@/features/seller/products/utils/validate-product-field';
 export function ProductDynamicField({ row, section, compact = false }: { row: ResolvedProductField; section: 'attributes' | 'compliance'; compact?: boolean }) {
   const { control, getValues, setValue } = useFormContext<ProductDraft>();
   const values = useWatch({ control, name: section }), value = values.find(v => v.fieldId === row.fieldId)?.value;

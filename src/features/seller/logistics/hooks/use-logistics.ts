@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
-import { useAuthStore } from '@/features/auth';
+import { useAuthStore } from "@/features/auth/public";
 import { useDebounce } from '@/hooks/use-debounce';
-import { useSellerStatus } from '../../application/hooks/use-seller-status';
-import { sellerLogisticsApi } from '../api/seller-logistics.api';
-import { logisticsKeys } from './logistics.keys';
-import { shouldRetryLogistics } from '../utils/logistics-errors';
+import { useSellerStatus } from '@/features/seller/shared/hooks/use-seller-status';
+import { sellerLogisticsApi } from '@/features/seller/logistics/api/seller-logistics.api';
+import { logisticsKeys } from '@/features/seller/logistics/hooks/logistics.keys';
+import { shouldRetryLogistics } from '@/features/seller/logistics/utils/logistics-errors';
 
 export function useLogisticsAccess() {
   const userId = useAuthStore(state => state.session?.userId) ?? '';

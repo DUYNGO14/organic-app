@@ -1,50 +1,21 @@
-import { AppSheet, SheetFooter } from "@/components/common/BottomSheet";
+import { AppSheet,SheetFooter } from "@/components/common/BottomSheet";
 import { PrimaryBtn } from "@/components/common/Button";
-import { ConfirmModal } from "@/components/common/ConfirmModal";
-import { AppTextInput, DateTimeInput } from "@/components/common/FormInputs";
-import { useAvatarUpload } from "@/features/account/profile/hooks/use-avatar-upload";
-import { useAuthStore } from "@/features/auth";
-import { getMediaUploadErrorMessage } from "@/features/media";
-import { useAppColors } from "@/hooks/use-app-colors";
+import { ConfirmModal } from "@/components/feedback/ConfirmModal";
+import { AppTextInput } from "@/components/forms";
+import { ProfileAvatarPicker } from "@/features/account/profile/components/ProfileAvatarPicker";
+import { ProfileBirthDateField } from "@/features/account/profile/components/ProfileBirthDateField";
+import { ProfilePhotoOptions } from "@/features/account/profile/components/ProfilePhotoOptions";
+import { useProfileEdit } from "@/features/account/profile/hooks/use-profile-edit";
+import { genders } from "@/features/account/profile/utils/profile-form-options";
 import type { AuthSession } from "@/types/user";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Image } from "expo-image";
-import type { ImagePickerAsset } from "expo-image-picker";
 import {
-  Camera,
-  ChevronRight,
-  ImagePlus,
-  LockKeyhole,
-  UserRound,
+LockKeyhole,
+UserRound
 } from "lucide-react-native";
-import { useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { Linking, Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Controller } from "react-hook-form";
+import { Linking,Pressable,Text,View } from "react-native";
 import Toast from "react-native-toast-message";
-import { getUserAvatarUri } from "../api/fixtures/profile.data";
-import { pickAccountImage } from "../../shared/pick-account-image";
-import {
-  profileFormSchema,
-  type ProfileFormValues,
-} from "../schemas/profile.schema";
-import { latestAdultBirthDate, parseBirthDate } from "../../shared/utils/age-validation";
-import { validateAccountImage } from "../../shared/utils/validate-account-image";
-
-const genders = [
-  { value: "Nữ", label: "account.profileGenderFemale" },
-  { value: "Nam", label: "account.profileGenderMale" },
-  { value: "Khác", label: "account.profileGenderOther" },
-] as const;
-
-function formatBirthDate(date: Date) {
-  return [date.getDate(), date.getMonth() + 1, date.getFullYear()]
-    .map((part, index) => (index < 2 ? String(part).padStart(2, "0") : part))
-    .join("/");
-}
-
 export function ProfileEditSheet({
   session,
   onClose,
@@ -52,120 +23,8 @@ export function ProfileEditSheet({
   session: AuthSession;
   onClose: () => void;
 }) {
-  const { t, i18n } = useTranslation();
-  const colors = useAppColors();
-  const { bottom } = useSafeAreaInsets();
-  const setSession = useAuthStore((state) => state.setSession);
-  const avatarUpload = useAvatarUpload();
-  const form = useForm<ProfileFormValues>({
-    resolver: zodResolver(profileFormSchema),
-    mode: "onTouched",
-    reValidateMode: "onChange",
-    defaultValues: {
-      name: session.userData?.name ?? "",
-      phone: session.phone ?? "",
-      email: session.userData?.email ?? "",
-      birthDate:
-        typeof session.userData?.birthDate === "string"
-          ? session.userData.birthDate
-          : "",
-      gender:
-        genders.find((option) => option.value === session.userData?.gender)
-          ?.value ?? "",
-    },
-  });
-  const gender = useWatch({ control: form.control, name: "gender" });
-  const [showPhotoOptions, setShowPhotoOptions] = useState(false);
-  const [cameraSettingsVisible, setCameraSettingsVisible] = useState(false);
-  const [selectedAvatar, setSelectedAvatar] = useState<ImagePickerAsset | null>(
-    null,
-  );
-  const [avatarUri, setAvatarUri] = useState(
-    getUserAvatarUri(session.userData?.avatarUri),
-  );
-
-  async function selectAvatar(source: "camera" | "library") {
-    try {
-      const result = await pickAccountImage("avatar", source);
-      if (result.status === "permission-denied") {
-        if (result.canAskAgain) {
-          Toast.show({
-            type: "error",
-            text1: t("account.profileCameraPermissionDenied"),
-          });
-        } else {
-          setCameraSettingsVisible(true);
-        }
-        return;
-      }
-      if (result.status === "selected") {
-        const { asset } = result;
-        const validation = validateAccountImage(asset);
-        if (!validation.valid && validation.reason === "too-large") {
-          Toast.show({
-            type: "error",
-            text1: t("account.profileUploadFileTooLarge"),
-          });
-          return;
-        }
-        if (!validation.valid && validation.reason === "invalid-type") {
-          Toast.show({ type: "error", text1: t("account.profileUploadTypeInvalid") });
-          return;
-        }
-        if (!validation.valid) {
-          Toast.show({ type: "error", text1: t("account.profileImageSizeUnavailable") });
-          return;
-        }
-
-        setSelectedAvatar({ ...asset, mimeType: validation.mimeType });
-        setAvatarUri(asset.uri);
-        setShowPhotoOptions(false);
-      }
-    } catch {
-      Toast.show({
-        type: "error",
-        text1: t("account.profilePhotoPickerFailed"),
-      });
-    }
-  }
-
-  function finishSave(
-    values: ProfileFormValues,
-    savedAvatarUri: string | undefined,
-  ) {
-    setSession({
-      ...session,
-      phone: values.phone,
-      userData: {
-        ...session.userData,
-        name: values.name,
-        email: values.email || undefined,
-        avatarUri: savedAvatarUri,
-        birthDate: values.birthDate || undefined,
-        gender: values.gender || undefined,
-      },
-    });
-    Toast.show({ type: "success", text1: t("account.profileSaveSuccess") });
-    onClose();
-  }
-
-  function submitProfile(values: ProfileFormValues) {
-    if (!selectedAvatar) {
-      finishSave(values, avatarUri);
-      return;
-    }
-
-    avatarUpload.mutate(selectedAvatar, {
-      onSuccess: (uploadedAvatarUri) => finishSave(values, uploadedAvatarUri),
-      onError: (error) =>
-        Toast.show({
-          type: "error",
-          text1: t("account.profileUploadFailed"),
-          text2: getMediaUploadErrorMessage(error, t("account.profileUploadFallback")),
-        }),
-    });
-  }
-
+  const model = useProfileEdit({ session, onClose });
+  const { t, bottom, colors, form, gender, avatarUpload, submitProfile, cameraSettingsVisible, setCameraSettingsVisible } = model;
   return (
     <>
       <AppSheet
@@ -186,69 +45,8 @@ export function ProfileEditSheet({
           }}
         >
           <View className="w-full max-w-lg gap-3">
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("account.profileChangeAvatar")}
-              onPress={() => setShowPhotoOptions((show) => !show)}
-              className="w-full items-center gap-1 pb-1"
-            >
-              <View className="relative h-20 w-20 items-center justify-center rounded-full border-2 border-secondary">
-                <View className="h-[68px] w-[68px] items-center justify-center overflow-hidden rounded-full bg-surface-container">
-                  {avatarUri ? (
-                    <Image
-                      key={avatarUri}
-                      source={{ uri: avatarUri }}
-                      contentFit="cover"
-                      style={{ width: "100%", height: "100%" }}
-                    />
-                  ) : (
-                    <UserRound size={30} color={colors.primary} />
-                  )}
-                </View>
-                <View className="absolute bottom-0 right-0 h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-primary">
-                  <Camera color={colors.onPrimary} size={14} />
-                </View>
-              </View>
-              <Text className="font-vietnam text-body-sm text-muted">
-                {t("account.profileAvatarTapHint")}
-              </Text>
-            </Pressable>
-            {showPhotoOptions ? (
-              <View className="gap-2 rounded-lg bg-surface-soft p-3">
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => void selectAvatar("camera")}
-                  className="min-h-12 flex-row items-center gap-3 rounded-lg bg-surface px-3"
-                >
-                  <Camera color={colors.primary} size={19} />
-                  <View className="flex-1">
-                    <Text className="font-vietnam text-label-md text-ink">
-                      {t("account.profileTakePhoto")}
-                    </Text>
-                    <Text className="font-vietnam text-body-sm text-muted">
-                      {t("account.profileUseCamera")}
-                    </Text>
-                  </View>
-                  <ChevronRight color={colors.muted} size={18} />
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => void selectAvatar("library")}
-                  className="min-h-12 flex-row items-center gap-3 rounded-lg bg-surface px-3"
-                >
-                  <ImagePlus color={colors.primary} size={19} />
-                  <View className="flex-1">
-                    <Text className="font-vietnam text-label-md text-ink">
-                      {t("account.profileChooseLibrary")}
-                    </Text>
-                    <Text className="font-vietnam text-body-sm text-muted">
-                      {t("account.profileChooseExistingPhoto")}
-                    </Text>
-                  </View>
-                  <ChevronRight color={colors.muted} size={18} />
-                </Pressable>
-              </View>
-            ) : null}
+            <ProfileAvatarPicker model={model} />
+            <ProfilePhotoOptions model={model} />
             <Controller
               control={form.control}
               name="name"
@@ -314,36 +112,7 @@ export function ProfileEditSheet({
                 />
               )}
             />
-            <Controller
-              control={form.control}
-              name="birthDate"
-              render={({ field, fieldState }) => (
-                <DateTimeInput
-                  ref={field.ref}
-                  label={t("account.profileBirthDate")}
-                  helperText={t("account.profileBirthDateAgeHint")}
-                  placeholder={t("account.profileChooseBirthDate")}
-                  pickerTitle={t("account.profileChooseBirthDate")}
-                  confirmLabel={t("account.profileDatePickerDone")}
-                  cancelLabel={t("common.cancel")}
-                  pickerLocale={
-                    i18n.resolvedLanguage === "en" ? "en-US" : "vi-VN"
-                  }
-                  accessibilityLabel={t("account.profileChooseBirthDate")}
-                  value={parseBirthDate(field.value)}
-                  onChange={(date) =>
-                    field.onChange(date ? formatBirthDate(date) : "")
-                  }
-                  onBlur={field.onBlur}
-                  error={
-                    fieldState.error?.message
-                      ? t(fieldState.error.message)
-                      : undefined
-                  }
-                  maximumDate={latestAdultBirthDate()}
-                />
-              )}
-            />
+            <ProfileBirthDateField model={model} />
             <View className="gap-2">
               <Text className="font-vietnam text-label-md text-ink">
                 {t("account.profileGender")}

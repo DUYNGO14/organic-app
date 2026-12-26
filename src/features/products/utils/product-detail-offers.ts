@@ -1,6 +1,6 @@
 import type { PackageOption, Product } from "@/types/product";
-import { toProductCardModel } from "@/utils/product-card-model";
-import { canCompareProductPrice, promotionIsActive, selectProductPromotions } from "@/utils/product-card-promotions";
+import { toProductCardModel } from "@/utils/products/product-card-model";
+import { canCompareProductPrice, promotionIsActive, selectProductPromotions } from "@/utils/promotions/product-card-promotions";
 
 /** A detail price always belongs to the selected SKU, including its own comparison price. */
 export function getProductDetailOffers(product: Product, pack: PackageOption, now: number) {

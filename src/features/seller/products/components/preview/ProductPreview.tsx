@@ -4,9 +4,9 @@ import { useFormContext } from 'react-hook-form';
 import { IconButton, PrimaryBtn } from '@/components/common';
 import { ArrowLeft } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { ProductPreviewContent } from './ProductPreviewContent';
-import { useProductEditor } from '../../contexts/product-editor-context';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { ProductPreviewContent } from '@/features/seller/products/components/preview/ProductPreviewContent';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
 
 export function ProductPreview({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const form = useFormContext<ProductDraft>();

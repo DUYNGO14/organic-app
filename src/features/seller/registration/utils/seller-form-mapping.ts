@@ -1,8 +1,8 @@
 import { format, parseISO, isValid } from "date-fns";
-import type { SellerApplication } from "../../application/schemas/seller-application.schema";
-import type { SaveSellerLegal } from "../../application/schemas/seller-application-requests.schema";
-import { emptySellerRegistrationForm } from "../schemas/seller-registration.defaults";
-import type { SellerRegistrationValues as Values } from "../schemas/seller-registration.schema";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import type { SaveSellerLegal } from "@/features/seller/contracts/seller-application-requests.schema";
+import { emptySellerRegistrationForm } from "@/features/seller/registration/schemas/seller-registration.defaults";
+import type { SellerRegistrationValues as Values } from "@/features/seller/registration/schemas/seller-registration.schema";
 
 export const legalTypes = { "Cá nhân": "INDIVIDUAL", "Hộ kinh doanh": "HOUSEHOLD", "Doanh nghiệp": "BUSINESS" } as const;
 export const enterpriseTypes = { TNHH_MTV: "LLC_SINGLE_MEMBER", TNHH_2TV: "LLC_MULTI_MEMBER", CO_PHAN: "JOINT_STOCK", HOP_DANH: "PARTNERSHIP", TU_NHAN: "PRIVATE_ENTERPRISE", OTHER: "OTHER" } as const;

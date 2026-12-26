@@ -1,7 +1,7 @@
 import { MapPin, ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { formatDeliveryAddress, type DeliveryAddress } from "../store/cart.store";
+import { formatDeliveryAddress, type DeliveryAddress } from "@/features/cart/store/cart.store";
 
 export function CartAddressStrip({ address, onEdit }: { address: DeliveryAddress | null; onEdit: () => void }) {
   const colors = useAppColors();

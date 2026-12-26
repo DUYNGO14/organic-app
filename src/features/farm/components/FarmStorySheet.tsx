@@ -1,8 +1,9 @@
-import { useAppTranslation } from "@/localization/content";
-import { AppSheet, type AppSheetHandle } from "@/components/common/BottomSheet";
 import { IconButton, PrimaryBtn } from "@/components/common";
-import { catalogProducts } from "@/features/products/api/fixtures/catalog.data";
+import { AppSheet, type AppSheetHandle } from "@/components/common/BottomSheet";
+import { type FarmStory } from "@/fixtures/farm/farm.data";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Image } from "expo-image";
 import { router } from "expo-router";
@@ -10,7 +11,6 @@ import { X } from "lucide-react-native";
 import { useCallback, useMemo, useRef } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { FarmStory } from "../api/fixtures/farm.data";
 
 const snapPoints = ["94%"];
 
@@ -35,7 +35,7 @@ export function FarmStorySheet({
 
   const openProduct = useCallback(
     (productId: string) => {
-      if (pendingProductId.current !== null) return;
+      if(pendingProductId.current !== null) return;
       pendingProductId.current = productId;
       dismiss();
     },
@@ -46,7 +46,7 @@ export function FarmStorySheet({
     const productId = pendingProductId.current;
     pendingProductId.current = null;
     onClose();
-    if (productId) {
+    if(productId) {
       router.push({
         pathname: "/(product)/product/[productId]",
         params: { productId },

@@ -1,6 +1,6 @@
 import { ZodError } from 'zod';
 import { getApiErrorCode } from '@/lib/api-error';
-import { getSellerErrorMessage } from '../../seller-errors';
+import { getSellerErrorMessage } from '@/features/seller/shared/utils/seller-errors';
 import { isAxiosError } from 'axios';
 
 export function logisticsErrorCode(error: unknown) {

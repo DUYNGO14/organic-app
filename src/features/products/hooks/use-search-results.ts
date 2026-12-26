@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { emptyProductFilters, type ProductFilters } from "@/features/products/product-filters";
+import { selectSearchResults, type SearchSort } from "@/features/products/utils/search-results";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
 import { usePromotionTime } from "@/hooks/use-promotion-time";
-import { catalogProducts } from "../api/fixtures/catalog.data";
-import { emptyProductFilters, type ProductFilters } from "../product-filters";
-import { selectSearchResults, type SearchSort } from "../utils/search-results";
+import { useMemo, useState } from "react";
 
 export function useSearchResults(query: string, shopId?: string, categoryId?: string) {
   const now = usePromotionTime();
@@ -12,8 +12,10 @@ export function useSearchResults(query: string, shopId?: string, categoryId?: st
   const [filterOpen, setFilterOpen] = useState(false);
   const products = useMemo(() => selectSearchResults(catalogProducts, query, filters, sort, quick, now, shopId), [query, filters, sort, quick, now, shopId]);
   function toggle(id: string) {
-    if (["VietGAP", "Organic"].includes(id)) setFilters((state) => ({ ...state,
-      certifications: state.certifications.includes(id) ? state.certifications.filter((value) => value !== id) : [...state.certifications, id] }));
+    if(["VietGAP", "Organic"].includes(id)) setFilters((state) => ({
+      ...state,
+      certifications: state.certifications.includes(id) ? state.certifications.filter((value) => value !== id) : [...state.certifications, id]
+    }));
     else setQuick((state) => state.includes(id) ? state.filter((value) => value !== id) : [...state, id]);
   }
   function reset() { setFilters(emptyProductFilters); setQuick([]); }

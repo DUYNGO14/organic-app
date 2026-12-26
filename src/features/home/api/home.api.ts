@@ -1,6 +1,8 @@
-import { catalogProducts, demoFlashSale, marketplaceCategories } from "@/features/products";
-import { toProductCardModel } from "@/utils/product-card-model";
-import { homeContentSchema, homeFeedSchema, type HomeFeedPage } from "../schemas/home.schema";
+import { homeContentSchema, homeFeedSchema, type HomeFeedPage } from "@/features/home/schemas/home.schema";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
+import { marketplaceCategories } from "@/fixtures/products/categories.data";
+import { demoFlashSale } from "@/fixtures/promotions/marketplace-promotions.data";
+import { toProductCardModel } from "@/utils/products/product-card-model";
 
 /** Demo adapter. Replace these loaders with API calls returning the same schemas. */
 export async function getHomeContent() {
@@ -17,7 +19,7 @@ export async function getHomeContent() {
 }
 
 export async function getHomeFeed(page = 1, limit = 8): Promise<HomeFeedPage> {
-  if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(limit) || limit < 1) {
+  if(!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(limit) || limit < 1) {
     throw new Error("Thông tin trang sản phẩm không hợp lệ.");
   }
   const start = (page - 1) * limit;

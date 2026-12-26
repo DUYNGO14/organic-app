@@ -1,5 +1,5 @@
-import type { ProductDraft, ProductSku } from '../schemas/product-draft.schema';
-import type { ResolvedProductField } from './product-fields';
+import type { ProductDraft, ProductSku } from '@/features/seller/products/schemas/product-draft.schema';
+import type { ResolvedProductField } from '@/features/seller/products/utils/product-fields';
 
 export function previewSkuPrice(sku?: ProductSku) {
   if (sku?.price == null || !Number.isFinite(sku.price)) return undefined;

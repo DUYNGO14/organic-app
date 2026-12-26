@@ -12,8 +12,8 @@ import Animated, {
     withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { LaunchBackdrop } from "./LaunchBackdrop";
-import { StartupTitle, startupTitle } from "./StartupTitle";
+import { LaunchBackdrop } from "@/components/layout/StartupSplash/LaunchBackdrop";
+import { StartupTitle, startupTitle } from "@/components/layout/StartupSplash/StartupTitle";
 
 const exitAnimation = FadeOut.duration(240).reduceMotion(ReduceMotion.System);
 const previewHoldMs = 2_000;

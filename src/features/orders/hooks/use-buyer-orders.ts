@@ -1,7 +1,7 @@
+import { useAuthStore } from "@/features/auth/public";
+import { useDemoOrderStore,type DemoOrder } from "@/features/marketplace/public";
+import { demoOrders,type CustomerOrder } from "@/fixtures/orders/orders.data";
 import { useMemo } from "react";
-import { useAuthStore } from "@/features/auth";
-import { useDemoOrderStore, type DemoOrder } from "@/features/marketplace";
-import { demoOrders, type CustomerOrder } from "../api/fixtures/orders.data";
 
 function toCustomerOrder(order: DemoOrder): CustomerOrder {
   const created = new Date(order.createdAt);

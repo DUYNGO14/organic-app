@@ -4,10 +4,10 @@ import { useFormContext } from 'react-hook-form';
 import { CalendarClock, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { Checkbox, ConfirmModal, DateTimeInput, PrimaryBtn } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { fulfillmentFormSchema, type FulfillmentForm } from '../schemas/logistics-form.schema';
-import type { WorkingHour } from '../schemas/warehouse.schema';
-import { dateToTime, dayOrder, timeToDate } from '../utils/logistics-display';
-import { applyScheduleToDays, schedulePresets } from '../utils/warehouse-schedule';
+import { fulfillmentFormSchema, type FulfillmentForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import type { WorkingHour } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { dateToTime, dayOrder, timeToDate } from '@/features/seller/logistics/utils/logistics-display';
+import { applyScheduleToDays, schedulePresets } from '@/features/seller/logistics/utils/warehouse-schedule';
 
 export function WarehouseScheduleQuickSetup({ disabled, onDraftChange }: { disabled: boolean; onDraftChange: (dirty: boolean) => void }) {
   const form = useFormContext<FulfillmentForm>(), colors = useAppColors();

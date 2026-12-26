@@ -1,10 +1,10 @@
-import { useAuthStore } from "@/features/auth";
+import { useAuthStore } from "@/features/auth/public";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { sellerProductsApi, type ProductListParams } from "../api/seller-products.api";
-import { sellerProductKeys } from "./seller-products.keys";
-import type { SellerProduct } from "../schemas/seller-product.schema";
+import { sellerProductsApi, type ProductListParams } from "@/features/seller/products/api/seller-products.api";
+import { sellerProductKeys } from "@/features/seller/shared/query-keys/seller-products.keys";
+import type { SellerProduct } from "@/features/seller/products/schemas/seller-product.schema";
 import { useRef } from 'react';
-import { newProductId } from '../utils/product-draft';
+import { newProductId } from '@/features/seller/products/utils/product-draft';
 import Toast from 'react-native-toast-message';
 
 const successMessages: Record<string, string> = {

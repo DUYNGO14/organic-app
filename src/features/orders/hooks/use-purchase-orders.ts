@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { useBuyerOrders } from "./use-buyer-orders";
-import { filterPurchaseOrders, purchaseFilters, type PurchaseFilter } from "../utils/purchase-orders";
+import { useBuyerOrders } from "@/features/orders/hooks/use-buyer-orders";
+import { filterPurchaseOrders, purchaseFilters, type PurchaseFilter } from "@/features/orders/utils/purchase-orders";
 
 export function usePurchaseOrders(initialFilter: PurchaseFilter = "all") {
   const orders = useBuyerOrders();

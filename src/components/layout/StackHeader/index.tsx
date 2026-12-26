@@ -1,4 +1,4 @@
-import { HeaderContext, type HeaderContextProps } from "../AppHeader/HeaderContext";
+import { HeaderContext, type HeaderContextProps } from "@/components/layout/AppHeader/HeaderContext";
 
 export type StackHeaderProps = HeaderContextProps;
 

@@ -1,11 +1,11 @@
-import { requestSignIn } from "@/features/auth";
+import { requestSignIn } from "@/features/auth/public";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import type { HomeContent } from "../schemas/home.schema";
+import type { HomeContent } from "@/features/home/schemas/home.schema";
 
 export function HomeCampaignSlide({ banner, width }: { banner: HomeContent["banners"][number]; width: number }) {
   const colors = useAppColors();

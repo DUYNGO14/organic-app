@@ -1,7 +1,7 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StackHeader } from "@/components/layout";
 import { useLocalSearchParams } from "expo-router";
-import { BuyerProductList } from "../components/product-list/BuyerProductList";
+import { BuyerProductList } from "@/features/products/components/product-list/BuyerProductList";
 
 export function BuyerCatalogScreen() {
   const { categoryId, collection } = useLocalSearchParams<{ categoryId?: string; collection?: string }>();

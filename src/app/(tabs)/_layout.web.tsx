@@ -1,5 +1,5 @@
 import { BottomTabBar, type BottomTabBarProps } from "@/components/layout";
-import { MainTabsShell } from "@/components/layout/MainTabsShell";
+import { MainTabsShell } from "@/components/layout/navigation/MainTabsShell";
 import { Tabs } from "expo-router/js-tabs";
 
 function renderBottomTabBar(props: BottomTabBarProps) {

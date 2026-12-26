@@ -1,3 +1,3 @@
-export { ErrorStateScreen } from "./components/ErrorStateScreen";
-export { NotFoundScreen } from "./screens/NotFoundScreen";
-export { ServerErrorScreen } from "./screens/ServerErrorScreen";
+export { ErrorStateScreen } from "@/features/errors/components/ErrorStateScreen";
+export { NotFoundScreen } from "@/features/errors/screens/NotFoundScreen";
+export { ServerErrorScreen } from "@/features/errors/screens/ServerErrorScreen";

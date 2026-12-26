@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { router, usePreventRemove } from "expo-router";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import { sellerStepFields } from "../utils/seller-step-fields";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import { sellerStepFields } from "@/features/seller/registration/utils/seller-step-fields";
 
 export function useSellerExit({ getValues, busy, hasApplication, hasLocalFiles, completed }: {
   getValues: () => SellerRegistrationValues; busy: boolean;

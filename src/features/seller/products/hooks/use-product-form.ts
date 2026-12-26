@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { productDraftSchema, type ProductDraft } from '../schemas/product-draft.schema';
-import type { SellerProduct, SellerProductFormSchema } from '../schemas/seller-product.schema';
-import { draftFromProduct, newProductDraft } from '../utils/product-draft';
-import { applyProductFormSchema } from '../utils/product-fields';
-import { useSellerProductSchema } from './use-seller-products';
+import { productDraftSchema, type ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProduct, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { draftFromProduct, newProductDraft } from '@/features/seller/products/utils/product-draft';
+import { applyProductFormSchema } from '@/features/seller/products/utils/product-fields';
+import { useSellerProductSchema } from '@/features/seller/products/hooks/use-seller-products';
 export function useProductForm(product?: SellerProduct, categoryId?: string) {
   const form = useForm<ProductDraft>({ mode: 'onChange', shouldUnregister: false, resolver: zodResolver(productDraftSchema), defaultValues: product ? draftFromProduct(product) : newProductDraft(categoryId) });
   const selected = useWatch({ control: form.control, name: 'categoryId' });

@@ -5,7 +5,7 @@ import { ArrowLeft, Headset } from "lucide-react-native";
 import { router } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ErrorIllustration } from "./ErrorIllustration";
+import { ErrorIllustration } from "@/features/errors/components/ErrorIllustration";
 
 type ErrorStateScreenProps = {
   variant: "not-found" | "server";

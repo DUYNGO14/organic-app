@@ -1,5 +1,5 @@
 import { isAxiosError } from 'axios';
-import { productIssueSchema } from '../schemas/product-draft.schema';
+import { productIssueSchema } from '@/features/seller/products/schemas/product-draft.schema';
 export function productError(error: unknown) {
   const body: unknown = isAxiosError(error) ? error.response?.data : undefined;
   const record = (v: unknown): Record<string, unknown> => v && typeof v === 'object' ? v as Record<string, unknown> : {};

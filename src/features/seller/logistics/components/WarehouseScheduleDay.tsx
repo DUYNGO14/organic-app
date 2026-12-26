@@ -3,9 +3,9 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react-native';
 import { DateTimeInput, IconButton } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { FulfillmentForm } from '../schemas/logistics-form.schema';
-import { dateToTime, timeToDate, weekDays } from '../utils/logistics-display';
-import { dailyScheduleLabel } from '../utils/warehouse-schedule';
+import type { FulfillmentForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import { dateToTime, timeToDate, weekDays } from '@/features/seller/logistics/utils/logistics-display';
+import { dailyScheduleLabel } from '@/features/seller/logistics/utils/warehouse-schedule';
 
 export function WarehouseScheduleDay({ day, disabled, expanded, onExpand, onCopy }: {
   day: number; disabled: boolean; expanded: boolean; onExpand: () => void; onCopy: () => void;

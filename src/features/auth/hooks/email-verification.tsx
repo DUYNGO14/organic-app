@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type PropsWithChildren } from "react";
-import type { EmailOtp } from "../schemas/storefront-auth.schema";
+import type { EmailOtp } from "@/features/auth/schemas/storefront-auth.schema";
 
 export type PendingEmailVerification = {
   email: string;

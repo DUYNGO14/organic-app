@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { logisticsErrorCode } from '../utils/logistics-errors';
-import { sellerProductKeys } from '../../products/hooks/seller-products.keys';
-import { sellerStatusKeys } from '../../application/hooks/seller-status.keys';
-import { sellerLogisticsApi } from '../api/seller-logistics.api';
-import type { Warehouse, WarehousePurpose } from '../schemas/warehouse.schema';
-import type { EstimateForm, FulfillmentForm, WarehouseForm } from '../schemas/logistics-form.schema';
-import type { ShippingChange, ShippingTemplate } from '../schemas/shipping.schema';
-import { logisticsKeys } from './logistics.keys';
-import { useLogisticsAccess } from './use-logistics';
+import { logisticsErrorCode } from '@/features/seller/logistics/utils/logistics-errors';
+import { sellerProductKeys } from '@/features/seller/shared/query-keys/seller-products.keys';
+import { sellerStatusKeys } from '@/features/seller/shared/query-keys/seller-status.keys';
+import { sellerLogisticsApi } from '@/features/seller/logistics/api/seller-logistics.api';
+import type { Warehouse, WarehousePurpose } from '@/features/seller/logistics/schemas/warehouse.schema';
+import type { EstimateForm, FulfillmentForm, WarehouseForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import type { ShippingChange, ShippingTemplate } from '@/features/seller/logistics/schemas/shipping.schema';
+import { logisticsKeys } from '@/features/seller/logistics/hooks/logistics.keys';
+import { useLogisticsAccess } from '@/features/seller/logistics/hooks/use-logistics';
 
 export function useWarehouseMutation() {
   const client = useQueryClient(), { userId, active } = useLogisticsAccess();

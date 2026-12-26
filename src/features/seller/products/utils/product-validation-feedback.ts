@@ -1,4 +1,4 @@
-import type { ProductDraft, ProductIssue } from '../schemas/product-draft.schema';
+import type { ProductDraft, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
 
 function issueValue(draft: ProductDraft, path: string) {
   const [root, fieldId, ...rest] = path.split('.');

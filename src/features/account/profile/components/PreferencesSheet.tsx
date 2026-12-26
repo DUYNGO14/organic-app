@@ -8,9 +8,9 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { LanguageOptions, languageNames } from "../../../../components/common/LanguageToggle";
-import { ProfileMenuRow } from "./ProfileMenuRow";
-import { ThemeOptions } from "./ThemeToggle";
+import { LanguageOptions, languageNames } from "@/components/common/LanguageToggle";
+import { ProfileMenuRow } from "@/features/account/profile/components/ProfileMenuRow";
+import { ThemeOptions } from "@/features/account/profile/components/ThemeToggle";
 
 export function PreferencesSheet() {
   const { t, i18n } = useTranslation();

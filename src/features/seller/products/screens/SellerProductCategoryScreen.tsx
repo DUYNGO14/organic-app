@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StackHeader } from '@/components/layout';
-import { ProductCategoryBrowser } from '../components/category/ProductCategoryBrowser';
+import { ProductCategoryBrowser } from '@/features/seller/products/components/category/ProductCategoryBrowser';
 
 export default function SellerProductCategoryScreen() {
   return <SafeAreaView className="flex-1 bg-canvas" edges={['top', 'bottom']}>

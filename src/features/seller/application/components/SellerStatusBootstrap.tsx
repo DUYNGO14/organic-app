@@ -1,4 +1,4 @@
-import { useSellerStatus } from "../hooks/use-seller-status";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
 
 export function SellerStatusBootstrap() {
   useSellerStatus();

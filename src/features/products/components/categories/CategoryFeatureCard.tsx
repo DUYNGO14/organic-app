@@ -3,9 +3,9 @@ import { router } from "expo-router";
 import { ArrowRight, Sprout } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { CategoryDiscoveryItem } from "../../hooks/use-category-discovery";
-import { categoryGroupParams } from "../../utils/category-discovery";
-import { SearchPhoto } from "../search/SearchPhoto";
+import type { CategoryDiscoveryItem } from "@/features/products/hooks/use-category-discovery";
+import { categoryGroupParams } from "@/features/products/utils/category-discovery";
+import { SearchPhoto } from "@/features/products/components/search/SearchPhoto";
 
 export function CategoryFeatureCard({ group, height = 144, compact = false, cta = false }: {
   group: CategoryDiscoveryItem; height?: number; compact?: boolean; cta?: boolean;

@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native";
-import { SearchPhoto } from "../search/SearchPhoto";
+import { SearchPhoto } from "@/features/products/components/search/SearchPhoto";
 
 export function CategoryQuickItem({ id, label, image, selected, onSelect }: {
   id: string; label: string; image: string; selected: boolean; onSelect: () => void;

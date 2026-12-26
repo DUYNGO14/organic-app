@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { router } from "expo-router";
-import { notifications, useNotificationStore, type AppNotification } from "../store/notifications.store";
-import { filterNotifications, type NotificationFilter } from "../utils/notification-filters";
+import { notifications, useNotificationStore, type AppNotification } from "@/features/notifications/store/notifications.store";
+import { filterNotifications, type NotificationFilter } from "@/features/notifications/utils/notification-filters";
 
 export function useNotificationFeed() {
   const [filter, setFilter] = useState<NotificationFilter>("all");

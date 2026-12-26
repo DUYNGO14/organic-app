@@ -1,5 +1,5 @@
-import type { ProductDraft } from '../schemas/product-draft.schema';
-import type { SellerProductFormSchema } from '../schemas/seller-product.schema';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
 export type ResolvedProductField = SellerProductFormSchema['fields'][number];
 export function productChoices(field: ResolvedProductField['field']) {
   const options = field.options.map(o => ({ key: o.id, label: o.label, value: o.id }));

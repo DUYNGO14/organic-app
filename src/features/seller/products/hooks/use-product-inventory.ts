@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { sellerProductsApi } from '../api/seller-products.api';
+import { sellerProductsApi } from '@/features/seller/products/api/seller-products.api';
 import Toast from 'react-native-toast-message';
 
 type InventoryUpdate = {

@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { View } from "react-native";
-import { CommerceFilteredIllustration } from "./CommerceFilteredIllustration";
+import { CommerceFilteredIllustration } from "@/components/feedback/CommerceFilteredIllustration";
 
 const artwork = {
   cart: require("@/assets/images/empty/empty-cart.png"),

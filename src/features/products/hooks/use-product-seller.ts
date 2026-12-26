@@ -1,8 +1,8 @@
-import { marketplaceShops } from "@/constants/marketplace-shops";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
 import type { Product } from "@/types/product";
+import { productShopId } from "@/utils/products/purchasable-product";
 import { useMemo } from "react";
-import { catalogProducts } from "../api/fixtures/catalog.data";
-import { productShopId } from "../utils/purchasable-product";
 
 export function useProductSeller(product: Product) {
   const shopId = productShopId(product);

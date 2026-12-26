@@ -1,6 +1,6 @@
-import type { ShippingService, ShippingTemplate } from '../schemas/shipping.schema';
-import type { Warehouse } from '../schemas/warehouse.schema';
-import { isWarehouseAvailable } from './logistics-display';
+import type { ShippingService, ShippingTemplate } from '@/features/seller/logistics/schemas/shipping.schema';
+import type { Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { isWarehouseAvailable } from '@/features/seller/logistics/utils/logistics-display';
 
 export const formatVnd = (value: number) => `${value.toLocaleString('vi-VN')} đ`;
 export function shippingAvailability(warehouse: Warehouse, service: ShippingService) {

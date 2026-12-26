@@ -5,9 +5,9 @@ import {
   sellerApplicationOtpChallengeSchema, sendSellerApplicationOtpSchema,
   verifySellerApplicationOtpSchema,
   type SendSellerApplicationOtp, type VerifySellerApplicationOtp,
-} from "../schemas/seller-application-otp.schema";
-import { sellerApplicationSchema } from "../../application/schemas/seller-application.schema";
-import { sellerObjectIdSchema } from "../../contracts/seller-onboarding.schema";
+} from "@/features/seller/deferred/schemas/seller-application-otp.schema";
+import { sellerApplicationSchema } from "@/features/seller/contracts/seller-application.schema";
+import { sellerObjectIdSchema } from "@/features/seller/contracts/seller-onboarding.schema";
 
 const sessionConfig: AxiosRequestConfig & { requireSession: true } = { requireSession: true };
 const sendResponse = z.object({ success: z.literal(true), data: sellerApplicationOtpChallengeSchema });

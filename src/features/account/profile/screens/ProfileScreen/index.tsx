@@ -1,18 +1,19 @@
 import { ConfirmModal } from "@/components/common";
-import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
-import { useAuthStore, useSignOut } from "@/features/auth";
-import { useSellerStatus } from "@/features/seller";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/feedback/Skeleton/ScreenSkeleton";
+import { useAuthStore } from "@/features/auth/public";
+import { useSignOut } from "@/features/auth";
+import { useSellerStatus } from "@/features/seller/public";
 import { router } from "expo-router";
 import { LogOut } from "lucide-react-native";
 import { useState } from "react";
 import { Platform, Pressable, ScrollView, Text, View } from "react-native";
-import { PointHistorySheet } from "../../components/PointHistorySheet";
-import { ProfileEditSheet } from "../../components/ProfileEditSheet";
-import { ProfileIdentityCard } from "../../components/ProfileIdentityCard";
-import { ProfileOrderShortcuts } from "../../components/ProfileOrderShortcuts";
-import { ProfilePreferencesSection } from "../../components/ProfilePreferencesSection";
-import { ProfileQuickMenu } from "../../components/ProfileQuickMenu";
-import { ProfileSellerCard } from "../../components/ProfileSellerCard";
+import { PointHistorySheet } from "@/features/account/profile/components/PointHistorySheet";
+import { ProfileEditSheet } from "@/features/account/profile/components/ProfileEditSheet";
+import { ProfileIdentityCard } from "@/features/account/profile/components/ProfileIdentityCard";
+import { ProfileOrderShortcuts } from "@/features/account/profile/components/ProfileOrderShortcuts";
+import { ProfilePreferencesSection } from "@/features/account/profile/components/ProfilePreferencesSection";
+import { ProfileQuickMenu } from "@/features/account/profile/components/ProfileQuickMenu";
+import { ProfileSellerCard } from "@/features/account/profile/components/ProfileSellerCard";
 
 type Panel = "edit" | "history" | "logout" | null;
 

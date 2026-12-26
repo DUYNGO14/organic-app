@@ -1,6 +1,5 @@
-import type { ResolvedProductField } from './product-fields';
-import { normalizedLabel } from './product-draft';
-import { productChoices } from './product-fields';
+import { type ResolvedProductField, productChoices } from "@/features/seller/products/utils/product-fields";
+import { normalizedLabel } from '@/features/seller/products/utils/product-draft';
 export const emptyProductValue = (v: unknown) => v == null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length);
 export function productFieldError(value: unknown, row: ResolvedProductField, required = true, pending = 0): string | undefined {
   if (pending > 0 && ['IMAGE', 'FILE'].includes(row.field.dataType)) {

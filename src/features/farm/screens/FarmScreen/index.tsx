@@ -1,10 +1,18 @@
-import { useAppTranslation } from "@/localization/content";
-import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
 import { IconButton, PrimaryBtn, ScrollToTopButton } from "@/components/common";
-import { catalogProducts } from "@/features/products/api/fixtures/catalog.data";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/feedback/Skeleton/ScreenSkeleton";
+import {
+  FarmCommitments,
+  FarmJournal,
+  FarmOverview,
+  FarmRegions,
+} from "@/features/farm/components/FarmSections";
+import { FarmStorySheet } from "@/features/farm/components/FarmStorySheet";
+import { coldChain, greenhouse, type FarmDetail, type FarmStory } from "@/fixtures/farm/farm.data";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
 import { cn } from "@/lib/cn";
+import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import {
@@ -27,14 +35,6 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { coldChain, greenhouse, type FarmDetail, type FarmStory } from "../../api/fixtures/farm.data";
-import {
-  FarmCommitments,
-  FarmJournal,
-  FarmOverview,
-  FarmRegions,
-} from "../../components/FarmSections";
-import { FarmStorySheet } from "../../components/FarmStorySheet";
 
 type Section = "journal" | "regions";
 
@@ -86,7 +86,7 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
     ).catch(() => Alert.alert(t("farm.couldNotOpenMaps"), t("farm.pleaseTryAgain")));
   }
 
-  if (isLoading) return <ScreenSkeleton variant="farm" />;
+  if(isLoading) return <ScreenSkeleton variant="farm" />;
 
   return (
     <View className="flex-1 bg-canvas">
@@ -124,9 +124,9 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
                       : "bg-surface-container active:bg-surface-container-high",
                   )}
                   onPress={() => {
-                    if ("section" in shortcut) goToSection(shortcut.section);
+                    if("section" in shortcut) goToSection(shortcut.section);
                     else setDetail(shortcut.detail);
-                  }}
+                  } }
                 >
                   <Icon
                     color={selected ? colors.onPrimary : colors.primary}
@@ -147,14 +147,14 @@ export default function FarmScreen({ isLoading = false }: ScreenLoadingProps = {
           <View
             onLayout={(event) => {
               sectionOffsets.current.journal = event.nativeEvent.layout.y;
-            }}
+            } }
           >
             <FarmJournal onOpen={setStory} />
           </View>
           <View
             onLayout={(event) => {
               sectionOffsets.current.regions = event.nativeEvent.layout.y;
-            }}
+            } }
           >
             <FarmRegions onOpen={setDetail} />
           </View>

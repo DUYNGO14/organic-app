@@ -1,29 +1,27 @@
-import { useTranslation } from "react-i18next";
-import { localizeContent } from "@/localization/content";
 import { ScrollToTopButton } from "@/components/common";
 import { StackHeader } from "@/components/layout";
+import { VoucherCard } from "@/features/vouchers/components/VoucherCard";
+import { VoucherConditionsSheet } from "@/features/vouchers/components/VoucherConditionsSheet";
+import {
+  VoucherFilters,
+  type VoucherFilter,
+} from "@/features/vouchers/components/VoucherFilters";
+import { useVoucherNow } from "@/features/vouchers/hooks/use-voucher-now";
+import { useVoucherStore } from "@/features/vouchers/store/voucher.store";
+import { applyDemoVoucher } from "@/features/vouchers/utils/voucher.actions";
+import { demoVouchers } from "@/fixtures/promotions/vouchers.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
+import { localizeContent } from "@/localization/content";
+import { type DemoVoucher } from "@/types/voucher";
+import { getVoucherStatus } from "@/utils/promotions/voucher-status";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { Ticket } from "lucide-react-native";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  demoVouchers,
-  getVoucherStatus,
-  type DemoVoucher,
-} from "../api/fixtures/voucher.data";
-import { VoucherCard } from "../components/VoucherCard";
-import { VoucherConditionsSheet } from "../components/VoucherConditionsSheet";
-import {
-  VoucherFilters,
-  type VoucherFilter,
-} from "../components/VoucherFilters";
-import { useVoucherNow } from "../hooks/use-voucher-now";
-import { useVoucherStore } from "../store/voucher.store";
-import { applyDemoVoucher } from "../voucher.actions";
 
 export function VoucherWalletScreen() {
   useTranslation();

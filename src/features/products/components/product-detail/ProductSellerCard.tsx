@@ -1,9 +1,9 @@
 import type { Product } from "@/types/product";
 import { PrimaryBtn } from "@/components/common";
-import { useProductSeller } from "../../hooks/use-product-seller";
+import { useProductSeller } from "@/features/products/hooks/use-product-seller";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
-import { DetailCard } from "./DetailCard";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
 import { ProductVoucherLink } from "@/features/vouchers";
 
 export function ProductSellerCard({ product }: { product: Product }) {

@@ -1,18 +1,17 @@
-import { useAppTranslation } from "@/localization/content";
 import { PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout/StackHeader";
-import { useAuthStore } from "@/features/auth/auth.store";
-import { requestSignIn } from "@/features/auth/store/member-access";
+import { requestSignIn, useAuthStore } from "@/features/auth/public";
+import { getLegalAcceptances, getLegalAccount, getPrivacyRequests } from "@/features/legal/api/legal.service";
+import { PrivacyRequestSheet } from "@/features/legal/components/PrivacyRequestSheet";
+import { LEGAL_CONTACT_PLACEHOLDER, LEGAL_DRAFT_NOTICE, legalDocuments } from "@/fixtures/legal/legal.data";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
+import { type LegalAcceptance, type PrivacyRequest } from "@/types/legal";
 import { router } from "expo-router";
 import { ChevronRight, FileLock2, ShieldCheck } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
-import { ScrollView, Text, View, Pressable } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { LEGAL_CONTACT_PLACEHOLDER, LEGAL_DRAFT_NOTICE, legalDocuments } from "../api/fixtures/legal.data";
-import { getLegalAcceptances, getLegalAccount, getPrivacyRequests } from "../api/legal.service";
-import type { LegalAcceptance, PrivacyRequest } from "../api/legal.types";
-import { PrivacyRequestSheet } from "../components/PrivacyRequestSheet";
 
 export function LegalCenterScreen() {
   const { t, localize } = useAppTranslation();
@@ -23,9 +22,9 @@ export function LegalCenterScreen() {
   const [requestOpen, setRequestOpen] = useState(false);
 
   const refresh = useCallback(() => {
-    if (!account) return;
+    if(!account) return;
     void Promise.all([getLegalAcceptances(account), getPrivacyRequests(account)]).then(([nextAcceptances, nextRequests]) => {
-      if (getLegalAccount(useAuthStore.getState().session) !== account) return;
+      if(getLegalAccount(useAuthStore.getState().session) !== account) return;
       setAcceptances(nextAcceptances);
       setRequests(nextRequests);
     });
@@ -72,7 +71,7 @@ export function LegalCenterScreen() {
           <PrimaryBtn className="mt-4" fullWidth title={t("legal.submitADataRequest")} onPress={() => requestSignIn(() => setRequestOpen(true))} />
         </View>
       </ScrollView>
-      {account && requestOpen ? <PrivacyRequestSheet onClose={() => { setRequestOpen(false); refresh(); }} /> : null}
+      {account && requestOpen ? <PrivacyRequestSheet onClose={() => { setRequestOpen(false); refresh(); } } /> : null}
     </SafeAreaView>
   );
 }

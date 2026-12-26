@@ -1,2 +1,1 @@
-export { StoreLocatorSheet } from "./components/StoreLocatorSheet";
-export { demoStores } from "./api/fixtures/stores.data";
+export { StoreLocatorSheet } from "@/features/stores/components/StoreLocatorSheet";

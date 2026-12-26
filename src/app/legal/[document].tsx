@@ -1,4 +1,4 @@
-import { LegalDocumentScreen } from "@/features/legal/screens/LegalDocumentScreen";
+import { LegalDocumentScreen } from "@/features/legal";
 
 export default function LegalDocumentRoute() {
   return <LegalDocumentScreen />;

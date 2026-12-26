@@ -3,12 +3,12 @@ import { Text, View } from 'react-native';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Checkbox, ControlledSelectInput, PrimaryBtn } from '@/components/common';
-import { estimateFormSchema, type EstimateForm } from '../schemas/logistics-form.schema';
-import type { Warehouse } from '../schemas/warehouse.schema';
-import { useShippingEstimate } from '../hooks/use-logistics-mutations';
-import { formatEstimateTime, formatVnd } from '../utils/shipping-display';
-import { logisticsError } from '../utils/logistics-errors';
-import { LogisticsNumberField } from './LogisticsNumberField';
+import { estimateFormSchema, type EstimateForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import type { Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { useShippingEstimate } from '@/features/seller/logistics/hooks/use-logistics-mutations';
+import { formatEstimateTime, formatVnd } from '@/features/seller/logistics/utils/shipping-display';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
+import { LogisticsNumberField } from '@/features/seller/logistics/components/LogisticsNumberField';
 
 export function ShippingEstimateForm({ warehouse }: { warehouse: Warehouse }) {
   const form = useForm<EstimateForm>({ resolver: zodResolver(estimateFormSchema), defaultValues: { weightUnit: 'g', quantity: 1, codEnabled: false } });

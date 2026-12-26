@@ -1,8 +1,8 @@
+import { type ProductReview } from "@/fixtures/products/product-reviews.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
 import { Star } from "lucide-react-native";
 import { Text, View } from "react-native";
-import type { ProductReview } from "../../api/fixtures/product-reviews.data";
 
 export function ProductReviewItem({ review }: { review: ProductReview }) {
   const colors = useAppColors();

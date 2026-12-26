@@ -1,10 +1,10 @@
-import { useAppTranslation } from "@/localization/content";
-import type { ProductDetailSpec } from "@/features/products/api/fixtures/product-detail.data";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
 import type { AppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import { Drumstick, Leaf, MapPin } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { DetailCard } from "./DetailCard";
 
 const originMapImage = "https://lh3.googleusercontent.com/aida-public/AB6AXuBfJ0MOy9CiuHFVFVd6CXouohaphR4djLSFb99NK36YBQRktB8m2pewAaywCeDCyPO2KeDrAA-YOkgh6yMUoRizAsbzN4A9ZmjPW44aRmzkSXUTn3io_DiSESObha-yuObno--Kp85foHdRqFbIEQjHQjJDbf9BKX2dHEm8YHVuafyhVjFk4EbmW4H8_BrdyWe5tKCGCMmw0m5I7Xxm-k6d7KRpJtcAJmnbTOVcKL0";
 

@@ -9,8 +9,8 @@ import { isStrongPassword } from "@/features/auth/schemas/password-strength";
 import { Link } from "expo-router";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
-import { AuthPasswordInput } from "../components/AuthPasswordInput";
-import { AuthScreenLayout, AuthSubmitButton } from "../components/AuthScreenLayout";
+import { AuthPasswordInput } from "@/features/auth/components/AuthPasswordInput";
+import { AuthScreenLayout, AuthSubmitButton } from "@/features/auth/components/AuthScreenLayout";
 
 const resolver =
   createAuthFormResolver<ResetPasswordInput>(resetPasswordSchema);

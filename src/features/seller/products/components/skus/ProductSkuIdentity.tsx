@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
-import type { skuChoices } from '../../utils/product-sku-display';
-import { ProductThumbnail } from '../media/ProductThumbnail';
+import type { skuChoices } from '@/features/seller/products/utils/product-sku-display';
+import { ProductThumbnail } from '@/features/seller/products/components/media/ProductThumbnail';
 
 type ProductSkuIdentityProps = {
   index: number;

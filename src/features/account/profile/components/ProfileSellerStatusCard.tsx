@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { Clock3, Eye, PhoneCall, Store } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { SellerOnboardingStatus } from "@/features/seller";
+import { type SellerOnboardingStatus } from "@/features/seller/public";
 
 const applicationLabels: Record<string, string> = {
   APPROVED: "Đã duyệt",

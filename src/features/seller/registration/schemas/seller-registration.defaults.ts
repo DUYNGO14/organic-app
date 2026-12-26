@@ -1,4 +1,4 @@
-import type { SellerRegistrationValues } from "./seller-registration.schema";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
 
 export const emptySellerRegistrationForm: SellerRegistrationValues = {
   name: "",

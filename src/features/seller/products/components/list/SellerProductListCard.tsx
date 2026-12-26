@@ -3,11 +3,11 @@ import { Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Eye, Pencil } from 'lucide-react-native';
 import { PrimaryBtn } from '@/components/common';
-import { resolveMediaUrl } from '@/features/media';
+import { resolveMediaUrl } from "@/features/media";
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { SellerProductRow } from '../../schemas/seller-product.schema';
-import { sellerProductBadge, sellerProductPrice } from '../../utils/product-list';
-import { ProductThumbnail } from '../media/ProductThumbnail';
+import type { SellerProductRow } from '@/features/seller/products/schemas/seller-product.schema';
+import { sellerProductBadge, sellerProductPrice } from '@/features/seller/products/utils/product-list';
+import { ProductThumbnail } from '@/features/seller/products/components/media/ProductThumbnail';
 
 export const SellerProductListCard = memo(function SellerProductListCard({ product }: { product: SellerProductRow }) {
   const colors = useAppColors(), badge = sellerProductBadge(product);

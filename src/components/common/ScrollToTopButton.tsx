@@ -2,7 +2,7 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import { ArrowUp } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "react-native-reanimated";
-import { IconButton } from "./Button";
+import { IconButton } from "@/components/common/Button";
 
 export function ScrollToTopButton({
   onPress,

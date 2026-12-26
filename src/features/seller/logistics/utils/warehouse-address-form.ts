@@ -1,5 +1,5 @@
 import type { UseFormReturn } from 'react-hook-form';
-import type { WarehouseForm } from '../schemas/logistics-form.schema';
+import type { WarehouseForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
 
 type AddressForm = Pick<UseFormReturn<WarehouseForm>, 'setValue' | 'clearErrors' | 'getValues' | 'trigger'>;
 export function selectWarehouseProvince(form: AddressForm, code: string | null) {

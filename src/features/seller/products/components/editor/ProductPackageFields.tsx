@@ -1,10 +1,10 @@
 import { Text, View, useWindowDimensions } from 'react-native';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { SelectInput } from '@/components/common/FormInputs';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductFormInput } from '../fields/ProductFormInput';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import { SelectInput } from '@/components/forms';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductFormInput } from '@/features/seller/products/components/fields/ProductFormInput';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 
 export function ProductPackageFields() {
   const { control, setValue } = useFormContext<ProductDraft>();

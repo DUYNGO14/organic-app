@@ -1,4 +1,4 @@
-import type { SellerProductRow } from '../schemas/seller-product.schema';
+import type { SellerProductRow } from '@/features/seller/products/schemas/seller-product.schema';
 
 export function uniqueSellerProducts(pages: { items: SellerProductRow[] }[]) {
   const products = new Map<string, SellerProductRow>();

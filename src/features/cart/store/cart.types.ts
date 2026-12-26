@@ -1,4 +1,4 @@
-import type { DivisionMode } from "../api/address-divisions";
+import type { DivisionMode } from "@/features/cart/api/address-divisions";
 import type { PackageOption, Product } from "@/types/product";
 
 export type CartLine = { id: string; product: Product; pack: PackageOption; quantity: number; selected: boolean };

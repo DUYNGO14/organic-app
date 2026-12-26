@@ -1,12 +1,12 @@
-import { router } from "expo-router";
-import type { Product } from "@/types/product";
-import type { ProductDetailSpec } from "../../api/fixtures/product-detail.data";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { ProductNutritionCard } from "@/features/products/components/product-detail/ProductNutritionCard";
+import { ProductOriginCard } from "@/features/products/components/product-detail/ProductOriginCard";
+import { ProductTraceabilityCard } from "@/features/products/components/product-detail/ProductTraceabilityCard";
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
 import { useAppColors } from "@/hooks/use-app-colors";
+import type { Product } from "@/types/product";
+import { router } from "expo-router";
 import { Text, View } from "react-native";
-import { DetailCard } from "./DetailCard";
-import { ProductTraceabilityCard } from "./ProductTraceabilityCard";
-import { ProductNutritionCard } from "./ProductNutritionCard";
-import { ProductOriginCard } from "./ProductOriginCard";
 
 export function ProductAdditionalInfo({ product, spec }: { product: Product; spec: ProductDetailSpec }) {
   const colors = useAppColors();

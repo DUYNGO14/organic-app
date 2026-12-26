@@ -5,8 +5,8 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { PrimaryBtn } from '@/components/common';
 import { StackHeader } from '@/components/layout';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { useLogisticsAccess } from '../hooks/use-logistics';
-import { logisticsError, logisticsErrorCode } from '../utils/logistics-errors';
+import { useLogisticsAccess } from '@/features/seller/logistics/hooks/use-logistics';
+import { logisticsError, logisticsErrorCode } from '@/features/seller/logistics/utils/logistics-errors';
 import { router } from 'expo-router';
 
 type Props = {

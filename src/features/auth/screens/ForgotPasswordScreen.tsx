@@ -4,8 +4,8 @@ import { forgotPasswordSchema, type ForgotPasswordInput } from "@/features/auth/
 import { Link } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
-import { AuthEmailInput } from "../components/AuthEmailInput";
-import { AuthScreenLayout, AuthSubmitButton } from "../components/AuthScreenLayout";
+import { AuthEmailInput } from "@/features/auth/components/AuthEmailInput";
+import { AuthScreenLayout, AuthSubmitButton } from "@/features/auth/components/AuthScreenLayout";
 
 const resolver = createAuthFormResolver<ForgotPasswordInput>(forgotPasswordSchema);
 

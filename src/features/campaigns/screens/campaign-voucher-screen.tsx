@@ -1,9 +1,9 @@
 import { StackHeader } from "@/components/layout";
-import { demoVouchers } from "@/features/vouchers";
+import { CampaignVoucherCard } from "@/features/campaigns/components/CampaignVoucherCard";
+import { demoVouchers } from "@/fixtures/promotions/vouchers.data";
 import { router, useLocalSearchParams } from "expo-router";
 import { ScrollView, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { CampaignVoucherCard } from "../components/CampaignVoucherCard";
 
 export function CampaignVoucherScreen() {
   const { voucherId } = useLocalSearchParams<{ voucherId: string }>();

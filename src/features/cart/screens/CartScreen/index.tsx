@@ -1,19 +1,19 @@
-import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/feedback/Skeleton/ScreenSkeleton";
 import { BuyerList } from "@/components/product/BuyerList";
 import { router, useLocalSearchParams } from "expo-router";
-import { useDemoOrderStore } from "@/features/marketplace";
+import { useDemoOrderStore } from "@/features/marketplace/public";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { AddressBookBottomSheet } from "../../components/AddressBookBottomSheet";
-import { CartAddressStrip } from "../../components/CartAddressStrip";
-import { CartPurchaseBar } from "../../components/CartPurchaseBar";
-import { CartShopCard } from "../../components/CartShopCard";
-import { CartToolbar } from "../../components/CartToolbar";
-import { CartTotalsPanel } from "../../components/CartTotalsPanel";
-import { CartVoucherPanel } from "../../components/CartVoucherPanel";
-import { EmptyCart } from "../../components/EmptyCart";
-import { groupCartLines, type ShopCartGroupData } from "../../components/ShopCartGroup";
-import { useCartScreen } from "../../hooks/use-cart-screen";
+import { AddressBookBottomSheet } from "@/features/cart/components/AddressBookBottomSheet";
+import { CartAddressStrip } from "@/features/cart/components/CartAddressStrip";
+import { CartPurchaseBar } from "@/features/cart/components/CartPurchaseBar";
+import { CartShopCard } from "@/features/cart/components/CartShopCard";
+import { CartToolbar } from "@/features/cart/components/CartToolbar";
+import { CartTotalsPanel } from "@/features/cart/components/CartTotalsPanel";
+import { CartVoucherPanel } from "@/features/cart/components/CartVoucherPanel";
+import { EmptyCart } from "@/features/cart/components/EmptyCart";
+import { groupCartLines, type ShopCartGroupData } from "@/features/cart/components/ShopCartGroup";
+import { useCartScreen } from "@/features/cart/hooks/use-cart-screen";
 
 function renderShop({ item }: { item: ShopCartGroupData }) {
   return <CartShopCard group={item} />;

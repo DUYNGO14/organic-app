@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/features/auth/auth.store";
+import { useAuthStore } from "@/features/auth/public";
 import { Redirect } from "expo-router";
 
 export default function IndexRoute() {

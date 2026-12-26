@@ -1,6 +1,6 @@
 import { ProductCard } from "@/components/product/ProductCard";
-import { toProductCardModel } from "@/utils/product-card-model";
 import type { CatalogProduct } from "@/types/product";
+import { toProductCardModel } from "@/utils/products/product-card-model";
 
 type CatalogProductCardProps = {
   product: CatalogProduct;

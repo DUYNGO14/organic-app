@@ -1,7 +1,6 @@
-import { useAuthStore } from "@/features/auth/auth.store";
-import { requestSignIn } from "@/features/auth/store/member-access";
-import { formatDeliveryAddress, selectCartQuantity, selectDeliveryAddress, useCartStore } from "@/features/cart/store/cart.store";
-import { selectUnreadNotificationCount, useNotificationStore } from "@/features/notifications/store/notifications.store";
+import { useAuthStore, requestSignIn } from "@/features/auth/public";
+import { formatDeliveryAddress, selectCartQuantity, selectDeliveryAddress, useCartStore } from "@/features/cart/public";
+import { selectUnreadNotificationCount, useNotificationStore } from "@/features/notifications/public";
 import { router, usePathname } from "expo-router";
 import { Keyboard } from "react-native";
 

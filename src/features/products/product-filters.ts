@@ -1,5 +1,5 @@
 import type { ProductCategoryId, SeasonFilterId } from "@/types/product";
-import type { PriceBandId } from "./api/products.types";
+import type { PriceBandId } from "@/features/products/api/products.types";
 
 type SeasonFilterValue = SeasonFilterId | "all";
 

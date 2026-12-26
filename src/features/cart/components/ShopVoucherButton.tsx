@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, Text } from "react-native";
-import { useCartStore, type CartLine } from "../store/cart.store";
-import { VoucherPickerSheet } from "./VoucherPickerSheet";
+import { useCartStore, type CartLine } from "@/features/cart/store/cart.store";
+import { VoucherPickerSheet } from "@/features/cart/components/VoucherPickerSheet";
 
 export function ShopVoucherButton({ shopId, lines }: { shopId: string; lines: CartLine[] }) {
   const [open, setOpen] = useState(false);

@@ -1,5 +1,5 @@
 import { isPersonName } from "@/utils/text-validation";
-import { isAdultBirthDate, parseBirthDate } from "../../shared/utils/age-validation";
+import { isAdultBirthDate, parseBirthDate } from "@/utils/age-validation";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import { z } from "zod";
 

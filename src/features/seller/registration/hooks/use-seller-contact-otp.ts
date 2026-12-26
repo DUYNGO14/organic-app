@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { sellerContactOtpApi } from "../api/seller-contact-otp.api";
-import { sellerContactOtpKeys } from "./seller-contact-otp.keys";
+import { sellerContactOtpApi } from "@/features/seller/registration/api/seller-contact-otp.api";
+import { sellerContactOtpKeys } from "@/features/seller/registration/hooks/seller-contact-otp.keys";
 
 const options = { meta: { silent: true }, gcTime: 0, networkMode: "always", retry: false } as const;
 

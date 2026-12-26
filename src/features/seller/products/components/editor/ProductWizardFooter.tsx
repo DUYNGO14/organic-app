@@ -1,6 +1,6 @@
 import { Text, View, useWindowDimensions } from 'react-native';
 import { ArrowLeft, ArrowRight, Eye, Save, Send } from 'lucide-react-native';
-import { ProductActionButton } from '../shared/ProductActionButton';
+import { ProductActionButton } from '@/features/seller/products/components/shared/ProductActionButton';
 export function ProductWizardFooter({ step, busy, blocked, actions, uploadsBlocked = false, uploadCount = 0, pendingAction }: {
   step: number; busy: boolean; blocked: boolean; actions: { onPrevious: () => void; onNext: () => void; onSave: () => void; onSubmit: () => void; onPreview: () => void };
   uploadsBlocked?: boolean; uploadCount?: number; pendingAction?: 'save' | 'submit';

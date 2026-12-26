@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
-import { SheetTextInput } from '@/components/common/Input/SheetTextInput';
-import { ProductSkuInputContext } from '../../contexts/product-sku-input-context';
+import { SheetTextInput } from '@/components/forms/Input/SheetTextInput';
+import { ProductSkuInputContext } from '@/features/seller/products/contexts/product-sku-input-context';
 import { Input, FieldFrame } from '@/components/common';
 import { Text, View } from 'react-native';
 export function ProductNumericInput({ value, onChange, label, disabled, error, suffix, formatThousands, placeholder }: { value?: number; onChange: (v: number | undefined) => void; label: string; disabled?: boolean; error?: string; suffix?: string; formatThousands?: boolean; placeholder?: string }) {

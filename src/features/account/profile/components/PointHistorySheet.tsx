@@ -1,11 +1,11 @@
-import { useAppTranslation } from "@/localization/content";
 import { AppSheet } from "@/components/common/BottomSheet";
+import { pointHistory } from "@/fixtures/account/profile.data";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { History } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { pointHistory } from "../api/fixtures/profile.data";
 
 const snapPoints = ["58%"];
 

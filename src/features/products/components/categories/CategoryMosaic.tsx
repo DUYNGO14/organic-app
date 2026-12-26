@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
-import type { CategoryDiscoveryItem } from "../../hooks/use-category-discovery";
-import { CategoryFeatureCard } from "./CategoryFeatureCard";
+import type { CategoryDiscoveryItem } from "@/features/products/hooks/use-category-discovery";
+import { CategoryFeatureCard } from "@/features/products/components/categories/CategoryFeatureCard";
 
 export function CategoryMosaic({ groups }: { groups: CategoryDiscoveryItem[] }) {
   const [vegetables, fruits, grains, meat, specialty, combo, ...other] = groups;

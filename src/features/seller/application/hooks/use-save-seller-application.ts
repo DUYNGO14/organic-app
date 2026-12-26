@@ -1,13 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
-import { sellerApplicationApi } from "../api/seller-application.api";
+import { sellerApplicationApi } from "@/features/seller/application/api/seller-application.api";
 import type {
   SaveSellerContact,
   SaveSellerDocuments,
   SaveSellerLegal,
   SaveSellerShop,
-} from "../schemas/seller-application-requests.schema";
-import { sellerApplicationKeys } from "./seller-application.keys";
-import { useSyncSellerApplication } from "./use-sync-seller-application";
+} from "@/features/seller/contracts/seller-application-requests.schema";
+import { sellerApplicationKeys } from "@/features/seller/shared/query-keys/seller-application.keys";
+import { useSyncSellerApplication } from "@/features/seller/application/hooks/use-sync-seller-application";
 
 type SaveVariables<T> = { applicationId: string; body: T };
 

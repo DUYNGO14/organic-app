@@ -1,14 +1,13 @@
-import { ProfileScreen } from "@/features/account";
-import { useAuthStore } from "@/features/auth/auth.store";
-import { MemberPrompt } from "@/features/auth/components/MemberPrompt";
-import { ScrollView } from "react-native";
 import { AndroidTabBlurTarget } from "@/components/layout/BottomBar/AndroidTabBlurTarget";
+import { ProfileScreen } from "@/features/account";
+import { MemberRoute } from "@/features/auth";
 
-export default function ProfileRoute() {
-  const session = useAuthStore((state) => state.session);
-  return <AndroidTabBlurTarget>{session ? <ProfileScreen /> : (
-    <ScrollView className="flex-1 bg-surface-soft" contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 16 }}>
-      <MemberPrompt />
-    </ScrollView>
-  )}</AndroidTabBlurTarget>;
+export default function Route() {
+  return (
+    <AndroidTabBlurTarget>
+      <MemberRoute title="" showHeader={false} embedded backgroundClassName="bg-surface-soft">
+        <ProfileScreen />
+      </MemberRoute>
+    </AndroidTabBlurTarget>
+  );
 }

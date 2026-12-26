@@ -1,10 +1,11 @@
+import { saveDemoVoucher } from "@/features/vouchers/public";
+import { demoVouchers } from "@/fixtures/promotions/vouchers.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { localizeContent } from "@/localization/content";
-import { voucherUseReason } from "@/utils/voucher-eligibility";
+import type { PromotionLine, VoucherBuyer, VoucherRule } from "@/types/buyer-promotion";
+import { voucherUseReason } from "@/utils/promotions/voucher-eligibility";
 import { Check, Ticket } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { demoVouchers, saveDemoVoucher } from "@/features/vouchers";
-import type { PromotionLine, VoucherBuyer, VoucherRule } from "@/types/buyer-promotion";
 
 export function CheckoutVoucherRow({ rule, lines, buyer, selected, onSelect }: {
   rule: VoucherRule; lines: readonly PromotionLine[]; buyer: VoucherBuyer; selected: boolean; onSelect: () => void;

@@ -1,5 +1,5 @@
-import { getCartTotals, type AppliedVouchers, type CartLine } from "@/features/cart";
-import { quoteCart } from "./quote";
+import { getCartTotals, type AppliedVouchers, type CartLine } from "@/features/cart/public";
+import { quoteCart } from "@/features/marketplace/utils/quote";
 import type { VoucherBuyer } from "@/types/buyer-promotion";
 
 export function quoteBuyerCart(lines: readonly CartLine[], vouchers: AppliedVouchers, buyer?: VoucherBuyer) {

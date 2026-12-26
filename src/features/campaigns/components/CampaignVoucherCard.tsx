@@ -1,7 +1,8 @@
+import { VoucherCard, VoucherConditionsSheet } from "@/features/vouchers";
+import { applyDemoVoucher, saveDemoVoucher, useVoucherNow, useVoucherStore } from "@/features/vouchers/public";
+import { type DemoVoucher } from "@/types/voucher";
 import { useState } from "react";
 import { Text } from "react-native";
-import { VoucherCard, VoucherConditionsSheet, useVoucherStore, saveDemoVoucher, applyDemoVoucher,
-  useVoucherNow, type DemoVoucher } from "@/features/vouchers";
 
 export function CampaignVoucherCard({ voucher }: { voucher: DemoVoucher }) {
   const collected = useVoucherStore((state) => state.collectedIds.includes(voucher.id));

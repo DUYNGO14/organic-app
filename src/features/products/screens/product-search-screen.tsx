@@ -3,9 +3,9 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Keyboard, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { SearchSuggestions } from "../components/product-list/SearchSuggestions";
-import { SearchDiscovery } from "../components/search/SearchDiscovery";
-import { normalizeProductSearch, useProductSearchHistoryStore } from "../store/product-search-history.store";
+import { SearchSuggestions } from "@/features/products/components/product-list/SearchSuggestions";
+import { SearchDiscovery } from "@/features/products/components/search/SearchDiscovery";
+import { normalizeProductSearch, useProductSearchHistoryStore } from "@/features/products/store/product-search-history.store";
 
 export default function ProductSearchScreen({ initialQuery = "", shopId, editing = false }: {
   initialQuery?: string; shopId?: string; editing?: boolean;

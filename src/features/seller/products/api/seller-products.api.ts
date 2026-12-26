@@ -1,9 +1,9 @@
-import { productLifecycleApi } from './product-lifecycle.api';
-import { parseProductResponse } from './parse-product-response';
+import { productLifecycleApi } from '@/features/seller/products/api/product-lifecycle.api';
+import { parseProductResponse } from '@/features/seller/products/api/parse-product-response';
 import api, { getWithSession } from "@/lib/axios";
 import type { AxiosRequestConfig } from "axios";
 import { z } from "zod";
-import type { ProductDraftInput } from "../schemas/product-draft.schema";
+import type { ProductDraftInput } from "@/features/seller/products/schemas/product-draft.schema";
 import {
   sellerCategorySchema,
   sellerProductConfigSchema,
@@ -14,11 +14,11 @@ import {
   type SellerProductFormSchema,
   type SellerProduct,
   type SellerProductRow,
-} from "../schemas/seller-product.schema";
+} from "@/features/seller/products/schemas/seller-product.schema";
 
 const response = <T extends z.ZodType>(schema: T) =>
   z.object({ success: z.literal(true), data: schema });
-export type { ProductDraftInput } from "../schemas/product-draft.schema";
+export type { ProductDraftInput } from "@/features/seller/products/schemas/product-draft.schema";
 const configResponse = response(sellerProductConfigSchema);
 const categoriesResponse = response(z.array(sellerCategorySchema));
 const formSchemaResponse = response(sellerProductSchemaSchema);

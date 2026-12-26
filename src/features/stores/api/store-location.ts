@@ -1,6 +1,6 @@
+import { type Coordinates } from "@/types/store";
 import * as Location from "expo-location";
 import { Platform } from "react-native";
-import type { Coordinates } from "./fixtures/stores.data";
 
 export type LocationSource = { address: string } | { current: true };
 
@@ -24,25 +24,25 @@ function withLocationTimeout<T>(request: Promise<T>): Promise<T> {
 
 export async function resolveStoreLocation(source: LocationSource): Promise<LocationResult> {
   try {
-    if ("address" in source && Platform.OS === "web") {
+    if("address" in source && Platform.OS === "web") {
       return { issue: "addressUnavailable" };
     }
 
-    if ("current" in source || Platform.OS === "android") {
+    if("current" in source || Platform.OS === "android") {
       const permission = await Location.requestForegroundPermissionsAsync();
-      if (!permission.granted) {
+      if(!permission.granted) {
         return { issue: permission.canAskAgain ? "permissionDenied" : "permissionBlocked" };
       }
     }
 
-    if ("address" in source) {
+    if("address" in source) {
       const [match] = await withLocationTimeout(Location.geocodeAsync(source.address));
       return match
         ? { coordinates: { latitude: match.latitude, longitude: match.longitude } }
         : { issue: "addressNotFound" };
     }
 
-    if (!(await Location.hasServicesEnabledAsync())) return { issue: "servicesDisabled" };
+    if(!(await Location.hasServicesEnabledAsync())) return { issue: "servicesDisabled" };
 
     const { coords } = await withLocationTimeout(
       Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),

@@ -1,5 +1,5 @@
-import { Pressable, Text, View } from "react-native";
-import type { ShopReviewFilter } from "../../types/shop-review";
+import { type ShopReviewFilter } from "@/types/shop-review";
+import { Pressable,Text,View } from "react-native";
 
 const filters: { id: ShopReviewFilter; label: string }[] = [
   { id: "all", label: "Tất cả" }, { id: "media", label: "Có hình ảnh" }, { id: "5star", label: "5 Sao" },

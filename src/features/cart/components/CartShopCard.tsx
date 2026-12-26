@@ -1,13 +1,13 @@
 import { Checkbox } from "@/components/common";
-import { marketplaceShops } from "@/constants/marketplace-shops";
+import { CompactCartItem } from "@/features/cart/components/CompactCartItem";
+import type { ShopCartGroupData } from "@/features/cart/components/ShopCartGroup";
+import { ShopVoucherButton } from "@/features/cart/components/ShopVoucherButton";
+import { isAvailable, useCartStore } from "@/features/cart/store/cart.store";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
 import { ChevronRight, Store } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { isAvailable, useCartStore } from "../store/cart.store";
-import type { ShopCartGroupData } from "./ShopCartGroup";
-import { CompactCartItem } from "./CompactCartItem";
-import { ShopVoucherButton } from "./ShopVoucherButton";
 
 export function CartShopCard({ group }: { group: ShopCartGroupData }) {
   const colors = useAppColors();

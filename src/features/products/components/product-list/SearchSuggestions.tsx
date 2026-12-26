@@ -1,10 +1,10 @@
-import { marketplaceShops } from "@/constants/marketplace-shops";
+import { matchesSearch } from "@/features/products/utils/search-text";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
+import { productShopId } from "@/utils/products/purchasable-product";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { catalogProducts } from "../../api/fixtures/catalog.data";
-import { productShopId } from "../../utils/purchasable-product";
-import { matchesSearch } from "../../utils/search-text";
 
 export function SearchSuggestions({ query, shopId, onSubmit }: { query: string; shopId?: string; onSubmit: (query: string) => void }) {
   const [debounced, setDebounced] = useState(query);

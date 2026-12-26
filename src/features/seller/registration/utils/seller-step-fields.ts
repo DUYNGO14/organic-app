@@ -1,4 +1,4 @@
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
 
 export function sellerStepFields(step: number, business: string): (keyof SellerRegistrationValues)[] {
   if (step === 1) return ["name"];

@@ -1,10 +1,10 @@
+import { ConfirmModal,Input,PrimaryBtn } from '@/components/common';
+import { useSellerStatus } from '@/features/seller/shared/hooks/use-seller-status';
+import { useSellerDemoOrders } from '@/features/seller/shared/store/seller-demo.store';
+import { type SellerOrder,type SellerOrderAction } from "@/types/seller-order";
 import { useState } from 'react';
-import { Modal, Pressable, Text, View } from 'react-native';
-import { ConfirmModal, Input, PrimaryBtn } from '@/components/common';
+import { Modal,Pressable,Text,View } from 'react-native';
 import Toast from 'react-native-toast-message';
-import type { SellerOrder, SellerOrderAction } from '../seller-order.types';
-import { useSellerDemoOrders } from '../store/seller-demo.store';
-import { useSellerStatus } from '../../application/hooks/use-seller-status';
 
 export function SellerOrderActions({ order }: { order: SellerOrder }) {
   const [action, setAction] = useState<SellerOrderAction>(), [reason, setReason] = useState('');

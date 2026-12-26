@@ -4,9 +4,9 @@ import { FlashList } from '@shopify/flash-list';
 import { SearchX } from 'lucide-react-native';
 import { PrimaryBtn, SearchInput } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { useSellerCategories } from '../../hooks/use-seller-products';
-import { canSelectProductCategory, categoryAncestorIds, initialCategoryExpansion, productCategoryTreeRows, type ProductCategoryTreeRow } from '../../utils/product-categories';
-import { ProductCategoryRow } from './ProductCategoryRow';
+import { useSellerCategories } from '@/features/seller/products/hooks/use-seller-products';
+import { canSelectProductCategory, categoryAncestorIds, initialCategoryExpansion, productCategoryTreeRows, type ProductCategoryTreeRow } from '@/features/seller/products/utils/product-categories';
+import { ProductCategoryRow } from '@/features/seller/products/components/category/ProductCategoryRow';
 
 export function ProductCategoryBrowser({ onSelect, selectedId }: { onSelect: (id: string) => void; selectedId?: string }) {
   const query = useSellerCategories(), colors = useAppColors();

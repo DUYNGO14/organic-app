@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
-import { sellerMoney } from '../../orders/utils/seller-order-model';
-import { revenueChange, type sellerRevenue } from '../utils/seller-revenue';
+import { sellerMoney } from '@/features/seller/shared/utils/seller-order-model';
+import { revenueChange, type sellerRevenue } from '@/features/seller/shared/utils/analytics/seller-revenue';
 
 export function SellerRevenueMetrics({ data, previous }: { data: ReturnType<typeof sellerRevenue>; previous: number }) {
   const metrics = [

@@ -2,8 +2,8 @@ import { router } from "expo-router";
 import { MapPin, Star } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { ShopDirectoryEntry } from "../../hooks/use-shop-directory";
-import { ShopAvatar } from "./ShopAvatar";
+import type { ShopDirectoryEntry } from "@/features/marketplace/hooks/use-shop-directory";
+import { ShopAvatar } from "@/features/marketplace/components/shop/ShopAvatar";
 
 export function ShopFeaturedCard({ entry }: { entry: ShopDirectoryEntry }) {
   const colors = useAppColors();

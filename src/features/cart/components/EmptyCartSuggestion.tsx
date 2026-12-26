@@ -1,7 +1,7 @@
 import { ProductPhoto } from "@/components/product/ProductPhoto";
 import type { CatalogProduct } from "@/types/product";
-import { formatPrice } from "@/utils/format-price";
-import { toProductCardModel } from "@/utils/product-card-model";
+import { formatPrice } from "@/utils/pricing/format-price";
+import { toProductCardModel } from "@/utils/products/product-card-model";
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 

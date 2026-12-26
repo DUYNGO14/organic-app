@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 import { useAppTranslation } from "@/localization/content";
+import { type VoucherCategory } from "@/types/voucher";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import type { VoucherCategory } from "../api/fixtures/voucher.data";
 
 export type VoucherFilter = "all" | VoucherCategory;
 

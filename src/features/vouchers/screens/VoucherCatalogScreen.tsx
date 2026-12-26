@@ -1,144 +1,26 @@
-import { useTranslation } from "react-i18next";
-import { localizeContent } from "@/localization/content";
 import { IconButton, ScrollToTopButton } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { useAppColors } from "@/hooks/use-app-colors";
-import { useScrollToTopVisibility } from "@/hooks/use-scroll-to-top-visibility";
-import { FlashList, type FlashListRef } from "@shopify/flash-list";
+import { VoucherCard } from "@/features/vouchers/components/VoucherCard";
+import { VoucherConditionsSheet } from "@/features/vouchers/components/VoucherConditionsSheet";
+import {
+  VoucherFilters
+} from "@/features/vouchers/components/VoucherFilters";
+import { VoucherSaleReminderCard } from "@/features/vouchers/components/VoucherSaleReminderCard";
+import { useVoucherCatalog } from "@/features/vouchers/hooks/use-voucher-catalog";
+import { applyDemoVoucher, saveDemoVoucher } from "@/features/vouchers/utils/voucher.actions";
+import { localizeContent } from "@/localization/content";
+import { getVoucherStatus } from "@/utils/promotions/voucher-status";
+import { FlashList } from "@shopify/flash-list";
 import { router } from "expo-router";
 import {
   ArrowRight,
-  Leaf,
-  Sparkles,
-  Ticket,
-  Truck,
-  type LucideIcon,
+  Ticket
 } from "lucide-react-native";
-import { useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  demoVouchers,
-  getVoucherStatus,
-  type DemoVoucher,
-  type VoucherCategory,
-} from "../api/fixtures/voucher.data";
-import { VoucherCard } from "../components/VoucherCard";
-import { VoucherConditionsSheet } from "../components/VoucherConditionsSheet";
-import {
-  VoucherFilters,
-  type VoucherFilter,
-} from "../components/VoucherFilters";
-import { VoucherSaleReminderCard } from "../components/VoucherSaleReminderCard";
-import { useVoucherNow } from "../hooks/use-voucher-now";
-import { useVoucherReminder } from "../hooks/use-voucher-reminder";
-import { canShowReminders } from "../services/voucher-reminder.service";
-import { useVoucherStore } from "../store/voucher.store";
-import { applyDemoVoucher, saveDemoVoucher } from "../voucher.actions";
-
-const groups: readonly {
-  category: VoucherCategory;
-  title: string;
-  Icon: LucideIcon;
-}[] = [
-  { category: "shipping", title: "Mã Freeship", Icon: Truck },
-  { category: "discount", title: "Voucher Giảm Giá Nông Sản", Icon: Leaf },
-  { category: "exclusive", title: "Ưu đãi Độc quyền Xanh", Icon: Sparkles },
-];
-
-type CatalogRow =
-  | {
-      type: "section";
-      category: VoucherCategory;
-      title: string;
-      Icon: LucideIcon;
-    }
-  | { type: "voucher"; voucher: DemoVoucher };
-
-function buildCatalogRows(
-  visible: DemoVoucher[],
-  filter: VoucherFilter,
-  now: number,
-): CatalogRow[] {
-  return groups.flatMap(({ category, title, Icon }) => {
-    if (filter === "all" && category === "exclusive") return [];
-    const vouchers = (
-      filter === "all" && category === "discount"
-        ? visible.filter((voucher) => voucher.category !== "shipping")
-        : visible.filter((voucher) => voucher.category === category)
-    ).sort(
-      (left, right) =>
-        Number(getVoucherStatus(left, now) === "upcoming") -
-        Number(getVoucherStatus(right, now) === "upcoming"),
-    );
-    if (!vouchers.length) return [];
-    return [
-      { type: "section" as const, category, title, Icon },
-      ...vouchers.map((voucher) => ({ type: "voucher" as const, voucher })),
-    ];
-  });
-}
-
 export function VoucherCatalogScreen() {
-  useTranslation();
-  const colors = useAppColors();
-  const listRef = useRef<FlashListRef<CatalogRow>>(null);
-  const scrollToTop = useScrollToTopVisibility();
-  const now = useVoucherNow();
-  const reminder = useVoucherReminder();
-  const collectedIds = useVoucherStore((state) => state.collectedIds);
-  const [filter, setFilter] = useState<VoucherFilter>("all");
-  const [selectedVoucher, setSelectedVoucher] = useState<DemoVoucher | null>(
-    null,
-  );
-  const available = useMemo(
-    () =>
-      demoVouchers.filter(
-        (voucher) => getVoucherStatus(voucher, now) !== "expired",
-      ),
-    [now],
-  );
-  const visible = useMemo(
-    () =>
-      available.filter(
-        (voucher) => filter === "all" || voucher.category === filter,
-      ),
-    [available, filter],
-  );
-  const rows = useMemo(
-    () => buildCatalogRows(visible, filter, now),
-    [visible, filter, now],
-  );
-  const listExtraData = useMemo(
-    () => ({
-      collectedIds,
-      now,
-      reminderScheduled: reminder.scheduled,
-      reminderSupported: reminder.supported,
-    }),
-    [collectedIds, now, reminder.scheduled, reminder.supported],
-  );
-  const canOpenSettings = Boolean(
-    reminder.permission &&
-    !canShowReminders(reminder.permission) &&
-    !reminder.permission.canAskAgain,
-  );
-
-  function handleAction(voucher: DemoVoucher) {
-    if (collectedIds.includes(voucher.id)) router.push("/voucher-wallet");
-    else saveDemoVoucher(voucher);
-  }
-
-  function toggleReminder() {
-    void (reminder.scheduled ? reminder.cancel() : reminder.start());
-  }
-
-  function changeFilter(value: VoucherFilter) {
-    setFilter(value);
-    listRef.current?.scrollToOffset({ offset: 0, animated: false });
-    scrollToTop.hide();
-  }
-
+  const model = useVoucherCatalog();
+  const { colors, listRef, rows, collectedIds, now, handleAction, reminder, toggleReminder, setSelectedVoucher, listExtraData, filter, available, changeFilter, canOpenSettings, scrollToTop, selectedVoucher } = model;
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <StackHeader
@@ -162,7 +44,7 @@ export function VoucherCatalogScreen() {
         }
         getItemType={(item) => item.type}
         renderItem={({ item }) => {
-          if (item.type === "section") {
+          if(item.type === "section") {
             const Icon = item.Icon;
             return (
               <View className="flex-row items-center gap-2 px-4 pb-3 pt-5">

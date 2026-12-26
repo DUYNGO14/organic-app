@@ -1,6 +1,6 @@
-import { useAuthStore } from "@/features/auth";
+import { useAuthStore } from "@/features/auth/public";
 import { useEffect } from "react";
-import { useDemoOrderStore } from "../store/demo-orders.store";
+import { useDemoOrderStore } from "@/features/marketplace/store/demo-orders.store";
 
 export function MarketplaceSessionReset() {
   useEffect(() => useAuthStore.subscribe((state, previous) => {

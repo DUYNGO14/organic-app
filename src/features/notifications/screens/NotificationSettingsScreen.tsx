@@ -13,7 +13,7 @@ import {
   Store,
   Tag,
 } from "lucide-react-native";
-import { useNotificationSettingsStore, type NotificationSettingKey } from "../store/notification-settings.store";
+import { useNotificationSettingsStore, type NotificationSettingKey } from "@/features/notifications/store/notification-settings.store";
 import { Linking, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";

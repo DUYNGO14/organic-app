@@ -2,7 +2,7 @@ import { IconButton } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Search, X } from "lucide-react-native";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import type { useShopDirectory } from "../../hooks/use-shop-directory";
+import type { useShopDirectory } from "@/features/marketplace/hooks/use-shop-directory";
 
 export function ShopDirectorySearch({ state }: { state: ReturnType<typeof useShopDirectory> }) {
   const colors = useAppColors();

@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { ErrorStateScreen } from "../components/ErrorStateScreen";
+import { ErrorStateScreen } from "@/features/errors/components/ErrorStateScreen";
 
 export function NotFoundScreen() {
   const { t } = useTranslation();

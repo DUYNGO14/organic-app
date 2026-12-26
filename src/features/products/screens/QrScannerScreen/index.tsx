@@ -1,17 +1,17 @@
-import { useTranslation } from "react-i18next";
 import { PermissionPanel, PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { catalogProducts } from "@/features/products/api/fixtures/catalog.data";
+import { BatchResult } from "@/features/products/components/BatchResult";
+import { readQrResult } from "@/features/products/screens/QrScannerScreen/qr-result";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useCameraAccess } from "@/hooks/use-camera-access";
 import { CameraView, type BarcodeScanningResult, type BarcodeSettings } from "expo-camera";
 import { router, useIsFocused } from "expo-router";
 import { ScanLine } from "lucide-react-native";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { BatchResult } from "../../components/BatchResult";
-import { readQrResult } from "./qr-result";
 
 const scannerSettings: BarcodeSettings = { barcodeTypes: ["qr"] };
 
@@ -23,7 +23,7 @@ function openProduct(productId: string) {
 }
 
 function closeScanner() {
-  if (router.canGoBack()) router.back();
+  if(router.canGoBack()) router.back();
   else router.replace("/(tabs)/home");
 }
 
@@ -43,9 +43,9 @@ export default function QrScannerScreen() {
     : undefined;
 
   function scan({ data }: BarcodeScanningResult) {
-    if (!active || scanned.current) return;
+    if(!active || scanned.current) return;
     const nextResult = readQrResult(data);
-    if (!nextResult) return;
+    if(!nextResult) return;
     scanned.current = true;
     setResult(nextResult);
   }
@@ -84,7 +84,7 @@ export default function QrScannerScreen() {
               ) : result.url ? (
                 <PrimaryBtn fullWidth title={t("products.openLink")} onPress={() => {
                   const url = result.url;
-                  if (!url) return;
+                  if(!url) return;
                   setMessage("");
                   void Linking.openURL(url).catch(() => setMessage(t("products.couldNotOpenThisLink")));
                 }} />

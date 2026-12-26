@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { sellerApplicationActionsApi } from "../api/seller-application-actions.api";
+import { sellerApplicationActionsApi } from "@/features/seller/application/api/seller-application-actions.api";
 import type {
   SellerActionBody, SubmitSellerApplication,
-} from "../schemas/seller-application-actions.schema";
-import { sellerApplicationKeys } from "./seller-application.keys";
-import { useSyncSellerApplication } from "./use-sync-seller-application";
+} from "@/features/seller/contracts/seller-application-actions.schema";
+import { sellerApplicationKeys } from "@/features/seller/shared/query-keys/seller-application.keys";
+import { useSyncSellerApplication } from "@/features/seller/application/hooks/use-sync-seller-application";
 
 type Action<T> = { applicationId: string; body: T };
 

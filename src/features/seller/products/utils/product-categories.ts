@@ -1,4 +1,4 @@
-import type { SellerCategory } from '../schemas/seller-product.schema';
+import type { SellerCategory } from '@/features/seller/products/schemas/seller-product.schema';
 const searchText = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLocaleLowerCase('vi').trim();
 export function visibleProductCategories(categories: SellerCategory[], search: string) {
   const query = searchText(search);

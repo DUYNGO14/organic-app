@@ -1,10 +1,10 @@
+import { ShopPhoto } from "@/features/marketplace/components/shop/ShopPhoto";
+import { ShopStars } from "@/features/marketplace/components/shop/ShopStars";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { type ShopReview } from "@/types/shop-review";
 import { ThumbsUp } from "lucide-react-native";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
-import type { ShopReview } from "../../types/shop-review";
-import { ShopPhoto } from "./ShopPhoto";
-import { ShopStars } from "./ShopStars";
+import { Pressable,Text,View } from "react-native";
 
 export function ShopReviewItem({ review, onPhoto }: { review: ShopReview; onPhoto: (source: string) => void }) {
   const colors = useAppColors();

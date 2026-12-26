@@ -8,9 +8,9 @@ import {
   Ticket,
 } from "lucide-react-native";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
-import type { ShopProfile } from "../../hooks/use-shop-profile";
-import { useShopFollow } from "../../hooks/use-shop-follow";
-import { ShopPhoto } from "./ShopPhoto";
+import type { ShopProfile } from "@/features/marketplace/hooks/use-shop-profile";
+import { useShopFollow } from "@/features/marketplace/hooks/use-shop-follow";
+import { ShopPhoto } from "@/features/marketplace/components/shop/ShopPhoto";
 
 export function ShopHero({
   profile,

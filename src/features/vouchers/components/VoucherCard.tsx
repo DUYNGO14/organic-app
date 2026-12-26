@@ -1,14 +1,12 @@
-import { useTranslation } from "react-i18next";
-import { localizeContent } from "@/localization/content";
+import { VoucherCardFooter } from "@/features/vouchers/components/VoucherCardFooter";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
+import { localizeContent } from "@/localization/content";
+import { type DemoVoucher } from "@/types/voucher";
+import { getVoucherStatus } from "@/utils/promotions/voucher-status";
 import { BadgePercent, BellRing, Leaf, Truck } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
-import {
-  getVoucherStatus,
-  type DemoVoucher,
-} from "../api/fixtures/voucher.data";
-import { VoucherCardFooter } from "./VoucherCardFooter";
 
 type Props = {
   voucher: DemoVoucher;

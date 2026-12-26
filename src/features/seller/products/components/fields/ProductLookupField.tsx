@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { SelectInput } from '@/components/common/FormInputs';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductLookups } from '../../hooks/use-product-lookups';
-import { useProductEditor } from '../../contexts/product-editor-context';
+import { SelectInput } from '@/components/forms';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductLookups } from '@/features/seller/products/hooks/use-product-lookups';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
 export function ProductLookupField({ type }: { type: 'brand' | 'origin' }) {
   const { control, setValue } = useFormContext<ProductDraft>(), { disabled } = useProductEditor();
   const value = useWatch({ control, name: type }), categoryId = useWatch({ control, name: 'categoryId' });

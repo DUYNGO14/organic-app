@@ -1,7 +1,7 @@
-import { useCartStore } from "@/features/cart";
+import { useAuthStore } from "@/features/auth/store/auth.store";
+import { clearPendingMemberAction } from "@/features/auth/store/member-access";
+import { useCartStore } from "@/features/cart/public";
 import type { QueryClient } from "@tanstack/react-query";
-import { useAuthStore } from "../auth.store";
-import { clearPendingMemberAction } from "../store/member-access";
 
 export function resetSession(client: QueryClient) {
   clearPendingMemberAction();

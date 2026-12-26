@@ -1,5 +1,5 @@
-export * from "./AppHeader";
-export * from "./BottomBar";
-export * from "./StackHeader";
-export * from "./StartupSplash";
+export * from "@/components/layout/AppHeader";
+export * from "@/components/layout/BottomBar";
+export * from "@/components/layout/StackHeader";
+export * from "@/components/layout/StartupSplash";
 

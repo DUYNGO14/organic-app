@@ -1,10 +1,10 @@
+import { useAuthStore } from "@/features/auth/store/auth.store";
 import { router } from "expo-router";
-import { useAuthStore } from "../auth.store";
 
 let pendingAction: (() => void) | null = null;
 
 export function requestSignIn(action?: () => void) {
-  if (useAuthStore.getState().session) {
+  if(useAuthStore.getState().session) {
     action?.();
     return;
   }
@@ -19,12 +19,12 @@ export function clearPendingMemberAction() {
 
 export function cancelSignIn() {
   clearPendingMemberAction();
-  if (router.canGoBack()) router.back();
+  if(router.canGoBack()) router.back();
   else router.replace("/(tabs)/home");
 }
 
 export function resumePendingMemberAction() {
-  if (!useAuthStore.getState().session) return;
+  if(!useAuthStore.getState().session) return;
 
   const action = pendingAction;
   clearPendingMemberAction();

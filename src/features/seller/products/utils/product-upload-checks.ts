@@ -1,5 +1,5 @@
-import { sameProductUpload } from './product-upload-duplicates';
-import type { ProductUploadAsset, ProductUploadDependencies, ProductUploadJob } from './product-upload.types';
+import { sameProductUpload } from '@/features/seller/products/utils/product-upload-duplicates';
+import type { ProductUploadAsset, ProductUploadDependencies, ProductUploadJob } from '@/features/seller/products/types/product-upload.types';
 
 /** Shares identity reads across selections; only native reads/downloads occupy a slot. */
 export class ProductUploadChecks {

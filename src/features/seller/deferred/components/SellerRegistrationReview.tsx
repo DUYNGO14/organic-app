@@ -3,9 +3,9 @@ import { localizeContent } from "@/localization/content";
 import { format } from "date-fns";
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { Checkbox } from "@/components/common/index";
-import type { SellerRegistrationValues } from "../../registration/schemas/seller-registration.schema";
-import type { SellerIdentityPhoto } from "../../registration/hooks/use-seller-identity-photos";
+import { Checkbox } from "@/components/common";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import type { SellerIdentityPhoto } from "@/features/seller/registration/hooks/use-seller-identity-photos";
 
 type Props = {
   form: SellerRegistrationValues;

@@ -5,11 +5,11 @@ import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { AppTextInput, PrimaryBtn, SelectInput } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { LogisticsPage } from '../components/LogisticsPage';
-import { WarehouseCard } from '../components/WarehouseCard';
-import { useWarehouses } from '../hooks/use-logistics';
-import { filterWarehouses, purposeLabels } from '../utils/logistics-display';
-import { logisticsError } from '../utils/logistics-errors';
+import { LogisticsPage } from '@/features/seller/logistics/components/LogisticsPage';
+import { WarehouseCard } from '@/features/seller/logistics/components/WarehouseCard';
+import { useWarehouses } from '@/features/seller/logistics/hooks/use-logistics';
+import { filterWarehouses, purposeLabels } from '@/features/seller/logistics/utils/logistics-display';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
 
 export default function SellerWarehousesScreen() {
   const query = useWarehouses(), colors = useAppColors();

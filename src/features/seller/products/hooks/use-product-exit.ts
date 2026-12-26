@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { router, usePreventRemove } from 'expo-router';
-import type { RequestProductConfirmation } from './use-product-confirmation';
+import type { RequestProductConfirmation } from '@/features/seller/products/hooks/use-product-confirmation';
 export type ProductExitUploads = { blocked?: boolean; isBlocked: () => boolean; cancel: () => void };
 export function useProductExit(dirty: boolean, busy: boolean, requestConfirm: RequestProductConfirmation, uploads?: ProductExitUploads) {
   const [leaving, setLeaving] = useState(false);

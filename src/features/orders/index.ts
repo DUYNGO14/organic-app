@@ -1,2 +1,2 @@
-export { default as OrdersScreen } from "./screens/OrdersScreen";
-export { OrderDetailScreen } from "./screens/OrderDetailScreen";
+export { default as OrdersScreen } from "@/features/orders/screens/OrdersScreen";
+export { OrderDetailScreen } from "@/features/orders/screens/OrderDetailScreen";

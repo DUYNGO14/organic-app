@@ -6,7 +6,7 @@ import {
   normalizeDivision,
   type AddressDivision,
   type DivisionMode,
-} from "./address-divisions";
+} from "@/features/cart/api/address-divisions";
 
 const provinceAliases: Record<string, string> = {
   "hanoi": "Hà Nội",

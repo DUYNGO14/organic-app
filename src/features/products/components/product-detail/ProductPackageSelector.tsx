@@ -1,8 +1,8 @@
-import { useAppTranslation } from "@/localization/content";
 import { StepperBtn } from "@/components/common";
-import type { ProductDetailSpec } from "../../api/fixtures/product-detail.data";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
+import { useAppTranslation } from "@/localization/content";
 import { Pressable, Text, View } from "react-native";
-import { DetailCard } from "./DetailCard";
 
 type ProductPackageSelectorProps = {
   spec: ProductDetailSpec;

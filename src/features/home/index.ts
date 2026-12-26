@@ -1,4 +1,3 @@
-export { default as HomeScreen } from "./screens/HomeScreen";
-export { dealProducts, homeBanners, recommendedProducts } from "./api/fixtures/home.data";
-export { MiniCampaignPopup } from "./components/MiniCampaignPopup";
-export { WelcomeVoucherModal } from "./components/WelcomeVoucherModal";
+export { default as HomeScreen } from "@/features/home/screens/HomeScreen";
+export { MiniCampaignPopup } from "@/features/home/components/MiniCampaignPopup";
+export { WelcomeVoucherModal } from "@/features/home/components/WelcomeVoucherModal";

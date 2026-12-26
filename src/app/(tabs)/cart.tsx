@@ -1,5 +1,5 @@
-import { MemberRoute } from "@/features/auth/components/MemberPrompt";
-import CartScreen from "@/features/cart/screens/CartScreen";
+import { MemberRoute } from "@/features/auth";
+import { CartScreen } from "@/features/cart";
 import { useTranslation } from "react-i18next";
 import { AndroidTabBlurTarget } from "@/components/layout/BottomBar/AndroidTabBlurTarget";
 

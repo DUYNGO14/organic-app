@@ -1,7 +1,7 @@
-import { newProductId } from './product-draft';
-import type { ProductUploadAsset, ProductUploadDependencies, ProductUploadJob, ProductUploadSnapshot } from './product-upload.types';
-import { uniqueProductUploads } from './product-upload-duplicates';
-import { ProductUploadChecks } from './product-upload-checks';
+import { newProductId } from '@/features/seller/products/utils/product-draft';
+import type { ProductUploadAsset, ProductUploadDependencies, ProductUploadJob, ProductUploadSnapshot } from '@/features/seller/products/types/product-upload.types';
+import { uniqueProductUploads } from '@/features/seller/products/utils/product-upload-duplicates';
+import { ProductUploadChecks } from '@/features/seller/products/utils/product-upload-checks';
 
 export class ProductUploadQueue {
   private state: ProductUploadSnapshot = { jobs: [] };

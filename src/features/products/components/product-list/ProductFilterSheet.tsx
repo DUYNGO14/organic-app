@@ -1,13 +1,13 @@
-import { useAppTranslation } from "@/localization/content";
-import { useTranslation } from "react-i18next";
-import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
 import { Checkbox, PrimaryBtn } from "@/components/common";
-import { productCategories } from "@/features/products/api/fixtures/catalog.data";
+import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
+import { emptyProductFilters, priceBands, seasonOptions, type ProductFilters } from "@/features/products/product-filters";
+import { productCategories } from "@/fixtures/products/categories.data";
 import { cn } from "@/lib/cn";
+import { useAppTranslation } from "@/localization/content";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { useCallback, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
-import { emptyProductFilters, priceBands, seasonOptions, type ProductFilters } from "../../product-filters";
 
 const snapPoints = ["88%"];
 

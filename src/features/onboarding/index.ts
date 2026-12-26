@@ -1,1 +1,1 @@
-export { default as WelcomeScreen } from "./screens/WelcomeScreen";
+export { default as WelcomeScreen } from "@/features/onboarding/screens/WelcomeScreen";

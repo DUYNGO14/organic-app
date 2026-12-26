@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { PrimaryBtn } from "@/components/common/index";
+import { PrimaryBtn } from "@/components/common";
 import { Redirect } from "expo-router";
 import { ActivityIndicator, Text, View } from "react-native";
-import { getSellerErrorMessage } from "../../seller-errors";
-import { useSellerStatus } from "../../application/hooks/use-seller-status";
-import { useSellerApplication } from "../../application/hooks/use-seller-application";
-import { useSellerOnboardingConfig } from "../../application/hooks/use-seller-onboarding-config";
-import SellerRegistrationScreen from "./SellerRegistrationScreen";
+import { getSellerErrorMessage } from "@/features/seller/shared/utils/seller-errors";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
+import { useSellerApplication } from "@/features/seller/application/hooks/use-seller-application";
+import { useSellerOnboardingConfig } from "@/features/seller/shared/hooks/use-seller-onboarding-config";
+import SellerRegistrationScreen from "@/features/seller/registration/screens/SellerRegistrationScreen";
 
 export default function SellerRegistrationEntry() {
   useTranslation();

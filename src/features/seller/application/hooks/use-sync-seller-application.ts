@@ -1,8 +1,8 @@
-import { useAuthStore } from "@/features/auth/index";
+import { useAuthStore } from "@/features/auth/public";
 import { useQueryClient } from "@tanstack/react-query";
-import { sellerStatusKeys } from "./seller-status.keys";
-import type { SellerApplication } from "../schemas/seller-application.schema";
-import { sellerApplicationKeys } from "./seller-application.keys";
+import { sellerStatusKeys } from "@/features/seller/shared/query-keys/seller-status.keys";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import { sellerApplicationKeys } from "@/features/seller/shared/query-keys/seller-application.keys";
 
 export function useSyncSellerApplication() {
   const queryClient = useQueryClient();

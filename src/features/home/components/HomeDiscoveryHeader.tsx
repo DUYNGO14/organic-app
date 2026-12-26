@@ -1,10 +1,10 @@
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Sparkles } from "lucide-react-native";
 import { Text, View } from "react-native";
-import type { HomeContent } from "../schemas/home.schema";
-import { HomeCampaignBanner } from "./HomeCampaignBanner";
-import { HomeCategoryGrid } from "./HomeCategoryGrid";
-import { HomeOffers } from "./HomeOffers";
+import type { HomeContent } from "@/features/home/schemas/home.schema";
+import { HomeCampaignBanner } from "@/features/home/components/HomeCampaignBanner";
+import { HomeCategoryGrid } from "@/features/home/components/HomeCategoryGrid";
+import { HomeOffers } from "@/features/home/components/HomeOffers";
 
 export function HomeDiscoveryHeader({ content }: { content?: HomeContent }) {
   const colors = useAppColors();

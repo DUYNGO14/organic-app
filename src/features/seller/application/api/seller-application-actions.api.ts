@@ -5,10 +5,10 @@ import {
   submitSellerApplicationSchema,
   type SellerActionBody,
   type SubmitSellerApplication,
-} from "../schemas/seller-application-actions.schema";
-import { sellerMutationBodySchema } from "../schemas/seller-application-requests.schema";
-import { sellerApplicationSchema } from "../schemas/seller-application.schema";
-import { sellerObjectIdSchema } from "../../contracts/seller-onboarding.schema";
+} from "@/features/seller/contracts/seller-application-actions.schema";
+import { sellerMutationBodySchema } from "@/features/seller/contracts/seller-application-requests.schema";
+import { sellerApplicationSchema } from "@/features/seller/contracts/seller-application.schema";
+import { sellerObjectIdSchema } from "@/features/seller/contracts/seller-onboarding.schema";
 
 const responseSchema = z.object({
   success: z.literal(true),

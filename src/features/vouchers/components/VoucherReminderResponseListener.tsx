@@ -1,5 +1,5 @@
-import { requestSignIn } from "@/features/auth";
-import { isVoucherSaleReminder } from "../services/voucher-reminder.service";
+import { requestSignIn } from "@/features/auth/public";
+import { isVoucherSaleReminder } from "@/features/vouchers/services/voucher-reminder.service";
 import { router, useRootNavigationState } from "expo-router";
 import * as Notifications from "expo-notifications";
 import { useCallback, useEffect, useRef } from "react";

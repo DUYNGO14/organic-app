@@ -1,12 +1,12 @@
 import { env } from "@/config/env";
+import { getSession, login, logout } from "@/features/auth/api/auth.api";
+import { authKeys } from "@/features/auth/hooks/auth.keys";
+import { useAuthStore } from "@/features/auth/store/auth.store";
+import { resetSession } from "@/features/auth/utils/reset-session";
 import { setOnLogout } from "@/lib/axios";
 import { clearTokens, getTokenSnapshot, saveTokens, type SessionTokens } from "@/utils/token";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
-import { getSession, login, logout } from "../api/auth.api";
-import { useAuthStore } from "../auth.store";
-import { resetSession } from "../utils/reset-session";
-import { authKeys } from "./auth.keys";
 
 function activateSession(profile: SessionTokens["profile"]) {
   useAuthStore.getState().setSession({
@@ -24,7 +24,7 @@ export function useLogin() {
     mutationFn: async (input: Parameters<typeof login>[0]) => {
       const { accessToken, refreshToken, user } = await login(input);
       const storefrontBaseUrl = env.EXPO_PUBLIC_API_URL;
-      if (!storefrontBaseUrl) return;
+      if(!storefrontBaseUrl) return;
       const profile = {
         userId: user.userId,
         name: user.displayName?.trim() || user.fullname?.trim() || undefined,
@@ -40,10 +40,10 @@ export function useSignOut() {
   const client = useQueryClient();
   return async () => {
     const { generation, tokens } = await getTokenSnapshot();
-    if (tokens?.storefrontBaseUrl && tokens.storefrontBaseUrl === env.EXPO_PUBLIC_API_URL) {
+    if(tokens?.storefrontBaseUrl && tokens.storefrontBaseUrl === env.EXPO_PUBLIC_API_URL) {
       await logout();
     }
-    if (await clearTokens(generation)) resetSession(client);
+    if(await clearTokens(generation)) resetSession(client);
   };
 }
 
@@ -70,7 +70,7 @@ export function useSessionBootstrap() {
   useEffect(() => setOnLogout(() => {
     const auth = useAuthStore.getState();
     resetSession(client);
-    if (auth.session || auth.phase === "restoring") setLoginRequired(true);
+    if(auth.session || auth.phase === "restoring") setLoginRequired(true);
   }), [client]);
 
   useEffect(() => {
@@ -79,16 +79,16 @@ export function useSessionBootstrap() {
       try {
         await useAuthStore.getState().hydrateOnboarding();
         const { tokens, generation } = await getTokenSnapshot();
-        if (!active) return;
+        if(!active) return;
         const baseUrl = env.EXPO_PUBLIC_API_URL;
-        if (baseUrl && tokens?.storefrontBaseUrl === baseUrl && tokens.profile?.userId) {
+        if(baseUrl && tokens?.storefrontBaseUrl === baseUrl && tokens.profile?.userId) {
           setPhase("restoring");
           return;
         }
-        if (baseUrl && tokens) await clearTokens(generation);
-        if (active) setPhase("ready");
+        if(baseUrl && tokens) await clearTokens(generation);
+        if(active) setPhase("ready");
       } catch {
-        if (active) setPhase("ready");
+        if(active) setPhase("ready");
       }
     }
     void hydrate();
@@ -97,8 +97,8 @@ export function useSessionBootstrap() {
 
   useEffect(() => {
     const verified = session.data;
-    if (phase !== "restoring" || !verified) return;
-    if (verified.profile) {
+    if(phase !== "restoring" || !verified) return;
+    if(verified.profile) {
       activateSession(verified.profile);
     } else {
       void clearTokens(verified.generation).catch(() => undefined).finally(() => resetSession(client));

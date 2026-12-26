@@ -1,12 +1,12 @@
 import { mediaUploadApi } from "@/features/media";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { localizeContent } from "@/localization/content";
-import { sellerRegistrationMediaApi } from "@/features/seller/registration/api/seller-registration-media.api";
+import { sellerRegistrationMediaApi } from "@/features/seller/shared/api/seller-registration-media.api";
 import * as FileSystem from "expo-file-system/legacy";
 import { FileText, RotateCw, X, ZoomIn } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Image, Linking, Modal, Platform, Pressable, Text, View } from "react-native";
-import type { SellerApplication } from "../schemas/seller-application.schema";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
 
 const labels: Record<string, string> = {
   IDENTITY_FRONT: "CCCD mặt trước", IDENTITY_BACK: "CCCD mặt sau",

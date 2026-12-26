@@ -7,11 +7,11 @@ import { Search } from "lucide-react-native";
 import { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ShopRatingSummary } from "../components/shop/ShopRatingSummary";
-import { ShopReviewFilters } from "../components/shop/ShopReviewFilters";
-import { ShopReviewItem } from "../components/shop/ShopReviewItem";
-import { ShopReviewPhotoViewer } from "../components/shop/ShopReviewPhotoViewer";
-import { useShopReviews } from "../hooks/use-shop-reviews";
+import { ShopRatingSummary } from "@/features/marketplace/components/shop/ShopRatingSummary";
+import { ShopReviewFilters } from "@/features/marketplace/components/shop/ShopReviewFilters";
+import { ShopReviewItem } from "@/features/marketplace/components/shop/ShopReviewItem";
+import { ShopReviewPhotoViewer } from "@/features/marketplace/components/shop/ShopReviewPhotoViewer";
+import { useShopReviews } from "@/features/marketplace/hooks/use-shop-reviews";
 
 export function ShopReviewsScreen() {
   const { shopId } = useLocalSearchParams<{ shopId: string }>();

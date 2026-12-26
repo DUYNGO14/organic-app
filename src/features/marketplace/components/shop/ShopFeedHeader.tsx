@@ -1,10 +1,10 @@
 import { router } from "expo-router";
 import { ScrollView, Pressable, Text, View } from "react-native";
-import type { ShopProfile } from "../../hooks/use-shop-profile";
-import { ShopHero } from "./ShopHero";
-import { ShopTabs, type ShopTab } from "./ShopTabs";
-import { ShopVoucherItem } from "./ShopVoucherItem";
-import { ShopBestSellerCard } from "./ShopBestSellerCard";
+import type { ShopProfile } from "@/features/marketplace/hooks/use-shop-profile";
+import { ShopHero } from "@/features/marketplace/components/shop/ShopHero";
+import { ShopTabs, type ShopTab } from "@/features/marketplace/components/shop/ShopTabs";
+import { ShopVoucherItem } from "@/features/marketplace/components/shop/ShopVoucherItem";
+import { ShopBestSellerCard } from "@/features/marketplace/components/shop/ShopBestSellerCard";
 
 export function ShopFeedHeader({ profile, tab, onTab, onSupport, onCategory }: {
   profile: ShopProfile; tab: ShopTab; onTab: (tab: ShopTab) => void; onSupport: () => void; onCategory: (id: string) => void;

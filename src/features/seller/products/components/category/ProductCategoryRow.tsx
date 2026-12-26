@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import { Check, ChevronDown, ChevronRight, Folder, FolderOpen, LockKeyhole } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { canSelectProductCategory, type ProductCategoryTreeRow } from '../../utils/product-categories';
+import { canSelectProductCategory, type ProductCategoryTreeRow } from '@/features/seller/products/utils/product-categories';
 
 export function ProductCategoryRow({ row, selected, onPress }: {
   row: ProductCategoryTreeRow; selected: boolean; onPress: () => void;

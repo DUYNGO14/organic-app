@@ -1,4 +1,4 @@
-import type { ProductShipping, ProductIssue } from '../schemas/product-draft.schema';
+import type { ProductShipping, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
 export function validateProductShipping(s: ProductShipping, strict: boolean, path = 'shipping', override = false): ProductIssue[] {
   const errors: ProductIssue[] = [];
   const add = (key: string, message: string) => errors.push({ fieldPath: `${path}.${key}`, code: 'INVALID_VALUE', message });

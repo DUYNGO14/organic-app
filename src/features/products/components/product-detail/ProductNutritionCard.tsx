@@ -1,9 +1,9 @@
-import { useAppTranslation } from "@/localization/content";
-import type { ProductDetailSpec } from "@/features/products/api/fixtures/product-detail.data";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
 import type { AppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
 import { Activity, Award, Utensils } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { DetailCard } from "./DetailCard";
 
 const defaultMealIdeas = ["products.smoothies", "products.freshSalads", "products.stirFries"];
 const mealMarks = ["◉", "✿", "⌁"];

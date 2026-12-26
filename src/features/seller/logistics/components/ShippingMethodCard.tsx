@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Checkbox } from '@/components/common';
-import type { ShippingService } from '../schemas/shipping.schema';
-import { shippingPolicyLines } from '../utils/shipping-display';
+import type { ShippingService } from '@/features/seller/logistics/schemas/shipping.schema';
+import { shippingPolicyLines } from '@/features/seller/logistics/utils/shipping-display';
 
 export function ShippingMethodCard({ service, enabled, disabled, reason, onChange }: {
   service: ShippingService; enabled: boolean; disabled: boolean; reason?: string; onChange: (enabled: boolean) => void;

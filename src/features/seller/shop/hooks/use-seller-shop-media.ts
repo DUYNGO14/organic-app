@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { mediaUploadApi } from "@/features/media";
-import { sellerMeApi } from "../api/seller-me.api";
-import { sellerMeKeys } from "./seller-me.keys";
+import { sellerMeApi } from "@/features/seller/shop/api/seller-me.api";
+import { sellerMeKeys } from "@/features/seller/shop/hooks/seller-me.keys";
 
 type ShopImageAsset = {
   uri: string;

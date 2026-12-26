@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sellerObjectIdSchema } from "../../contracts/seller-onboarding.schema";
+import { sellerObjectIdSchema } from "@/features/seller/contracts/seller-onboarding.schema";
 
 export const sellerOtpChannelSchema = z.enum(["EMAIL", "PHONE"]);
 export const sendSellerApplicationOtpSchema = z.object({

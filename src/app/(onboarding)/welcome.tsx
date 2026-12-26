@@ -1,4 +1,4 @@
-import WelcomeScreen from "@/features/onboarding/screens/WelcomeScreen";
+import { WelcomeScreen } from "@/features/onboarding";
 
 export default function WelcomeRoute() {
   return <WelcomeScreen />;

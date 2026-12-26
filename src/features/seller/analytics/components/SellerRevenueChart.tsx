@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { BarChart, LineChart } from 'react-native-gifted-charts';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { sellerMoney } from '../../orders/utils/seller-order-model';
-import type { SellerRevenuePoint } from '../utils/seller-revenue';
+import { sellerMoney } from '@/features/seller/shared/utils/seller-order-model';
+import type { SellerRevenuePoint } from '@/features/seller/shared/utils/analytics/seller-revenue';
 
 const compactMoney = (value: number) => value >= 1000000 ? `${(value / 1000000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}tr` : value >= 1000 ? `${Math.round(value / 1000)}k` : String(Math.round(value));
 export function SellerRevenueChart({ points, variant = 'bar', onSelect }: {

@@ -1,8 +1,8 @@
 import { useLocalSearchParams } from 'expo-router';
-import { LogisticsPage } from '../components/LogisticsPage';
-import { WarehouseScheduleEditor } from '../components/WarehouseScheduleEditor';
-import { useLogisticsAccess, useWarehouse } from '../hooks/use-logistics';
-import { logisticsErrorCode } from '../utils/logistics-errors';
+import { LogisticsPage } from '@/features/seller/logistics/components/LogisticsPage';
+import { WarehouseScheduleEditor } from '@/features/seller/logistics/components/WarehouseScheduleEditor';
+import { useLogisticsAccess, useWarehouse } from '@/features/seller/logistics/hooks/use-logistics';
+import { logisticsErrorCode } from '@/features/seller/logistics/utils/logistics-errors';
 
 export default function SellerWarehouseScheduleScreen() {
   const params = useLocalSearchParams<{ warehouseId: string }>();

@@ -1,7 +1,7 @@
 import api from '@/lib/axios';
 import type { AxiosRequestConfig } from 'axios';
 import { z } from 'zod';
-import { mediaUploadApi } from '@/features/media';
+import { mediaUploadApi } from "@/features/media";
 const accessSchema = z.object({ success: z.literal(true), data: z.object({ authorized: z.literal(true), userId: z.string().min(1) }) });
 export type ProductUploadAsset = { uri: string; fileName?: string | null; mimeType?: string | null; size?: number };
 const sessionConfig: AxiosRequestConfig & { requireSession: true } = { requireSession: true };

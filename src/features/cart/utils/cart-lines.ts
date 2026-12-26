@@ -1,4 +1,4 @@
-import type { CartLine } from "../store/cart.types";
+import type { CartLine } from "@/features/cart/store/cart.types";
 import type { Product, ProductSku } from "@/types/product";
 
 export function lineId(product: Product, sku: { id: string }) {

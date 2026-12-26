@@ -1,9 +1,4 @@
-const standard = { length: 8, groups: 3 };
-const extended = { length: 12, groups: 2 };
-const predictable =
-  /^(?:password|qwerty|123456|matkhau|mậtkhẩu)|^(.{1,4})\1+$/iu;
-
-export const MIN_STRONG_PASSWORD_LENGTH = standard.length;
+export const MIN_STRONG_PASSWORD_LENGTH = 8;
 
 type PasswordStrength = "empty" | "weak" | "medium" | "strong";
 
@@ -16,29 +11,29 @@ export function assessPassword(value: string) {
     digit: /\p{N}/u.test(password),
     symbol: /[\p{P}\p{S}]/u.test(password),
   };
-  const groupCount = Object.values(characterGroups).filter(Boolean).length;
-  const requiredGroups =
-    length >= extended.length ? extended.groups : standard.groups;
   const meetsLength = length >= MIN_STRONG_PASSWORD_LENGTH;
-  const meetsGroups = groupCount >= requiredGroups;
-  const avoidsPredictablePattern = length > 0 && !predictable.test(password);
+  const meetsLetterCases = characterGroups.lowercase && characterGroups.uppercase;
+  const metCriteria = [
+    meetsLength,
+    characterGroups.digit,
+    meetsLetterCases,
+    characterGroups.symbol,
+  ].filter(Boolean).length;
 
-  let level: PasswordStrength = value ? "weak" : "empty";
-  if (length >= 8 && avoidsPredictablePattern) {
-    if (meetsLength && meetsGroups) {
-      level = "strong";
-    } else if (meetsLength || groupCount >= 2) {
-      level = "medium";
-    }
-  }
+  const level: PasswordStrength = !value
+    ? "empty"
+    : metCriteria === 4
+      ? "strong"
+      : metCriteria >= 2
+        ? "medium"
+        : "weak";
 
   return {
     level,
     characterGroups,
-    requiredGroups,
     meetsLength,
-    meetsGroups,
-    avoidsPredictablePattern,
+    meetsLetterCases,
+    metCriteria,
   };
 }
 

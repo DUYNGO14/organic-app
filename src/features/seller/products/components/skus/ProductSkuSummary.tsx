@@ -1,12 +1,12 @@
 import { Pressable, Text, View } from 'react-native';
 import { ChevronRight } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import type { ProductAxis, ProductSku } from '../../schemas/product-draft.schema';
-import { skuChoices, skuDisplayName, skuImageSelection } from '../../utils/product-sku-display';
-import { ProductThumbnail } from '../media/ProductThumbnail';
-import { ProductSkuPriceDisplay } from '../shared/ProductSkuPriceDisplay';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import type { ProductAxis, ProductSku } from '@/features/seller/products/schemas/product-draft.schema';
+import { skuChoices, skuDisplayName, skuImageSelection } from '@/features/seller/products/utils/product-sku-display';
+import { ProductThumbnail } from '@/features/seller/products/components/media/ProductThumbnail';
+import { ProductSkuPriceDisplay } from '@/features/seller/products/components/shared/ProductSkuPriceDisplay';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 
 export function ProductSkuSummary({ sku, axes, index, onEdit }: { sku: ProductSku; axes: ProductAxis[]; index: number; onEdit: () => void }) {
   const { images, product, disabled } = useProductEditor(), colors = useAppColors();

@@ -1,17 +1,17 @@
 import { isPersonName, isStoreName } from "@/utils/text-validation";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import { z } from "zod";
-import { isAdultBirthDate } from "../../../account/shared/utils/age-validation";
+import { isAdultBirthDate } from "@/utils/age-validation";
 import {
   isRegistrationCode,
   isVietnameseAddress,
   isVietnamTaxCode,
-} from "../utils/seller-field-validation";
+} from "@/features/seller/registration/utils/seller-field-validation";
 import {
   CERTIFICATE_MIME_TYPES,
   MAX_CERTIFICATE_BYTES,
   MAX_CERTIFICATE_FILES,
-} from "../utils/validate-business-certificate";
+} from "@/features/seller/registration/utils/validate-business-certificate";
 
 const certificateSchema = z.object({
   uri: z.string().min(1).optional(),

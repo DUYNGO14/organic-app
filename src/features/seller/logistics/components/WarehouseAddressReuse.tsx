@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useFormContext } from 'react-hook-form';
 import { AppTextInput } from '@/components/common';
-import { useWarehouseAddressSearch } from '../hooks/use-logistics';
-import type { WarehouseForm } from '../schemas/logistics-form.schema';
-import { reuseWarehouseAddress } from '../utils/warehouse-address-form';
-import { logisticsError } from '../utils/logistics-errors';
+import { useWarehouseAddressSearch } from '@/features/seller/logistics/hooks/use-logistics';
+import type { WarehouseForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import { reuseWarehouseAddress } from '@/features/seller/logistics/utils/warehouse-address-form';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
 
 export function WarehouseAddressReuse({ disabled }: { disabled: boolean }) {
   const form = useFormContext<WarehouseForm>();

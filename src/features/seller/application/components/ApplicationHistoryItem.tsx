@@ -2,9 +2,9 @@ import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
 import { Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
-import type { SellerApplicationHistory } from "../schemas/seller-application-results.schema";
-import { ApplicationBadge } from "./ApplicationBadge";
-import { sellerDate } from "../utils/seller-presentation";
+import type { SellerApplicationHistory } from "@/features/seller/contracts/seller-application-results.schema";
+import { ApplicationBadge } from "@/features/seller/shared/components/ApplicationBadge";
+import { sellerDate } from "@/features/seller/shared/utils/seller-presentation";
 
 export function ApplicationHistoryItem({ item }: { item: SellerApplicationHistory["items"][number] }) {
   useTranslation();

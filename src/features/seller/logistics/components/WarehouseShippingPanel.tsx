@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Checkbox, ConfirmModal, PrimaryBtn } from '@/components/common';
-import type { Warehouse } from '../schemas/warehouse.schema';
-import type { ShippingChange, ShippingConfig, ShippingTemplate } from '../schemas/shipping.schema';
-import { useShippingChange } from '../hooks/use-logistics-mutations';
-import { isWarehouseAvailable } from '../utils/logistics-display';
-import { hasRemainingMethod, shippingAvailability } from '../utils/shipping-display';
-import { logisticsError } from '../utils/logistics-errors';
-import { ShippingMethodCard } from './ShippingMethodCard';
+import type { Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import type { ShippingChange, ShippingConfig, ShippingTemplate } from '@/features/seller/logistics/schemas/shipping.schema';
+import { useShippingChange } from '@/features/seller/logistics/hooks/use-logistics-mutations';
+import { isWarehouseAvailable } from '@/features/seller/logistics/utils/logistics-display';
+import { hasRemainingMethod, shippingAvailability } from '@/features/seller/logistics/utils/shipping-display';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
+import { ShippingMethodCard } from '@/features/seller/logistics/components/ShippingMethodCard';
 
 export function WarehouseShippingPanel({ warehouse, config, template, refresh }: { warehouse: Warehouse; config: ShippingConfig; template?: ShippingTemplate; refresh: () => void }) {
   const mutation = useShippingChange(warehouse.id);

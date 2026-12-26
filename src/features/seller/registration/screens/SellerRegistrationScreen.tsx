@@ -1,23 +1,23 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { ConfirmModal, IconButton } from "@/components/common/index";
-import { StackHeader } from "@/components/layout/index";
+import { ConfirmModal, IconButton } from "@/components/common";
+import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { CircleHelp } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { SellerContactStep } from "../components/SellerContactStep";
-import { SellerIdentityStep } from "../components/SellerIdentityStep";
+import { SellerContactStep } from "@/features/seller/registration/components/SellerContactStep";
+import { SellerIdentityStep } from "@/features/seller/registration/components/SellerIdentityStep";
 import {
   SellerBusinessStep,
   SellerStoreStep,
-} from "../components/SellerIntroSteps";
-import { DocumentGuide } from "../components/SellerRegistrationDetails";
-import { SellerRegistrationFooter } from "../components/SellerRegistrationFooter";
-import { useSellerRegistrationForm } from "../hooks/use-seller-registration-form";
-import type { SellerApplication } from "../../application/schemas/seller-application.schema";
-import type { SellerOnboardingConfig } from "../../contracts/seller-onboarding.schema";
+} from "@/features/seller/registration/components/SellerIntroSteps";
+import { DocumentGuide } from "@/features/seller/registration/components/SellerRegistrationDetails";
+import { SellerRegistrationFooter } from "@/features/seller/registration/components/SellerRegistrationFooter";
+import { useSellerRegistrationForm } from "@/features/seller/registration/hooks/use-seller-registration-form";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import type { SellerOnboardingConfig } from "@/features/seller/contracts/seller-onboarding.schema";
 
 export default function SellerRegistrationScreen({
   initialApplication,

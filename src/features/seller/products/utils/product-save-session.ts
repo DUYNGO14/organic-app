@@ -1,8 +1,8 @@
-import type { ProductDraftInput } from '../schemas/product-draft.schema';
-import type { SellerProduct, SellerProductFormSchema } from '../schemas/seller-product.schema';
-import { draftFromProduct, draftPayload, newProductId } from './product-draft';
-import { productError } from './product-error';
-import { applyProductFormSchema } from './product-fields';
+import type { ProductDraftInput } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProduct, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { draftFromProduct, draftPayload, newProductId } from '@/features/seller/products/utils/product-draft';
+import { productError } from '@/features/seller/products/utils/product-error';
+import { applyProductFormSchema } from '@/features/seller/products/utils/product-fields';
 type Dependencies = {
   create: (body: ProductDraftInput) => Promise<SellerProduct>;
   save: (id: string, body: ProductDraftInput) => Promise<SellerProduct>;

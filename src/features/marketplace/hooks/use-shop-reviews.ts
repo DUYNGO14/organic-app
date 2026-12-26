@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
-import { useShopProfile } from "./use-shop-profile";
-import { filterShopReviews } from "../utils/shop-review-summary";
-import type { ShopReviewFilter } from "../types/shop-review";
+import { useShopProfile } from "@/features/marketplace/hooks/use-shop-profile";
+import { filterShopReviews } from "@/features/marketplace/utils/shop-review-summary";
+import { type ShopReviewFilter } from "@/types/shop-review";
+import { useMemo,useState } from "react";
 
 export function useShopReviews(shopId: string) {
   const profile = useShopProfile(shopId);

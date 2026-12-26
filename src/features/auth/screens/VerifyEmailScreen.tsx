@@ -1,5 +1,13 @@
 import { OTPInput, PrimaryBtn } from "@/components/common";
-import { acceptLegalDocuments } from "@/features/legal/api/legal.service";
+import {
+  AuthScreenLayout,
+  AuthSubmitButton,
+} from "@/features/auth/components/AuthScreenLayout";
+import { useEmailVerification } from "@/features/auth/hooks/email-verification";
+import { useSendEmailOtp, useVerifyEmailOtp } from "@/features/auth/hooks/use-email-auth";
+import { otpCodeSchema } from "@/features/auth/schemas/auth.schema";
+import { getAuthErrorMessage } from "@/features/auth/utils/auth-errors";
+import { acceptLegalDocuments } from "@/features/legal/public";
 import { useCountdown } from "@/hooks/use-countdown";
 import { getApiErrorCode } from "@/lib/api-error";
 import { Link, Redirect, router, useFocusEffect } from "expo-router";
@@ -7,14 +15,6 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
-import { getAuthErrorMessage } from "../auth-errors";
-import {
-  AuthScreenLayout,
-  AuthSubmitButton,
-} from "../components/AuthScreenLayout";
-import { useEmailVerification } from "../hooks/email-verification";
-import { useSendEmailOtp, useVerifyEmailOtp } from "../hooks/use-email-auth";
-import { otpCodeSchema } from "../schemas/auth.schema";
 
 export function VerifyEmailScreen() {
   const { t } = useTranslation();
@@ -44,7 +44,7 @@ export function VerifyEmailScreen() {
     otp ? Date.parse(otp.resendAt) : null,
   );
 
-  if (!challenge) return <Redirect href="/(auth)/login" />;
+  if(!challenge) return <Redirect href="/(auth)/login" />;
 
   const email = challenge.email;
   const timeLeft =
@@ -56,7 +56,7 @@ export function VerifyEmailScreen() {
     Boolean(otp) && !isExpired && otpCodeSchema.safeParse(code).success;
 
   async function verify() {
-    if (
+    if(
       activeRequest.current ||
       !otp ||
       !canVerify ||
@@ -69,7 +69,7 @@ export function VerifyEmailScreen() {
     setError(undefined);
     try {
       await verifyOtp.mutateAsync({ requestId: otp.requestId, code });
-      if (version !== routeVersion.current) return;
+      if(version !== routeVersion.current) return;
       setSavingTerms(true);
       const savedTerms = await acceptLegalDocuments(
         email,
@@ -79,7 +79,7 @@ export function VerifyEmailScreen() {
         () => true,
         () => false,
       );
-      if (version !== routeVersion.current) return;
+      if(version !== routeVersion.current) return;
       Toast.show({
         type: "success",
         text1: t("auth.emailVerified"),
@@ -90,8 +90,8 @@ export function VerifyEmailScreen() {
       setLoginEmail(email);
       router.dismissTo("/(auth)/login");
       setChallenge(null);
-    } catch (cause) {
-      if (version === routeVersion.current) {
+    } catch(cause) {
+      if(version === routeVersion.current) {
         setError(
           getAuthErrorMessage(cause, t("auth.couldNotVerifyTheCodePlease")),
         );
@@ -103,7 +103,7 @@ export function VerifyEmailScreen() {
   }
 
   async function resend() {
-    if (activeRequest.current || (otp && Date.now() < Date.parse(otp.resendAt)))
+    if(activeRequest.current || (otp && Date.now() < Date.parse(otp.resendAt)))
       return;
     activeRequest.current = true;
     const version = routeVersion.current;
@@ -111,12 +111,12 @@ export function VerifyEmailScreen() {
     setChallenge({ email, otp });
     try {
       const next = await sendOtp.mutateAsync(email);
-      if (version !== routeVersion.current) return;
+      if(version !== routeVersion.current) return;
       setChallenge({ email, otp: next });
       setCode("");
       Toast.show({ type: "info", text1: t("auth.checkYourEmailForTheNew") });
-    } catch (cause) {
-      if (version !== routeVersion.current) return;
+    } catch(cause) {
+      if(version !== routeVersion.current) return;
       const message = getAuthErrorMessage(
         cause,
         t("auth.couldNotResendTheCodePlease"),

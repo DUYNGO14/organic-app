@@ -1,39 +1,21 @@
-import { useAppTranslation } from "@/localization/content";
-import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
-import { IconButton, PrimaryBtn } from "@/components/common";
-import { SheetTextInput } from "@/components/common/Input/SheetTextInput";
-import { useAppColors } from "@/hooks/use-app-colors";
+import { IconButton,PrimaryBtn } from "@/components/common";
+import { AppSheet,SheetFooter } from "@/components/common/BottomSheet";
+import { SheetTextInput } from "@/components/forms/Input/SheetTextInput";
+import { OrderReviewRating } from "@/features/orders/components/OrderReviewRating";
+import { ReviewPhotoCamera } from "@/features/orders/components/ReviewPhotoCamera";
+import { useOrderReview } from "@/features/orders/hooks/use-order-review";
+import { maxReviewPhotos,OrderReview,snapPoints } from "@/features/orders/utils/order-review-options";
+import { type CustomerOrder } from "@/fixtures/orders/orders.data";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Image } from "expo-image";
-import { Camera, Star, X } from "lucide-react-native";
-import { useCallback, useRef, useState } from "react";
+import { Camera,X } from "lucide-react-native";
 import {
-  Keyboard,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
+Keyboard,
+Pressable,
+StyleSheet,
+Text,
+View,
 } from "react-native";
-import { ReviewPhotoCamera } from "./ReviewPhotoCamera";
-import type { CustomerOrder } from "../api/fixtures/orders.data";
-
-export type OrderReview = {
-  orderId: string;
-  rating: number;
-  comment: string;
-  photoUris: readonly string[];
-};
-
-const snapPoints = ["82%"];
-const maxReviewPhotos = 3;
-const ratingLabels = [
-  "orders.veryPoor",
-  "orders.poor",
-  "orders.fair",
-  "orders.satisfied",
-  "orders.verySatisfied",
-];
-
 export function OrderReviewSheet({
   order,
   onClose,
@@ -43,24 +25,8 @@ export function OrderReviewSheet({
   onClose: () => void;
   onSubmit: (review: OrderReview) => void;
 }) {
-  const { t, localize } = useAppTranslation();
-  const sheet = useRef<AppSheetHandle>(null);
-  const pendingReview = useRef<OrderReview | null>(null);
-  const [rating, setRating] = useState(0);
-  const [comment, setComment] = useState("");
-  const [photoUris, setPhotoUris] = useState<string[]>([]);
-  const [cameraOpen, setCameraOpen] = useState(false);
-  const colors = useAppColors();
-  const firstItem = order.items[0];
-  const dismiss = useCallback(() => sheet.current?.dismiss(), []);
-
-  const handleDismiss = useCallback(() => {
-    const review = pendingReview.current;
-    pendingReview.current = null;
-    if (review) onSubmit(review);
-    else onClose();
-  }, [onClose, onSubmit]);
-
+  const model = useOrderReview({ order, onClose, onSubmit });
+  const { t, sheet, handleDismiss, firstItem, localize, rating, colors, comment, setComment, photoUris, setPhotoUris, setCameraOpen, pendingReviewRef, dismiss, cameraOpen } = model;
   return (
     <AppSheet
       header={{
@@ -101,34 +67,7 @@ export function OrderReviewSheet({
             </View>
           </View>
 
-          <View className="items-center gap-3">
-            <Text className="font-vietnam text-body-emphasis text-ink">
-              {t("orders.howSatisfiedAreYouWithThis")}</Text>
-            <View className="w-full flex-row" accessibilityRole="radiogroup">
-              {[1, 2, 3, 4, 5].map((value) => (
-                <Pressable
-                  key={value}
-                  accessibilityLabel={t("orders.starRating", { count: value, rating: t(ratingLabels[value - 1]) })}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: rating === value }}
-                  className="min-h-12 flex-1 items-center justify-center rounded active:bg-surface-container"
-                  onPress={() => setRating(value)}
-                >
-                  <Star
-                    color={rating >= value ? colors.rating : colors.border}
-                    fill={rating >= value ? colors.rating : "none"}
-                    size={32}
-                  />
-                </Pressable>
-              ))}
-            </View>
-            <Text
-              accessibilityLiveRegion="polite"
-              className={`font-vietnam text-label-md ${rating ? "text-primary" : "text-muted"}`}
-            >
-              {rating ? t(ratingLabels[rating - 1]) : t("orders.tapToSelectARating")}
-            </Text>
-          </View>
+          <OrderReviewRating model={model} />
 
           <View className="gap-2">
             <View className="flex-row items-center justify-between gap-2">
@@ -213,7 +152,7 @@ export function OrderReviewSheet({
           fullWidth
           title={t("orders.submitReview")}
           onPress={() => {
-            pendingReview.current = {
+            pendingReviewRef.current = {
               orderId: order.id,
               rating,
               comment: comment.trim(),
@@ -239,3 +178,4 @@ export function OrderReviewSheet({
     </AppSheet>
   );
 }
+export type { OrderReview } from "@/features/orders/utils/order-review-options";

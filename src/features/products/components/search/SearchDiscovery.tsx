@@ -1,10 +1,10 @@
+import { PopularSearchItem } from "@/features/products/components/search/PopularSearchItem";
+import { SearchChip } from "@/features/products/components/search/SearchChip";
+import { useProductSearchHistoryStore } from "@/features/products/store/product-search-history.store";
+import { popularSearches, suggestedSearchCategories } from "@/fixtures/products/search-discovery.data";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { Flame } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { useAppColors } from "@/hooks/use-app-colors";
-import { popularSearches, suggestedSearchCategories } from "../../api/fixtures/search-discovery.data";
-import { useProductSearchHistoryStore } from "../../store/product-search-history.store";
-import { PopularSearchItem } from "./PopularSearchItem";
-import { SearchChip } from "./SearchChip";
 
 export function SearchDiscovery({ onSearch }: { onSearch: (query: string, categoryId?: string) => void }) {
   const colors = useAppColors();

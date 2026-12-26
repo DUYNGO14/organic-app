@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { register, sendEmailOtp, verifyEmailOtp } from "../api/auth.api";
+import { register, sendEmailOtp, verifyEmailOtp } from "@/features/auth/api/auth.api";
 
 const options = { meta: { silent: true }, gcTime: 0, networkMode: "always", retry: false } as const;
 

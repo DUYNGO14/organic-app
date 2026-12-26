@@ -1,15 +1,15 @@
+import { HomeFlashSaleCard } from "@/features/home/components/HomeFlashSaleCard";
+import { HomeSaleCountdown } from "@/features/home/components/HomeSaleCountdown";
+import type { HomeContent } from "@/features/home/schemas/home.schema";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { useCountdown } from "@/hooks/use-countdown";
 import { usePromotionTime } from "@/hooks/use-promotion-time";
-import { useAppColors } from "@/hooks/use-app-colors";
+import { isFlashSaleProduct, selectProductPromotions } from "@/utils/promotions/product-card-promotions";
 import { FlashList } from "@shopify/flash-list";
-import { isFlashSaleProduct, selectProductPromotions } from "@/utils/product-card-promotions";
 import { router } from "expo-router";
 import { ChevronRight, Zap } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import { Pressable, Text, View, type LayoutChangeEvent } from "react-native";
-import type { HomeContent } from "../schemas/home.schema";
-import { HomeFlashSaleCard } from "./HomeFlashSaleCard";
-import { HomeSaleCountdown } from "./HomeSaleCountdown";
 
 export function HomeOffers({ offers, flashSale }: Pick<HomeContent, "offers" | "flashSale">) {
   const [heights, setHeights] = useState<Record<string, number>>({});
@@ -23,7 +23,7 @@ export function HomeOffers({ offers, flashSale }: Pick<HomeContent, "offers" | "
   const { remainingSeconds } = useCountdown(activeSale ? flashSale!.endsAt : null);
   const products = offers.filter((product) => activeSale ? isFlashSaleProduct(product, now)
     : product.available && selectProductPromotions(product, now).discount > 0);
-  if (!products.length) return null;
+  if(!products.length) return null;
   return (
     <View testID="home-flash-sale" className="-mx-2.5 mt-3 bg-surface px-4 pb-3">
       <View className="min-h-12 flex-row flex-wrap items-center justify-between gap-1">

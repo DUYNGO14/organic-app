@@ -1,5 +1,5 @@
+import { type HomeBanner } from "@/fixtures/promotions/home-banners.data";
 import { useAppTranslation } from "@/localization/content";
-import type { HomeBanner } from "@/features/home/api/fixtures/home.data";
 import { Image } from "expo-image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -29,10 +29,10 @@ export function NewsCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (!width || banners.length < 2) return;
+    if(!width || banners.length < 2) return;
 
     const timer = setInterval(() => {
-      if (isDraggingRef.current) return;
+      if(isDraggingRef.current) return;
       const nextIndex = (activeIndexRef.current + 1) % banners.length;
       activeIndexRef.current = nextIndex;
       setActiveIndex(nextIndex);
@@ -83,7 +83,7 @@ export function NewsCarousel({
     [localize, onBannerPress, width],
   );
 
-  if (banners.length === 0) return null;
+  if(banners.length === 0) return null;
 
   return (
     <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>

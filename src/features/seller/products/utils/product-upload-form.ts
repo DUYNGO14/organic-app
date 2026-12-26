@@ -1,6 +1,6 @@
 import type { UseFormReturn } from 'react-hook-form';
-import type { ProductDraft } from '../schemas/product-draft.schema';
-import type { ProductUploadJob } from './product-upload.types';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { ProductUploadJob } from '@/features/seller/products/types/product-upload.types';
 
 export function commitProductUploads(form: UseFormReturn<ProductDraft>, target: string, categoryId: string | undefined, jobs: ProductUploadJob[], managed: Set<string>) {
   const ids = jobs.flatMap(job => job.mediaId ? [job.mediaId] : []);

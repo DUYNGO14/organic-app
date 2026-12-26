@@ -1,10 +1,10 @@
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { ProductInfoBadges } from "@/features/products/components/product-detail/ProductInfoBadges";
+import { ProductInfoMetadata } from "@/features/products/components/product-detail/ProductInfoMetadata";
 import { useAppTranslation } from "@/localization/content";
 import type { PackageOption, Product } from "@/types/product";
-import { ProductInfoBadges } from "./ProductInfoBadges";
-import { ProductInfoMetadata } from "./ProductInfoMetadata";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { Text, View } from "react-native";
-import { DetailCard } from "./DetailCard";
-import { formatPrice } from "@/utils/format-price";
 
 type ProductInfoCardProps = {
   product: Product;

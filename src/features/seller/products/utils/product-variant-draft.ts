@@ -1,5 +1,5 @@
-import type { ProductAxis, ProductSku } from '../schemas/product-draft.schema';
-import { newProductId, normalizedLabel } from './product-draft';
+import type { ProductAxis, ProductSku } from '@/features/seller/products/schemas/product-draft.schema';
+import { newProductId, normalizedLabel } from '@/features/seller/products/utils/product-draft';
 export function newVariantAxis(): ProductAxis { return { id: newProductId(), name: '', options: [] }; }
 export function removesSkuData(previous: ProductSku[], next: ProductSku[], inventory: { skuId: string }[] = []) {
   return previous.some(sku => !next.some(row => row.id === sku.id) &&

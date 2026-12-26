@@ -1,8 +1,10 @@
-export { AuthFormScreen } from "./screens/AuthFormScreen";
-export { VerifyEmailScreen } from "./screens/VerifyEmailScreen";
-export { SessionErrorScreen } from "./screens/SessionErrorScreen";
-export { MemberPrompt, MemberRoute } from "./components/MemberPrompt";
-export { EmailVerificationProvider } from "./hooks/email-verification";
-export { useAuthStore } from "./auth.store";
-export { useLogin, useSessionBootstrap, useSignOut } from "./hooks/use-auth-session";
-export { requestSignIn, clearPendingMemberAction, resumePendingMemberAction } from "./store/member-access";
+export { AuthFormScreen } from "@/features/auth/screens/AuthFormScreen";
+export { VerifyEmailScreen } from "@/features/auth/screens/VerifyEmailScreen";
+export { SessionErrorScreen } from "@/features/auth/screens/SessionErrorScreen";
+export { MemberPrompt } from "@/features/auth/components/MemberPrompt";
+export { MemberRoute } from "@/features/auth/components/MemberPrompt";
+export { EmailVerificationProvider } from "@/features/auth/hooks/email-verification";
+export { useLogin } from "@/features/auth/hooks/use-auth-session";
+export { useSessionBootstrap } from "@/features/auth/hooks/use-auth-session";
+export { useSignOut } from "@/features/auth/hooks/use-auth-session";
+export { ForgotPasswordScreen } from "@/features/auth/screens/ForgotPasswordScreen";

@@ -1,5 +1,5 @@
-import type { WorkingHour } from '../schemas/warehouse.schema';
-import { dayOrder, weekDays } from './logistics-display';
+import type { WorkingHour } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { dayOrder, weekDays } from '@/features/seller/logistics/utils/logistics-display';
 
 export const schedulePresets = [
   { id: 'six-days', title: 'Thứ 2 – Thứ 7', caption: '08:00–17:00 · Nghỉ CN', days: [1, 2, 3, 4, 5, 6], intervals: [{ start: '08:00', end: '17:00' }] },

@@ -1,5 +1,5 @@
-import type { AddressCatalog, Warehouse } from '../schemas/warehouse.schema';
-import { estimateFormSchema, warehouseFormSchema, type EstimateForm, type WarehouseForm } from '../schemas/logistics-form.schema';
+import type { AddressCatalog, Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { estimateFormSchema, warehouseFormSchema, type EstimateForm, type WarehouseForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
 
 export function warehouseDefaults(row?: Warehouse): WarehouseForm {
   return row ? { name: row.name, purposes: [...row.purposes], contact: { ...row.contact }, address: {

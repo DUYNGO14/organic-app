@@ -61,7 +61,7 @@ src/
   config/
     env.ts                  # validated environment variables
   lib/
-    api.ts                  # CENTRAL API LAYER (axios + interceptors). Do not edit unless asked
+    axios.ts                # CENTRAL API LAYER (axios + interceptors). Do not edit unless asked
     query-client.ts         # shared QueryClient
     api-error.ts            # getErrorMessage and error normalization
     cn.ts                   # clsx + tailwind-merge helper (reuse if it already exists)
@@ -81,17 +81,46 @@ src/
       store/<name>.store.ts # zustand store (only if there is client state)
       components/           # components used only by this feature
       screens/              # screens rendered by routes in src/app
-      index.ts              # public exports of the feature
+      index.ts              # public UI/screens/providers (and session lifecycle hooks)
+      public.ts             # optional domain/store/type API, isolated from UI
 ```
 
 Placement rules:
 
 - Code belongs to a feature by default. Move to `lib/`, `utils/`, `hooks/`, or `components/` only when **two or more features** use it.
-- A feature never imports deep files of another feature (`features/a/hooks/use-x`). Import from `features/a` (its `index.ts`) only.
-- Files in `src/app/` only declare routes and render a screen from `features/*/screens`. No API calls or business logic there.
+- A feature never imports deep files of another feature (`features/a/hooks/use-x`). Import UI from `@/features/a` and domain functions, stores, selectors or types from `@/features/a/public` when present. Domain-only features such as Media may use `index.ts` alone.
+- Keep `public.ts` independent of screens, UI barrels and session lifecycle orchestration. Auth session lifecycle hooks stay in `auth/index.ts`; session state and pending member actions are in `auth/public.ts`. Do not re-export `public.ts` from the UI barrel.
+- Within a feature, import the implementation directly using `@/`, never its own public barrel. See `docs/architecture.md` for examples and shared ownership.
+- Files in `src/app/` only declare routes and render screens exported by `@/features/*`. Do not import feature implementation files from routes. No API calls or business logic there.
 - Keep each feature's route entry files together in an Expo Router route group such as `src/app/(seller)/` or `src/app/(product)/`. Route groups use parentheses so organizing files does not add a URL segment. Do not scatter a feature's routes across the `src/app/` root.
 - Keep route groups aligned with feature ownership (`(seller)` routes render `features/seller` screens). Put shared or cross-feature entry routes at the root only when they have no natural feature group. Do not create nested route groups just for visual nesting; add URL-bearing folders only when that URL hierarchy is part of the product.
-- Use the `@/` alias for `src/`.
+- Route ownership (phase 6): `(product)` owns catalog, search, QR and product detail; `(marketplace)` owns shops; `(account)` owns support and account security; `(notifications)`, `(orders)`, `(cart)` and `(vouchers)` own their matching routes. `legal` keeps its URL-bearing folder. Register each group once in `RootNavigator` and keep a group `_layout.tsx` for its stack or slot. `(cart-overlays)` is the address-book exception: its root registration owns `transparentModal`, and its layout uses `Slot` to avoid an opaque nested stack.
+- Keep access guards at the group level only when every route has the same policy. Mixed-access groups such as `(account)` and `(notifications)` protect individual screens. The Orders/Profile guest tabs share `MemberRoute` in embedded mode; other member prompts retain their existing headers and safe areas. Preserve public URLs, route parameters, deep links and Back behavior when moving routes.
+- Use the `@/` alias for source imports and `@/assets/` for assets. Do not add redundant aliases or explicit `/index` suffixes. Relative asset and stylesheet references may remain.
+
+Shared component groups (phase 2):
+
+- `components/common`: general primitives such as Button, Badge, Checkbox, BottomSheet and SettingRow.
+- `components/forms`: form controls, field wrappers and controlled inputs; `forms/Input` contains the existing Input implementation.
+- `components/feedback`: toast, confirmation modal, skeleton, permission and empty states.
+- `components/product/ProductCard`: ProductCard and its private image, price, summary and promotion parts. Other product components stay in `components/product`.
+- `components/layout/navigation`: MainTabsShell and RootNavigator. Keep AppHeader, BottomBar, StackHeader and StartupSplash in their existing groups.
+- Prefer imports from the owning component group. Existing `common/index.ts` re-exports are retained for compatibility; do not create additional umbrella barrels.
+
+Shared fixture and domain ownership (phase 4):
+
+- All mock/seed data is managed centrally in `src/fixtures`, grouped by domain (account, farm, home, legal, notifications, orders, products, promotions, seller, shops, stores, images). This includes mocks used by just one feature. Import directly with `@/fixtures/...`; do not create new fixture/data folders inside features or embed demo arrays in hooks/stores.
+- Fixture modules must not import feature implementations or feature barrels. Keep real API/session/store logic in features and extract reusable contracts/pure calculations into `types`/`utils` as needed. Do not move live helpers such as avatar URL normalization into fixture files.
+- Shared product adapters live in `utils/products`; discount/price formatting in `utils/pricing`; voucher eligibility, totals, status and demo event/clock helpers in `utils/promotions`.
+- Shared voucher and store contracts live in `types/voucher.ts` and `types/store.ts`. Keep overlay state in `stores/promotion-overlays.store.ts`, rather than a utility module.
+- Media uses `api`, `schemas` and `utils`; Auth session state lives in `auth/store`. Campaign types/actions and voucher actions use their feature's `types`/`utils` directories. Do not change persistence keys when reorganizing these modules.
+
+Seller ownership (phase 5):
+
+- Keep cross-module DTOs and Zod validation in `seller/contracts`, reusable Seller code in `seller/shared`, and use-case implementation in its owning child module. See `features/seller/README.md`.
+- `seller/shared` and `seller/contracts` must not import back into Seller child implementation modules. Application-specific application API/query/mutation use cases may be called by Registration and remain owned by Application.
+- External UI consumers use `@/features/seller`; external domain/state consumers use `@/features/seller/public`. Keep those two surfaces separate and do not create child-module barrels.
+- No active code may import/re-export `seller/deferred`, including type-only or dynamic imports. Keep this directory retained and inactive.
 
 ### Naming conventions
 
@@ -154,13 +183,13 @@ Code used by two or more features moves to `src/components`, `src/hooks`, or `sr
 - Plan the files **before** writing. Do not write one large file and split it later.
 - Every new file has a name that says what it does. No `part-1.tsx`, `helpers.ts`, or `misc.ts`.
 - Do not split only to pass the line count. If a child would need more than about 7 props, move the state into the child or into a hook instead.
-- Do not add `index.ts` barrel files other than the feature's public `index.ts`.
+- Do not add `index.ts` barrel files other than the feature's public `index.ts`. An optional feature-root `public.ts` is the explicit exception for domain/state exports that must not load UI.
 
 ### Existing large files
 
 - Do not make an over-limit file longer. Put new code in a new file.
 - Extract only the part your task touches. Do not refactor the rest unless asked; mention it in your report.
-- Do not split `lib/api.ts` or generated files.
+- Do not split `lib/axios.ts` or generated files.
 
 Before declaring a task done, check the line count of every file you created or edited.
 
@@ -170,7 +199,7 @@ Single rule: **server data belongs to react-query; data created by the app belon
 
 | Tool                    | Only for                                                                                 | Never for                       |
 | ----------------------- | ---------------------------------------------------------------------------------------- | ------------------------------- |
-| `lib/api.ts` (axios)    | Sending HTTP requests. Attaches token, refreshes on 401, logs out when the session ends  | Creating another axios instance |
+| `lib/axios.ts` (axios)    | Sending HTTP requests. Attaches token, refreshes on 401, logs out when the session ends  | Creating another axios instance |
 | `zod`                   | Validating backend responses and form input; types come from `z.infer`                   | Business logic                  |
 | `@tanstack/react-query` | Server state: fetch, cache, pagination, mutations                                        | Local UI state                  |
 | `zustand`               | Client state shared across screens: session user, theme, language, local-only cart draft | Copies of server data           |
@@ -199,19 +228,21 @@ Single rule: **server data belongs to react-query; data created by the app belon
 Screen / Component
   -> hook (react-query)          features/x/hooks
      -> api function             features/x/api
-        -> lib/api.ts (axios)    -> backend
+        -> lib/axios.ts (axios)    -> backend
      <- zod parse                features/x/schemas
   <- typed data
 ```
 
-Each layer calls only the layer directly below. Components never call `lib/api` or `features/*/api` directly; they go through a hook.
+Each layer calls only the layer directly below. Components never call `lib/axios` or `features/*/api` directly; they go through a hook.
 
 ### Rules per layer
 
-**`lib/api.ts`**
+**`lib/axios.ts`**
 
 - The only place that calls `axios.create` (plus the existing `authClient` used for refresh).
-- Handles `Authorization`, 401 refresh, and forced logout. Features must NOT attach tokens, refresh tokens, or handle 401 themselves.
+- `getWithSession` marks authenticated GET requests. The request interceptor attaches the matching storefront token to these requests and `/auth/session` or `/auth/logout`. Public requests do not automatically receive a token.
+- Refresh is limited to session-bound 401 responses with `INVALID_SESSION`, guarded by token generation and rotating-refresh state. Network failures do not automatically log out. Features must not implement token refresh themselves.
+- `postWithBearer` is the existing multipart-upload entry point; use the Media feature instead of implementing upload headers in UI.
 - Do not import `axios` in features. Exception: `axios.isAxiosError` for type checks.
 - Read/write tokens only through `utils/token.ts`.
 
@@ -222,7 +253,7 @@ Each layer calls only the layer directly below. Components never call `lib/api` 
 
 **`features/<x>/api`**
 
-- Plain async functions: call `api`, unwrap the envelope (`data?.data ?? data`, same as `lib/api.ts`), `schema.parse`, return typed data.
+- Plain async functions: call `api`, unwrap the endpoint response envelope (`data?.data ?? data` where appropriate; the HTTP client does not unwrap responses), `schema.parse`, return typed data.
 - No hooks, no zustand. Use `params` for query strings, never string concatenation.
 
 **`features/<x>/hooks`**
@@ -240,12 +271,12 @@ Each layer calls only the layer directly below. Components never call `lib/api` 
 
 **Components and screens**
 
-- Use the feature's hooks only. Never import `axios` or `lib/api`.
+- Use the feature's hooks only. Never import `axios` or `lib/axios`.
 - Always handle four states: loading, error, empty, data. Show errors with `getErrorMessage(error)`.
 
 ### Error handling
 
-- 401 is handled in `lib/api.ts`. Guests receive the raw 401; the screen shows "Vui lòng đăng nhập".
+- 401 is handled in `lib/axios.ts`. Guests receive the raw 401; the screen shows "Vui lòng đăng nhập".
 - Network errors (no `response`) keep the session and allow retry.
 - zod validation failure means the backend returned an unexpected shape: log in DEV, show a generic message, never crash.
 - Never log tokens, passwords, or request bodies.
@@ -253,7 +284,7 @@ Each layer calls only the layer directly below. Components never call `lib/api` 
 ### Forbidden
 
 - Calling `axios.get/post` or `fetch` from components, hooks, or features.
-- Creating a new `axios.create` outside `lib/api.ts`.
+- Creating a new `axios.create` outside `lib/axios.ts`.
 - Attaching `Authorization`, refreshing tokens, or handling 401 inside a feature.
 - Storing tokens in zustand, `useState`, MMKV, or AsyncStorage.
 - Copying `useQuery` data into zustand or `useState` as a second source of truth.
@@ -290,7 +321,7 @@ export type ProductPage = z.infer<typeof productPageSchema>;
 `features/products/api/product.api.ts`
 
 ```typescript
-import api from "@/lib/api";
+import api from "@/lib/axios";
 import { productPageSchema, type ProductPage } from "../schemas/product.schema";
 
 export const productApi = {
@@ -457,7 +488,7 @@ Check the installed FlashList major version in its docs for required props (for 
 4. Add keys to `<x>.keys.ts`.
 5. Add the hook in `features/<x>/hooks`. Mutations must invalidate affected keys. Add `enabled` if login is required.
 6. Build UI with the hook: handle loading, error, empty, data. Use the design tokens, and `FlashList` for long or dynamic lists (see "Lists" under Component rules).
-7. Export from `features/<x>/index.ts` only what other features need.
+7. Export only what external consumers need: UI from `features/<x>/index.ts`, domain/state APIs from `features/<x>/public.ts` when UI isolation is required.
 8. Run lint and typecheck.
 
 ## Storage
@@ -492,7 +523,7 @@ Rules:
 - Route files are thin adapters: export the owning feature screen and pass only route params through Expo Router. Keep screen implementation, data loading, and state in `features/<feature>/`. Use route groups to organize files, not to rename public paths accidentally.
 - Before adding a route, check for an existing feature group and route name. Add it to that group, preserve established paths and params unless a URL change is explicitly requested, and update internal links only when the route contract intentionally changes.
 - When finishing routing changes, verify that every route file is in the intended group, root layout declares the group once, protected access is still correct, and typed routes/typecheck pass.
-- In the root layout, register the logout callback once: `setOnLogout(...)` from `lib/api.ts` resets zustand stores, clears the query cache, and navigates to the login route. Call `resetLogoutFlag()` after a successful login.
+- `useSessionBootstrap` registers `setOnLogout(...)` from `lib/axios.ts` and cleans up the registration. Its callback uses `resetSession` to clear pending member actions, cart state, the query cache and the session. Preserve the existing navigation behavior; there is no `resetLogoutFlag()` API.
 - Wait for zustand hydration before rendering routes that depend on the session.
 
 ## Environment variables
@@ -604,8 +635,22 @@ Configured values: `rounded` = 8px (buttons, inputs), `rounded-md` = 12px, `roun
 ## Definition of done
 
 - `npx expo lint` and `npx tsc --noEmit` pass.
-- Data flows through the layers above: hook -> `features/*/api` -> `lib/api.ts`, responses validated with zod, query keys from the factory, no server data copied into zustand.
+- Data flows through the layers above: hook -> `features/*/api` -> `lib/axios.ts`, responses validated with zod, query keys from the factory, no server data copied into zustand.
 - UI matches `DESIGN.md` in BOTH light and dark themes (except the bottom bar, which follows the docked decision above).
 - No hard-coded colors, fonts, or radii in components; only the tokens above.
 - No new dependency added without `npx expo install` and a check of Expo-recommended modules.
-- `lib/api.ts` is unchanged unless the task explicitly required it.
+- `lib/axios.ts` is unchanged unless the task explicitly required it.
+
+<!-- cabano:start -->
+## Sharing this app with Cabano
+
+To share a live, tappable build of this iOS app (or to check reviewer feedback), use the Cabano CLI with `--json`:
+
+- Share: `npx -y cabano share --json` from the app folder (builds for the iOS Simulator, uploads, prints `share_url`).
+- Update the same link afterwards: `npx -y cabano share --preview <id> --json` — reuse the preview id instead of creating new links.
+- Feedback: `npx -y cabano feedback <id> --json`, fix the code, share to the same preview, then `npx -y cabano resolve <id> <comment-id> --note "what changed"`.
+- Build errors: fix them and rerun the same command. React Native/Expo: add `--configuration Release`. `localhost` APIs aren't reachable from the cloud simulator.
+- No API key: ask the user for one from https://cabano.app/console/api-keys, then `npx -y cabano login <key>`.
+
+Reference: https://cabano.app/docs/cloud
+<!-- cabano:end -->

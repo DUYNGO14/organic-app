@@ -1,9 +1,9 @@
 import { useAppColors } from "@/hooks/use-app-colors";
+import { type CampaignArtwork } from "@/types/campaign";
 import { Image } from "expo-image";
+import { X } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Modal, Pressable, View, useWindowDimensions } from "react-native";
-import { X } from "lucide-react-native";
-import type { CampaignArtwork } from "@/features/campaigns";
 
 type WelcomeVoucherModalProps = {
   visible: boolean;

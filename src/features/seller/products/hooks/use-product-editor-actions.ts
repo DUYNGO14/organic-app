@@ -1,18 +1,18 @@
 import { useRef, useState } from 'react';
 import Toast from 'react-native-toast-message';
 import type { UseFormReturn } from 'react-hook-form';
-import type { ProductDraft, ProductIssue } from '../schemas/product-draft.schema';
-import type { SellerProduct, SellerProductConfig, SellerProductFormSchema } from '../schemas/seller-product.schema';
-import { draftPayload, draftFromProduct } from '../utils/product-draft';
-import { validateProductDraft } from '../utils/validate-product-draft';
-import { validateShippingOptions } from '../utils/product-logistics';
-import { productError } from '../utils/product-error';
-import { useProductLogistics } from './use-product-logistics';
-import { useProductSave } from './use-product-save';
-import { useProductExit, type ProductExitUploads } from './use-product-exit';
-import { useSellerProduct } from './use-seller-products';
-import type { RequestProductConfirmation } from './use-product-confirmation';
-import type { ProductSaveResult } from '../utils/product-save-session';
+import type { ProductDraft, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProduct, SellerProductConfig, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { draftPayload, draftFromProduct } from '@/features/seller/products/utils/product-draft';
+import { validateProductDraft } from '@/features/seller/products/utils/validate-product-draft';
+import { validateShippingOptions } from '@/features/seller/products/utils/product-logistics';
+import { productError } from '@/features/seller/products/utils/product-error';
+import { useProductLogistics } from '@/features/seller/products/hooks/use-product-logistics';
+import { useProductSave } from '@/features/seller/products/hooks/use-product-save';
+import { useProductExit, type ProductExitUploads } from '@/features/seller/products/hooks/use-product-exit';
+import { useSellerProduct } from '@/features/seller/products/hooks/use-seller-products';
+import type { RequestProductConfirmation } from '@/features/seller/products/hooks/use-product-confirmation';
+import type { ProductSaveResult } from '@/features/seller/products/utils/product-save-session';
 
 function saveFeedback(result: ProductSaveResult, existing: boolean) {
   if (result.status === 'saved-submit-failed') {

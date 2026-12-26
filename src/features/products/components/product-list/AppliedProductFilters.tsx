@@ -1,9 +1,9 @@
+import { priceBands, seasonOptions, type ProductFilters } from "@/features/products/product-filters";
+import { productCategories } from "@/fixtures/products/categories.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import { X } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { productCategories } from "../../api/fixtures/catalog.data";
-import { priceBands, seasonOptions, type ProductFilters } from "../../product-filters";
 
 type AppliedProductFiltersProps = {
   search: string;
@@ -23,10 +23,10 @@ export function AppliedProductFilters({
   const chips: { id: string; label: string; remove: () => void }[] = [];
   const query = search.trim();
 
-  if (query) chips.push({ id: "search", label: query, remove: onClearSearch });
+  if(query) chips.push({ id: "search", label: query, remove: onClearSearch });
 
-  for (const category of productCategories) {
-    if (!filters.categoryIds.includes(category.id)) continue;
+  for(const category of productCategories) {
+    if(!filters.categoryIds.includes(category.id)) continue;
     chips.push({
       id: `category:${category.id}`,
       label: localize(category.label),
@@ -38,7 +38,7 @@ export function AppliedProductFilters({
   }
 
   const season = seasonOptions.find(({ id }) => id !== "all" && id === filters.season);
-  if (season) {
+  if(season) {
     chips.push({
       id: "season",
       label: t(season.label),
@@ -46,7 +46,7 @@ export function AppliedProductFilters({
     });
   }
 
-  for (const certification of filters.certifications) {
+  for(const certification of filters.certifications) {
     chips.push({
       id: `certification:${certification}`,
       label: certification,
@@ -58,7 +58,7 @@ export function AppliedProductFilters({
   }
 
   const priceBand = priceBands.find(({ id }) => id === filters.priceBand);
-  if (priceBand) {
+  if(priceBand) {
     chips.push({
       id: "price",
       label: t(priceBand.label),
@@ -66,7 +66,7 @@ export function AppliedProductFilters({
     });
   }
 
-  if (!chips.length) return null;
+  if(!chips.length) return null;
 
   return (
     <View className="mt-2 flex-row flex-wrap gap-x-2">

@@ -1,6 +1,6 @@
 import { ProductCard } from "@/components/product/ProductCard";
 import type { ProductCardModel } from "@/schemas/product-card.schema";
-import { useHomeActions } from "../hooks/use-home-actions";
+import { useHomeActions } from "@/features/home/hooks/use-home-actions";
 import type { LayoutChangeEvent } from "react-native";
 
 export function HomeProductCard({ product, horizontal = false, onLayout }: {

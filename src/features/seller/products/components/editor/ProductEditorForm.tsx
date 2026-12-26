@@ -1,25 +1,25 @@
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native';
 import { FormProvider } from 'react-hook-form';
-import { useAuthStore } from '@/features/auth';
+import { useAuthStore } from "@/features/auth/public";
 import { ConfirmModal, PrimaryBtn } from '@/components/common';
-import { useProductConfirmation } from '../../hooks/use-product-confirmation';
-import type { SellerProduct, SellerProductConfig } from '../../schemas/seller-product.schema';
-import { useProductForm } from '../../hooks/use-product-form';
-import { useProductImages } from '../../hooks/use-product-images';
-import { useProductUploads } from '../../hooks/use-product-uploads';
-import { useProductEditorActions } from '../../hooks/use-product-editor-actions';
-import { ProductEditorContext } from '../../contexts/product-editor-context';
-import { ProductBasicSection } from './ProductBasicSection';
-import { ProductImages } from '../media/ProductImages';
-import { ProductDynamicSection } from './ProductDynamicSection';
-import { ProductVariantsSection } from '../variants/ProductVariantsSection';
-import { ProductShippingSection } from './ProductShippingSection';
-import { ProductPreview } from '../preview/ProductPreview';
-import { useProductWizard } from '../../hooks/use-product-wizard';
-import { ProductWizardProgress } from './ProductWizardProgress';
-import { ProductWizardFooter } from './ProductWizardFooter';
-import { useProductValidationFeedback } from '../../hooks/use-product-validation-feedback';
+import { useProductConfirmation } from '@/features/seller/products/hooks/use-product-confirmation';
+import type { SellerProduct, SellerProductConfig } from '@/features/seller/products/schemas/seller-product.schema';
+import { useProductForm } from '@/features/seller/products/hooks/use-product-form';
+import { useProductImages } from '@/features/seller/products/hooks/use-product-images';
+import { useProductUploads } from '@/features/seller/products/hooks/use-product-uploads';
+import { useProductEditorActions } from '@/features/seller/products/hooks/use-product-editor-actions';
+import { ProductEditorContext } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductBasicSection } from '@/features/seller/products/components/editor/ProductBasicSection';
+import { ProductImages } from '@/features/seller/products/components/media/ProductImages';
+import { ProductDynamicSection } from '@/features/seller/products/components/editor/ProductDynamicSection';
+import { ProductVariantsSection } from '@/features/seller/products/components/variants/ProductVariantsSection';
+import { ProductShippingSection } from '@/features/seller/products/components/editor/ProductShippingSection';
+import { ProductPreview } from '@/features/seller/products/components/preview/ProductPreview';
+import { useProductWizard } from '@/features/seller/products/hooks/use-product-wizard';
+import { ProductWizardProgress } from '@/features/seller/products/components/editor/ProductWizardProgress';
+import { ProductWizardFooter } from '@/features/seller/products/components/editor/ProductWizardFooter';
+import { useProductValidationFeedback } from '@/features/seller/products/hooks/use-product-validation-feedback';
 export function ProductEditorForm({ product, categoryId, config, active }: { product?: SellerProduct; categoryId?: string; config: SellerProductConfig; active: boolean }) {
   const { form, schemaQuery } = useProductForm(product, categoryId), ownerId = useAuthStore(s => s.session?.userId);
   const [preview, setPreview] = useState(false);
@@ -40,7 +40,7 @@ export function ProductEditorForm({ product, categoryId, config, active }: { pro
   return <FormProvider {...form}><ProductEditorContext.Provider value={{ config, schema: schemaQuery.data, product, disabled, resetVersion, issues, images: model.images, uploads, onError: actions.setError, registerPosition, requestConfirm }}>
     <KeyboardAvoidingView className="flex-1 bg-surface-soft" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ProductWizardProgress step={wizard.step} visited={wizard.visited} busy={busy || actions.busy} onSelect={wizard.goTo} />
-      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
+      <ScrollView ref={scroll} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
         {!active ? <Text className="mb-3 font-vietnam text-body-md text-warning">Shop chưa hoạt động nên chưa thể lưu sản phẩm.</Text> : null}
         {product?.moderationStatus === 'PENDING' ? <Text className="mb-3 font-vietnam text-body-md text-muted">Sản phẩm đang chờ duyệt và bị khóa chỉnh sửa.</Text> : null}
         {schemaQuery.isPending ? <Text className="mb-3 font-vietnam text-body-md text-muted">Đang tải biểu mẫu…</Text> : null}

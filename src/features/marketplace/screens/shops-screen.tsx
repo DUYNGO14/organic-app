@@ -2,12 +2,12 @@ import { BuyerList } from "@/components/product/BuyerList";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ShopDirectoryCard } from "../components/shop/ShopDirectoryCard";
-import { ShopDirectoryContact } from "../components/shop/ShopDirectoryContact";
-import { ShopDirectoryFeedHeader } from "../components/shop/ShopDirectoryFeedHeader";
-import { ShopDirectoryHeader } from "../components/shop/ShopDirectoryHeader";
-import { ShopDirectorySearch } from "../components/shop/ShopDirectorySearch";
-import { useShopDirectory, type ShopDirectoryEntry } from "../hooks/use-shop-directory";
+import { ShopDirectoryCard } from "@/features/marketplace/components/shop/ShopDirectoryCard";
+import { ShopDirectoryContact } from "@/features/marketplace/components/shop/ShopDirectoryContact";
+import { ShopDirectoryFeedHeader } from "@/features/marketplace/components/shop/ShopDirectoryFeedHeader";
+import { ShopDirectoryHeader } from "@/features/marketplace/components/shop/ShopDirectoryHeader";
+import { ShopDirectorySearch } from "@/features/marketplace/components/shop/ShopDirectorySearch";
+import { useShopDirectory, type ShopDirectoryEntry } from "@/features/marketplace/hooks/use-shop-directory";
 
 function renderShop({ item }: { item: ShopDirectoryEntry }) {
   return <ShopDirectoryCard entry={item} />;

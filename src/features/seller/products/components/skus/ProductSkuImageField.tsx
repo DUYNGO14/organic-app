@@ -5,13 +5,13 @@ import { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { AppSheet, type AppSheetHandle } from '@/components/common/BottomSheet';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { skuChoices, skuImageSelection } from '../../utils/product-sku-display';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductThumbnail } from '../media/ProductThumbnail';
-import { ProductSkuIdentity } from './ProductSkuIdentity';
-import { ProductEditorSheetScope } from '../shared/ProductEditorSheetScope';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { skuChoices, skuImageSelection } from '@/features/seller/products/utils/product-sku-display';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductThumbnail } from '@/features/seller/products/components/media/ProductThumbnail';
+import { ProductSkuIdentity } from '@/features/seller/products/components/skus/ProductSkuIdentity';
+import { ProductEditorSheetScope } from '@/features/seller/products/components/shared/ProductEditorSheetScope';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 
 export function ProductSkuImageField({ index }: { index: number }) {
   const form = useFormContext<ProductDraft>(), { control, setValue } = form, imageId = useWatch({ control, name: `skus.${index}.imageId` });

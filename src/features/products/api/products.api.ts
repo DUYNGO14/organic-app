@@ -8,7 +8,7 @@ import type {
   CatalogListParams,
   ProductListParams,
   ProductListResponse,
-} from "./products.types";
+} from "@/features/products/api/products.types";
 
 export const isCatalogApiConfigured = Boolean(
   env.EXPO_PUBLIC_API_URL && env.EXPO_PUBLIC_CATALOG_API_ENABLED,

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useVoucherBuyer } from "@/features/vouchers";
-import { getCartTotals, isAvailable, selectDeliveryAddress, useCartStore } from "../store/cart.store";
+import { useVoucherBuyer } from "@/features/vouchers/public";
+import { getCartTotals, isAvailable, selectDeliveryAddress, useCartStore } from "@/features/cart/store/cart.store";
 
 export function useCartScreen(addressAction?: string) {
   const buyer = useVoucherBuyer();

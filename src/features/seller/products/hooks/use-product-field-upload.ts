@@ -1,9 +1,9 @@
 import { useFormContext } from 'react-hook-form';
-import type { ProductDraft } from '../schemas/product-draft.schema';
-import type { ResolvedProductField } from '../utils/product-fields';
-import { productUploadRules } from '../utils/product-upload-picker';
-import { productFieldMediaIds } from '../utils/product-upload-form';
-import { useProductEditor } from '../contexts/product-editor-context';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { ResolvedProductField } from '@/features/seller/products/utils/product-fields';
+import { productUploadRules } from '@/features/seller/products/utils/product-upload-picker';
+import { productFieldMediaIds } from '@/features/seller/products/utils/product-upload-form';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
 
 export function useProductFieldUpload(row: ResolvedProductField) {
   const { uploads, config } = useProductEditor(), form = useFormContext<ProductDraft>();

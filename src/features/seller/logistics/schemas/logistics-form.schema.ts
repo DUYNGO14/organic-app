@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
-import { warehousePurposeSchema, workingHourSchema } from './warehouse.schema';
+import { warehousePurposeSchema, workingHourSchema } from '@/features/seller/logistics/schemas/warehouse.schema';
 
 export const warehouseFormSchema = z.object({
   name: z.string().trim().min(1, 'Nhập tên kho').max(50, 'Tối đa 50 ký tự'),

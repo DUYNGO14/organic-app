@@ -1,3 +1,2 @@
-export { LegalCenterScreen } from "./screens/LegalCenterScreen";
-export { LegalDocumentScreen } from "./screens/LegalDocumentScreen";
-export { acceptLegalDocuments, getLegalAccount } from "./api/legal.service";
+export { LegalCenterScreen } from "@/features/legal/screens/LegalCenterScreen";
+export { LegalDocumentScreen } from "@/features/legal/screens/LegalDocumentScreen";

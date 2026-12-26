@@ -1,9 +1,9 @@
 import { Text, View } from 'react-native';
 import { PrimaryBtn } from '@/components/common';
-import type { ResolvedProductField } from '../../utils/product-fields';
-import { useProductFieldUpload } from '../../hooks/use-product-field-upload';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductUploadTask } from '../media/ProductUploadTask';
+import type { ResolvedProductField } from '@/features/seller/products/utils/product-fields';
+import { useProductFieldUpload } from '@/features/seller/products/hooks/use-product-field-upload';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductUploadTask } from '@/features/seller/products/components/media/ProductUploadTask';
 export function ProductMediaField({ row, value }: { row: ResolvedProductField; value: unknown }) {
   const ids = Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
   const model = useProductFieldUpload(row);

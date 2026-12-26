@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import type { ProductDraft, ProductIssue } from '../schemas/product-draft.schema';
-import type { SellerProduct, SellerProductConfig, SellerProductFormSchema } from '../schemas/seller-product.schema';
-import { productStepForPath, productStepIssues, productSteps } from '../utils/product-steps';
-import { validateProductDraft } from '../utils/validate-product-draft';
+import type { ProductDraft, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProduct, SellerProductConfig, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { productStepForPath, productStepIssues, productSteps } from '@/features/seller/products/utils/product-steps';
+import { validateProductDraft } from '@/features/seller/products/utils/validate-product-draft';
 export function useProductWizard(form: UseFormReturn<ProductDraft>, config: SellerProductConfig, schema?: SellerProductFormSchema, product?: SellerProduct, pending: Record<string, number> = {}) {
   const [step, setStep] = useState(0), [visited, setVisited] = useState(0), [issues, setIssues] = useState<ProductIssue[]>([]);
   const showIssues = useCallback((next: ProductIssue[]) => {

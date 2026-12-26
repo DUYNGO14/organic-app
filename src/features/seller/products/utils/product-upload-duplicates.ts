@@ -1,4 +1,4 @@
-import type { ProductUploadAsset } from './product-upload.types';
+import type { ProductUploadAsset } from '@/features/seller/products/types/product-upload.types';
 
 export function sameProductUpload(left: ProductUploadAsset, right: ProductUploadAsset) {
   if (left.assetId && right.assetId && left.assetId === right.assetId) return true;

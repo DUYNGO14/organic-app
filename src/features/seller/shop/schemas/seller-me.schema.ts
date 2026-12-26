@@ -1,8 +1,8 @@
 import { isStoreName } from "@/utils/text-validation";
 import { z } from "zod";
-import { sellerApplicationSchema } from "../../application/schemas/seller-application.schema";
-import { sellerLegalTypeSchema } from "../../contracts/seller-onboarding.schema";
-import { linkSellerMediaSchema, linkedSellerMediaSchema } from "../../contracts/seller-registration-media.schema";
+import { sellerApplicationSchema } from "@/features/seller/contracts/seller-application.schema";
+import { sellerLegalTypeSchema } from "@/features/seller/contracts/seller-onboarding.schema";
+import { linkSellerMediaSchema, linkedSellerMediaSchema } from "@/features/seller/contracts/seller-registration-media.schema";
 
 export const sellerSchema = z.object({
   id: z.string(), code: z.string(), ownerUserId: z.string(), applicationId: z.string(),

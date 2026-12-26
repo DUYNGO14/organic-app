@@ -1,4 +1,4 @@
-import type { AppNotification } from "../store/notifications.store";
+import type { AppNotification } from "@/features/notifications/store/notifications.store";
 
 export const notificationFilters = [
   { id: "all", label: "Tất cả" }, { id: "promo", label: "Khuyến mãi" }, { id: "orders", label: "Đơn hàng" },

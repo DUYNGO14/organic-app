@@ -1,21 +1,21 @@
 import { Copy, Trash2 } from 'lucide-react-native';
-import { ProductActionButton } from '../components/shared/ProductActionButton';
+import { ProductActionButton } from '@/features/seller/products/components/shared/ProductActionButton';
 import { router, useLocalSearchParams } from "expo-router";
-import { SellerProductActionBar } from "../components/detail/SellerProductActionBar";
+import { SellerProductActionBar } from "@/features/seller/products/components/detail/SellerProductActionBar";
 import { useState } from "react";
-import { SellerProductDetailContent } from "../components/detail/SellerProductDetailContent";
-import { ProductGallery } from "../components/media/ProductGallery";
+import { SellerProductDetailContent } from "@/features/seller/products/components/detail/SellerProductDetailContent";
+import { ProductGallery } from "@/features/seller/products/components/media/ProductGallery";
 import { resolveMediaUrl } from "@/features/media";
 import { RefreshControl, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ConfirmModal, Input, PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { getSellerErrorMessage } from "../../seller-errors";
-import { useSellerStatus } from "../../application/hooks/use-seller-status";
-import { useDeleteSellerProduct, useDuplicateSellerProduct, usePauseSellerProduct, useResumeSellerProduct, useSellerProduct } from "../hooks/use-seller-products";
-import { useProductInventory } from '../hooks/use-product-inventory';
-import type { SellerProduct } from "../schemas/seller-product.schema";
-import { skuDisplayName } from '../utils/product-sku-display';
+import { getSellerErrorMessage } from "@/features/seller/shared/utils/seller-errors";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
+import { useDeleteSellerProduct, useDuplicateSellerProduct, usePauseSellerProduct, useResumeSellerProduct, useSellerProduct } from "@/features/seller/products/hooks/use-seller-products";
+import { useProductInventory } from '@/features/seller/products/hooks/use-product-inventory';
+import type { SellerProduct } from "@/features/seller/products/schemas/seller-product.schema";
+import { skuDisplayName } from '@/features/seller/products/utils/product-sku-display';
 
 
 export default function SellerProductDetailScreen() {

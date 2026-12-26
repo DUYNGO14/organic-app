@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { PasswordInput, type PasswordInputProps } from "@/components/common";
 import { View } from "react-native";
-import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
+import { PasswordStrengthMeter } from "@/features/auth/components/PasswordStrengthMeter";
 
 export function AuthPasswordInput({
   newPassword,

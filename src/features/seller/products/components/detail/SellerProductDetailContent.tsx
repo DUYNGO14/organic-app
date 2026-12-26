@@ -1,9 +1,9 @@
 import { Text, View } from 'react-native';
-import type { SellerProduct } from '../../schemas/seller-product.schema';
-import { previewSkuPrice } from '../../utils/product-preview';
-import { skuChoices } from '../../utils/product-sku-display';
-import { ProductDescriptionDisplay } from '../shared/ProductDescriptionDisplay';
-import { ProductSkuPriceDisplay } from '../shared/ProductSkuPriceDisplay';
+import type { SellerProduct } from '@/features/seller/products/schemas/seller-product.schema';
+import { previewSkuPrice } from '@/features/seller/products/utils/product-preview';
+import { skuChoices } from '@/features/seller/products/utils/product-sku-display';
+import { ProductDescriptionDisplay } from '@/features/seller/products/components/shared/ProductDescriptionDisplay';
+import { ProductSkuPriceDisplay } from '@/features/seller/products/components/shared/ProductSkuPriceDisplay';
 
 const moderation = { DRAFT: 'Bản nháp', PENDING: 'Chờ duyệt', APPROVED: 'Đã duyệt', REJECTED: 'Cần chỉnh sửa' };
 const sale = { INACTIVE: 'Chưa mở bán', ACTIVE: 'Đang bán', PAUSED: 'Tạm ngưng bán', SUSPENDED: 'Đình chỉ bán' };

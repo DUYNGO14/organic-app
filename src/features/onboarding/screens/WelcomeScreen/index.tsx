@@ -1,7 +1,7 @@
 import { PrimaryBtn } from "@/components/common";
 import { LaunchBackdrop } from "@/components/layout/StartupSplash/LaunchBackdrop";
 import { StartupVideo } from "@/components/layout/StartupSplash/StartupVideo";
-import { useAuthStore } from "@/features/auth/auth.store";
+import { useAuthStore } from "@/features/auth/public";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { mmkvStorage } from "@/utils/mmkv";
 import { Image } from "expo-image";
@@ -17,7 +17,7 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { requestOnboardingPermissions } from "../../request-onboarding-permissions";
+import { requestOnboardingPermissions } from "@/features/onboarding/request-onboarding-permissions";
 
 const logo = require("@/assets/images/logo-adigo/logo-dung.png");
 const introVideoSeenKey = "onboarding.introVideoSeen";

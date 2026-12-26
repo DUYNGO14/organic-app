@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
-import type { ResolvedProductField } from './product-fields';
-import type { ProductUploadAsset } from './product-upload.types';
+import type { ResolvedProductField } from '@/features/seller/products/utils/product-fields';
+import type { ProductUploadAsset } from '@/features/seller/products/types/product-upload.types';
 
 export function productUploadRules(maxBytes: number, row?: ResolvedProductField) {
   const rules = row?.field.validation ?? {};

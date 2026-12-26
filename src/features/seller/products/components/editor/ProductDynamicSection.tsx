@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { ProductSection } from '../shared/ProductSection';
-import { ProductDynamicField } from '../fields/ProductDynamicField';
-import { ProductLookupField } from '../fields/ProductLookupField';
-import { useProductEditor } from '../../contexts/product-editor-context';
+import { ProductSection } from '@/features/seller/products/components/shared/ProductSection';
+import { ProductDynamicField } from '@/features/seller/products/components/fields/ProductDynamicField';
+import { ProductLookupField } from '@/features/seller/products/components/fields/ProductLookupField';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
 export function ProductDynamicSection({ section }: { section: 'attributes' | 'compliance' }) {
   const { schema, issues } = useProductEditor(), [expanded, setExpanded] = useState(false), colors = useAppColors();
   const { width, fontScale } = useWindowDimensions(), twoColumns = width / fontScale >= 400;

@@ -1,6 +1,6 @@
-import { useVoucherStore } from "../store/voucher.store";
-import { voucherBuyer } from "../store/voucher-buyers";
-import { useVoucherNow } from "./use-voucher-now";
+import { useVoucherStore } from "@/features/vouchers/store/voucher.store";
+import { voucherBuyer } from "@/features/vouchers/store/voucher-buyers";
+import { useVoucherNow } from "@/features/vouchers/hooks/use-voucher-now";
 
 export function useVoucherBuyer() {
   useVoucherNow();

@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { ControlledTextInput, FormField } from "@/components/common/FormInputs/index";
+import { ControlledTextInput, FormField } from "@/components/forms";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Building2, Store, UserRound } from "lucide-react-native";
 import { useController, type Control } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import type { SellerOnboardingConfig } from "../../contracts/seller-onboarding.schema";
-import { SellerBusinessDetails } from "./SellerBusinessDetails";
-import { StoreNamePreview } from "./SellerRegistrationDetails";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import type { SellerOnboardingConfig } from "@/features/seller/contracts/seller-onboarding.schema";
+import { SellerBusinessDetails } from "@/features/seller/registration/components/SellerBusinessDetails";
+import { StoreNamePreview } from "@/features/seller/registration/components/SellerRegistrationDetails";
 
 const businessTypes = [
   { title: "Cá nhân", detail: "Chỉ mình bạn, không đăng ký hoặc thành lập doanh nghiệp chính thức", Icon: UserRound },

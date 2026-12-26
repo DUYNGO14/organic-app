@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, Text, View } from "react-native";
-import type { SearchResultsState } from "../../hooks/use-search-results";
-import type { SearchSort } from "../../utils/search-results";
-import { SearchChip } from "./SearchChip";
+import type { SearchResultsState } from "@/features/products/hooks/use-search-results";
+import type { SearchSort } from "@/features/products/utils/search-results";
+import { SearchChip } from "@/features/products/components/search/SearchChip";
 
 const sorts: { id: SearchSort; label: string }[] = [
   { id: "relevant", label: "Liên quan" }, { id: "sold", label: "Bán chạy" }, { id: "new", label: "Mới nhất" }, { id: "price-asc", label: "Giá" },

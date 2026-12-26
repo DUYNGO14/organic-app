@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { i18n } from "./index";
+import { i18n } from "@/localization";
 import vi from "./locales/vi.json";
 
 type ContentKey = `uiText.${string}` | `contentText.${string}`;

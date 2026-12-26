@@ -1,8 +1,8 @@
 import { ArrowDownUp } from "lucide-react-native";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { shopDirectorySorts, type useShopDirectory } from "../../hooks/use-shop-directory";
-import { ShopFeaturedCard } from "./ShopFeaturedCard";
+import { shopDirectorySorts, type useShopDirectory } from "@/features/marketplace/hooks/use-shop-directory";
+import { ShopFeaturedCard } from "@/features/marketplace/components/shop/ShopFeaturedCard";
 
 export function ShopDirectoryFeedHeader({ state }: { state: ReturnType<typeof useShopDirectory> }) {
   const colors = useAppColors();

@@ -1,9 +1,9 @@
 import { Text } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { LogisticsPage } from '../components/LogisticsPage';
-import { WarehouseShippingPanel } from '../components/WarehouseShippingPanel';
-import { useLogisticsAccess, useWarehouse, useWarehouseShipping } from '../hooks/use-logistics';
-import { logisticsErrorCode } from '../utils/logistics-errors';
+import { LogisticsPage } from '@/features/seller/logistics/components/LogisticsPage';
+import { WarehouseShippingPanel } from '@/features/seller/logistics/components/WarehouseShippingPanel';
+import { useLogisticsAccess, useWarehouse, useWarehouseShipping } from '@/features/seller/logistics/hooks/use-logistics';
+import { logisticsErrorCode } from '@/features/seller/logistics/utils/logistics-errors';
 
 export default function SellerWarehouseShippingScreen() {
   const params = useLocalSearchParams<{ warehouseId: string }>();

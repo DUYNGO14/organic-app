@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { useAuthStore } from '@/features/auth';
+import { useAuthStore } from "@/features/auth/public";
 import { useDebounce } from '@/hooks/use-debounce';
-import { sellerProductsApi } from '../api/seller-products.api';
-import { sellerProductListOptions } from './seller-product-list.options';
-import { uniqueSellerProducts } from '../utils/product-list';
+import { sellerProductsApi } from '@/features/seller/products/api/seller-products.api';
+import { sellerProductListOptions } from '@/features/seller/products/constants/seller-product-list.options';
+import { uniqueSellerProducts } from '@/features/seller/products/utils/product-list';
 
 export function useSellerProductList() {
   const userId = useAuthStore(state => state.session?.userId) ?? '';

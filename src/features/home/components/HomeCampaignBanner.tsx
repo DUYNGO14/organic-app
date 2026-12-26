@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ScrollView, View } from "react-native";
-import type { HomeContent } from "../schemas/home.schema";
-import { HomeCampaignSlide } from "./HomeCampaignSlide";
+import type { HomeContent } from "@/features/home/schemas/home.schema";
+import { HomeCampaignSlide } from "@/features/home/components/HomeCampaignSlide";
 
 export function HomeCampaignBanner({ banners }: { banners: HomeContent["banners"] }) {
   const [width, setWidth] = useState(0);

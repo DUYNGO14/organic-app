@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { PrimaryBtn } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { CommerceEmptyIllustration } from "./CommerceEmptyIllustration";
+import { CommerceEmptyIllustration } from "@/components/feedback/CommerceEmptyIllustration";
 
 export function CommerceEmptyState({ kind, title, description, actionLabel, onAction }: {
   kind: "cart" | "orders" | "filtered"; title: string; description: string; actionLabel: string; onAction: () => void;

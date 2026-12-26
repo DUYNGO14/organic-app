@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 import { Pencil, Pause, Play, Send } from 'lucide-react-native';
 import { router } from 'expo-router';
-import type { SellerProduct } from '../../schemas/seller-product.schema';
-import { ProductActionButton } from '../shared/ProductActionButton';
+import type { SellerProduct } from '@/features/seller/products/schemas/seller-product.schema';
+import { ProductActionButton } from '@/features/seller/products/components/shared/ProductActionButton';
 
 export function SellerProductActionBar({ product, active, busy, onSale }: {
   product: SellerProduct; active: boolean; busy: boolean; onSale: (action: 'pause' | 'resume') => void;

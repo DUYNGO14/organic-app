@@ -2,7 +2,7 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import type { Product } from "@/types/product";
 import { Star } from "lucide-react-native";
 import { Text, View } from "react-native";
-import { useProductReviewSummary } from "../../hooks/use-product-reviews";
+import { useProductReviewSummary } from "@/features/products/hooks/use-product-reviews";
 
 export function ProductInfoMetadata({ product }: { product: Product }) {
   const colors = useAppColors();

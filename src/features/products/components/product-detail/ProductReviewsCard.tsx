@@ -2,9 +2,9 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import type { Product } from "@/types/product";
 import { ChevronDown, MessageSquare, Star } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { productReviewFilters, useProductReviews } from "../../hooks/use-product-reviews";
-import { DetailCard } from "./DetailCard";
-import { ProductReviewItem } from "./ProductReviewItem";
+import { productReviewFilters, useProductReviews } from "@/features/products/hooks/use-product-reviews";
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { ProductReviewItem } from "@/features/products/components/product-detail/ProductReviewItem";
 
 export function ProductReviewsCard({ product }: { product: Product }) {
   const colors = useAppColors();

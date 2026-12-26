@@ -1,12 +1,12 @@
-import { ProductCardImage } from "@/components/product/ProductCardImage";
+import { ProductCardImage } from "@/components/product/ProductCard/ProductCardImage";
+import { useHomeActions } from "@/features/home/hooks/use-home-actions";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { usePromotionTime } from "@/hooks/use-promotion-time";
 import type { ProductCardModel } from "@/schemas/product-card.schema";
-import { formatPrice } from "@/utils/format-price";
-import { canCompareProductPrice, selectProductPromotions } from "@/utils/product-card-promotions";
+import { formatPrice } from "@/utils/pricing/format-price";
+import { canCompareProductPrice, selectProductPromotions } from "@/utils/promotions/product-card-promotions";
 import { Flame } from "lucide-react-native";
 import { Pressable, Text, View, useWindowDimensions, type LayoutChangeEvent } from "react-native";
-import { useHomeActions } from "../hooks/use-home-actions";
 
 export function HomeFlashSaleCard({ product, onLayout }: { product: ProductCardModel; onLayout?: (event: LayoutChangeEvent) => void }) {
   const colors = useAppColors();

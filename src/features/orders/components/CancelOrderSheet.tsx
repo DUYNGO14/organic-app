@@ -1,13 +1,13 @@
-import { AppSheet, SheetFooter } from "@/components/common/BottomSheet";
 import { PrimaryBtn } from "@/components/common";
-import { SheetTextInput } from "@/components/common/Input/SheetTextInput";
+import { AppSheet,SheetFooter } from "@/components/common/BottomSheet";
+import { SheetTextInput } from "@/components/forms/Input/SheetTextInput";
+import { type CustomerOrder } from "@/fixtures/orders/orders.data";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { formatPrice } from "@/utils/format-price";
-import { AlertTriangle, CheckCircle2, Circle, Package, Wallet } from "lucide-react-native";
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import type { CustomerOrder } from "../api/fixtures/orders.data";
+import { AlertTriangle,CheckCircle2,Circle,Package,Wallet } from "lucide-react-native";
+import { useState } from "react";
+import { Pressable,Text,View } from "react-native";
 
 const reasons = [
   "Muốn thay đổi địa chỉ giao hàng",

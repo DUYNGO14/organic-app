@@ -14,8 +14,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { useSellerShopForm } from "../hooks/use-seller-shop-form";
-import { SellerShopLink } from "../components/SellerShopLink";
+import { useSellerShopForm } from "@/features/seller/shop/hooks/use-seller-shop-form";
+import { SellerShopLink } from "@/features/seller/shop/components/SellerShopLink";
 
 export default function SellerShopScreen() {
   useTranslation();

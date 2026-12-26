@@ -1,8 +1,8 @@
 import { useLocalSearchParams } from 'expo-router';
-import { LogisticsPage } from '../components/LogisticsPage';
-import { ShippingEstimateForm } from '../components/ShippingEstimateForm';
-import { useLogisticsAccess, useWarehouse } from '../hooks/use-logistics';
-import { isWarehouseAvailable } from '../utils/logistics-display';
+import { LogisticsPage } from '@/features/seller/logistics/components/LogisticsPage';
+import { ShippingEstimateForm } from '@/features/seller/logistics/components/ShippingEstimateForm';
+import { useLogisticsAccess, useWarehouse } from '@/features/seller/logistics/hooks/use-logistics';
+import { isWarehouseAvailable } from '@/features/seller/logistics/utils/logistics-display';
 
 export default function SellerWarehouseEstimateScreen() {
   const params = useLocalSearchParams<{ warehouseId: string }>();

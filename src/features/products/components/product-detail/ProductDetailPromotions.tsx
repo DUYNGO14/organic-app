@@ -1,10 +1,10 @@
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { useProductDetailOffers } from "../../hooks/use-product-detail-offers";
+import type { useProductDetailOffers } from "@/features/products/hooks/use-product-detail-offers";
 import { LinearGradient } from "expo-linear-gradient";
 import { Zap } from "lucide-react-native";
 import { ScrollView, Text, View } from "react-native";
-import { ProductPromotionChip } from "./ProductPromotionChip";
-import { ProductSaleCountdown } from "./ProductSaleCountdown";
+import { ProductPromotionChip } from "@/features/products/components/product-detail/ProductPromotionChip";
+import { ProductSaleCountdown } from "@/features/products/components/product-detail/ProductSaleCountdown";
 
 export function ProductDetailPromotions({ offers }: { offers: ReturnType<typeof useProductDetailOffers> }) {
   const colors = useAppColors();

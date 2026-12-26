@@ -1,16 +1,16 @@
-import { requestSignIn } from "@/features/auth";
-import { marketplaceCategories } from "@/features/products";
+import { requestSignIn } from "@/features/auth/public";
+import { HomeShortcutItem } from "@/features/home/components/HomeShortcutItem";
+import type { HomeContent } from "@/features/home/schemas/home.schema";
+import { marketplaceCategories } from "@/fixtures/products/categories.data";
 import { router } from "expo-router";
 import { LayoutGrid, Store, Ticket, Truck, Zap } from "lucide-react-native";
 import { View } from "react-native";
-import type { HomeContent } from "../schemas/home.schema";
-import { HomeShortcutItem } from "./HomeShortcutItem";
 
 const preferredCategories = ["fashion", "electronics", "home", "food"];
 
 export function HomeCategoryGrid({ categories }: { categories: HomeContent["categories"] }) {
   const selected = [...categories.filter((category) => preferredCategories.includes(category.id)),
-    ...categories.filter((category) => !preferredCategories.includes(category.id))].slice(0, 4);
+  ...categories.filter((category) => !preferredCategories.includes(category.id))].slice(0, 4);
   return (
     <View accessibilityLabel="Lối tắt mua sắm" className="mx-1.5 mt-3 flex-row flex-wrap rounded-md border border-card-border bg-surface px-1 py-1.5">
       <HomeShortcutItem label="Flash Sale" Icon={Zap}

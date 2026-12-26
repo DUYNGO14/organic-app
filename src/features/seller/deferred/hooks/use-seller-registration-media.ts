@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
-import { sellerRegistrationMediaApi } from "../../registration/api/seller-registration-media.api";
+import { sellerRegistrationMediaApi } from "@/features/seller/shared/api/seller-registration-media.api";
 import type {
   LinkRegistrationMedia, LinkSellerMedia, SellerMediaAccess,
-} from "../../contracts/seller-registration-media.schema";
-import { sellerRegistrationMediaKeys } from "./seller-registration-media.keys";
+} from "@/features/seller/contracts/seller-registration-media.schema";
+import { sellerRegistrationMediaKeys } from "@/features/seller/deferred/hooks/seller-registration-media.keys";
 
 export function useCheckSellerRegistrationMediaAccess() {
   return useMutation({

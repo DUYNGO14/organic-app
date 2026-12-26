@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
 import { Text, View } from "react-native";
-import type { SellerApplication } from "../schemas/seller-application.schema";
-import { sellerDate } from "../utils/seller-presentation";
-import { statusPresentation, timelineActionLabels } from "./application-status-presentation";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import { sellerDate } from "@/features/seller/shared/utils/seller-presentation";
+import { statusPresentation, timelineActionLabels } from "@/features/seller/shared/components/application-status-presentation";
 
 export function ApplicationTimeline({ status, timeline, reason }: {
   status: SellerApplication["status"];

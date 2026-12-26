@@ -6,10 +6,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { FieldFrame } from '@/components/common';
 import { StackHeader } from '@/components/layout';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductCategoryBrowser } from './ProductCategoryBrowser';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductCategoryBrowser } from '@/features/seller/products/components/category/ProductCategoryBrowser';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 export function ProductCategoryPicker() {
   const [open, setOpen] = useState(false);
   const { schema, disabled, requestConfirm } = useProductEditor();

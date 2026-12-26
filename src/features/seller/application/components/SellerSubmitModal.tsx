@@ -3,7 +3,7 @@ import { localizeContent } from "@/localization/content";
 import { useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Checkbox, PrimaryBtn } from "@/components/common/index";
+import { Checkbox, PrimaryBtn } from "@/components/common";
 
 type Props = {
   visible: boolean;

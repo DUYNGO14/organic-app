@@ -1,7 +1,7 @@
 import { CircleAlert } from "lucide-react-native";
 import { Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { SellerOnboardingStatus } from "../../application/schemas/seller-status.schema";
+import type { SellerOnboardingStatus } from "@/features/seller/contracts/seller-status.schema";
 
 export function SellerWorkspaceUnavailable({ status }: { status: SellerOnboardingStatus }) {
   const colors = useAppColors();

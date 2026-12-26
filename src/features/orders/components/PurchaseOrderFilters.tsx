@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { purchaseFilters } from "../utils/purchase-orders";
-import type { usePurchaseOrders } from "../hooks/use-purchase-orders";
+import { purchaseFilters } from "@/features/orders/utils/purchase-orders";
+import type { usePurchaseOrders } from "@/features/orders/hooks/use-purchase-orders";
 
 export function PurchaseOrderFilters({ state }: { state: ReturnType<typeof usePurchaseOrders> }) {
   return <View className="border-b border-card-border bg-surface">

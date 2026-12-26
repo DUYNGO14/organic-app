@@ -1,10 +1,11 @@
-import { MapPin, Package, CreditCard, Clock3 } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { SellerOrderItems } from '@/features/seller/shared/components/orders/SellerOrderItems';
+import { SellerOrderStatus } from '@/features/seller/shared/components/orders/SellerOrderStatus';
+import { sellerDate,sellerMoney } from "@/features/seller/shared/utils/seller-order-model";
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { SellerOrder } from '../seller-order.types';
-import { orderMerchandise, orderTotal, sellerDate, sellerMoney } from '../utils/seller-order-model';
-import { SellerOrderItems } from './SellerOrderItems';
-import { SellerOrderStatus } from './SellerOrderStatus';
+import { type SellerOrder } from "@/types/seller-order";
+import { orderMerchandise,orderTotal } from "@/utils/pricing/seller-order-totals";
+import { Clock3,CreditCard,MapPin,Package } from 'lucide-react-native';
+import { Text,View } from 'react-native';
 
 export function SellerOrderDetailContent({ order }: { order: SellerOrder }) {
   const colors = useAppColors();

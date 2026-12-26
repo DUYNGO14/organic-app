@@ -1,12 +1,12 @@
+import { DetailCard } from "@/features/products/components/product-detail/DetailCard";
+import { useProductSeller } from "@/features/products/hooks/use-product-seller";
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
 import { useAppColors } from "@/hooks/use-app-colors";
 import type { Product } from "@/types/product";
-import { formatPrice } from "@/utils/format-price";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { ChevronDown, Leaf, RotateCcw, Truck } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import type { ProductDetailSpec } from "../../api/fixtures/product-detail.data";
-import { useProductSeller } from "../../hooks/use-product-seller";
-import { DetailCard } from "./DetailCard";
 
 export function ProductFulfillmentCard({ product, spec }: { product: Product; spec: ProductDetailSpec }) {
   const colors = useAppColors();

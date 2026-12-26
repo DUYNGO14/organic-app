@@ -5,17 +5,50 @@ concurrency:
   group: adigo-production
 
 jobs:
+  fingerprint:
+    name: Production Fingerprint
+    type: fingerprint
+    environment: production
+
+  get_android_build:
+    name: Find Compatible Android Production Build
+    needs: [fingerprint]
+    type: get-build
+    params:
+      platform: android
+      profile: production
+      distribution: store
+      channel: production
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}
+      wait_for_in_progress: true
+
   update_android_production:
     name: Update Android Production
+    needs: [get_android_build]
+    if: ${{ needs.get_android_build.outputs.build_id }}
     type: update
     environment: production
     params:
       platform: android
       channel: production
 
-  # Enable after configuring and testing a compatible iOS build.
+  # Enable both iOS jobs after configuring and testing a store build.
+  # get_ios_build:
+  #   name: Find Compatible iOS Production Build
+  #   needs: [fingerprint]
+  #   type: get-build
+  #   params:
+  #     platform: ios
+  #     profile: production
+  #     distribution: store
+  #     channel: production
+  #     fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+  #     wait_for_in_progress: true
+  #
   # update_ios_production:
   #   name: Update iOS Production
+  #   needs: [get_ios_build]
+  #   if: ${{ needs.get_ios_build.outputs.build_id }}
   #   type: update
   #   environment: production
   #   params:

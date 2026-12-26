@@ -4,15 +4,15 @@ import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { PrimaryBtn } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { SellerDemoScreen } from '../../orders/components/SellerDemoScreen';
-import { SellerOrderCard } from '../../orders/components/SellerOrderCard';
-import { useSellerDemoOrders } from '../../orders/store/seller-demo.store';
-import { sellerMoney } from '../../orders/utils/seller-order-model';
-import { previousSellerPeriod, sellerPeriod, shiftSellerPeriod, type SellerPeriodKind } from '../utils/seller-period';
-import { sellerRevenue, type SellerRevenuePoint } from '../utils/seller-revenue';
-import { SellerRevenueChart } from '../components/SellerRevenueChart';
-import { SellerRevenueMetrics } from '../components/SellerRevenueMetrics';
-import { useSellerClock } from '../hooks/use-seller-clock';
+import { SellerDemoScreen } from '@/features/seller/shared/components/SellerDemoScreen';
+import { SellerOrderCard } from '@/features/seller/shared/components/orders/SellerOrderCard';
+import { useSellerDemoOrders } from '@/features/seller/shared/store/seller-demo.store';
+import { sellerMoney } from '@/features/seller/shared/utils/seller-order-model';
+import { previousSellerPeriod, sellerPeriod, shiftSellerPeriod, type SellerPeriodKind } from '@/features/seller/shared/utils/analytics/seller-period';
+import { sellerRevenue, type SellerRevenuePoint } from '@/features/seller/shared/utils/analytics/seller-revenue';
+import { SellerRevenueChart } from '@/features/seller/analytics/components/SellerRevenueChart';
+import { SellerRevenueMetrics } from '@/features/seller/analytics/components/SellerRevenueMetrics';
+import { useSellerClock } from '@/features/seller/shared/hooks/use-seller-clock';
 
 export default function SellerAnalyticsScreen() {
   const [kind, setKind] = useState<SellerPeriodKind>('week'), [anchor, setAnchor] = useState(Date.now);

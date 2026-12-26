@@ -5,7 +5,7 @@ import { Pressable, Text, View } from "react-native";
 import { useState } from "react";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { resolveMediaUrl } from "@/features/media";
-import type { SellerOnboardingStatus } from "../../application/schemas/seller-status.schema";
+import type { SellerOnboardingStatus } from "@/features/seller/contracts/seller-status.schema";
 
 export function SellerWorkspaceShopCard({ status }: { status: SellerOnboardingStatus }) {
   const colors = useAppColors();

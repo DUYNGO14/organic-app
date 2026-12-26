@@ -1,6 +1,6 @@
+import { usePromotionOverlays } from "@/stores/promotion-overlays.store";
 import { useEffect, useState } from "react";
 import { AppState, Keyboard, Platform } from "react-native";
-import { usePromotionOverlays } from "@/utils/promotion-overlays";
 
 export function useCampaignEnvironment() {
   const [active, setActive] = useState(AppState.currentState === "active");
@@ -13,7 +13,7 @@ export function useCampaignEnvironment() {
     return () => { app.remove(); shown.remove(); hidden.remove(); };
   }, []);
   useEffect(() => {
-    if (Platform.OS !== "web") return;
+    if(Platform.OS !== "web") return;
     const sync = () => {
       setActive(document.visibilityState === "visible");
       setKeyboard(["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName ?? ""));

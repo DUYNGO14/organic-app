@@ -1,16 +1,16 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useWatch, type UseFormReturn } from 'react-hook-form';
-import { getMediaUploadErrorMessage, resolveMediaUrl } from '@/features/media';
-import type { ProductDraft } from '../schemas/product-draft.schema';
-import type { SellerProduct, SellerProductConfig, SellerProductFormSchema } from '../schemas/seller-product.schema';
-import type { ResolvedProductField } from '../utils/product-fields';
-import { ProductUploadQueue } from '../utils/product-upload-queue';
-import { commitProductUploads, productFieldMediaIds } from '../utils/product-upload-form';
-import { pendingProductUploads } from '../utils/product-upload.types';
-import { pickProductUploadAssets, productUploadRules } from '../utils/product-upload-picker';
-import { uploadProductMedia } from '../api/product-media.api';
+import { getMediaUploadErrorMessage, resolveMediaUrl } from "@/features/media";
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProduct, SellerProductConfig, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import type { ResolvedProductField } from '@/features/seller/products/utils/product-fields';
+import { ProductUploadQueue } from '@/features/seller/products/utils/product-upload-queue';
+import { commitProductUploads, productFieldMediaIds } from '@/features/seller/products/utils/product-upload-form';
+import { pendingProductUploads } from '@/features/seller/products/types/product-upload.types';
+import { pickProductUploadAssets, productUploadRules } from '@/features/seller/products/utils/product-upload-picker';
+import { uploadProductMedia } from '@/features/seller/products/api/product-media.api';
 import Toast from 'react-native-toast-message';
-import { identifyProductUpload } from '../utils/product-upload-identity';
+import { identifyProductUpload } from '@/features/seller/products/utils/product-upload-identity';
 
 async function pickProductFiles(form: UseFormReturn<ProductDraft>, queue: ProductUploadQueue, config: SellerProductConfig, ownerId: string | undefined, errorFor: (target: string, error: string) => void, row?: ResolvedProductField) {
   const target = row ? `${row.field.section === 'COMPLIANCE' ? 'compliance' : 'attributes'}.${row.fieldId}` : 'mediaIds';

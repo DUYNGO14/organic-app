@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
-import { sellerApplicationOtpApi } from "../api/seller-application-otp.api";
+import { sellerApplicationOtpApi } from "@/features/seller/deferred/api/seller-application-otp.api";
 import type {
   SendSellerApplicationOtp, VerifySellerApplicationOtp,
-} from "../schemas/seller-application-otp.schema";
-import { sellerApplicationKeys } from "../../application/hooks/seller-application.keys";
-import { useSyncSellerApplication } from "../../application/hooks/use-sync-seller-application";
+} from "@/features/seller/deferred/schemas/seller-application-otp.schema";
+import { sellerApplicationKeys } from "@/features/seller/shared/query-keys/seller-application.keys";
+import { useSyncSellerApplication } from "@/features/seller/application/hooks/use-sync-seller-application";
 
 export function useSendSellerApplicationOtp() {
   return useMutation({

@@ -1,8 +1,8 @@
+import type { ProductFilters } from "@/features/products/product-filters";
+import { matchesSearch, searchText } from "@/features/products/utils/search-text";
 import type { CatalogProduct } from "@/types/product";
-import { toProductCardModel } from "@/utils/product-card-model";
-import { canCompareProductPrice } from "@/utils/product-card-promotions";
-import type { ProductFilters } from "../product-filters";
-import { matchesSearch, searchText } from "./search-text";
+import { toProductCardModel } from "@/utils/products/product-card-model";
+import { canCompareProductPrice } from "@/utils/promotions/product-card-promotions";
 
 export type SearchSort = "relevant" | "sold" | "new" | "price-asc" | "price-desc";
 export function selectSearchResults(source: CatalogProduct[], query: string, filters: ProductFilters,
@@ -21,9 +21,9 @@ export function selectSearchResults(source: CatalogProduct[], query: string, fil
         : filters.priceBand === "50-100" ? price > 50000 && price <= 100000 : price > 100000));
   });
   return products.sort((a, b) => {
-    if (sort === "price-asc" || sort === "price-desc") return (toProductCardModel(a).price - toProductCardModel(b).price) * (sort === "price-asc" ? 1 : -1);
-    if (sort === "sold") return (b.soldCount ?? 0) - (a.soldCount ?? 0);
-    if (sort === "new") return b.harvestOrder - a.harvestOrder;
+    if(sort === "price-asc" || sort === "price-desc") return (toProductCardModel(a).price - toProductCardModel(b).price) * (sort === "price-asc" ? 1 : -1);
+    if(sort === "sold") return (b.soldCount ?? 0) - (a.soldCount ?? 0);
+    if(sort === "new") return b.harvestOrder - a.harvestOrder;
     const term = searchText(query);
     return Number(searchText(b.name).includes(term)) - Number(searchText(a.name).includes(term));
   });

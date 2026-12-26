@@ -3,8 +3,8 @@ import { ChevronRight, MapPin } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useAppColors } from '@/hooks/use-app-colors';
 import { StatusChip } from '@/components/common';
-import type { Warehouse } from '../schemas/warehouse.schema';
-import { addressLabel, isWarehouseAvailable, purposeLabels, warehouseStatus } from '../utils/logistics-display';
+import type { Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { addressLabel, isWarehouseAvailable, purposeLabels, warehouseStatus } from '@/features/seller/logistics/utils/logistics-display';
 
 export function WarehouseCard({ warehouse: row }: { warehouse: Warehouse }) {
   const colors = useAppColors(), available = isWarehouseAvailable(row);

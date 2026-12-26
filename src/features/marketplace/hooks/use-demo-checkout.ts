@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { router } from "expo-router";
 import Toast from "react-native-toast-message";
-import { selectDeliveryAddress, useCartStore, type CartLine } from "@/features/cart";
-import { useDemoOrderStore } from "../store/demo-orders.store";
+import { selectDeliveryAddress, useCartStore, type CartLine } from "@/features/cart/public";
+import { useDemoOrderStore } from "@/features/marketplace/store/demo-orders.store";
 
 export function useDemoCheckout(lines: CartLine[], fromCart: boolean, onClose: () => void) {
   const busy = useRef(false);

@@ -1,5 +1,5 @@
+import { initialSearchHistory } from "@/fixtures/products/search-discovery.data";
 import { mmkvStorage } from "@/utils/mmkv";
-import { initialSearchHistory } from "../api/fixtures/search-discovery.data";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -24,7 +24,7 @@ export const useProductSearchHistoryStore = create<ProductSearchHistory>()(
       recent: initialSearchHistory,
       record: (value) => {
         const query = normalizeProductSearch(value);
-        if (!query) return;
+        if(!query) return;
         const key = comparisonKey(query);
         set(({ recent }) => ({
           recent: [query, ...recent.filter((term) => comparisonKey(term) !== key)].slice(0, 5),

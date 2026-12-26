@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
 /* eslint-disable react-hooks/refs -- RHF field.ref is a callback ref passed to AppTextInput. */
-import { AppTextInput, ControlledTextInput } from "@/components/common/FormInputs/index";
+import { AppTextInput, ControlledTextInput } from "@/components/forms";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Check } from "lucide-react-native";
 import { type Control } from "react-hook-form";
 import { Pressable, Text, View, type LayoutChangeEvent } from "react-native";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import type { useSellerContactVerification } from "../hooks/use-seller-contact-verification";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import type { useSellerContactVerification } from "@/features/seller/registration/hooks/use-seller-contact-verification";
 
 type Props = {
   control: Control<SellerRegistrationValues>;

@@ -1,1 +1,1 @@
-export { AccountSettingRow as SettingRow } from "../../shared/AccountSettingRow";
+export { SettingRow as SettingRow } from "@/components/common/SettingRow";

@@ -1,8 +1,8 @@
 import api from '@/lib/axios';
 import type { AxiosRequestConfig } from 'axios';
 import { z } from 'zod';
-import { sellerProductSchema } from '../schemas/seller-product.schema';
-import { parseProductResponse } from './parse-product-response';
+import { sellerProductSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { parseProductResponse } from '@/features/seller/products/api/parse-product-response';
 const productResponse = z.object({ success: z.literal(true), data: sellerProductSchema });
 const sessionConfig: AxiosRequestConfig & { requireSession: true } = { requireSession: true };
 export const productLifecycleApi = {

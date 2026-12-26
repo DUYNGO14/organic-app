@@ -2,8 +2,8 @@ import { router, type Href } from "expo-router";
 import { BarChart3, ChevronRight, ClipboardList, Package, Sprout, Store } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { isActiveSeller, type SellerOnboardingStatus } from "@/features/seller";
-import { ProfileSellerEntry } from "./ProfileSellerEntry";
+import { isActiveSeller, type SellerOnboardingStatus } from "@/features/seller/public";
+import { ProfileSellerEntry } from "@/features/account/profile/components/ProfileSellerEntry";
 
 const links: { label: string; href: Href; Icon: typeof Store }[] = [
   { label: "Đơn bán", href: "/seller-orders", Icon: ClipboardList },

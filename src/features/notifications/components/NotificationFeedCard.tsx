@@ -2,7 +2,7 @@ import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { ScanLine, ShoppingBasket, Sprout, Ticket, Truck, Zap } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import type { AppNotification } from "../store/notifications.store";
+import type { AppNotification } from "@/features/notifications/store/notifications.store";
 
 const icons = { shopping: ShoppingBasket, promotion: Zap, orders: Truck, farm: Sprout, traceability: ScanLine, voucher: Ticket };
 

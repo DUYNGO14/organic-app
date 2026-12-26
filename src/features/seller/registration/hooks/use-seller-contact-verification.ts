@@ -1,12 +1,12 @@
-import { getSellerErrorMessage as getErrorMessage } from "../../seller-errors";
-import type { SellerApplication } from "../../application/schemas/seller-application.schema";
+import { getSellerErrorMessage as getErrorMessage } from "@/features/seller/shared/utils/seller-errors";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
 import { useCountdown } from "@/hooks/use-countdown";
 import { getApiErrorCode } from "@/lib/api-error";
 import { useState } from "react";
 import { useController, type UseFormReturn } from "react-hook-form";
-import type { SellerContactOtp } from "../schemas/seller-contact-otp.schema";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import { useSendSellerContactOtp, useVerifySellerContactOtp } from "./use-seller-contact-otp";
+import type { SellerContactOtp } from "@/features/seller/registration/schemas/seller-contact-otp.schema";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import { useSendSellerContactOtp, useVerifySellerContactOtp } from "@/features/seller/registration/hooks/use-seller-contact-otp";
 
 export function useSellerContactVerification(form: UseFormReturn<SellerRegistrationValues>, savedContact?: SellerApplication["contactInfo"]) {
   const { control, trigger, getValues, getFieldState, setFocus, setError, resetField, clearErrors } = form;

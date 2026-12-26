@@ -1,10 +1,10 @@
 import { Text, View, useWindowDimensions } from 'react-native';
 import { useFormContext, useWatch } from 'react-hook-form';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductFormInput } from '../fields/ProductFormInput';
-import { ProductSkuAdvanced } from './ProductSkuAdvanced';
-import { ProductSkuImageField } from './ProductSkuImageField';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductFormInput } from '@/features/seller/products/components/fields/ProductFormInput';
+import { ProductSkuAdvanced } from '@/features/seller/products/components/skus/ProductSkuAdvanced';
+import { ProductSkuImageField } from '@/features/seller/products/components/skus/ProductSkuImageField';
 export function ProductSkuFields({ index }: { index: number }) {
   const { control } = useFormContext<ProductDraft>(), sku = useWatch({ control, name: `skus.${index}` });
   const { product } = useProductEditor();

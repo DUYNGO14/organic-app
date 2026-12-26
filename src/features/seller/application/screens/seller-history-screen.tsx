@@ -1,15 +1,15 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { PrimaryBtn } from "@/components/common/index";
-import { StackHeader } from "@/components/layout/index";
+import { PrimaryBtn } from "@/components/common";
+import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { FlashList } from "@shopify/flash-list";
 import { useMemo } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useSellerHistoryFeed } from "../hooks/use-seller-history-feed";
-import { ApplicationHistoryItem } from "../components/ApplicationHistoryItem";
-import { SellerQueryState } from "../components/SellerQueryState";
+import { useSellerHistoryFeed } from "@/features/seller/application/hooks/use-seller-history-feed";
+import { ApplicationHistoryItem } from "@/features/seller/application/components/ApplicationHistoryItem";
+import { SellerQueryState } from "@/features/seller/shared/components/SellerQueryState";
 
 export default function SellerHistoryScreen() {
   useTranslation();

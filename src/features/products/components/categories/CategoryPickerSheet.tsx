@@ -3,7 +3,7 @@ import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Check } from "lucide-react-native";
 import { Pressable, Text } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { CategoryDiscoveryState } from "../../hooks/use-category-discovery";
+import type { CategoryDiscoveryState } from "@/features/products/hooks/use-category-discovery";
 
 export function CategoryPickerSheet({ state }: { state: CategoryDiscoveryState }) {
   const colors = useAppColors();

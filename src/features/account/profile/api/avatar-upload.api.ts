@@ -1,5 +1,5 @@
 import type { ImagePickerAsset } from "expo-image-picker";
-import { mediaUploadApi } from "@/features/media/media-upload.api";
+import { mediaUploadApi } from "@/features/media";
 
 export const avatarUploadApi = {
   upload: async (

@@ -1,4 +1,4 @@
-import type { Warehouse, WarehousePurpose, WorkingHour } from '../schemas/warehouse.schema';
+import type { Warehouse, WarehousePurpose, WorkingHour } from '@/features/seller/logistics/schemas/warehouse.schema';
 
 export const purposeLabels: Record<WarehousePurpose, string> = {
   DISPATCH: 'Lấy hàng', RETURN: 'Trả hàng', CUSTOMER_PICKUP: 'Nhận tại kho',

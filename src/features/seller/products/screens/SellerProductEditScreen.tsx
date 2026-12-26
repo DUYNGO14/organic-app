@@ -3,9 +3,9 @@ import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryBtn } from '@/components/common';
 import { StackHeader } from '@/components/layout';
-import { useSellerStatus } from '../../application/hooks/use-seller-status';
-import { useSellerProduct, useSellerProductConfig } from '../hooks/use-seller-products';
-import { ProductEditorForm } from '../components/editor/ProductEditorForm';
+import { useSellerStatus } from '@/features/seller/shared/hooks/use-seller-status';
+import { useSellerProduct, useSellerProductConfig } from '@/features/seller/products/hooks/use-seller-products';
+import { ProductEditorForm } from '@/features/seller/products/components/editor/ProductEditorForm';
 import { getErrorMessage } from '@/lib/api-error';
 
 export default function SellerProductEditScreen() {

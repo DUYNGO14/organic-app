@@ -1,5 +1,5 @@
-import { marketplaceShops } from "@/constants/marketplace-shops";
-import type { CustomerOrder, OrderFilter } from "../api/fixtures/orders.data";
+import { type CustomerOrder,type OrderFilter } from "@/fixtures/orders/orders.data";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
 
 export type PurchaseFilter = OrderFilter | "cancelled";
 export const purchaseFilters: { id: PurchaseFilter; label: string }[] = [

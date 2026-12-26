@@ -4,13 +4,13 @@ import { MapPin, RefreshCw } from 'lucide-react-native';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { ControlledTextInput, IconButton, SelectInput } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { WarehouseForm } from '../schemas/logistics-form.schema';
-import type { AddressCatalog } from '../schemas/warehouse.schema';
-import { useWarehouseAddresses } from '../hooks/use-logistics';
-import { addressIsCurrent } from '../utils/logistics-payload';
-import { logisticsError } from '../utils/logistics-errors';
-import { selectWarehouseProvince, selectWarehouseWard } from '../utils/warehouse-address-form';
-import { WarehouseAddressReuse } from './WarehouseAddressReuse';
+import type { WarehouseForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import type { AddressCatalog } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { useWarehouseAddresses } from '@/features/seller/logistics/hooks/use-logistics';
+import { addressIsCurrent } from '@/features/seller/logistics/utils/logistics-payload';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
+import { selectWarehouseProvince, selectWarehouseWard } from '@/features/seller/logistics/utils/warehouse-address-form';
+import { WarehouseAddressReuse } from '@/features/seller/logistics/components/WarehouseAddressReuse';
 
 export function WarehouseAddressFields({ catalog, disabled }: { catalog: AddressCatalog; disabled: boolean }) {
   const form = useFormContext<WarehouseForm>(), colors = useAppColors(), addresses = useWarehouseAddresses();

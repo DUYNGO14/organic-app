@@ -1,17 +1,17 @@
 import { IconButton, PrimaryBtn } from "@/components/common";
-import { useAppColors } from "@/hooks/use-app-colors";
 import { BuyerList } from "@/components/product/BuyerList";
+import { AppliedProductFilters } from "@/features/products/components/product-list/AppliedProductFilters";
+import { CatalogProductCard } from "@/features/products/components/product-list/CatalogProductCard";
+import { ProductFilterSheet } from "@/features/products/components/product-list/ProductFilterSheet";
+import { ProductSortSheet } from "@/features/products/components/product-list/ProductSortSheet";
+import { useLocalProductResults } from "@/features/products/hooks/use-local-product-results";
+import { emptyProductFilters } from "@/features/products/product-filters";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
 import { ArrowDownUp, SlidersHorizontal } from "lucide-react-native";
 import { useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
-import { catalogProducts } from "../../api/fixtures/catalog.data";
-import { useLocalProductResults } from "../../hooks/use-local-product-results";
-import { emptyProductFilters } from "../../product-filters";
-import { AppliedProductFilters } from "./AppliedProductFilters";
-import { CatalogProductCard } from "./CatalogProductCard";
-import { ProductFilterSheet } from "./ProductFilterSheet";
-import { ProductSortSheet } from "./ProductSortSheet";
 
 export function BuyerProductList({
   query = "",
@@ -89,7 +89,7 @@ export function BuyerProductList({
             <AppliedProductFilters
               search=""
               filters={filters}
-              onClearSearch={() => {}}
+              onClearSearch={() => { }}
               onUpdateFilters={setFilters}
             />
           </View>

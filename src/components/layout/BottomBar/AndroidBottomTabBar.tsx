@@ -1,8 +1,8 @@
-import { selectCartQuantity, useCartStore } from "@/features/cart";
+import { selectCartQuantity, useCartStore } from "@/features/cart/public";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { BlurView } from "expo-blur";
-import type { BottomTabBarProps } from "./index";
-import { useAndroidTabBlur } from "./AndroidTabBlurContext";
+import type { BottomTabBarProps } from "@/components/layout/BottomBar";
+import { useAndroidTabBlur } from "@/components/layout/BottomBar/AndroidTabBlurContext";
 import {
   ClipboardList, Grid2X2, House, ShoppingCart, UserRound,
   type LucideIcon,
@@ -26,7 +26,7 @@ const tabs: { key: string; label: string; Icon: LucideIcon }[] = [
 ];
 
 const TAB_PADDING = 4;
-const TAB_HEIGHT = 48;
+const TAB_HEIGHT = 60;
 const MAX_PILL_WIDTH = 88;
 const SLIDE_SPRING = {
   damping: 18,
@@ -46,8 +46,8 @@ export function AndroidBottomTabBar({ state, emitter, navigateToTab }: BottomTab
 
   const slidingPillStyle = useAnimatedStyle(() => {
     const itemWidth = Math.max(0, (rowWidth.value - TAB_PADDING * 2) / tabs.length);
-    const pillWidth = Math.max(0, Math.min(MAX_PILL_WIDTH, itemWidth - 4));
-    const pillHeight = Math.min(TAB_HEIGHT, pillWidth / 2);
+    const pillWidth = Math.max(0, Math.min(MAX_PILL_WIDTH, itemWidth));
+    const pillHeight = 48;
     return {
       opacity: rowWidth.value > 0 ? 1 : 0,
       width: pillWidth,
@@ -111,7 +111,7 @@ export function AndroidBottomTabBar({ state, emitter, navigateToTab }: BottomTab
               accessibilityRole="tab"
               accessibilityLabel={t(label)}
               accessibilityState={{ selected: active }}
-              className="flex-1 items-center justify-center"
+              className="flex-1 items-center justify-center gap-0.5"
               style={{ height: TAB_HEIGHT }}
               onPress={() => {
                 const event = emitter.emit({
@@ -122,28 +122,32 @@ export function AndroidBottomTabBar({ state, emitter, navigateToTab }: BottomTab
                 if (!active && !event.defaultPrevented) navigateToTab(route.key);
               }}
             >
-              <>
-                <View
-                  className="relative h-11 w-11 items-center justify-center"
-                >
-                  <Icon
-                    color={active ? colors.primary : colors.muted}
-                    fill={active && key === "home" ? colors.primary : "none"}
-                    size={24}
-                    strokeWidth={active ? 2.2 : 1.8}
-                  />
-                  {key === "cart" && cartQuantity > 0 && (
-                    <View
-                      className="absolute min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-surface bg-primary px-1"
-                      style={{ right: 2, top: -3, zIndex: 10, elevation: 10 }}
-                    >
-                      <Text className="font-vietnam text-label-sm font-bold text-on-primary">
-                        {cartQuantity > 99 ? "99+" : cartQuantity}
-                      </Text>
-                    </View>
-                  )}
-                </View>
-              </>
+              <View className="relative h-6 w-11 items-center justify-center">
+                <Icon
+                  color={active ? colors.primary : colors.muted}
+                  fill={active && key === "home" ? colors.primary : "none"}
+                  size={22}
+                  strokeWidth={active ? 2.2 : 1.8}
+                />
+                {key === "cart" && cartQuantity > 0 && (
+                  <View
+                    className="absolute min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-surface bg-primary px-1"
+                    style={{ right: 2, top: -3, zIndex: 10, elevation: 10 }}
+                  >
+                    <Text className="font-vietnam text-label-sm font-bold text-on-primary">
+                      {cartQuantity > 99 ? "99+" : cartQuantity}
+                    </Text>
+                  </View>
+                )}
+              </View>
+              <Text
+                adjustsFontSizeToFit
+                minimumFontScale={0.85}
+                numberOfLines={1}
+                className={`w-full text-center font-vietnam text-label-sm ${active ? "text-primary" : "text-muted"}`}
+              >
+                {t(label)}
+              </Text>
             </Pressable>
           );
         })}

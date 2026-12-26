@@ -1,34 +1,24 @@
+import { getUserAvatarUri } from "@/features/account/profile/utils/user-avatar";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import {
   BadgeCheck,
   ChevronRight,
-  Crown,
-  History,
   Leaf,
-  Store,
-  TreePine,
-  UserRound,
+  UserRound
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import {
-  getUserAvatarUri,
-  profileImpacts,
-} from "../api/fixtures/profile.data";
-import { formatPoints } from "../screens/ProfileScreen/profile.utils";
-import { SectionHeading } from "./SectionHeading";
 
 function maskPhone(phone?: string) {
-  if (!phone) return "0912 ••• 678";
+  if(!phone) return "0912 ••• 678";
   const digits = phone.replace(/\D/g, "");
   const local = digits.startsWith("84")
     ? `0${digits.slice(2)}`
     : digits.startsWith("0")
       ? digits
       : `0${digits}`;
-  if (local.length < 7) return local;
+  if(local.length < 7) return local;
   return `${local.slice(0, 4)} ••• ${local.slice(-3)}`;
 }
 
@@ -186,48 +176,4 @@ export function ProfileHero({
     </View>
   );
 }
-
-export function ImpactSection() {
-  const { t, localize } = useAppTranslation();
-  const colors = useAppColors();
-
-  return (
-    <View>
-      <SectionHeading
-        icon={<TreePine color={colors.secondary} size={21} />}
-        title={t("account.minhAnSGreenFootprint")}
-        action={
-          <Text className="font-vietnam text-label-sm text-muted">
-            {t("account.6Months")}
-          </Text>
-        }
-      />
-      <View className="flex-row gap-2">
-        {profileImpacts.map(({ id, value, unit, label, Icon }) => (
-          <View
-            key={id}
-            className="min-w-0 flex-1 rounded-lg border border-card-border bg-surface p-3"
-          >
-            <View className="mb-2 h-9 w-9 items-center justify-center rounded-full bg-secondary-container/45">
-              <Icon color={colors.secondary} size={18} />
-            </View>
-            <View className="flex-row items-baseline">
-              <Text
-                style={{ fontVariant: ["tabular-nums"] }}
-                className="font-vietnam text-headline-sm text-primary"
-              >
-                {value}
-              </Text>
-              <Text className="font-vietnam text-label-sm text-primary">
-                {localize(unit)}
-              </Text>
-            </View>
-            <Text className="mt-1 font-vietnam text-label-sm text-muted">
-              {localize(label)}
-            </Text>
-          </View>
-        ))}
-      </View>
-    </View>
-  );
-}
+export { ImpactSection } from "@/features/account/profile/components/ImpactSection";

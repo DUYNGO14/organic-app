@@ -1,13 +1,13 @@
+import { ShopAvatar } from "@/features/marketplace/components/shop/ShopAvatar";
+import { ShopDirectoryMetrics } from "@/features/marketplace/components/shop/ShopDirectoryMetrics";
+import { ShopPhoto } from "@/features/marketplace/components/shop/ShopPhoto";
+import type { ShopDirectoryEntry } from "@/features/marketplace/hooks/use-shop-directory";
+import { useAppColors } from "@/hooks/use-app-colors";
+import { formatPrice } from "@/utils/pricing/format-price";
+import { toProductCardModel } from "@/utils/products/product-card-model";
 import { router } from "expo-router";
 import { MapPin } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { useAppColors } from "@/hooks/use-app-colors";
-import { formatPrice } from "@/utils/format-price";
-import { toProductCardModel } from "@/utils/product-card-model";
-import type { ShopDirectoryEntry } from "../../hooks/use-shop-directory";
-import { ShopAvatar } from "./ShopAvatar";
-import { ShopPhoto } from "./ShopPhoto";
-import { ShopDirectoryMetrics } from "./ShopDirectoryMetrics";
 
 export function ShopDirectoryCard({ entry }: { entry: ShopDirectoryEntry }) {
   const colors = useAppColors();

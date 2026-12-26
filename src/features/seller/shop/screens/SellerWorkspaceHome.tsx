@@ -6,14 +6,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StackHeader } from "@/components/layout";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { localizeContent } from "@/localization/content";
-import { SellerApplicationStatus } from "../../application/components/SellerApplicationStatus";
-import { SellerNavigationRow } from "../../application/components/SellerNavigationRow";
-import { SellerQueryState } from "../../application/components/SellerQueryState";
-import { useSellerStatus } from "../../application/hooks/use-seller-status";
-import { SellerOverview } from "../../analytics/components/SellerOverview";
-import { SellerWorkspaceQuickActions } from "../components/SellerWorkspaceQuickActions";
-import { SellerWorkspaceShopCard } from "../components/SellerWorkspaceShopCard";
-import { SellerWorkspaceUnavailable } from "../components/SellerWorkspaceUnavailable";
+import { SellerApplicationStatus } from "@/features/seller/shared/components/SellerApplicationStatus";
+import { SellerNavigationRow } from "@/features/seller/shared/components/SellerNavigationRow";
+import { SellerQueryState } from "@/features/seller/shared/components/SellerQueryState";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
+import { SellerOverview } from "@/features/seller/shared/components/analytics/SellerOverview";
+import { SellerWorkspaceQuickActions } from "@/features/seller/shop/components/SellerWorkspaceQuickActions";
+import { SellerWorkspaceShopCard } from "@/features/seller/shop/components/SellerWorkspaceShopCard";
+import { SellerWorkspaceUnavailable } from "@/features/seller/shop/components/SellerWorkspaceUnavailable";
 
 export function SellerWorkspaceHome() {
   useTranslation();

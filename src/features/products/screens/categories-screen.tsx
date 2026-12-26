@@ -1,12 +1,12 @@
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, type ComponentRef } from "react";
 import { Platform, ScrollView, View } from "react-native";
-import { CategoryMosaic } from "../components/categories/CategoryMosaic";
-import { CategoryPickerSheet } from "../components/categories/CategoryPickerSheet";
-import { CategoryQuickStrip } from "../components/categories/CategoryQuickStrip";
-import { CategorySelectedGroup } from "../components/categories/CategorySelectedGroup";
-import { CategoryToolbar } from "../components/categories/CategoryToolbar";
-import { useCategoryDiscovery } from "../hooks/use-category-discovery";
+import { CategoryMosaic } from "@/features/products/components/categories/CategoryMosaic";
+import { CategoryPickerSheet } from "@/features/products/components/categories/CategoryPickerSheet";
+import { CategoryQuickStrip } from "@/features/products/components/categories/CategoryQuickStrip";
+import { CategorySelectedGroup } from "@/features/products/components/categories/CategorySelectedGroup";
+import { CategoryToolbar } from "@/features/products/components/categories/CategoryToolbar";
+import { useCategoryDiscovery } from "@/features/products/hooks/use-category-discovery";
 
 export function CategoriesScreen() {
   const params = useLocalSearchParams<{ categoryId?: string | string[]; query?: string | string[]; resetId?: string }>();

@@ -1,7 +1,7 @@
 import { PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
 import { useHasAppHeader } from "@/components/layout/AppHeader/header-context";
-import { useAuthStore } from "@/features/auth/auth.store";
+import { useAuthStore } from "@/features/auth/store/auth.store";
 import { requestSignIn } from "@/features/auth/store/member-access";
 import { Image } from "expo-image";
 import { router } from "expo-router";
@@ -26,17 +26,23 @@ export function MemberPrompt() {
   );
 }
 
-export function MemberRoute({ title, children, showHeader = true }: { title: string; children: ReactNode; showHeader?: boolean }) {
+export function MemberRoute({ title, children, showHeader = true, backgroundClassName = "bg-canvas", embedded = false }: { title: string; children: ReactNode; showHeader?: boolean; backgroundClassName?: string; embedded?: boolean }) {
   const hasAppHeader = useHasAppHeader();
   const session = useAuthStore((state) => state.session);
-  if (session) return children;
+  if(session) return children;
+
+  if(embedded) return (
+    <ScrollView className={`flex-1 ${backgroundClassName}`} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 16 }}>
+      <MemberPrompt />
+    </ScrollView>
+  );
 
   return (
-    <SafeAreaView className="flex-1 bg-canvas" edges={hasAppHeader ? ["bottom"] : ["top", "bottom"]}>
+    <SafeAreaView className={`flex-1 ${backgroundClassName}`} edges={hasAppHeader ? ["bottom"] : ["top", "bottom"]}>
       {showHeader ? <StackHeader
         title={title}
         onBack={() => {
-          if (router.canGoBack()) router.back();
+          if(router.canGoBack()) router.back();
           else router.replace("/(tabs)/home");
         }}
       /> : null}

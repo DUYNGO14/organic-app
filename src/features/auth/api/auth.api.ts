@@ -2,11 +2,11 @@ import { env } from "@/config/env";
 import api, { tokenPairSchema } from "@/lib/axios";
 import { i18n } from "@/localization";
 import { z } from "zod";
-import type { LoginInput, RegisterInput } from "../schemas/auth.schema";
+import type { LoginInput, RegisterInput } from "@/features/auth/schemas/auth.schema";
 import {
   emailOtpSchema, emailVerifiedSchema, loginUserSchema, logoutSchema,
   registrationPurpose, registrationSchema, sessionSchema,
-} from "../schemas/storefront-auth.schema";
+} from "@/features/auth/schemas/storefront-auth.schema";
 
 const loginResponseSchema = tokenPairSchema.extend({
   sessionStatus: z.literal("AUTHENTICATED"),

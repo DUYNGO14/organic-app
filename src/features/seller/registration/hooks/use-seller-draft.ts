@@ -1,13 +1,13 @@
 import { useRef, useState } from "react";
-import { useAuthStore } from "@/features/auth/index";
-import { useSellerStatus } from "../../application/hooks/use-seller-status";
-import type { SellerApplication } from "../../application/schemas/seller-application.schema";
-import type { SellerOnboardingConfig } from "../../contracts/seller-onboarding.schema";
-import type { SellerRegistrationValues } from "../schemas/seller-registration.schema";
-import { addressBody, toSellerLegal } from "../utils/seller-form-mapping";
-import { useSellerApplication } from "../../application/hooks/use-seller-application";
-import { useCreateSellerApplication } from "../../application/hooks/use-create-seller-application";
-import { useSaveSellerShop, useSaveSellerLegal, useSaveSellerContact } from "../../application/hooks/use-save-seller-application";
+import { useAuthStore } from "@/features/auth/public";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import type { SellerOnboardingConfig } from "@/features/seller/contracts/seller-onboarding.schema";
+import type { SellerRegistrationValues } from "@/features/seller/registration/schemas/seller-registration.schema";
+import { addressBody, toSellerLegal } from "@/features/seller/registration/utils/seller-form-mapping";
+import { useSellerApplication } from "@/features/seller/application/hooks/use-seller-application";
+import { useCreateSellerApplication } from "@/features/seller/application/hooks/use-create-seller-application";
+import { useSaveSellerShop, useSaveSellerLegal, useSaveSellerContact } from "@/features/seller/application/hooks/use-save-seller-application";
 
 export function useSellerDraft(initial: SellerApplication | undefined, config: SellerOnboardingConfig) {
   const [id, setId] = useState(initial?.id);

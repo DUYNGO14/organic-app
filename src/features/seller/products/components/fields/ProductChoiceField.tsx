@@ -1,6 +1,6 @@
-import { SelectInput, MultiSelectInput } from '@/components/common/FormInputs';
-import { productChoices, type ResolvedProductField } from '../../utils/product-fields';
-import { useProductEditor } from '../../contexts/product-editor-context';
+import { SelectInput, MultiSelectInput } from '@/components/forms';
+import { productChoices, type ResolvedProductField } from '@/features/seller/products/utils/product-fields';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
 const keyOf = (value: unknown): string => typeof value === 'string' ? value : value && typeof value === 'object' && 'customLabel' in value ? `custom:${value.customLabel}` : '';
 export function ProductChoiceField({ field, value, onChange }: { field: ResolvedProductField['field']; value: unknown; onChange: (v: unknown) => void }) {
   const { disabled } = useProductEditor(), multi = field.dataType === 'MULTI_SELECT';

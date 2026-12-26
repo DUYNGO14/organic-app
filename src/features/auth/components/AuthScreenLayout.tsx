@@ -2,7 +2,7 @@ import { PrimaryBtn, type PrimaryBtnProps } from "@/components/common";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import Constants from "expo-constants";
-import { LinearGradient } from "expo-linear-gradient";
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,7 +17,9 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { AuthBackdrop } from "./AuthBackdrop";
+import { AuthBackdrop } from "@/features/auth/components/AuthBackdrop";
+
+const authLogo = require("@/assets/images/logo-adigo/logo-dung.png");
 
 type AuthScreenLayoutProps = {
   title: string;
@@ -58,22 +60,17 @@ export function AuthScreenLayout({
                 wideLayout ? "max-w-[960px] px-6" : "max-w-md px-4",
               )}
             >
+                <Image
+                  accessibilityLabel="Logo ADIGO"
+                  contentFit="contain"
+                  source={authLogo}
+                  style={styles.logo}
+                />
                 <View
-                  className={cn(
-                    "overflow-hidden rounded-xl border border-on-photo/40 bg-surface/[0.85] [--color-primary:var(--color-cold)]",
-                  )}
+                  className="border border-on-photo/60 bg-surface/[0.94] [--color-primary:var(--color-cold)]"
+                  style={[styles.card, { shadowColor: colors.authCardShadow }]}
                 >
-                  <LinearGradient
-                    pointerEvents="none"
-                    colors={[
-                      `${colors.onPhoto}${colors.isDark ? "24" : "B3"}`,
-                      `${colors.onPhoto}00`,
-                    ]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 0.75, y: 0.5 }}
-                    style={StyleSheet.absoluteFill}
-                  />
-                  <View className={cn("gap-6", wideLayout ? "p-6" : "p-5")}>
+                  <View className="gap-6 p-6">
                     <View className="gap-2">
                       <Text
                         accessibilityRole="header"
@@ -96,15 +93,15 @@ export function AuthScreenLayout({
                     ) : null}
                   </View>
                 </View>
-              {!wideLayout ? (
+              {/* {!wideLayout ? (
                 <Text className="text-center font-vietnam text-body-sm text-ink">
                   {t("auth.responsiblyGrownProduce")}
                 </Text>
-              ) : null}
+              ) : null} */}
             </View>
             <View className="gap-1 px-4 pb-4">
               {appVersion ? (
-                <Text className="text-center font-vietnam text-body-sm text-ink">
+                <Text className="text-center font-vietnam text-body-sm text-on-photo">
                   {t("auth.version", { appVersion })}
                 </Text>
               ) : null}
@@ -112,7 +109,7 @@ export function AuthScreenLayout({
                 accessibilityRole="link"
                 onPress={() => router.push("/legal/privacy")}
               >
-                <Text className="text-center font-vietnam text-body-sm text-ink">
+                <Text className="text-center font-vietnam text-body-sm text-on-photo">
                   {t("auth.2026AdigoSecurityAndPrivacy")}
                 </Text>
               </Pressable>
@@ -130,4 +127,12 @@ export function AuthSubmitButton(props: PrimaryBtnProps) {
 
 const styles = StyleSheet.create({
   scrollContent: { flexGrow: 1 },
+  logo: { width: 108, height: 90, alignSelf: "center" },
+  card: {
+    borderRadius: 28,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.14,
+    shadowRadius: 20,
+    elevation: 8,
+  },
 });

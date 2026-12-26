@@ -1,9 +1,9 @@
 import { ScrollView, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
-import { SellerDemoScreen } from '../components/SellerDemoScreen';
-import { SellerOrderDetailContent } from '../components/SellerOrderDetailContent';
-import { SellerOrderActions } from '../components/SellerOrderActions';
-import { useSellerDemoOrders } from '../store/seller-demo.store';
+import { SellerDemoScreen } from '@/features/seller/shared/components/SellerDemoScreen';
+import { SellerOrderDetailContent } from '@/features/seller/orders/components/SellerOrderDetailContent';
+import { SellerOrderActions } from '@/features/seller/orders/components/SellerOrderActions';
+import { useSellerDemoOrders } from '@/features/seller/shared/store/seller-demo.store';
 
 export default function SellerOrderDetailScreen() {
   const { orderId } = useLocalSearchParams<{ orderId: string }>();

@@ -8,10 +8,10 @@ import { PrimaryBtn } from '@/components/common';
 import { StackHeader } from '@/components/layout';
 import { useAppColors } from '@/hooks/use-app-colors';
 import { localizeContent } from '@/localization/content';
-import { useSellerProductList } from '../hooks/use-seller-product-list';
-import { SellerProductListCard } from '../components/list/SellerProductListCard';
-import { SellerProductListEmpty } from '../components/list/SellerProductListEmpty';
-import { SellerProductListFilters } from '../components/list/SellerProductListFilters';
+import { useSellerProductList } from '@/features/seller/products/hooks/use-seller-product-list';
+import { SellerProductListCard } from '@/features/seller/products/components/list/SellerProductListCard';
+import { SellerProductListEmpty } from '@/features/seller/products/components/list/SellerProductListEmpty';
+import { SellerProductListFilters } from '@/features/seller/products/components/list/SellerProductListFilters';
 
 export default function SellerProductsScreen() {
   useTranslation();

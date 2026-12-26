@@ -1,6 +1,6 @@
+import { SearchPhoto } from "@/features/products/components/search/SearchPhoto";
+import { type popularSearches } from "@/fixtures/products/search-discovery.data";
 import { Pressable, Text, View } from "react-native";
-import type { popularSearches } from "../../api/fixtures/search-discovery.data";
-import { SearchPhoto } from "./SearchPhoto";
 
 export function PopularSearchItem({ item, onPress }: { item: typeof popularSearches[number]; onPress: () => void }) {
   return (

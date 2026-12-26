@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { Bell, FileText, MapPin, MessageCircle, ShieldCheck, Ticket } from "lucide-react-native";
 import { View } from "react-native";
-import { ProfileMenuRow } from "./ProfileMenuRow";
+import { ProfileMenuRow } from "@/features/account/profile/components/ProfileMenuRow";
 
 export function ProfileQuickMenu({ onSecurity, onHelp }: { onSecurity: () => void; onHelp: () => void }) {
   return <View className="overflow-hidden rounded-md border border-card-border bg-surface">

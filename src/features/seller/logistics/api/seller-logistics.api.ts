@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import type { AxiosRequestConfig } from 'axios';
 import api, { getWithSession } from '@/lib/axios';
-import { addressCatalogSchema, addressSearchSchema, warehouseSchema, type Warehouse, type WarehousePurpose } from '../schemas/warehouse.schema';
-import { estimateResponseSchema, shippingChangeSchema, shippingConfigSchema, shippingTemplateSchema, type ShippingChange } from '../schemas/shipping.schema';
-import { fulfillmentFormSchema, type FulfillmentForm, type WarehouseForm, type EstimateForm } from '../schemas/logistics-form.schema';
-import { estimatePayload, warehousePayload } from '../utils/logistics-payload';
+import { addressCatalogSchema, addressSearchSchema, warehouseSchema, type Warehouse, type WarehousePurpose } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { estimateResponseSchema, shippingChangeSchema, shippingConfigSchema, shippingTemplateSchema, type ShippingChange } from '@/features/seller/logistics/schemas/shipping.schema';
+import { fulfillmentFormSchema, type FulfillmentForm, type WarehouseForm, type EstimateForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import { estimatePayload, warehousePayload } from '@/features/seller/logistics/utils/logistics-payload';
 
 const session: AxiosRequestConfig & { requireSession: true } = { requireSession: true };
 export function parseLogisticsResponse<T extends z.ZodType>(schema: T, value: unknown): z.output<T> {

@@ -1,14 +1,14 @@
 import { ProductPhoto } from "@/components/product/ProductPhoto";
+import type { OrderReview } from "@/features/orders/components/OrderReviewSheet";
+import { PurchaseActionButton } from "@/features/orders/components/PurchaseActionButton";
+import { PurchaseProductRow } from "@/features/orders/components/PurchaseProductRow";
+import { orderSeller } from "@/features/orders/utils/purchase-orders";
+import { type CustomerOrder,type OrderStatus } from "@/fixtures/orders/orders.data";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { formatPrice } from "@/utils/format-price";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { router } from "expo-router";
-import { ChevronRight, CircleCheck, Package, Truck } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
-import type { CustomerOrder, OrderStatus } from "../api/fixtures/orders.data";
-import { orderSeller } from "../utils/purchase-orders";
-import type { OrderReview } from "./OrderReviewSheet";
-import { PurchaseActionButton } from "./PurchaseActionButton";
-import { PurchaseProductRow } from "./PurchaseProductRow";
+import { ChevronRight,CircleCheck,Package,Truck } from "lucide-react-native";
+import { Pressable,Text,View } from "react-native";
 
 const actionLabels: Record<OrderStatus, string> = {
   "pending-payment": "Xem thanh toán", "awaiting-shipment": "Chi tiết",
@@ -25,7 +25,7 @@ export function OrderCard({ order, review, onAction, onReorder, onDetails }: {
   const quantity = order.items.reduce((sum, item) => sum + item.quantity, 0);
   const statusClass = order.isCancelled ? "font-vietnam text-card-label text-danger"
     : order.status === "pending-payment" ? "font-vietnam text-card-label text-warning"
-    : order.status === "return" ? "font-vietnam text-card-label text-danger" : "font-vietnam text-card-label text-primary";
+      : order.status === "return" ? "font-vietnam text-card-label text-danger" : "font-vietnam text-card-label text-primary";
   return <View testID={`purchase-order-${order.id}`} className="mb-3 overflow-hidden rounded-md border border-card-border bg-surface px-3 pb-2">
     <View className="flex-row flex-wrap items-center justify-between gap-2 border-b border-card-border">
       <Pressable accessibilityRole="button" accessibilityLabel={`Gian hàng của đơn ${order.id}: ${seller.name}`} onPress={openShop}

@@ -1,10 +1,10 @@
-import { marketplaceShops } from "@/constants/marketplace-shops";
-import { formatPrice } from "@/utils/format-price";
+import { groupCartLines } from "@/features/cart/components/ShopCartGroup";
+import { ShopVoucherButton } from "@/features/cart/components/ShopVoucherButton";
+import { getCartTotals, type AppliedVouchers, type CartLine } from "@/features/cart/store/cart.store";
+import { useVoucherBuyer } from "@/features/vouchers/public";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { Text, View } from "react-native";
-import { getCartTotals, type AppliedVouchers, type CartLine } from "../store/cart.store";
-import { groupCartLines } from "./ShopCartGroup";
-import { useVoucherBuyer } from "@/features/vouchers";
-import { ShopVoucherButton } from "./ShopVoucherButton";
 
 export function CheckoutShopTotals({ lines, vouchers }: { lines: CartLine[]; vouchers: AppliedVouchers }) {
   const buyer = useVoucherBuyer();

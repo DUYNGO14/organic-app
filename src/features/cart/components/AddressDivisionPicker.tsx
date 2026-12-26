@@ -1,16 +1,16 @@
-import { useTranslation } from "react-i18next";
-import { AppSheet, SheetFooter, type AppSheetHandle } from "@/components/common/BottomSheet";
-import { PrimaryBtn, SearchInput } from "@/components/common";
-import { SheetTextInput } from "@/components/common/Input/SheetTextInput";
-import { SkeletonBlock, SkeletonGroup } from "@/components/common/Skeleton";
+import { PrimaryBtn,SearchInput } from "@/components/common";
+import { AppSheet,SheetFooter,type AppSheetHandle } from "@/components/common/BottomSheet";
+import { SkeletonBlock,SkeletonGroup } from "@/components/feedback/Skeleton";
+import { SheetTextInput } from "@/components/forms/Input/SheetTextInput";
 import {
-  fetchProvinces,
-  fetchSubdivisions,
-  findDivision,
-  normalizeDivision,
-  type DivisionLevel,
-  type DivisionMode,
+fetchProvinces,
+fetchSubdivisions,
+findDivision,
+normalizeDivision,
+type DivisionLevel,
+type DivisionMode,
 } from "@/features/cart/api/address-divisions";
+import { divisionLabelKeys,modes,queryOptions,snapPoints } from "@/features/cart/constants/address-division-options";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import { useBottomSheetScrollableCreator } from "@gorhom/bottom-sheet";
@@ -18,22 +18,9 @@ import { FlashList } from "@shopify/flash-list";
 import { useQuery } from "@tanstack/react-query";
 import { useIsFocused } from "expo-router";
 import { Check } from "lucide-react-native";
-import { useCallback, useDeferredValue, useMemo, useRef, useState } from "react";
-import { Pressable, Text, View, type ScrollViewProps } from "react-native";
-
-export const divisionLabelKeys: Record<DivisionLevel, string> = {
-  province: "cart.provinceCity",
-  district: "cart.district",
-  ward: "cart.wardCommune",
-};
-
-const snapPoints = ["88%"];
-const modes = [
-  { id: "current", title: "cart.currentAddressFormat" },
-  { id: "legacy", title: "cart.addressWithADistrict" },
-] as const;
-const queryOptions = { staleTime: 60 * 60 * 1000, retry: false } as const;
-
+import { useCallback,useDeferredValue,useMemo,useRef,useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Pressable,Text,View,type ScrollViewProps } from "react-native";
 export function AddressDivisionPicker({
   level,
   initialMode,
@@ -100,7 +87,7 @@ export function AddressDivisionPicker({
   const dismiss = useCallback(() => ref.current?.dismiss(), []);
 
   function select(name: string) {
-    if (name.trim().length < 2) return;
+    if(name.trim().length < 2) return;
     onSelect(name.trim(), mode);
     dismiss();
   }
@@ -207,3 +194,4 @@ export function AddressDivisionPicker({
     </AppSheet>
   );
 }
+export { divisionLabelKeys } from "@/features/cart/constants/address-division-options";

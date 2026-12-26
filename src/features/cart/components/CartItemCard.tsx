@@ -1,4 +1,3 @@
-import { useAppTranslation } from "@/localization/content";
 import {
   Checkbox,
   IconButton,
@@ -6,8 +5,9 @@ import {
   StepperBtn,
 } from "@/components/common";
 import { useCartStore, type CartLine } from "@/features/cart/store/cart.store";
-import { formatPrice } from "@/utils/format-price";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppTranslation } from "@/localization/content";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { Image } from "expo-image";
 import { X } from "lucide-react-native";
 import { Text, View } from "react-native";

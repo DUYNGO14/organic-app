@@ -1,9 +1,9 @@
-import { useAuthStore } from "@/features/auth/index";
+import { useAuthStore } from "@/features/auth/public";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { sellerMeApi } from "../api/seller-me.api";
-import { sellerContextSchema, type UpdateSellerShop } from "../schemas/seller-me.schema";
-import { sellerMeKeys } from "./seller-me.keys";
-import { sellerStatusKeys } from "../../application/hooks/seller-status.keys";
+import { sellerMeApi } from "@/features/seller/shop/api/seller-me.api";
+import { sellerContextSchema, type UpdateSellerShop } from "@/features/seller/shop/schemas/seller-me.schema";
+import { sellerMeKeys } from "@/features/seller/shop/hooks/seller-me.keys";
+import { sellerStatusKeys } from "@/features/seller/shared/query-keys/seller-status.keys";
 
 export function useUpdateSellerShop() {
   const queryClient = useQueryClient();

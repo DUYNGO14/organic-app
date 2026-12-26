@@ -3,10 +3,10 @@ import { Pressable, Text, View } from 'react-native';
 import { PauseCircle, PlayCircle, Star } from 'lucide-react-native';
 import { Checkbox, ConfirmModal } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { Warehouse } from '../schemas/warehouse.schema';
-import { isWarehouseAvailable } from '../utils/logistics-display';
-import { logisticsError } from '../utils/logistics-errors';
-import { useWarehouseMutation } from '../hooks/use-logistics-mutations';
+import type { Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { isWarehouseAvailable } from '@/features/seller/logistics/utils/logistics-display';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
+import { useWarehouseMutation } from '@/features/seller/logistics/hooks/use-logistics-mutations';
 
 type Action = 'stop' | 'restore' | 'DISPATCH' | 'RETURN';
 export function WarehouseActions({ warehouse: row }: { warehouse: Warehouse }) {

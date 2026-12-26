@@ -1,7 +1,7 @@
 import { useFormContext, useWatch } from 'react-hook-form';
-import type { ProductDraft } from '../schemas/product-draft.schema';
-import { useProductEditor } from '../contexts/product-editor-context';
-import { validateProductDraft } from '../utils/validate-product-draft';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { validateProductDraft } from '@/features/seller/products/utils/validate-product-draft';
 
 export function useProductFieldError(path: string, fallback?: string, descendants = false) {
   const { control, getValues } = useFormContext<ProductDraft>();

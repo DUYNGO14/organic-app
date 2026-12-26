@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { AppSheet } from "@/components/common/BottomSheet/index";
+import { AppSheet } from "@/components/common/BottomSheet";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import type { SellerApplication } from "../schemas/seller-application.schema";
-import { ApplicationTimeline } from "./ApplicationTimeline";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import { ApplicationTimeline } from "@/features/seller/application/components/ApplicationTimeline";
 
 export function ApplicationTimelineSheet({ app, onClose }: {
   app: SellerApplication; onClose: () => void;

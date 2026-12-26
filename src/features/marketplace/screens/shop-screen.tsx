@@ -6,11 +6,11 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ShopFeedHeader } from "../components/shop/ShopFeedHeader";
-import { ShopTopBar } from "../components/shop/ShopTopBar";
-import { ShopInfoPanel } from "../components/shop/ShopInfoPanel";
-import type { ShopTab } from "../components/shop/ShopTabs";
-import { useShopProfile } from "../hooks/use-shop-profile";
+import { ShopFeedHeader } from "@/features/marketplace/components/shop/ShopFeedHeader";
+import { ShopTopBar } from "@/features/marketplace/components/shop/ShopTopBar";
+import { ShopInfoPanel } from "@/features/marketplace/components/shop/ShopInfoPanel";
+import type { ShopTab } from "@/features/marketplace/components/shop/ShopTabs";
+import { useShopProfile } from "@/features/marketplace/hooks/use-shop-profile";
 
 function renderProduct({ item }: { item: CatalogProduct }) {
   return <View className="px-1"><SearchResultCard product={item} /></View>;

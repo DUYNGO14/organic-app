@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { PrimaryBtn } from "@/components/common";
-import { addToCart } from "@/features/cart";
+import { addToCart } from "@/features/cart/public";
 import type { PackageOption, Product } from "@/types/product";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { MessageCircle, ShoppingCart, Store } from "lucide-react-native";
 import { router } from "expo-router";
 import { Alert, Pressable, Text, View, useWindowDimensions } from "react-native";
-import { useProductSeller } from "../../hooks/use-product-seller";
+import { useProductSeller } from "@/features/products/hooks/use-product-seller";
 
 type ProductPurchaseBarProps = {
   product: Product;

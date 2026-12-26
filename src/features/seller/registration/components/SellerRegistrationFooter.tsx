@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
 import { View, useWindowDimensions } from "react-native";
-import { PrimaryBtn } from "@/components/common/index";
+import { PrimaryBtn } from "@/components/common";
 
 export function SellerRegistrationFooter({ step, busy, blocked, onPrevious, onNext, onHeight }: {
   step: number; busy: boolean;

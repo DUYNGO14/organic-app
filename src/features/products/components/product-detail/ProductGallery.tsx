@@ -1,7 +1,7 @@
+import { type ProductDetailSpec } from "@/fixtures/products/product-detail.types";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import type { Product } from "@/types/product";
-import type { ProductDetailSpec } from "../../api/fixtures/product-detail.data";
-import { useAppColors } from "@/hooks/use-app-colors";
 import { Image } from "expo-image";
 import { ImageOff } from "lucide-react-native";
 import { useState } from "react";

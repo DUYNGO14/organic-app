@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
-import { AppSheet } from "@/components/common/BottomSheet/index";
+import { AppSheet } from "@/components/common/BottomSheet";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Image } from "expo-image";

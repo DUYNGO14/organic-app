@@ -1,7 +1,7 @@
-import type { ProductDraft, ProductIssue } from '../schemas/product-draft.schema';
-import type { SellerProductConfig } from '../schemas/seller-product.schema';
-import { normalizedLabel, reconcileSkus, skuKey } from './product-draft';
-import { validateProductShipping } from './validate-product-shipping';
+import type { ProductDraft, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProductConfig } from '@/features/seller/products/schemas/seller-product.schema';
+import { normalizedLabel, reconcileSkus, skuKey } from '@/features/seller/products/utils/product-draft';
+import { validateProductShipping } from '@/features/seller/products/utils/validate-product-shipping';
 export function validateProductSkus(d: ProductDraft, config: SellerProductConfig, strict: boolean, inventory: { skuId: string }[]): ProductIssue[] {
   const errors: ProductIssue[] = [], names = new Set<string>(), codes = new Set<string>(), combinations = new Set<string>();
   const add = (fieldPath: string, message: string) => errors.push({ fieldPath, code: 'INVALID_VALUE', message });

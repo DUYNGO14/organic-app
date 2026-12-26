@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { ImageOff } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { ProductThumbnail } from './ProductThumbnail';
+import { ProductThumbnail } from '@/features/seller/products/components/media/ProductThumbnail';
 
 export function ProductGallery({ images, selectedId, onSelect }: {
   images: { id: string; uri?: string }[]; selectedId?: string; onSelect: (id: string) => void;

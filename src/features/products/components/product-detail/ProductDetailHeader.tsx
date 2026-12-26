@@ -1,13 +1,13 @@
 import { IconButton } from "@/components/common";
 import { HeaderAction } from "@/components/layout/AppHeader/HeaderAction";
-import { useAppHeader } from "@/hooks/use-app-header";
+import { productDetailSections, type ProductDetailNavigation } from "@/features/products/hooks/use-product-detail-navigation";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { useAppHeader } from "@/hooks/use-app-header";
 import { useAppTranslation } from "@/localization/content";
 import type { PackageOption, Product } from "@/types/product";
-import { formatPrice } from "@/utils/format-price";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { ArrowLeft, Share2, ShoppingCart } from "lucide-react-native";
 import { Pressable, ScrollView, Share, Text, View } from "react-native";
-import { productDetailSections, type ProductDetailNavigation } from "../../hooks/use-product-detail-navigation";
 
 type ProductDetailHeaderProps = {
   product: Product;

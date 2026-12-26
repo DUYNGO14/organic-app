@@ -1,6 +1,6 @@
 import { ScrollView } from "react-native";
-import type { CategoryDiscoveryState } from "../../hooks/use-category-discovery";
-import { CategoryQuickItem } from "./CategoryQuickItem";
+import type { CategoryDiscoveryState } from "@/features/products/hooks/use-category-discovery";
+import { CategoryQuickItem } from "@/features/products/components/categories/CategoryQuickItem";
 
 export function CategoryQuickStrip({ state }: { state: CategoryDiscoveryState }) {
   return <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 8, gap: 4 }}>

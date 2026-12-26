@@ -1,8 +1,8 @@
-import { useTranslation } from "react-i18next";
 import { WELCOME_VOUCHER, getCartTotals } from "@/features/cart/store/cart.store";
-import { formatPrice } from "@/utils/format-price";
 import { useAppColors } from "@/hooks/use-app-colors";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { Percent, Ticket } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 
 type Totals = ReturnType<typeof getCartTotals>;

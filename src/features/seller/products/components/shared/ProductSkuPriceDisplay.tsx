@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
-import type { ProductSku } from '../../schemas/product-draft.schema';
-import { previewSkuPrice } from '../../utils/product-preview';
+import type { ProductSku } from '@/features/seller/products/schemas/product-draft.schema';
+import { previewSkuPrice } from '@/features/seller/products/utils/product-preview';
 
 export function ProductSkuPriceDisplay({ sku }: { sku: ProductSku }) {
   const price = previewSkuPrice(sku), discount = sku.discountPercent ?? 0;

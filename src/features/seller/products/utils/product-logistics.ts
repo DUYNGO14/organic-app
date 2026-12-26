@@ -1,5 +1,5 @@
-import type { ProductLogisticsConfig, ProductTemplates, ProductWarehouses } from '../schemas/product-logistics.schema';
-import type { ProductShipping, ProductIssue } from '../schemas/product-draft.schema';
+import type { ProductLogisticsConfig, ProductTemplates, ProductWarehouses } from '@/features/seller/products/schemas/product-logistics.schema';
+import type { ProductShipping, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
 export function productShippingOptions(config: ProductLogisticsConfig, templates: ProductTemplates, warehouses: ProductWarehouses) {
   return config.services.flatMap(service => {
     const id = service.id ?? service._id;

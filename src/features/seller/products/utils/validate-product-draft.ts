@@ -1,9 +1,9 @@
-import type { ProductDraft, ProductIssue } from '../schemas/product-draft.schema';
-import type { SellerProductConfig, SellerProductFormSchema } from '../schemas/seller-product.schema';
-import { descriptionText } from './product-html';
-import { productFieldError } from './validate-product-field';
-import { validateProductSkus } from './validate-product-skus';
-import { validateProductShipping } from './validate-product-shipping';
+import type { ProductDraft, ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
+import type { SellerProductConfig, SellerProductFormSchema } from '@/features/seller/products/schemas/seller-product.schema';
+import { descriptionText } from '@/features/seller/products/utils/product-html';
+import { productFieldError } from '@/features/seller/products/utils/validate-product-field';
+import { validateProductSkus } from '@/features/seller/products/utils/validate-product-skus';
+import { validateProductShipping } from '@/features/seller/products/utils/validate-product-shipping';
 export function validateProductDraft(d: ProductDraft, schema: SellerProductFormSchema, config: SellerProductConfig, strict: boolean, inventory: { skuId: string }[] = [], pending: Record<string, number> = {}) {
   const errors: ProductIssue[] = [];
   const add = (fieldPath: string, message: string) => errors.push({ fieldPath, message, code: 'INVALID_VALUE' });

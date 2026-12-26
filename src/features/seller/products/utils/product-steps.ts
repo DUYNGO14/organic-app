@@ -1,4 +1,4 @@
-import type { ProductIssue } from '../schemas/product-draft.schema';
+import type { ProductIssue } from '@/features/seller/products/schemas/product-draft.schema';
 export const productSteps = ['Thông tin cơ bản', 'Thuộc tính sản phẩm', 'Thông tin bán hàng', 'Thông tin tuân thủ', 'Vận chuyển'] as const;
 export function productStepForPath(path: string): number {
   const root = path.split('.')[0];

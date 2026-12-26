@@ -1,6 +1,6 @@
-import { ProductSection } from '../shared/ProductSection';
-import { ProductPackageFields } from './ProductPackageFields';
-import { ProductShippingServices } from './ProductShippingServices';
+import { ProductSection } from '@/features/seller/products/components/shared/ProductSection';
+import { ProductPackageFields } from '@/features/seller/products/components/editor/ProductPackageFields';
+import { ProductShippingServices } from '@/features/seller/products/components/editor/ProductShippingServices';
 
 export function ProductShippingSection() {
   return (

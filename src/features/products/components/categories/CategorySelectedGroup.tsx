@@ -1,8 +1,8 @@
+import { CategoryFeatureCard } from "@/features/products/components/categories/CategoryFeatureCard";
+import type { CategoryDiscoveryItem } from "@/features/products/hooks/use-category-discovery";
+import { productCategories } from "@/fixtures/products/categories.data";
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { productCategories } from "../../api/fixtures/categories.data";
-import type { CategoryDiscoveryItem } from "../../hooks/use-category-discovery";
-import { CategoryFeatureCard } from "./CategoryFeatureCard";
 
 export function CategorySelectedGroup({ group }: { group: CategoryDiscoveryItem }) {
   const children = productCategories.filter((category) => group.categoryIds.includes(category.id));

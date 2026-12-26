@@ -1,17 +1,15 @@
-import { RootNavigator } from "@/components/layout/root-navigator";
+import { RootNavigator } from "@/components/layout/navigation/root-navigator";
 import { SellerStatusBootstrap } from "@/features/seller";
-import {
-  SessionErrorScreen,
-  useSessionBootstrap,
-} from "@/features/auth";
+import { SessionErrorScreen, useSessionBootstrap } from "@/features/auth";
 import { getErrorMessage } from "@/lib/api-error";
+import { useAppColors } from "@/hooks/use-app-colors";
 import { VoucherReminderResponseListener } from "@/features/vouchers";
 import { useLanguageBootstrap } from "@/localization/use-language-bootstrap";
 import { AppProviders } from "@/providers/app-providers";
 import { ServerErrorScreen } from "@/features/errors";
 import { useAppStore } from "@/stores/app-store";
 import { useFonts } from "expo-font";
-import { usePathname, type ErrorBoundaryProps } from "expo-router";
+import { usePathname, useSegments, type ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useRef } from "react";
 import { View } from "react-native";
@@ -36,6 +34,11 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
 
 function AppStartup() {
   const pathname = usePathname();
+  const segments = useSegments();
+  const colors = useAppColors();
+  const backgroundColor = segments[0] === "(auth)"
+    ? colors.authBackgroundColors[5]
+    : colors.canvas;
   const isLanguageReady = useLanguageBootstrap();
   const {
     isLoading,
@@ -100,7 +103,7 @@ function AppStartup() {
   ]);
 
   return (
-    <View className="flex-1 bg-canvas" collapsable={false}>
+    <View style={{ flex: 1, backgroundColor }} collapsable={false}>
       {fontsReady && isLanguageReady && !isLoading ? (
         error ? (
           <SessionErrorScreen

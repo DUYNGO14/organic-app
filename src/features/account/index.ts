@@ -1,3 +1,3 @@
-export { default as ProfileScreen } from "./profile/screens/ProfileScreen";
-export { SupportCenterScreen } from "./profile/screens/SupportCenterScreen";
-export { AccountSecurityScreen } from "./profile/screens/AccountSecurityScreen";
+export { default as ProfileScreen } from "@/features/account/profile/screens/ProfileScreen";
+export { SupportCenterScreen } from "@/features/account/profile/screens/SupportCenterScreen";
+export { AccountSecurityScreen } from "@/features/account/profile/screens/AccountSecurityScreen";

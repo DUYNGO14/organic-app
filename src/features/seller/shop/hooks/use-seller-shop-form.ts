@@ -3,11 +3,11 @@ import { Platform } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { isAxiosError } from "axios";
 import { resolveMediaUrl } from "@/features/media";
-import { useUploadSellerShopMedia } from "./use-seller-shop-media";
-import { useSellerMe } from "./use-seller-me";
-import { useSellerStatus } from "../../application/hooks/use-seller-status";
-import { useUpdateSellerShop } from "./use-update-seller-shop";
-import { getSellerErrorMessage } from "../../seller-errors";
+import { useUploadSellerShopMedia } from "@/features/seller/shop/hooks/use-seller-shop-media";
+import { useSellerMe } from "@/features/seller/shop/hooks/use-seller-me";
+import { useSellerStatus } from "@/features/seller/shared/hooks/use-seller-status";
+import { useUpdateSellerShop } from "@/features/seller/shop/hooks/use-update-seller-shop";
+import { getSellerErrorMessage } from "@/features/seller/shared/utils/seller-errors";
 
 type PickedImage = {
   uri: string;

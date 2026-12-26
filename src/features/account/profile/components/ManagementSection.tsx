@@ -1,19 +1,15 @@
-import { requestSignIn } from "@/features/auth";
+import { ProfileSellerEntry } from "@/features/account/profile/components/ProfileSellerEntry";
+import { SectionHeading } from "@/features/account/profile/components/SectionHeading";
+import { requestSignIn } from "@/features/auth/public";
+import { type SellerOnboardingStatus } from "@/features/seller/public";
+import { followedFarms, profileShortcuts, type ProfileShortcut } from "@/fixtures/account/profile.data";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { ChevronRight, ShoppingBag } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { type SellerOnboardingStatus } from "@/features/seller";
-import {
-  followedFarms,
-  profileShortcuts,
-  type ProfileShortcut,
-} from "../api/fixtures/profile.data";
-import { ProfileSellerEntry } from "./ProfileSellerEntry";
-import { SectionHeading } from "./SectionHeading";
-import { marketplaceShops } from "@/constants/marketplace-shops";
 
 function ShortcutCard({
   shortcut,
@@ -62,9 +58,9 @@ export function ManagementSection({
   const colors = useAppColors();
 
   function openShortcut(shortcut: ProfileShortcut) {
-    if (shortcut.id === "orders") router.navigate("/(tabs)/orders");
-    else if (shortcut.id === "addresses") router.navigate("/address-book");
-    else if (shortcut.id === "farms") router.navigate("/shops");
+    if(shortcut.id === "orders") router.navigate("/(tabs)/orders");
+    else if(shortcut.id === "addresses") router.navigate("/address-book");
+    else if(shortcut.id === "farms") router.navigate("/shops");
     else requestSignIn(() => router.push("/voucher-wallet"));
   }
 

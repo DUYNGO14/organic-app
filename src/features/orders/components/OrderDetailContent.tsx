@@ -1,183 +1,29 @@
-import { useAppTranslation } from "@/localization/content";
-import { useTranslation } from "react-i18next";
-import { IconButton, PrimaryBtn } from "@/components/common";
+import { IconButton,PrimaryBtn } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { formatPrice } from "@/utils/format-price";
+import { useDemoOrderStore } from "@/features/marketplace/public";
+import { CancelOrderSheet } from "@/features/orders/components/CancelOrderSheet";
+import { InfoRow } from "@/features/orders/components/OrderInfoRow";
+import { OrderStatusCard } from "@/features/orders/components/OrderStatusCard";
+import { TrackingMap } from "@/features/orders/components/TrackingMap";
+import { type CustomerOrder } from "@/fixtures/orders/orders.data";
 import { useAppColors } from "@/hooks/use-app-colors";
-import Constants from "expo-constants";
+import { useAppTranslation } from "@/localization/content";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { Image } from "expo-image";
 import {
-  Check,
-  Clock3,
-  CircleHelp,
-  MapPin,
-  MessageCircle,
-  Navigation,
-  Package,
-  Phone,
-  ReceiptText,
-  Truck,
-  UserRound,
+CircleHelp,
+MapPin,
+MessageCircle,
+Navigation,
+Phone,
+ReceiptText,
+Truck,
+UserRound
 } from "lucide-react-native";
-import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { NativeViewGestureHandler } from "react-native-gesture-handler";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useState } from "react";
+import { Linking,Pressable,ScrollView,StyleSheet,Text,View } from "react-native";
+import { SafeAreaView,useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { useDemoOrderStore } from "@/features/marketplace";
-import { CancelOrderSheet } from "./CancelOrderSheet";
-import type { CustomerOrder, DeliveryTracking } from "../api/fixtures/orders.data";
-
-// Load the native map only on iOS. The Android app has no Maps SDK key.
-const AppleMapView = lazy(async () => ({ default: (await import("expo-maps")).AppleMaps.View }));
-
-function InfoRow({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
-  return (
-    <View className="flex-row items-start gap-3">
-      <View className="mt-0.5 h-9 w-9 items-center justify-center rounded-full bg-primary-container">{icon}</View>
-      <View className="min-w-0 flex-1">
-        <Text className="font-vietnam text-label-sm text-muted">{label}</Text>
-        <Text className="font-vietnam text-body-sm text-ink">{value}</Text>
-      </View>
-    </View>
-  );
-}
-
-function TrackingMapFallback({ tracking }: { tracking: DeliveryTracking }) {
-  const { t, localize } = useAppTranslation();
-  const colors = useAppColors();
-
-  return (
-    <View className="h-56 overflow-hidden rounded-lg border border-border bg-surface-container">
-      <View className="absolute left-0 right-0 top-12 h-px rotate-12 bg-border-strong" />
-      <View className="absolute left-10 right-4 top-32 h-px -rotate-6 bg-border-strong" />
-      <View className="absolute bottom-0 top-0 left-28 w-px rotate-12 bg-border-strong" />
-      <View className="absolute left-20 top-24 h-2 w-44 rotate-12 rounded-full bg-primary/60" />
-      <View className="absolute left-16 top-20 h-12 w-12 items-center justify-center rounded-full border-4 border-surface bg-primary">
-        <Truck color={colors.onPrimary} size={20} />
-      </View>
-      <View className="absolute right-16 top-32 h-12 w-12 items-center justify-center rounded-full border-4 border-surface bg-cold-container">
-        <MapPin color={colors.cold} size={20} />
-      </View>
-      <View className="absolute bottom-3 left-3 right-3 rounded-md bg-surface/95 p-2">
-        <Text numberOfLines={1} className="font-vietnam text-label-sm text-ink">{tracking.currentLocation}</Text>
-        <Text className="font-vietnam text-label-sm text-muted">{t("orders.deliveryMap", { updatedAt: localize(tracking.updatedAt) })}</Text>
-      </View>
-    </View>
-  );
-}
-
-function TrackingMap({ tracking }: { tracking: DeliveryTracking }) {
-  const { t } = useTranslation();
-  const colors = useAppColors();
-  const showAppleMap = Platform.OS === "ios" && Constants.appOwnership !== "expo";
-  const { driverCoordinates, destinationCoordinates } = tracking;
-
-  function openDirections() {
-    const origin = `${driverCoordinates.latitude},${driverCoordinates.longitude}`;
-    const destination = `${destinationCoordinates.latitude},${destinationCoordinates.longitude}`;
-    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}`;
-
-    void Linking.openURL(url).catch(() => {
-      Toast.show({ type: "error", text1: t("orders.couldNotOpenGoogleMaps"), text2: t("farm.pleaseTryAgain") });
-    });
-  }
-
-  const preview = <TrackingMapFallback tracking={tracking} />;
-
-  return (
-    <View className="gap-3">
-      {showAppleMap ? (
-        <Suspense fallback={preview}>
-          <TrackingAppleMap tracking={tracking} />
-        </Suspense>
-      ) : preview}
-      <PrimaryBtn
-        fullWidth
-        variant="secondary"
-        title={t("orders.viewRouteInGoogleMaps")}
-        leadingIcon={<Navigation color={colors.primary} size={17} />}
-        onPress={openDirections}
-      />
-    </View>
-  );
-}
-
-function TrackingAppleMap({ tracking }: { tracking: DeliveryTracking }) {
-  const { t, localize } = useAppTranslation();
-  const colors = useAppColors();
-  const cameraPosition = useMemo(() => ({
-    coordinates: {
-      latitude: (tracking.driverCoordinates.latitude + tracking.destinationCoordinates.latitude) / 2,
-      longitude: (tracking.driverCoordinates.longitude + tracking.destinationCoordinates.longitude) / 2,
-    },
-    zoom: 14,
-  }), [tracking]);
-  return (
-    <NativeViewGestureHandler disallowInterruption>
-      <View className="h-56 overflow-hidden rounded-lg border border-border bg-surface-container">
-        <AppleMapView
-          style={StyleSheet.absoluteFill}
-          cameraPosition={cameraPosition}
-          markers={[
-            { id: "courier", coordinates: tracking.driverCoordinates, title: t("orders.driverSLocation"), systemImage: "scooter", tintColor: colors.primary },
-            { id: "destination", coordinates: tracking.destinationCoordinates, title: t("cart.deliveryAddress"), systemImage: "house.fill", tintColor: colors.cold },
-          ]}
-          polylines={[{ id: "delivery-route", coordinates: [...tracking.route], color: colors.primary, width: 7 }]}
-        />
-        <View pointerEvents="none" className="absolute left-3 top-3 rounded-full bg-surface/95 px-3 py-1.5">
-          <Text className="font-vietnam text-label-sm text-primary">{localize(tracking.updatedAt)}</Text>
-        </View>
-      </View>
-    </NativeViewGestureHandler>
-  );
-}
-
-const orderSteps = ["Đã đặt", "Chờ xác nhận", "Chờ lấy hàng", "Đang giao", "Hoàn thành"] as const;
-
-function OrderStatusCard({ order, cancelled }: { order: CustomerOrder; cancelled: boolean }) {
-  const colors = useAppColors();
-  const activeIndex = order.canCancel ? 1
-    : order.status === "pending-payment" ? 0
-      : order.status === "awaiting-shipment" ? 2
-        : order.status === "awaiting-receipt" ? 3
-          : order.status === "review" ? 4 : 3;
-
-  return (
-    <View className={`gap-2 rounded-lg border p-3 ${cancelled ? "border-danger/20 bg-danger-container/40" : "border-primary/20 bg-primary-container/20"}`}>
-      <View className="flex-row items-center justify-between gap-2">
-        <View className={`flex-row items-center gap-1 rounded-full px-2 py-1 ${cancelled ? "bg-danger-container" : "bg-warning-container"}`}>
-          {cancelled ? <Package size={12} color={colors.danger} /> : <Clock3 size={12} color={colors.warning} />}
-          <Text maxFontSizeMultiplier={1.15} className={`font-vietnam text-card-label ${cancelled ? "text-danger" : "text-warning"}`}>
-            {cancelled ? "Đã hủy đơn" : order.statusLabel}
-          </Text>
-        </View>
-        <Text numberOfLines={1} maxFontSizeMultiplier={1.1} className="min-w-0 flex-1 text-right font-vietnam text-card-label text-muted">Đặt lúc {order.placedAt}</Text>
-      </View>
-      <Text numberOfLines={1} ellipsizeMode="middle" maxFontSizeMultiplier={1.1} className="font-vietnam text-card-label text-muted">Mã đơn #{order.id}</Text>
-      <Text maxFontSizeMultiplier={1.15} className="font-vietnam text-label-sm text-ink">
-        {cancelled ? order.cancellationReason ?? "Đơn hàng đã được hủy theo yêu cầu của bạn." : order.statusDetail}
-      </Text>
-      {!cancelled ? <View className="mt-1 gap-0.5">
-        {orderSteps.map((step, index) => {
-          const complete = index < activeIndex;
-          const current = index === activeIndex;
-          return <View key={step} className="min-h-7 flex-row items-stretch gap-3">
-            <View className="w-4 items-center">
-              <View className={`z-10 h-4 w-4 items-center justify-center rounded-full border ${complete ? "border-primary bg-primary" : current ? "border-warning bg-warning-container" : "border-border-strong bg-surface-container"}`}>
-                {complete ? <Check color={colors.onPrimary} size={8} strokeWidth={3} /> : null}
-                {current ? <View className="h-1.5 w-1.5 rounded-full bg-warning" /> : null}
-              </View>
-              {index < orderSteps.length - 1 ? <View className={`w-0.5 flex-1 ${index < activeIndex ? "bg-primary" : "bg-border-strong"}`} /> : null}
-            </View>
-            <Text maxFontSizeMultiplier={1.15} className={`flex-1 pb-2 pt-0.5 font-vietnam text-label-sm ${current ? "text-warning" : complete ? "text-primary" : "text-muted"}`}>{step}</Text>
-          </View>;
-        })}
-      </View> : null}
-    </View>
-  );
-}
-
 export function OrderDetailContent({ order }: { order: CustomerOrder }) {
   const { t, localize } = useAppTranslation();
   const colors = useAppColors();
@@ -189,7 +35,7 @@ export function OrderDetailContent({ order }: { order: CustomerOrder }) {
   function confirmCancel(reason: string, details: string) {
     const didCancel = useDemoOrderStore.getState().cancelOrder(order.id, reason, details);
     setCancelOpen(false);
-    if (!didCancel) {
+    if(!didCancel) {
       Toast.show({ type: "error", text1: "Không thể hủy đơn", text2: "Nhà vườn đã xác nhận đơn hàng này." });
       return;
     }

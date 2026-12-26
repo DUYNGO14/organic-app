@@ -3,10 +3,10 @@ import { Keyboard, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppSheet, type AppSheetHandle } from '@/components/common/BottomSheet';
 import { PrimaryBtn } from '@/components/common';
-import type { ProductAxis } from '../../schemas/product-draft.schema';
-import { newVariantAxis, validateVariantDraft } from '../../utils/product-variant-draft';
-import { ProductVariantGroupEditor } from './ProductVariantGroupEditor';
-import { ProductSheetScrollView } from '../shared/ProductSheetScrollView';
+import type { ProductAxis } from '@/features/seller/products/schemas/product-draft.schema';
+import { newVariantAxis, validateVariantDraft } from '@/features/seller/products/utils/product-variant-draft';
+import { ProductVariantGroupEditor } from '@/features/seller/products/components/variants/ProductVariantGroupEditor';
+import { ProductSheetScrollView } from '@/features/seller/products/components/shared/ProductSheetScrollView';
 export function ProductVariantsSheet({ axes, maxAxes, maxSkus, onClose, onConfirm }: { axes: ProductAxis[]; maxAxes: number; maxSkus: number; onClose: () => void; onConfirm: (axes: ProductAxis[]) => void }) {
   const [draft, setDraft] = useState<ProductAxis[]>(() => axes.length ? axes.map(a => ({ ...a, options: a.options.map(o => ({ ...o })) })) : [newVariantAxis()]);
   const [error, setError] = useState(''), insets = useSafeAreaInsets();

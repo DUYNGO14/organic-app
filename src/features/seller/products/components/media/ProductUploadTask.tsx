@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { FileText, ImageOff, RotateCw, X } from 'lucide-react-native';
 import { IconButton } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { ProductUploadJob } from '../../utils/product-upload.types';
+import type { ProductUploadJob } from '@/features/seller/products/types/product-upload.types';
 
 export function ProductUploadTask({ job, disabled, onCancel, onRetry, image = false }: {
   job: ProductUploadJob; disabled: boolean; onCancel: () => void; onRetry: () => void; image?: boolean;

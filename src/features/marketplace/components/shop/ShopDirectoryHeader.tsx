@@ -1,6 +1,6 @@
 import { IconButton } from "@/components/common";
 import { StackHeader } from "@/components/layout";
-import { selectCartQuantity, useCartStore } from "@/features/cart";
+import { selectCartQuantity, useCartStore } from "@/features/cart/public";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { router } from "expo-router";
 import { MessageCircle, ShoppingCart } from "lucide-react-native";

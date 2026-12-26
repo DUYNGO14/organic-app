@@ -1,7 +1,7 @@
-import { productReviewFixtures } from "@/features/products";
+import { productReviewFixtures } from "@/fixtures/products/product-reviews.data";
+import { shopReviewFixtures } from "@/fixtures/shops/shop-reviews.data";
 import type { CatalogProduct } from "@/types/product";
-import { shopReviewFixtures } from "../api/fixtures/shop-reviews.data";
-import type { ShopReview } from "../types/shop-review";
+import { type ShopReview } from "@/types/shop-review";
 
 export function getShopReviews(shopId: string, products: CatalogProduct[]): ShopReview[] {
   const custom = shopReviewFixtures.filter((review) => review.shopId === shopId);

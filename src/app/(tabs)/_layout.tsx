@@ -1,6 +1,6 @@
 import { useAppColors } from "@/hooks/use-app-colors";
-import { MainTabsShell } from "@/components/layout/MainTabsShell";
-import { selectCartQuantity, useCartStore } from "@/features/cart";
+import { MainTabsShell } from "@/components/layout/navigation/MainTabsShell";
+import { selectCartQuantity, useCartStore } from "@/features/cart/public";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useTranslation } from "react-i18next";
 
@@ -12,7 +12,10 @@ export default function MainLayout() {
   return (
     <MainTabsShell>
       <NativeTabs
+        activityEnabled
         backBehavior="history"
+        backgroundColor={colors.surface}
+        disableTransparentOnScrollEdge
         labelStyle={{ fontFamily: "BeVietnamPro" }}
         labelVisibilityMode="labeled"
         tintColor={colors.primary}

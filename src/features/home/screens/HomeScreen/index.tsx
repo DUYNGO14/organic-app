@@ -1,12 +1,12 @@
-import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/feedback/Skeleton/ScreenSkeleton";
 import { BuyerList } from "@/components/product/BuyerList";
 import type { ProductCardModel } from "@/schemas/product-card.schema";
 import { getErrorMessage } from "@/lib/api-error";
 import { Platform, View, useWindowDimensions } from "react-native";
-import { useHome } from "../../hooks/use-home";
-import { HomeDiscoveryHeader } from "../../components/HomeDiscoveryHeader";
-import { HomeFeedStatus } from "../../components/HomeFeedStatus";
-import { HomeProductCard } from "../../components/HomeProductCard";
+import { useHome } from "@/features/home/hooks/use-home";
+import { HomeDiscoveryHeader } from "@/features/home/components/HomeDiscoveryHeader";
+import { HomeFeedStatus } from "@/features/home/components/HomeFeedStatus";
+import { HomeProductCard } from "@/features/home/components/HomeProductCard";
 
 function renderProduct({ item }: { item: ProductCardModel }) {
   return <HomeProductCard product={item} />;

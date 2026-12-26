@@ -1,11 +1,11 @@
 import { Checkbox, IconButton, StepperBtn } from "@/components/common";
 import { ProductPhoto } from "@/components/product/ProductPhoto";
+import { isAvailable, useCartStore, type CartLine } from "@/features/cart/store/cart.store";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { formatPrice } from "@/utils/format-price";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { router } from "expo-router";
 import { Trash2 } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { isAvailable, useCartStore, type CartLine } from "../store/cart.store";
 
 export function CompactCartItem({ line }: { line: CartLine }) {
   const colors = useAppColors();

@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import { Star } from "lucide-react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { ShopDirectoryEntry } from "../../hooks/use-shop-directory";
+import type { ShopDirectoryEntry } from "@/features/marketplace/hooks/use-shop-directory";
 
 export function ShopDirectoryMetrics({ entry }: { entry: ShopDirectoryEntry }) {
   const colors = useAppColors();

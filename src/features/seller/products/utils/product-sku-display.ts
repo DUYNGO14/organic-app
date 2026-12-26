@@ -1,4 +1,4 @@
-import type { ProductAxis, ProductSku } from '../schemas/product-draft.schema';
+import type { ProductAxis, ProductSku } from '@/features/seller/products/schemas/product-draft.schema';
 
 export function skuChoices(axes: ProductAxis[], sku: ProductSku) {
   return axes.map(axis => ({

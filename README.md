@@ -20,6 +20,8 @@ chức năng tương thích. Tester cài bản Preview theo mục 15.
 
 ## 1. Tổng quan công nghệ
 
+Quy tắc import, public API và vị trí mã dùng chung: [Kiến trúc module — Đợt 1](docs/architecture.md).
+
 - Expo SDK 58
 - React Native 0.88, React 19, TypeScript
 - Expo Router
@@ -593,6 +595,9 @@ Xem [phân phối nội bộ iOS](https://docs.expo.dev/build/internal-distribut
 
 ## 16. Build Production và phát hành
 
+Quy trình đầy đủ cho lần phát hành đầu, TestFlight, Google Play và các
+lệnh submit: [Phát hành ADIGO lên Google Play và App Store](docs/submit-app-stores.md).
+
 ### Chuẩn bị bản phát hành
 
 1. Kiểm thử bản Preview trên Android và iOS theo mục 13.
@@ -631,10 +636,13 @@ npx eas-cli@latest submit --platform android --profile production
 npx eas-cli@latest submit --platform ios --profile production
 ```
 
-Profile submit Production hiện là `{}`, nên CLI sẽ yêu cầu thông tin
-còn thiếu. Android cần ứng dụng trong Play Console và quyền/service
-account phù hợp. iOS cần quyền App Store Connect. Hoàn thiện store
-listing, ảnh chụp, thông tin quyền riêng tư và chọn track phát hành.
+Profile submit Production hiện chọn Android track `production` với
+`releaseStatus: completed`. Chỉ chạy lệnh Android trên khi app đã đủ
+điều kiện phát hành Production; lần đầu có thể upload AAB thủ công lên
+Internal testing theo tài liệu ở trên. iOS chưa có `ascAppId`, nên CLI
+có thể yêu cầu nhập tương tác. Android cần Google Service Account key
+đã gán trên EAS; iOS cần quyền App Store Connect. Hoàn thiện store
+listing, ảnh chụp và thông tin quyền riêng tư trên từng console.
 Sau khi upload, kiểm tra bản Android trong Play Console hoặc bản iOS
 trong TestFlight. Bản iOS lên TestFlight cần được chọn và gửi App Review
 để phát hành App Store. Theo dõi trạng thái review và rollout trong
@@ -733,7 +741,12 @@ thực hiện. Luồng deploy tự động từ `main` được trình bày ở 
 Các job Android đang hoạt động. Các job iOS được comment để bật khi
 sẵn sàng. Build lấy biến từ environment được cấu hình trong profile
 ở `eas.json`. OTA chọn rõ `environment`, `channel` và platform Android
-trong từng file workflow. Khi sửa file env local, push môi trường
+trong từng file workflow. Riêng OTA Production tính fingerprint và chỉ
+chạy job update khi tìm thấy build Android `production` / `store` / channel
+`production` tương thích trên EAS. Nếu không có build phù hợp, job update
+sẽ bị bỏ qua; cần tạo và đưa binary mới lên store trước. Bước tìm build
+không xác nhận binary đã được phát hành trên Google Play, nên vẫn cần
+kiểm tra Play Console. Khi sửa file env local, push môi trường
 tương ứng lên EAS trước khi chạy workflow theo mục 8.
 
 Đăng nhập, kiểm tra tài khoản rồi chạy workflow từ thư mục gốc dự án.

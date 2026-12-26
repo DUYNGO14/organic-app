@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, Text, View } from "react-native";
-import type { summarizeShopReviews } from "../../utils/shop-review-summary";
-import { ShopStars } from "./ShopStars";
+import type { summarizeShopReviews } from "@/features/marketplace/utils/shop-review-summary";
+import { ShopStars } from "@/features/marketplace/components/shop/ShopStars";
 
 export function ShopRatingSummary({ summary, tag, onTag }: {
   summary: ReturnType<typeof summarizeShopReviews>; tag: string | null; onTag: (tag: string | null) => void;

@@ -1,7 +1,7 @@
 import { useAppTranslation } from "@/localization/content";
 import { getFormattingLocale } from "@/localization";
 import { PrimaryBtn } from "@/components/common";
-import { SkeletonBlock, SkeletonGroup } from "@/components/common/Skeleton";
+import { SkeletonBlock, SkeletonGroup } from "@/components/feedback/Skeleton";
 import { useTraceabilityBatch } from "@/features/products/hooks/traceability.queries";
 import { Text, View } from "react-native";
 

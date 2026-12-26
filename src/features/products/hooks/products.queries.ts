@@ -1,6 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { getCatalogProducts, getProducts, isCatalogApiConfigured } from "../api/products.api";
-import type { CatalogListFilters, ProductListParams } from "../api/products.types";
+import { getCatalogProducts, getProducts, isCatalogApiConfigured } from "@/features/products/api/products.api";
+import type { CatalogListFilters, ProductListParams } from "@/features/products/api/products.types";
 
 /** Centralized, hierarchical query keys make cache updates predictable. */
 export const productKeys = {

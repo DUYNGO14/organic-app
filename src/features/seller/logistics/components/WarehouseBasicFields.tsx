@@ -3,9 +3,9 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { Checkbox, ControlledTextInput } from '@/components/common';
 import { PackageCheck, UserRound } from 'lucide-react-native';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { WarehouseForm } from '../schemas/logistics-form.schema';
-import type { WarehousePurpose } from '../schemas/warehouse.schema';
-import { purposeLabels } from '../utils/logistics-display';
+import type { WarehouseForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import type { WarehousePurpose } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { purposeLabels } from '@/features/seller/logistics/utils/logistics-display';
 
 export function WarehouseBasicFields({ disabled }: { disabled: boolean }) {
   const { control, setValue, formState: { errors } } = useFormContext<WarehouseForm>();

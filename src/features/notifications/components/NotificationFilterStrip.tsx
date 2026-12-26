@@ -1,5 +1,5 @@
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { notificationFilters, type NotificationFilter } from "../utils/notification-filters";
+import { notificationFilters, type NotificationFilter } from "@/features/notifications/utils/notification-filters";
 
 export function NotificationFilterStrip({ selected, onSelect }: { selected: NotificationFilter; onSelect: (filter: NotificationFilter) => void }) {
   return <View className="border-b border-card-border bg-surface">

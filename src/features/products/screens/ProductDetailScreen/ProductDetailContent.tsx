@@ -1,16 +1,16 @@
-import { requestSignIn } from "@/features/auth";
-import { type CartLine } from "@/features/cart";
-import { useDemoOrderStore } from "@/features/marketplace";
+import { requestSignIn } from "@/features/auth/public";
+import { type CartLine } from "@/features/cart/public";
+import { useDemoOrderStore } from "@/features/marketplace/public";
+import { ProductDetailBody } from "@/features/products/components/product-detail/ProductDetailBody";
+import { ProductDetailHeader } from "@/features/products/components/product-detail/ProductDetailHeader";
+import { ProductPurchaseBar } from "@/features/products/components/product-detail/ProductPurchaseBar";
+import { useProductDetailNavigation } from "@/features/products/hooks/use-product-detail-navigation";
+import { getProductDetailSpec } from "@/fixtures/products/product-detail.data";
 import type { Product } from "@/types/product";
+import { resolveProductPack } from "@/utils/products/purchasable-product";
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { View } from "react-native";
-import { getProductDetailSpec } from "../../api/fixtures/product-detail.data";
-import { ProductDetailBody } from "../../components/product-detail/ProductDetailBody";
-import { ProductDetailHeader } from "../../components/product-detail/ProductDetailHeader";
-import { ProductPurchaseBar } from "../../components/product-detail/ProductPurchaseBar";
-import { useProductDetailNavigation } from "../../hooks/use-product-detail-navigation";
-import { resolveProductPack } from "../../utils/purchasable-product";
 
 export function ProductDetailContent({ product, onBack }: { product: Product; onBack: () => void }) {
   const spec = useMemo(() => {
@@ -26,14 +26,16 @@ export function ProductDetailContent({ product, onBack }: { product: Product; on
 
   function selectPackage(index: number) {
     const pack = spec.packages[index];
-    if (!pack || pack.stock === 0) return;
+    if(!pack || pack.stock === 0) return;
     setPackageIndex(index);
     setQuantity((current) => Math.min(current, pack.stock ?? 99));
   }
   function buyNow() {
-    if (product.available === false || selectedPackage.stock === 0) return;
-    const line: CartLine = { id: product.id, product: resolved.product,
-      pack: resolved.sku ?? selectedPackage, quantity, selected: true };
+    if(product.available === false || selectedPackage.stock === 0) return;
+    const line: CartLine = {
+      id: product.id, product: resolved.product,
+      pack: resolved.sku ?? selectedPackage, quantity, selected: true
+    };
     requestSignIn(() => {
       useDemoOrderStore.getState().startCheckout([line], false);
       router.push("/checkout");

@@ -1,6 +1,6 @@
 import { isPersonName } from "@/utils/text-validation";
 import { z } from "zod";
-import { isStrongPassword } from "./password-strength";
+import { isStrongPassword } from "@/features/auth/schemas/password-strength";
 
 const emailSchema = z
   .string()
@@ -19,13 +19,19 @@ export const loginSchema = z.object({
   password: passwordSchema,
 });
 
-export const registerSchema = z.object({
-  email: emailSchema,
-  name: z.string().trim().min(1, "auth.enterYourFullName").max(150, "auth.nameTooLong").refine((value) => value === "" || isPersonName(value), "auth.nameInvalidCharacters"),
-  password: newPasswordSchema,
-});
+export const registerSchema = z
+  .object({
+    email: emailSchema,
+    name: z.string().trim().min(1, "auth.enterYourFullName").max(150, "auth.nameTooLong").refine((value) => value === "" || isPersonName(value), "auth.nameInvalidCharacters"),
+    password: newPasswordSchema,
+    confirmation: z.string().min(1, "auth.reEnterYourPassword"),
+  })
+  .refine(({ password, confirmation }) => password === confirmation, {
+    path: ["confirmation"],
+    error: "auth.thePasswordsDonTMatch",
+  });
 
-export const forgotPasswordSchema = registerSchema.pick({ email: true });
+export const forgotPasswordSchema = z.object({ email: emailSchema });
 
 export const resetPasswordSchema = z
   .object({

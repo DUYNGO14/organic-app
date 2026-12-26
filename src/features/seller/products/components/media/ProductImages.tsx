@@ -1,11 +1,11 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { ImagePlus } from "lucide-react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import type { useProductImages } from "../../hooks/use-product-images";
-import { ProductUploadTask } from './ProductUploadTask';
-import { ProductGalleryItem } from "./ProductGalleryItem";
+import type { useProductImages } from "@/features/seller/products/hooks/use-product-images";
+import { ProductUploadTask } from '@/features/seller/products/components/media/ProductUploadTask';
+import { ProductGalleryItem } from "@/features/seller/products/components/media/ProductGalleryItem";
 import { FieldFrame } from '@/components/common';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 export function ProductImages({
   model,
   maxImages,

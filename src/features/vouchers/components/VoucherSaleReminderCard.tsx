@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { localizeContent } from "@/localization/content";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { SALE_REMINDER_DELAY_SECONDS } from "../services/voucher-reminder.service";
+import { SALE_REMINDER_DELAY_SECONDS } from "@/features/vouchers/services/voucher-reminder.service";
 import { BellRing } from "lucide-react-native";
 import { Linking, Pressable, Text, View } from "react-native";
 

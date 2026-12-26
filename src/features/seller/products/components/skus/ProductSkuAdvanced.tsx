@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useAppColors } from '@/hooks/use-app-colors';
-import type { ProductDraft } from '../../schemas/product-draft.schema';
-import { useProductEditor } from '../../contexts/product-editor-context';
-import { ProductFormInput } from '../fields/ProductFormInput';
-import { SelectInput } from '@/components/common/FormInputs';
-import { useProductFieldError } from '../../hooks/use-product-field-error';
+import type { ProductDraft } from '@/features/seller/products/schemas/product-draft.schema';
+import { useProductEditor } from '@/features/seller/products/contexts/product-editor-context';
+import { ProductFormInput } from '@/features/seller/products/components/fields/ProductFormInput';
+import { SelectInput } from '@/components/forms';
+import { useProductFieldError } from '@/features/seller/products/hooks/use-product-field-error';
 export function ProductSkuAdvanced({ index }: { index: number }) {
   const { control, setValue } = useFormContext<ProductDraft>(), sku = useWatch({ control, name: `skus.${index}` });
   const { disabled, issues } = useProductEditor(), [expanded, setExpanded] = useState(false), colors = useAppColors();

@@ -5,8 +5,8 @@ import {
   sellerContextSchema, sellerSchema, sellerShopMediaAccessSchema,
   sellerShopMediaLinkResultSchema, sellerShopMediaLinkSchema,
   updateSellerShopSchema, type UpdateSellerShop,
-} from "../schemas/seller-me.schema";
-import type { LinkSellerMedia } from "../../contracts/seller-registration-media.schema";
+} from "@/features/seller/shop/schemas/seller-me.schema";
+import type { LinkSellerMedia } from "@/features/seller/contracts/seller-registration-media.schema";
 
 const sessionConfig: AxiosRequestConfig & { requireSession: true } = { requireSession: true };
 const envelope = <T extends z.ZodType>(schema: T) =>

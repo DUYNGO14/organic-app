@@ -1,11 +1,11 @@
 import { CommerceEmptyState } from "@/components/feedback/CommerceEmptyState";
-import { catalogProducts } from "@/features/products";
+import { EmptyCartSuggestion } from "@/features/cart/components/EmptyCartSuggestion";
+import { catalogProducts } from "@/fixtures/products/catalog.data";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { toProductCardModel } from "@/utils/product-card-model";
+import { toProductCardModel } from "@/utils/products/product-card-model";
 import { router } from "expo-router";
 import { Star } from "lucide-react-native";
 import { Platform, ScrollView, Text, View } from "react-native";
-import { EmptyCartSuggestion } from "./EmptyCartSuggestion";
 
 export function openCatalog() {
   router.navigate("/(tabs)/categories");

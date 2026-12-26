@@ -1,3 +1,6 @@
+import { SectionHeading } from "@/features/account/profile/components/SectionHeading";
+import { formatPoints } from "@/features/account/profile/screens/ProfileScreen/profile.utils";
+import { greenRewards, type GreenReward } from "@/fixtures/account/profile.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { useAppTranslation } from "@/localization/content";
 import { FlashList } from "@shopify/flash-list";
@@ -5,9 +8,6 @@ import { Image } from "expo-image";
 import { Gift, Leaf } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { greenRewards, type GreenReward } from "../api/fixtures/profile.data";
-import { formatPoints } from "../screens/ProfileScreen/profile.utils";
-import { SectionHeading } from "./SectionHeading";
 
 function RewardCard({
   reward,

@@ -1,6 +1,6 @@
-import type { AppliedVouchers, CartLine, FulfillmentMethod } from "./cart.types";
+import type { AppliedVouchers, CartLine, FulfillmentMethod } from "@/features/cart/store/cart.types";
 import type { VoucherBuyer } from "@/types/buyer-promotion";
-import { buyerPromotionTotals } from "@/utils/buyer-promotion-totals";
+import { buyerPromotionTotals } from "@/utils/promotions/buyer-promotion-totals";
 
 export const WELCOME_VOUCHER = { code: "ORGANICVIET", percent: 25, maxDiscount: 100_000 };
 export const CART_VOUCHERS = {

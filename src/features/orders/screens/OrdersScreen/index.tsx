@@ -1,16 +1,16 @@
-import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/feedback/Skeleton/ScreenSkeleton";
 import { BuyerList } from "@/components/product/BuyerList";
 import { Platform, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
-import { purchaseFilters, type PurchaseFilter } from "../../utils/purchase-orders";
-import { EmptyOrders } from "../../components/EmptyOrders";
-import { OrderCard } from "../../components/OrderCard";
-import { OrderReviewSheet } from "../../components/OrderReviewSheet";
-import { PurchaseOrderFilters } from "../../components/PurchaseOrderFilters";
-import { PurchaseOrdersToolbar } from "../../components/PurchaseOrdersToolbar";
-import { PurchaseOrderSearch } from "../../components/PurchaseOrderSearch";
-import { useOrderActions } from "../../hooks/use-order-actions";
-import { usePurchaseOrders } from "../../hooks/use-purchase-orders";
+import { purchaseFilters, type PurchaseFilter } from "@/features/orders/utils/purchase-orders";
+import { EmptyOrders } from "@/features/orders/components/EmptyOrders";
+import { OrderCard } from "@/features/orders/components/OrderCard";
+import { OrderReviewSheet } from "@/features/orders/components/OrderReviewSheet";
+import { PurchaseOrderFilters } from "@/features/orders/components/PurchaseOrderFilters";
+import { PurchaseOrdersToolbar } from "@/features/orders/components/PurchaseOrdersToolbar";
+import { PurchaseOrderSearch } from "@/features/orders/components/PurchaseOrderSearch";
+import { useOrderActions } from "@/features/orders/hooks/use-order-actions";
+import { usePurchaseOrders } from "@/features/orders/hooks/use-purchase-orders";
 
 export default function OrdersScreen({ isLoading = false }: ScreenLoadingProps = {}) {
   const { filter, resetId } = useLocalSearchParams<{ filter?: string; resetId?: string }>();

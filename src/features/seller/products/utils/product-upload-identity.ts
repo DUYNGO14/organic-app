@@ -1,7 +1,7 @@
 import * as FileSystem from 'expo-file-system/legacy';
 import { Image } from 'expo-image';
-import { newProductId } from './product-draft';
-import type { ProductUploadAsset } from './product-upload.types';
+import { newProductId } from '@/features/seller/products/utils/product-draft';
+import type { ProductUploadAsset } from '@/features/seller/products/types/product-upload.types';
 
 async function localFingerprint(uri: string) {
   const info = await FileSystem.getInfoAsync(uri, { md5: true });

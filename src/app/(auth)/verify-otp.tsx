@@ -1,4 +1,4 @@
-import { VerifyEmailScreen } from "@/features/auth/screens/VerifyEmailScreen";
+import { VerifyEmailScreen } from "@/features/auth";
 
 export default function VerifyOtpRoute() {
   return <VerifyEmailScreen />;

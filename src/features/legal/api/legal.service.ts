@@ -1,7 +1,7 @@
-import { storage } from "@/utils/secure-store";
+import { getLegalDocument } from "@/fixtures/legal/legal.data";
+import { type LegalAcceptance, type LegalAcceptanceSource, type LegalDocumentId, type PrivacyRequest, type PrivacyRequestKind } from "@/types/legal";
 import type { AuthSession } from "@/types/user";
-import { getLegalDocument } from "./fixtures/legal.data";
-import type { LegalAcceptance, LegalAcceptanceSource, LegalDocumentId, PrivacyRequest, PrivacyRequestKind } from "./legal.types";
+import { storage } from "@/utils/secure-store";
 
 export function getLegalAccount(session: AuthSession | null) {
   return session?.userData?.email || session?.phone;
@@ -10,8 +10,8 @@ export function getLegalAccount(session: AuthSession | null) {
 function secureStoreKey(prefix: string, account: string) {
   const accountKey = account.includes("@")
     ? `email.${Array.from(account.toLowerCase(), (character) =>
-        /^[a-z0-9-]$/.test(character) ? character : `.${character.codePointAt(0)?.toString(16)}.`,
-      ).join("")}`
+      /^[a-z0-9-]$/.test(character) ? character : `.${character.codePointAt(0)?.toString(16)}.`,
+    ).join("")}`
     : account.replace(/[^a-zA-Z0-9._-]/g, "-");
   return `${prefix}.${accountKey}`;
 }
@@ -34,7 +34,7 @@ export async function acceptLegalDocuments(
   const acceptedAt = new Date().toISOString();
   const next = documentIds.reduce<LegalAcceptance[]>((items, documentId) => {
     const document = getLegalDocument(documentId);
-    if (!document) return items;
+    if(!document) return items;
     return [
       ...items.filter((item) => item.documentId !== documentId),
       { documentId, version: document.version, acceptedAt, source },

@@ -1,10 +1,10 @@
 import { Checkbox } from "@/components/common";
-import { marketplaceShops } from "@/constants/marketplace-shops";
+import { CartItemCard } from "@/features/cart/components/CartItemCard";
+import { ShopVoucherButton } from "@/features/cart/components/ShopVoucherButton";
+import { isAvailable, useCartStore, type CartLine } from "@/features/cart/store/cart.store";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
-import { isAvailable, useCartStore, type CartLine } from "../store/cart.store";
-import { CartItemCard } from "./CartItemCard";
-import { ShopVoucherButton } from "./ShopVoucherButton";
 
 export type ShopCartGroupData = { shopId: string; lines: CartLine[] };
 

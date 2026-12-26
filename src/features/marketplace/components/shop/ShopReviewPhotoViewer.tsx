@@ -3,7 +3,7 @@ import { useAppColors } from "@/hooks/use-app-colors";
 import { X } from "lucide-react-native";
 import { Modal, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ShopPhoto } from "./ShopPhoto";
+import { ShopPhoto } from "@/features/marketplace/components/shop/ShopPhoto";
 
 export function ShopReviewPhotoViewer({ source, onClose }: { source: string; onClose: () => void }) {
   const colors = useAppColors();

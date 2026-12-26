@@ -1,10 +1,10 @@
-import { demoStores } from "@/features/stores";
+import type { FulfillmentMethod } from "@/features/cart/store/cart.store";
+import { demoStores } from "@/fixtures/stores/stores.data";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { cn } from "@/lib/cn";
 import { MapPin, Store, Truck } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
-import type { FulfillmentMethod } from "../store/cart.store";
 
 function FulfillmentOption({
   title,

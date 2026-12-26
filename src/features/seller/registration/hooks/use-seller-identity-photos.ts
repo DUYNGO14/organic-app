@@ -1,9 +1,8 @@
-import { pickAccountImage } from "../../../account/shared/pick-account-image";
-import { validateAccountImage } from "../../../account/shared/utils/validate-account-image";
+import { pickAccountImage, validateAccountImage } from "@/features/media";
 import { useState } from "react";
 import type { ImagePickerAsset } from "expo-image-picker";
-import type { SellerApplication } from "../../application/schemas/seller-application.schema";
-import type { SellerOnboardingConfig } from "../../contracts/seller-onboarding.schema";
+import type { SellerApplication } from "@/features/seller/contracts/seller-application.schema";
+import type { SellerOnboardingConfig } from "@/features/seller/contracts/seller-onboarding.schema";
 
 type PhotoSide = "front" | "back";
 type PhotoSource = "camera" | "library";

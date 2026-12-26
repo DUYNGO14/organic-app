@@ -4,7 +4,7 @@ import { getFormattingLocale } from "@/localization";
 import { Clock, ExternalLink, MapPin, Phone, Store as StoreIcon } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
-import type { StoreResult } from "../store-search";
+import type { StoreResult } from "@/features/stores/store-search";
 
 export function StoreCard({
   result: { store, distanceKm },

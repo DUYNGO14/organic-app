@@ -1,5 +1,5 @@
-import { isAvailable, type CartLine } from "@/features/cart";
-import { marketplaceShops } from "@/constants/marketplace-shops";
+import { isAvailable, type CartLine } from "@/features/cart/public";
+import { marketplaceShops } from "@/fixtures/shops/marketplace-shops.data";
 
 export function quoteCart(lines: readonly CartLine[], vouchers: Record<string, boolean> = {}, platform = false) {
   const groups = marketplaceShops.map((shop) => {
@@ -20,7 +20,9 @@ export function quoteCart(lines: readonly CartLine[], vouchers: Record<string, b
     allocated += group.platformDiscount;
     group.total = group.subtotal - group.discount - group.platformDiscount + group.shipping;
   });
-  return { groups, subtotal, shopDiscount, shipping, platformDiscount,
+  return {
+    groups, subtotal, shopDiscount, shipping, platformDiscount,
     total: net - platformDiscount + shipping,
-    valid: lines.length > 0 && groups.reduce((sum, group) => sum + group.lines.length, 0) === lines.length && lines.every(isAvailable) };
+    valid: lines.length > 0 && groups.reduce((sum, group) => sum + group.lines.length, 0) === lines.length && lines.every(isAvailable)
+  };
 }

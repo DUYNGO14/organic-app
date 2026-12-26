@@ -4,7 +4,7 @@ import {
   sellerContactOtpSchema,
   sellerContactPurpose,
   sellerContactVerifiedSchema,
-} from "../schemas/seller-contact-otp.schema";
+} from "@/features/seller/registration/schemas/seller-contact-otp.schema";
 
 const sentResponseSchema = z.object({
   success: z.literal(true),

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { ChevronRight, Ticket } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
-import { useCartStore, type CartLine } from "../store/cart.store";
-import { VoucherPickerSheet } from "./VoucherPickerSheet";
+import { useCartStore, type CartLine } from "@/features/cart/store/cart.store";
+import { VoucherPickerSheet } from "@/features/cart/components/VoucherPickerSheet";
 
 export function CartVoucherPanel({ lines }: { lines: CartLine[] }) {
   const colors = useAppColors();

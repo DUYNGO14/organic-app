@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { Image } from "expo-image";
-import { ChevronRight, Sparkles, UserRound } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { profileIdentity, profileMembership } from "@/features/account/profile/utils/profile-presentation";
+import { getUserAvatarUri } from "@/features/account/profile/utils/user-avatar";
 import { useAppColors } from "@/hooks/use-app-colors";
 import type { AuthSession } from "@/types/user";
-import { getUserAvatarUri } from "../api/fixtures/profile.data";
-import { profileIdentity, profileMembership } from "../utils/profile-presentation";
+import { Image } from "expo-image";
+import { ChevronRight, Sparkles, UserRound } from "lucide-react-native";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
 
 export function ProfileIdentityCard({ session, onEdit, onHistory }: { session: AuthSession; onEdit: () => void; onHistory: () => void }) {
   const colors = useAppColors();

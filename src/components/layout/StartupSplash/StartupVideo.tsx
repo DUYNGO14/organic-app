@@ -2,7 +2,7 @@ import { useEventListener } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { LaunchBackdrop } from "./LaunchBackdrop";
+import { LaunchBackdrop } from "@/components/layout/StartupSplash/LaunchBackdrop";
 
 const splashVideo = require("@/assets/videos/adigo-splash.mp4");
 const playbackTimeoutMs = 10_000;

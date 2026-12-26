@@ -1,14 +1,14 @@
 import { PrimaryBtn } from "@/components/common";
-import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/common/Skeleton/ScreenSkeleton";
+import { ScreenSkeleton, type ScreenLoadingProps } from "@/components/feedback/Skeleton/ScreenSkeleton";
 import { StackHeader } from "@/components/layout";
 import { BuyerList } from "@/components/product/BuyerList";
 import { BellOff } from "lucide-react-native";
 import { useAppColors } from "@/hooks/use-app-colors";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { NotificationFeedCard } from "../components/NotificationFeedCard";
-import { NotificationFilterStrip } from "../components/NotificationFilterStrip";
-import { useNotificationFeed } from "../hooks/use-notification-feed";
+import { NotificationFeedCard } from "@/features/notifications/components/NotificationFeedCard";
+import { NotificationFilterStrip } from "@/features/notifications/components/NotificationFilterStrip";
+import { useNotificationFeed } from "@/features/notifications/hooks/use-notification-feed";
 
 export default function NotificationsScreen({ isLoading = false }: ScreenLoadingProps = {}) {
   const state = useNotificationFeed();

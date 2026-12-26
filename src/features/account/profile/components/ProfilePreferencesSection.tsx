@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
-import { PreferencesSheet } from "./PreferencesSheet";
+import { PreferencesSheet } from "@/features/account/profile/components/PreferencesSheet";
 
 export function ProfilePreferencesSection() {
   const { t } = useTranslation();

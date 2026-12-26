@@ -1,7 +1,9 @@
-import { Pressable, Text, View } from "react-native";
-import { localizeContent } from "@/localization/content";
 import { cn } from "@/lib/cn";
-import { formatVoucherDate, getVoucherStatus, type DemoVoucher } from "../api/fixtures/voucher.data";
+import { localizeContent } from "@/localization/content";
+import { type DemoVoucher } from "@/types/voucher";
+import { formatVoucherDate } from "@/utils/promotions/format-voucher-date";
+import { getVoucherStatus } from "@/utils/promotions/voucher-status";
+import { Pressable, Text, View } from "react-native";
 
 type Props = {
   voucher: DemoVoucher;

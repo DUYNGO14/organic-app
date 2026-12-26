@@ -3,19 +3,19 @@ import { Text, View } from 'react-native';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router } from 'expo-router';
-import { MultiSelectInput } from '@/components/common/FormInputs';
+import { MultiSelectInput } from '@/components/forms';
 import { ConfirmModal, PrimaryBtn, SelectInput } from '@/components/common';
-import type { Warehouse } from '../schemas/warehouse.schema';
-import { fulfillmentFormSchema, type FulfillmentForm } from '../schemas/logistics-form.schema';
-import { useWarehouseMutation } from '../hooks/use-logistics-mutations';
-import { useLogisticsExit } from '../hooks/use-logistics-exit';
-import { useLogisticsAccess } from '../hooks/use-logistics';
-import { copyWorkingDay, dayOrder, weekDays } from '../utils/logistics-display';
-import { logisticsError } from '../utils/logistics-errors';
-import { LogisticsPage } from './LogisticsPage';
-import { WarehouseScheduleDay } from './WarehouseScheduleDay';
-import { LogisticsNumberField } from './LogisticsNumberField';
-import { WarehouseScheduleQuickSetup } from './WarehouseScheduleQuickSetup';
+import type { Warehouse } from '@/features/seller/logistics/schemas/warehouse.schema';
+import { fulfillmentFormSchema, type FulfillmentForm } from '@/features/seller/logistics/schemas/logistics-form.schema';
+import { useWarehouseMutation } from '@/features/seller/logistics/hooks/use-logistics-mutations';
+import { useLogisticsExit } from '@/features/seller/logistics/hooks/use-logistics-exit';
+import { useLogisticsAccess } from '@/features/seller/logistics/hooks/use-logistics';
+import { copyWorkingDay, dayOrder, weekDays } from '@/features/seller/logistics/utils/logistics-display';
+import { logisticsError } from '@/features/seller/logistics/utils/logistics-errors';
+import { LogisticsPage } from '@/features/seller/logistics/components/LogisticsPage';
+import { WarehouseScheduleDay } from '@/features/seller/logistics/components/WarehouseScheduleDay';
+import { LogisticsNumberField } from '@/features/seller/logistics/components/LogisticsNumberField';
+import { WarehouseScheduleQuickSetup } from '@/features/seller/logistics/components/WarehouseScheduleQuickSetup';
 
 export function WarehouseScheduleEditor({ warehouse }: { warehouse: Warehouse }) {
   const form = useForm<FulfillmentForm>({ resolver: zodResolver(fulfillmentFormSchema), defaultValues: {

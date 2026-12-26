@@ -1,5 +1,5 @@
 import { Checkbox } from "@/components/common";
-import { formatPrice } from "@/utils/format-price";
+import { formatPrice } from "@/utils/pricing/format-price";
 import { Platform, Pressable, Text, View } from "react-native";
 
 export function CartPurchaseBar({ count, checked, mixed, total, disabled, editing, onSelect, onCheckout, onRemove }: {

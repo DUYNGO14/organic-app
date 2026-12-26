@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { useAuthStore } from "@/features/auth";
-import { useCartStore } from "@/features/cart";
-import { useVoucherStore } from "../store/voucher.store";
+import { useAuthStore } from "@/features/auth/public";
+import { useCartStore } from "@/features/cart/public";
+import { useVoucherStore } from "@/features/vouchers/store/voucher.store";
 
 export function PromotionSession() {
   useEffect(() => {

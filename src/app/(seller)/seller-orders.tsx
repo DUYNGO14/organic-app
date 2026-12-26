@@ -1,1 +1,1 @@
-export { SellerOrdersScreen as default } from '@/features/seller';
+export { SellerOrdersScreen as default } from "@/features/seller";

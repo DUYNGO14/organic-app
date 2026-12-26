@@ -3,12 +3,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { CalendarClock, ChevronRight, MapPin, Pencil, Phone, RefreshCw, Truck, UserRound } from 'lucide-react-native';
 import { IconButton, PrimaryBtn, StatusChip } from '@/components/common';
 import { useAppColors } from '@/hooks/use-app-colors';
-import { LogisticsPage } from '../components/LogisticsPage';
-import { WarehouseActions } from '../components/WarehouseActions';
-import { useWarehouse } from '../hooks/use-logistics';
-import { addressLabel, isWarehouseAvailable, purposeLabels, warehouseStatus } from '../utils/logistics-display';
-import { summarizeWorkingHours } from '../utils/warehouse-schedule';
-import { logisticsErrorCode } from '../utils/logistics-errors';
+import { LogisticsPage } from '@/features/seller/logistics/components/LogisticsPage';
+import { WarehouseActions } from '@/features/seller/logistics/components/WarehouseActions';
+import { useWarehouse } from '@/features/seller/logistics/hooks/use-logistics';
+import { addressLabel, isWarehouseAvailable, purposeLabels, warehouseStatus } from '@/features/seller/logistics/utils/logistics-display';
+import { summarizeWorkingHours } from '@/features/seller/logistics/utils/warehouse-schedule';
+import { logisticsErrorCode } from '@/features/seller/logistics/utils/logistics-errors';
 
 export default function SellerWarehouseDetailScreen() {
   const params = useLocalSearchParams<{ warehouseId: string }>(), colors = useAppColors();

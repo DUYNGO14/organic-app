@@ -1,23 +1,23 @@
 import { useTranslation } from "react-i18next";
 import { Checkbox, PrimaryBtn } from "@/components/common";
-import { useDemoCheckout } from "@/features/marketplace";
-import { useVoucherBuyer } from "@/features/vouchers";
-import { getCartTotals, selectDeliveryAddress, useCartStore, type CartLine } from "../store/cart.store";
+import { useDemoCheckout } from "@/features/marketplace/public";
+import { useVoucherBuyer } from "@/features/vouchers/public";
+import { getCartTotals, selectDeliveryAddress, useCartStore, type CartLine } from "@/features/cart/store/cart.store";
 import { useBottomSheetScrollableCreator } from "@gorhom/bottom-sheet";
 import { FlashList } from "@shopify/flash-list";
 import { useState } from "react";
 import { FlatList, Platform, Pressable, Text, View, type ScrollViewProps } from "react-native";
 import { router } from "expo-router";
 import Toast from "react-native-toast-message";
-import { AddressBookBottomSheet } from "./AddressBookBottomSheet";
+import { AddressBookBottomSheet } from "@/features/cart/components/AddressBookBottomSheet";
 import { AppSheet, SheetFooter } from "@/components/common/BottomSheet";
-import { groupCartLines, ShopCartGroup } from "./ShopCartGroup";
-import { CheckoutShopTotals } from "./CheckoutShopTotals";
-import { CartSummary } from "./CartSummary";
-import { DeliveryAddressCard } from "./DeliveryAddressCard";
-import { PaymentMethodPicker } from "./PaymentMethodPicker";
-import { VoucherPickerSheet } from "./VoucherPickerSheet";
-import { VoucherSection } from "./VoucherSection";
+import { groupCartLines, ShopCartGroup } from "@/features/cart/components/ShopCartGroup";
+import { CheckoutShopTotals } from "@/features/cart/components/CheckoutShopTotals";
+import { CartSummary } from "@/features/cart/components/CartSummary";
+import { DeliveryAddressCard } from "@/features/cart/components/DeliveryAddressCard";
+import { PaymentMethodPicker } from "@/features/cart/components/PaymentMethodPicker";
+import { VoucherPickerSheet } from "@/features/cart/components/VoucherPickerSheet";
+import { VoucherSection } from "@/features/cart/components/VoucherSection";
 
 export type CheckoutBottomSheetProps = {
   lines: CartLine[];

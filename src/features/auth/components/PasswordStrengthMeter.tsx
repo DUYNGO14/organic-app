@@ -11,40 +11,29 @@ import { Text, View } from "react-native";
 const strengthLevels = {
   empty: {
     label: "auth.empty",
-    filled: 0,
     bar: "bg-border",
     text: "text-muted",
     hint: null,
   },
   weak: {
     label: "auth.weak",
-    filled: 1,
     bar: "bg-danger",
     text: "text-danger",
     hint: "auth.useALongerPasswordAndAvoid",
   },
   medium: {
     label: "auth.medium",
-    filled: 2,
     bar: "bg-warning",
     text: "text-warning",
     hint: "auth.tryAddingMoreCharactersNumbersOr",
   },
   strong: {
     label: "auth.strong",
-    filled: 3,
     bar: "bg-primary",
     text: "text-primary",
     hint: null,
   },
 } as const;
-
-const characterGroupLabels = [
-  ["lowercase", "auth.lowercaseLetters"],
-  ["uppercase", "auth.uppercaseLetters"],
-  ["digit", "auth.digits"],
-  ["symbol", "auth.symbols"],
-] as const;
 
 export function PasswordStrengthMeter({
   password,
@@ -60,102 +49,84 @@ export function PasswordStrengthMeter({
   const {
     level,
     characterGroups,
-    requiredGroups,
     meetsLength,
-    meetsGroups,
-    avoidsPredictablePattern,
+    meetsLetterCases,
+    metCriteria,
   } = assessPassword(password);
-  const { label: labelKey, filled, bar, text, hint } = strengthLevels[level];
+  const { label: labelKey, bar, text, hint } = strengthLevels[level];
   const label = t(labelKey);
   const segmentCount = panel ? 4 : 3;
-  const filledSegments = level === "strong" ? segmentCount : filled;
-  const presentGroups = characterGroupLabels
-    .filter(([group]) => characterGroups[group])
-    .map(([, label]) => t(label));
-  const groupDetail = presentGroups.length
-    ? t("auth.included", { value: presentGroups.join(", ") })
-    : t("auth.chooseFromLowercaseLettersUppercaseLetters");
+  const filledSegments = panel ? metCriteria : Math.ceil(metCriteria * 3 / 4);
 
-  function renderRequirement(label: string, met: boolean, detail?: string) {
+  function renderRequirement(label: string, met: boolean) {
     const Icon = met ? CircleCheck : Circle;
     return (
       <View
         accessible
-        accessibilityLabel={[
-          label,
-          met ? t("auth.met") : t("auth.notMet"),
-          detail,
-        ]
-          .filter(Boolean)
-          .join(", ")}
-        className="flex-row items-start gap-2"
+        accessibilityLabel={`${label}, ${met ? t("auth.met") : t("auth.notMet")}`}
+        className={panel ? "w-[48%] flex-row items-start gap-1" : "flex-row items-start gap-2"}
       >
-        <View className="pt-1" aria-hidden>
-          <Icon color={met ? primary : muted} size={16} />
+        <View className={panel ? "h-3.5 items-center justify-center" : "pt-1"} aria-hidden>
+          <Icon color={met ? primary : muted} size={panel ? 12 : 16} />
         </View>
         <View className="min-w-0 flex-1">
           <Text
+            maxFontSizeMultiplier={1.1}
+            style={{ includeFontPadding: false }}
             className={cn(
-              "font-vietnam text-body-md",
+              panel ? "font-vietnam text-[10px] leading-[14px]" : "font-vietnam text-body-md",
               met ? "text-primary" : "text-muted",
             )}
           >
             {label}
           </Text>
-          {detail ? (
-            <Text className="font-vietnam text-body-sm text-muted">
-              {detail}
-            </Text>
-          ) : null}
         </View>
       </View>
     );
   }
 
+  const strengthLabel = (
+    <View className="flex-row flex-wrap items-center gap-x-1">
+      <Text maxFontSizeMultiplier={1.1} style={{ includeFontPadding: false }} className={cn("font-vietnam text-muted", panel ? "text-[10px] leading-[14px]" : "text-label-md")}>
+        {t("auth.passwordStrength")}:
+      </Text>
+      <Text
+        maxFontSizeMultiplier={1.1}
+        style={{ includeFontPadding: false }}
+        accessibilityLabel={t("auth.passwordStrength2", { value: label.toLowerCase() })}
+        accessibilityLiveRegion="polite"
+        className={cn("font-vietnam", panel ? "text-[10px] leading-[14px]" : "text-label-md", text)}
+      >
+        {label}
+      </Text>
+    </View>
+  );
+  const segments = (
+    <View className="flex-row gap-1" aria-hidden>
+      {Array.from({ length: segmentCount }, (_, segment) => (
+        <View
+          key={segment}
+          className={cn("h-1 flex-1 rounded-full", segment < filledSegments ? bar : "bg-border")}
+        />
+      ))}
+    </View>
+  );
+
   return (
-    <View className={cn("gap-2", panel && "rounded-lg  p-3")}>
-      <View className="flex-row flex-wrap items-center justify-between gap-x-2">
-        <Text className="font-vietnam text-label-md text-muted">
-          {t("auth.passwordStrength")}
-        </Text>
-        <Text
-          accessibilityLabel={t("auth.passwordStrength2", {
-            value: label.toLowerCase(),
-          })}
-          accessibilityLiveRegion="polite"
-          className={`font-vietnam text-label-md ${text}`}
-        >
-          {label}
-        </Text>
-      </View>
-      <View className="flex-row gap-1" aria-hidden>
-        {Array.from({ length: segmentCount }, (_, segment) => (
-          <View
-            key={segment}
-            className={cn(
-              "h-1 flex-1 rounded-full",
-              segment < filledSegments ? bar : "bg-border",
-            )}
-          />
-        ))}
-      </View>
+    <View className={panel ? "gap-1.5" : "gap-2"}>
+      {panel ? segments : strengthLabel}
+      {panel ? strengthLabel : segments}
       {panel ? (
-        <View className="gap-2">
+        <View className="flex-row flex-wrap justify-between gap-y-1">
           {renderRequirement(
             t("auth.atLeastCharacters", {
               minStrongPasswordLength: MIN_STRONG_PASSWORD_LENGTH,
             }),
             meetsLength,
           )}
-          {renderRequirement(
-            t("auth.atLeastCharacterGroups", { requiredGroups }),
-            meetsGroups,
-            groupDetail,
-          )}
-          {renderRequirement(
-            t("auth.avoidPredictablePasswordPatterns"),
-            avoidsPredictablePattern,
-          )}
+          {renderRequirement(t("auth.containsAtLeastOneDigit"), characterGroups.digit)}
+          {renderRequirement(t("auth.containsUppercaseAndLowercase"), meetsLetterCases)}
+          {renderRequirement(t("auth.containsAtLeastOneSpecialCharacter"), characterGroups.symbol)}
         </View>
       ) : null}
       {!panel && hint ? (

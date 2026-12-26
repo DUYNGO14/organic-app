@@ -1,11 +1,11 @@
 import { useAppColors } from "@/hooks/use-app-colors";
 import type { CatalogProduct } from "@/types/product";
-import { formatPrice } from "@/utils/format-price";
-import { toProductCardModel } from "@/utils/product-card-model";
+import { formatPrice } from "@/utils/pricing/format-price";
+import { toProductCardModel } from "@/utils/products/product-card-model";
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import { Star } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
-import { Image } from "expo-image";
 
 export function ShopBestSellerCard({ product }: { product: CatalogProduct }) {
   const colors = useAppColors();
