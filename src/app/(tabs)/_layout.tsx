@@ -1,13 +1,18 @@
 import { useAppColors } from "@/hooks/use-app-colors";
 import { MainTabsShell } from "@/components/layout/navigation/MainTabsShell";
+import { LegacyIosTabs } from "@/components/layout/navigation/legacy-ios-tabs";
 import { selectCartQuantity, useCartStore } from "@/features/cart/public";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useTranslation } from "react-i18next";
+import { Platform } from "react-native";
 
 export default function MainLayout() {
   const { t } = useTranslation();
   const colors = useAppColors();
   const quantity = useCartStore(selectCartQuantity);
+  const usesLiquidGlass = Number.parseInt(String(Platform.Version), 10) >= 26;
+
+  if (Platform.OS === "ios" && !usesLiquidGlass) return <LegacyIosTabs />;
 
   return (
     <MainTabsShell>
@@ -15,6 +20,8 @@ export default function MainLayout() {
         activityEnabled
         backBehavior="history"
         backgroundColor={colors.surface}
+        blurEffect={usesLiquidGlass ? undefined : "systemMaterial"}
+        shadowColor={usesLiquidGlass ? undefined : colors.border}
         disableTransparentOnScrollEdge
         labelStyle={{ fontFamily: "BeVietnamPro" }}
         labelVisibilityMode="labeled"
@@ -61,7 +68,9 @@ export default function MainLayout() {
             sf={{ default: "cart", selected: "cart.fill" }}
             md={{ default: "shopping_cart", selected: "shopping_cart" }}
           />
-          <NativeTabs.Trigger.Badge hidden={quantity === 0}>{quantity > 99 ? "99+" : String(quantity)}</NativeTabs.Trigger.Badge>
+          <NativeTabs.Trigger.Badge hidden={quantity === 0}>
+            {quantity > 0 ? (quantity > 99 ? "99+" : String(quantity)) : undefined}
+          </NativeTabs.Trigger.Badge>
         </NativeTabs.Trigger>
         <NativeTabs.Trigger
           name="orders"

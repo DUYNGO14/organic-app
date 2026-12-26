@@ -14,7 +14,7 @@ This is an Expo / React Native mobile app ("ADIGO", an organic produce commerce 
 - Animation: `react-native-reanimated` 4 + `react-native-worklets`, `react-native-gesture-handler`
 - Class helpers: `clsx` + `tailwind-merge`
 - Also installed: `expo-linear-gradient`, `expo-blur`, `react-native-safe-area-context`, `react-native-keyboard-controller`, `expo-camera`, `expo-location`, `expo-notifications`, `expo-calendar`
-- Installed but **do not use** for custom glass or tab-bar effects: `expo-glass-effect`, `expo-symbols`, `@expo/ui`. The iOS tab bar uses system Liquid Glass provided by Expo Router Native Tabs. The custom Android tab bar uses `expo-blur` with a screen blur target.
+- Installed but **do not use** for custom glass or tab-bar effects: `expo-glass-effect`, `expo-symbols`, `@expo/ui`. On iOS 26+, the tab bar uses system Liquid Glass provided by Expo Router Native Tabs. Earlier iOS versions use `IosGlassTabBar` with `expo-blur`. The custom Android tab bar uses `expo-blur` with a screen blur target.
 
 Use what is already installed. Do not add a second library for something already covered (for example another state manager, form library, icon set, or storage). Before adding any new dependency, check the Expo-recommended modules and ask if unsure.
 
@@ -624,7 +624,7 @@ Configured values: `rounded` = 8px (buttons, inputs), `rounded-md` = 12px, `roun
 - Mobile-first, thumb-reach layout. Spacing follows the 8pt system (4pt half-steps for compact metadata).
 - Interactive controls are at least 48px tall (buttons, inputs).
 - No heavy drop shadows. Depth comes from tonal layering of surfaces.
-- On iOS, use Expo Router Native Tabs and let the system render its tab bar. iOS 26 and later provide Liquid Glass; older iOS versions use their native appearance. Android uses `AndroidBottomTabBar`; web uses `BottomTabBar`. Do not build a custom glass effect on iOS.
+- On iOS 26+, use Expo Router Native Tabs and let the system render Liquid Glass. Older iOS versions use `LegacyIosTabs` with the custom blurred `IosGlassTabBar`. Android uses `AndroidBottomTabBar`; web uses `BottomTabBar`.
 - Implement components exactly as specified in the "Components" section of `DESIGN.md` (buttons, chips, product cards, inputs, selection controls, bottom navigation, Produce Origin Tracker). Build each once as a reusable component in `src/components` and reuse it; do not re-style per screen. Merge classNames with the existing `clsx` + `tailwind-merge` helper (`src/lib/cn.ts`; look for it before creating a new one).
 
 ### Language

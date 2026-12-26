@@ -453,9 +453,9 @@ Search and results follow the supplied compact produce reference. Search uses hi
 
 ### Bottom Navigation Bar
 
-- **iOS:** use Expo Router `NativeTabs` and the platform-native tab bar. Preserve the five destinations, localized labels, and recognizable brand icons. Use the semantic primary tint for the selected destination.
+- **iOS:** on iOS 26 and later, use Expo Router `NativeTabs` and the platform-native tab bar. On earlier iOS versions, use `LegacyIosTabs` with `IosGlassTabBar`: a floating pill with `expo-blur`, a thin highlight border and a soft selected capsule. Preserve the five destinations, localized labels, and recognizable brand icons. Use the semantic primary tint for the selected destination. Keep the cart purchase controls and the last scroll items above the floating bar.
 - **Android:** use `AndroidBottomTabBar` as a rounded glass surface inset from both sides, floating over the screen content. Keep the space outside its border transparent. Blur the active screen through `expo-blur` and `BlurTargetView` on Android 12+; use a translucent surface fallback on older Android versions. Add a restrained highlight, a soft primary-container capsule behind the selected icon, and a subtle pressed state. Keep labels legible and give scrollable screens enough bottom padding to reveal their last items above the bar.
-- **iOS Liquid Glass:** on iOS 26 and later, allow the system tab bar to render its native Liquid Glass material. On earlier iOS versions, use the normal native tab bar. Do not add a separate blur view, translucent custom bar, shadow, or manually drawn selection pill.
+- **iOS Liquid Glass:** on iOS 26 and later, allow the system tab bar to render its native Liquid Glass material without a separate custom effect. On earlier iOS versions, the custom blurred pill approximates the glass appearance; it does not use the iOS 26 Liquid Glass API.
 - **Web:** use the custom docked `BottomTabBar`, edge-to-edge and attached to the bottom of the screen. Keep the existing rounded top corners, clean line icons, localized labels, tappable tab areas, active top indicator, semantic light/dark colors, hairline border, and bottom safe-area spacing. Do not apply the web styling rules to iOS or Android.
 
 ### Produce Origin Tracker & Freshness Gauge (domain-specific)

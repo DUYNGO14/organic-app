@@ -4,14 +4,14 @@
     "slug": "organic-corporate-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
+    "icon": "./assets/images/logo-adigo/app-icon-full-bleed.png",
     "scheme": "organiccorporateapp",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": {
-        "light": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
-        "dark": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
-        "tinted": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png"
+        "light": "./assets/images/logo-adigo/app-icon-full-bleed.png",
+        "dark": "./assets/images/logo-adigo/app-icon-full-bleed.png",
+        "tinted": "./assets/images/logo-adigo/app-icon-full-bleed.png"
       },
       "bundleIdentifier": "com.adigo.app",
       "googleServicesFile": "./GoogleService-Info.plist",
@@ -20,10 +20,10 @@
       }
     },
     "android": {
-      "icon": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png",
+      "icon": "./assets/images/logo-adigo/app-icon-full-bleed.png",
       "adaptiveIcon": {
         "backgroundColor": "#FFF8E8",
-        "foregroundImage": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png"
+        "foregroundImage": "./assets/images/logo-adigo/app-icon-full-bleed.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -37,7 +37,7 @@
     "web": {
       "bundler": "metro",
       "output": "server",
-      "favicon": "./assets/images/logo-adigo/a_clean_glossy_high_resolution_app_icon_graphic.png"
+      "favicon": "./assets/images/logo-adigo/app-icon-full-bleed.png"
     },
     "plugins": [
       "expo-router",
@@ -93,7 +93,10 @@
         }
       ],
       "@react-native-community/datetimepicker",
-      "expo-video"
+      "expo-video",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

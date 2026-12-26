@@ -11,10 +11,10 @@ jobs:
       channel: development
 
   # Enable after configuring and testing a compatible iOS build.
-  # update_ios_development:
-  #   name: Update iOS Development
-  #   type: update
-  #   environment: development
-  #   params:
-  #     platform: ios
-  #     channel: development
+  update_ios_development:
+    name: Update iOS Development
+    type: update
+    environment: development
+    params:
+      platform: ios
+      channel: development
